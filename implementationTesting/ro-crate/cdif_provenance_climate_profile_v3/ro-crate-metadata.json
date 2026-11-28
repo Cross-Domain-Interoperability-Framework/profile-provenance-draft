@@ -88,7 +88,7 @@
         "Collection"
       ],
       "name": "Climate Profile Dataset Collection",
-      "description": "The file-backed datasets of the climate-profile workflow, each with its file as a distribution, rendered from the DDI-CDI model climate-profile-BB.jsonld. The workflow that produces them is the schema:actionProcess of the generating activity; the model gives no activity that produces or uses wind_speed_2026_2030.",
+      "description": "The output datasets of the climate-profile workflow, each with its file as a distribution, rendered from the DDI-CDI model climate-profile-BB.jsonld. The model gives no file for the four final outputs (the spatial-mean time series and the CSV, TXT and NetCDF exports), so their distribution's contentUrl is the OGC nil value http://www.opengis.net/def/nil/OGC/0/missing. The workflow that produces them is the schema:actionProcess of the generating activity; the model gives no activity that produces or uses wind_speed_2026_2030.",
       "identifier": "ex:climateProfileDatasetCollection",
       "contributor": [
         {
@@ -122,6 +122,18 @@
         },
         {
           "@id": "urn:int-esseric:ce3e678d-6a06-49c6-a789-d5f298f9691b"
+        },
+        {
+          "@id": "urn:int-esseric:30dd2f73-1e8d-4b01-ba05-e9d415d716c3"
+        },
+        {
+          "@id": "urn:int-esseric:1c7ba25f-61b5-4be4-96ff-633a38b9d507"
+        },
+        {
+          "@id": "urn:int-esseric:55bce2b7-b8ac-4496-9826-a688343f9d66"
+        },
+        {
+          "@id": "urn:int-esseric:3ae2b2e3-942b-4e2a-a9c6-fec7033154cd"
         }
       ]
     },
@@ -266,6 +278,63 @@
       "encodingFormat": "application/x-netcdf"
     },
     {
+      "@id": "urn:int-esseric:30dd2f73-1e8d-4b01-ba05-e9d415d716c3",
+      "@type": "Dataset",
+      "name": "Spatial Mean Climate Time Series",
+      "distribution": {
+        "@id": "urn:int-esseric:30dd2f73-1e8d-4b01-ba05-e9d415d716c3-file"
+      }
+    },
+    {
+      "@id": "urn:int-esseric:30dd2f73-1e8d-4b01-ba05-e9d415d716c3-file",
+      "@type": "DataDownload",
+      "contentUrl": "http://www.opengis.net/def/nil/OGC/0/missing"
+    },
+    {
+      "@id": "urn:int-esseric:1c7ba25f-61b5-4be4-96ff-633a38b9d507",
+      "@type": "Dataset",
+      "name": "Climate Profile CSV",
+      "description": "Climate profile time series exported as a comma-separated text file.",
+      "distribution": {
+        "@id": "urn:int-esseric:1c7ba25f-61b5-4be4-96ff-633a38b9d507-file"
+      }
+    },
+    {
+      "@id": "urn:int-esseric:1c7ba25f-61b5-4be4-96ff-633a38b9d507-file",
+      "@type": "DataDownload",
+      "contentUrl": "http://www.opengis.net/def/nil/OGC/0/missing",
+      "encodingFormat": "text/csv"
+    },
+    {
+      "@id": "urn:int-esseric:55bce2b7-b8ac-4496-9826-a688343f9d66",
+      "@type": "Dataset",
+      "name": "Climate Profile TXT",
+      "distribution": {
+        "@id": "urn:int-esseric:55bce2b7-b8ac-4496-9826-a688343f9d66-file"
+      }
+    },
+    {
+      "@id": "urn:int-esseric:55bce2b7-b8ac-4496-9826-a688343f9d66-file",
+      "@type": "DataDownload",
+      "contentUrl": "http://www.opengis.net/def/nil/OGC/0/missing",
+      "encodingFormat": "text/plain"
+    },
+    {
+      "@id": "urn:int-esseric:3ae2b2e3-942b-4e2a-a9c6-fec7033154cd",
+      "@type": "Dataset",
+      "name": "Climate Profile NetCDF",
+      "description": "Climate profile time series exported as NetCDF.",
+      "distribution": {
+        "@id": "urn:int-esseric:3ae2b2e3-942b-4e2a-a9c6-fec7033154cd-file"
+      }
+    },
+    {
+      "@id": "urn:int-esseric:3ae2b2e3-942b-4e2a-a9c6-fec7033154cd-file",
+      "@type": "DataDownload",
+      "contentUrl": "http://www.opengis.net/def/nil/OGC/0/missing",
+      "encodingFormat": "application/x-netcdf"
+    },
+    {
       "@id": "https://example.org/cdif-prov/climateProfileWorkflow",
       "@type": "CreateAction",
       "name": "Climate Profile workflow",
@@ -353,10 +422,20 @@
       "name": "S1: Configure climate data request",
       "description": "Configure the climate model, emission scenario, temporal period, variables, and area of interest. The workflow iterates through the selected climate scenarios and variables.",
       "additionalType": "GSBPM 2.3-DesignCollection",
-      "url": "https://github.com/CA4EOSC/climate-profile-service/blob/main/copernikus_down.ipynb",
+      "instrument": {
+        "@id": "https://github.com/CA4EOSC/climate-profile-service/blob/main/copernikus_down.ipynb"
+      },
       "object": {
         "@id": "urn:int-esseric:3db57574-77fd-4e6e-a7bf-f835236c1dae"
       }
+    },
+    {
+      "@id": "https://github.com/CA4EOSC/climate-profile-service/blob/main/copernikus_down.ipynb",
+      "@type": [
+        "SoftwareApplication",
+        "SoftwareSourceCode"
+      ],
+      "name": "copernikus_down.ipynb"
     },
     {
       "@id": "urn:int-esseric:3db57574-77fd-4e6e-a7bf-f835236c1dae",
@@ -463,7 +542,9 @@
       "name": "S2: Download and crop climate datasets",
       "description": "For each selected scenario and climate variable, retrieve EU-CORDEX NetCDF files from CDS and crop them to the study area. Store the resulting datasets as NetCDF files. Output put in OUT_DIR",
       "additionalType": "GSBPM 4.3-RunCollection",
-      "url": "https://github.com/CA4EOSC/climate-profile-service/blob/main/copernikus_down.ipynb",
+      "instrument": {
+        "@id": "https://github.com/CA4EOSC/climate-profile-service/blob/main/copernikus_down.ipynb"
+      },
       "object": {
         "@id": "urn:int-esseric:3db57574-77fd-4e6e-a7bf-f835236c1dae"
       },
@@ -529,7 +610,9 @@
       "name": "S3: Merge Cropped Climate Datasets",
       "description": "Identify all cropped NetCDF files corresponding to the selected climate variable and scenario, merge them into a single chronological dataset, remove duplicate timestamps, subset to the requested analysis period, and generate a final continuous NetCDF file.",
       "additionalType": "GSBPM Process",
-      "url": "https://github.com/CA4EOSC/climate-profile-service/blob/main/copernikus_down.ipynb",
+      "instrument": {
+        "@id": "https://github.com/CA4EOSC/climate-profile-service/blob/main/copernikus_down.ipynb"
+      },
       "object": [
         {
           "@id": "urn:int-esseric:7f1974c3-e0cd-4059-9f9e-c728aea4e649"
@@ -605,7 +688,9 @@
       "name": "S4: Generate annual climate indicators",
       "description": "Convert climate variables to analysis units and aggregate daily observations into annual climate indicators. Temperature variables are converted from Kelvin to Celsius and averaged annually. Precipitation flux is converted to annual precipitation totals. The resulting datasets contain annual climate indicators for each grid point.",
       "additionalType": "GSBPM 5.7-CalculateAggregates",
-      "url": "https://github.com/CA4EOSC/climate-profile-service/blob/main/copernikus_down.ipynb",
+      "instrument": {
+        "@id": "https://github.com/CA4EOSC/climate-profile-service/blob/main/copernikus_down.ipynb"
+      },
       "object": [
         {
           "@id": "urn:int-esseric:3db57574-77fd-4e6e-a7bf-f835236c1dae"
@@ -697,7 +782,9 @@
       "name": "S5: Merge Historical and Scenario Climate Indicators",
       "description": "Merge annual climate indicator datasets from the historical period and future climate scenarios (RCP4.5 and RCP8.5), remove duplicate years, preserve metadata, and generate continuous climate projection datasets covering the full time horizon.",
       "additionalType": "GSBPM 5.1-IntegrateData",
-      "url": "https://github.com/CA4EOSC/climate-profile-service/blob/main/copernikus_down.ipynb",
+      "instrument": {
+        "@id": "https://github.com/CA4EOSC/climate-profile-service/blob/main/copernikus_down.ipynb"
+      },
       "object": [
         {
           "@id": "urn:int-esseric:3db57574-77fd-4e6e-a7bf-f835236c1dae"
@@ -760,28 +847,6 @@
       "name": "Climate Indicator Dataset Collection"
     },
     {
-      "@id": "urn:int-esseric:30dd2f73-1e8d-4b01-ba05-e9d415d716c3",
-      "@type": "Dataset",
-      "name": "Spatial Mean Climate Time Series"
-    },
-    {
-      "@id": "urn:int-esseric:1c7ba25f-61b5-4be4-96ff-633a38b9d507",
-      "@type": "Dataset",
-      "name": "Climate Profile CSV",
-      "description": "Climate profile time series exported as a comma-separated text file."
-    },
-    {
-      "@id": "urn:int-esseric:55bce2b7-b8ac-4496-9826-a688343f9d66",
-      "@type": "Dataset",
-      "name": "Climate Profile TXT"
-    },
-    {
-      "@id": "urn:int-esseric:3ae2b2e3-942b-4e2a-a9c6-fec7033154cd",
-      "@type": "Dataset",
-      "name": "Climate Profile NetCDF",
-      "description": "Climate profile time series exported as NetCDF."
-    },
-    {
       "@id": "urn:int-esseric:1d12ef34-74f2-4566-8e2b-dc430e019e16-howto",
       "@type": "HowTo",
       "name": "Climate Profile Generation",
@@ -824,7 +889,9 @@
       "name": "S6.2: Compute Spatial Mean Time Series",
       "description": "Calculate annual spatial averages for each climate indicator by averaging across all spatial dimensions while preserving the annual dimension.",
       "additionalType": "GSBPM 5.7-CalculateAggregates",
-      "url": "https://github.com/CA4EOSC/climate-profile-service/blob/main/copernikus_down.ipynb",
+      "instrument": {
+        "@id": "https://github.com/CA4EOSC/climate-profile-service/blob/main/copernikus_down.ipynb"
+      },
       "object": {
         "@id": "urn:int-esseric:8d8c2426-1c8f-4150-80a9-9e30a22f414c"
       },
