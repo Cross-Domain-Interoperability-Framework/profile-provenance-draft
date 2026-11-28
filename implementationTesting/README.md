@@ -33,12 +33,19 @@ climate-profile one (`Climate Profile Model Review.md`). Their cdifProv records 
 
 The sogreen record is hand-written. The climate-profile record was written by a one-off script from
 the source model, which is not in the repository; treat it as hand-written. Both have qualified and
-plain PROV-O in `prov-o-qualified/` and `prov-o-unqualified/`, generated as for the scenarios. Their
-trees and rooted diagrams take `--root` (the diagrams in place of `--rooted`), because every entity
-in them is a `schema:Dataset`: `--root urn:int-esseric:9b46ea10-67eb-4faa-862b-4c38566b0b85`
+plain PROV-O in `prov-o-qualified/` and `prov-o-unqualified/`, generated as for the scenarios, and
+a plain RO-Crate 1.1 crate in `ro-crate/<name>/`, written from the record by a one-off script that
+is not in the repository (treat the crates as hand-written). The crates follow the lab-protocol
+crate: each step that is a `schema:Action` is a `[HowToStep, CreateAction]` in the root's
+`mentions`, and each blank HowTo, step, contact point and identifier gets an `@id` from its
+parent's (`<parent>-howto`, `<howto>-step-<position>`). Sogreen's plan, a Python script, is a
+`SoftwareSourceCode`; the climate profile's external input (the CDS dataset page) is a `Dataset`.
+Their trees and rooted diagrams take `--root` (the diagrams in place of `--rooted`), because every
+entity in them is a `schema:Dataset`: `--root urn:int-esseric:9b46ea10-67eb-4faa-862b-4c38566b0b85`
 (sogreen) and `--root https://example.org/cdif-prov/climateProfileDatasetCollection` (climate
 profile). The climate profile's two text-only steps ("Compute temperature indices", "Heatwave
-indices") are not `schema:Action`s, so its PROV-O has no activity for them.
+indices") are not `schema:Action`s, so its PROV-O has no activity for them; its crate keeps them as
+`HowToStep`s.
 
 ## What is hand-written and what is generated
 
