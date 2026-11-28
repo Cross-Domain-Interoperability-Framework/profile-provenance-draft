@@ -27,7 +27,11 @@ Layout:
   anything still unconnected goes in the root's @included, so the root is the one top-level object.
   Otherwise roots are the named nodes nothing else points at, largest tree first, in @graph when
   there are several.
-- A node is described in full where it is first reached and is an {"@id"} reference after that.
+- A node is described in full where it is first reached and is an {"@id"} reference after that,
+  except a part: a schema:Dataset's schema:hasPart values are described under it, and are references
+  wherever else the walk reaches them (a step's usage or generation of the part). The dataset's
+  schema:hasPart is walked after its other properties, so a part's own links (its generation's
+  activity) cannot pull the rest of the tree inside it.
   Blank nodes are nested; one gets an @id only if it is referenced more than once.
 - @type is always an array, and so is every property the cdifProvenance schema types as an array
   (schema:additionalType, schema:instrument, schema:step, dcterms:conformsTo, ...; ARRAY_PROPS), even
@@ -213,8 +217,12 @@ def node(s, skip=None, ref=None):       # skip: a (predicate, object) to leave o
     keys, kids = ref_layout(ref) if ref else ([], {})
     if ref: ts = follow(ts, q, as_list(ref.get('@type', [])))
     if ts: n['@type'] = [qq(t) for t in ts]         # CDIF: @type is always an array
-    preds = sorted({p for p in g.predicates(s) if p != RDF.type}, key=lambda p: (first_pos(p), q(p)))
-    for p in follow(preds, q, keys):
+    preds = follow(sorted({p for p in g.predicates(s) if p != RDF.type}, key=lambda p: (first_pos(p), q(p))), q, keys)
+    for p in preds: n[qq(p)] = None                 # the keys keep this order whatever order they are walked in
+    under = [p for p in preds if p == HAS_PART and (s, RDF.type, DATASET) in g]
+    for p in [p for p in preds if p not in under] + under:   # a dataset's parts: walked after the rest
+        if p in under:
+            reserved.difference_update(g.objects(s, p))   # held back until now: describe them here
         objs = sorted(g.objects(s, p), key=lambda o: (first_pos(o) if not isinstance(o, (Literal, BNode)) else 0))
         # values that all have a schema:position (a run's steps in dcterms:hasPart) go in step order
         pos = [g.value(o, POSITION) for o in objs]
@@ -229,6 +237,7 @@ def node(s, skip=None, ref=None):       # skip: a (predicate, object) to leave o
         if q(p) in kids: objs, refs = match(objs, kids[q(p)])
         vs = [val(o, p, refs.get(o)) for o in objs]
         n[qq(p)] = vs if len(vs) > 1 or p in ARRAY_PROPS else vs[0]
+    for k in [k for k, v in n.items() if v is None]: del n[k]
     return n
 
 # The root is the node named by --root, else a schema:Dataset that is not a catalog record (CDIF records
@@ -244,6 +253,8 @@ POSITION = URIRef('http://schema.org/position')
 def expand(t):
     pre, _, local = t.partition(':')
     return URIRef(PFX[pre] + local if pre in PFX and not t.startswith('http') else t)
+HAS_PART = URIRef('http://schema.org/hasPart')
+PARTS = {o for s, o in g.subject_objects(HAS_PART) if (s, RDF.type, DATASET) in g and o in named}
 if a.root:
     main = expand(a.root)
     if main not in named: sys.exit(f'--root {a.root}: no such node in {a.src}')
@@ -263,6 +274,7 @@ if main is not None:
     direct = sorted({(s, p) for s, p in g.subject_predicates(main)
                      if s in named and s != main and s not in targets}, key=lambda sp: first_pos(sp[0]))
     reserved.update(s for s, _ in direct)
+    reserved.update(PARTS - {main})     # a part is described under its dataset, a reference elsewhere
     tree = node(main)
     for s, p in direct:
         reserved.discard(s)
@@ -271,12 +283,14 @@ if main is not None:
         rev[k] = child if k not in rev else (rev[k] if isinstance(rev[k], list) else [rev[k]]) + [child]
     while True:
         cands = [(first_pos(s), s, p, o) for s, p, o in g if s in named and s not in done
-                 and p != RDF.type and o in desc]
+                 and s not in reserved and p != RDF.type and o in desc]
         if not cands: break
         _, s, p, o = min(cands, key=lambda c: (list(desc).index(c[3]), c[0]))   # nearest the root first
         rev = desc[o].setdefault('@reverse', {}); k = qq(p); child = node(s, skip=(p, o))
         rev[k] = child if k not in rev else (rev[k] if isinstance(rev[k], list) else [rev[k]]) + [child]
-    rest = [node(r) for r in sorted((x for x in named if x not in done), key=first_pos) if r not in done]
+    # a held-back part comes after the rest, so its dataset (described there) can take it first
+    rest = [node(r) for r in sorted((x for x in named if x not in done), key=lambda x: (x in reserved, first_pos(x)))
+            if r not in done]
     if rest: tree['@included'] = rest
     trees.append(tree)
 trees += [node(r) for r in roots if r not in done]
