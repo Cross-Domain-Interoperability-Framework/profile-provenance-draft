@@ -1,0 +1,3 @@
+# Turtle keeps LF line endings in every checkout: CRLF would put carriage returns inside
+# multi-line literals ("""…"""), changing the graph a tool reads from the working copy.
+*.ttl text eol=lf
