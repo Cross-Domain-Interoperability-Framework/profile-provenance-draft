@@ -28,7 +28,9 @@ The mapping (implementationTesting/MAPPING.md has the table):
   last step, generates the dataset (an entity gets one generation; the step is part of the run).
 - Everything else is copied as it is: names, descriptions, versions, identifiers, schema:actionStatus
   (as an IRI), parameters (schema:additionalProperty), and the root's schema:subjectOf catalog record.
-  PROV-O has no terms for them.
+  PROV-O has no terms for them. The nodes a copied node links to are copied with it, blank nodes
+  and IRI nodes alike (a distribution, a contributor, a part), but never the root, an activity, a
+  HowTo or a step, which the mapping handles.
 
 --unqualified (or --unqualify on a qualified Turtle) replaces each qualified relation by its plain
 form and drops the qualification node: Usage -> prov:used, Association -> prov:wasAssociatedWith
@@ -64,9 +66,22 @@ class Mapper:
         for p, ns in (("prov", PROV), ("schema", S), ("dcterms", DCT), ("xsd", XSD), ("ex", EX)):
             self.o.bind(p, ns, override=True, replace=True)
         self.copied, self.roles = set(), set()
+        # nodes the mapping handles itself, which copy() never follows into: the roots, the
+        # activities, their procedures (HowTos) and the procedures' steps
+        self.mapped = set(g.subjects(PROV.wasGeneratedBy, None))
+        todo = list(g.objects(None, PROV.wasGeneratedBy))
+        while todo:
+            a = todo.pop()
+            if a in self.mapped:
+                continue
+            self.mapped.add(a)
+            for proc in g.objects(a, S.actionProcess):
+                self.mapped.add(proc)
+                todo.extend(g.objects(proc, S.step))
 
     def copy(self, n, skip=()):
-        """Copy n's triples (and its blank-node subtree) except the skipped properties."""
+        """Copy n's triples except the skipped properties, and the triples of the nodes they link
+        to: blank nodes, and IRI nodes the source describes (files, people, parts) unless mapped."""
         if (n, tuple(skip)) in self.copied:
             return
         self.copied.add((n, tuple(skip)))
@@ -74,7 +89,8 @@ class Mapper:
             if p in skip:
                 continue
             self.o.add((n, p, v))
-            if isinstance(v, BNode):
+            if isinstance(v, BNode) or (isinstance(v, URIRef) and v not in self.mapped
+                                        and (v, None, None) in self.g):
                 self.copy(v)
 
     def dt(self, n, p):

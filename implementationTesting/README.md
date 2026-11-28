@@ -32,10 +32,13 @@ climate-profile one (`Climate Profile Model Review.md`). Their cdifProv records 
 | `cdif_provenance_climate_profile_v3.json` | `climate-profile-BB.jsonld` | a collection of the 8 datasets that have a file, each with its file as a distribution; one generating Action whose `schema:actionProcess` has the model's activities as steps, with its steps nested inside them, each with the inputs and outputs its Parameters are bound to |
 
 The sogreen record is hand-written. The climate-profile record was written by a one-off script from
-the source model, which is not in the repository; treat it as hand-written. Their rooted diagrams
-take `--root` in place of `--rooted`, because every entity in them is a `schema:Dataset`: `--root
-urn:int-esseric:9b46ea10-67eb-4faa-862b-4c38566b0b85` (sogreen) and `--root
-https://example.org/cdif-prov/climateProfileDatasetCollection` (climate profile).
+the source model, which is not in the repository; treat it as hand-written. Both have qualified and
+plain PROV-O in `prov-o-qualified/` and `prov-o-unqualified/`, generated as for the scenarios. Their
+trees and rooted diagrams take `--root` (the diagrams in place of `--rooted`), because every entity
+in them is a `schema:Dataset`: `--root urn:int-esseric:9b46ea10-67eb-4faa-862b-4c38566b0b85`
+(sogreen) and `--root https://example.org/cdif-prov/climateProfileDatasetCollection` (climate
+profile). The climate profile's two text-only steps ("Compute temperature indices", "Heatwave
+indices") are not `schema:Action`s, so its PROV-O has no activity for them.
 
 ## What is hand-written and what is generated
 
