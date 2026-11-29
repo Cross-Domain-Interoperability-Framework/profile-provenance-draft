@@ -29,7 +29,7 @@
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
       "hasPart": {
-        "@id": "urn:int-esseric:9b46ea10-67eb-4faa-862b-4c38566b0b85"
+        "@id": "https://example.org/cdif-prov/sogreenRawDailyWeatherMetadata"
       },
       "mentions": [
         {
@@ -46,12 +46,12 @@
       "name": "CC BY 4.0"
     },
     {
-      "@id": "urn:int-esseric:9b46ea10-67eb-4faa-862b-4c38566b0b85",
+      "@id": "https://example.org/cdif-prov/sogreenRawDailyWeatherMetadata",
       "@type": "Dataset",
       "name": "Raw daily weather – ERA5-Seamless (test run)",
       "description": "TEST OUTPUT. One Parquet file per location (100 files, ~47 KB each), daily values in local calendar days from 2024-01-01 to 2026-09-14 (988 days) from the Open-Meteo Historical Weather API, model era5_seamless (ERA5-Land 0.1° for temperature, ERA5 0.25° for wind), wind in m/s. Run record: output_test/weather_run_20260921T200756Z.json. Estimated ~0.5 GB for the ~10k production locations. The SoGreen air-quality workflow, rendered from the DDI-CDI model sogreen-air-quality-100-locations-BB.jsonld and rooted on this dataset.",
       "identifier": {
-        "@id": "urn:int-esseric:9b46ea10-67eb-4faa-862b-4c38566b0b85-identifier"
+        "@id": "https://example.org/cdif-prov/sogreenRawDailyWeatherMetadata-identifier"
       },
       "dateModified": "2026-09-22T07:39:01Z",
       "conditionsOfAccess": "No license or access conditions are stated in the source DDI-CDI model (sogreen-air-quality-100-locations-BB.jsonld).",
@@ -60,7 +60,7 @@
       }
     },
     {
-      "@id": "urn:int-esseric:9b46ea10-67eb-4faa-862b-4c38566b0b85-identifier",
+      "@id": "https://example.org/cdif-prov/sogreenRawDailyWeatherMetadata-identifier",
       "@type": "PropertyValue",
       "propertyID": "int.esseric",
       "value": "9b46ea10-67eb-4faa-862b-4c38566b0b85"
@@ -195,7 +195,19 @@
       "@id": "urn:int-esseric:cf50818c-c272-41d1-898b-9b93e8698c1b",
       "@type": "Dataset",
       "name": "Raw daily weather baseline 1991–2020 – ERA5-Seamless (planned)",
+      "identifier": {
+        "@id": "urn:int-esseric:cf50818c-c272-41d1-898b-9b93e8698c1b-identifier"
+      },
+      "dateModified": "2026-09-22T07:39:01Z",
+      "conditionsOfAccess": "No license or access conditions are stated in the source DDI-CDI model (sogreen-air-quality-100-locations-BB.jsonld).",
+      "url": "http://www.opengis.net/def/nil/OGC/0/missing",
       "description": "PLANNED, not produced in the test run. Same columns, model and variables as the daily weather files, for the fixed WMO normal period 1991-01-01 to 2020-12-31. Needed only for the multi-year means and anomalies of D7.3 Table 4."
+    },
+    {
+      "@id": "urn:int-esseric:cf50818c-c272-41d1-898b-9b93e8698c1b-identifier",
+      "@type": "PropertyValue",
+      "propertyID": "int.esseric",
+      "value": "cf50818c-c272-41d1-898b-9b93e8698c1b"
     },
     {
       "@id": "urn:int-esseric:96032b1d-6add-4cb0-8f4c-6e6cb2a03173-howto",

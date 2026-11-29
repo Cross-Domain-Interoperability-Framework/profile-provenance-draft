@@ -6,14 +6,23 @@
     "dcat": "http://www.w3.org/ns/dcat#",
     "ex": "https://example.org/cdif-prov/"
   },
-  "@id": "ex:climateProfileDatasetCollection",
+  "@id": "ex:climateProfileMetadata",
   "@type": [
     "schema:Dataset",
     "schema:Collection"
   ],
   "schema:name": "Climate Profile Dataset Collection",
   "schema:description": "The output datasets of the climate-profile workflow, each with its file as a distribution, rendered from the DDI-CDI model climate-profile-BB.jsonld. The model gives no file for the four final outputs (the spatial-mean time series and the CSV, TXT and NetCDF exports), so their distribution's contentUrl is the OGC nil value http://www.opengis.net/def/nil/OGC/0/missing. The workflow that produces them is the schema:actionProcess of the generating activity; the model gives no activity that produces or uses wind_speed_2026_2030.",
-  "schema:identifier": "ex:climateProfileDatasetCollection",
+  "schema:identifier": [
+    {
+      "@type": [
+        "schema:PropertyValue"
+      ],
+      "schema:propertyID": "example.org",
+      "schema:value": "https://example.org/cdif-prov/climateProfileDatasetCollection",
+      "schema:url": "https://example.org/cdif-prov/climateProfileDatasetCollection"
+    }
+  ],
   "schema:dateModified": "2026-11-27",
   "schema:conditionsOfAccess": [
     "No license or access conditions are stated in the source DDI-CDI model (climate-profile-BB.jsonld)."
@@ -38,7 +47,7 @@
     }
   ],
   "schema:subjectOf": {
-    "@id": "ex:climateProfileDatasetCollection-record",
+    "@id": "ex:climateProfileMetadata-record",
     "@type": [
       "schema:Dataset"
     ],
@@ -48,7 +57,7 @@
       }
     ],
     "schema:about": {
-      "@id": "ex:climateProfileDatasetCollection"
+      "@id": "ex:climateProfileMetadata"
     },
     "dcterms:conformsTo": [
       {
@@ -72,6 +81,19 @@
         "schema:Dataset"
       ],
       "schema:name": "10m_wind_speed-2025-2049.nc",
+      "schema:identifier": [
+        {
+          "@type": [
+            "schema:PropertyValue"
+          ],
+          "schema:propertyID": "int.esseric",
+          "schema:value": "e9dcba37-9694-4cb4-b45c-b17bf1052bc9"
+        }
+      ],
+      "schema:dateModified": "2026-11-27",
+      "schema:conditionsOfAccess": [
+        "No license or access conditions are stated in the source DDI-CDI model (climate-profile-BB.jsonld)."
+      ],
       "schema:description": "Merged continuous NetCDF climate dataset (10m wind speed), 2025–2049, one field per emission scenario.",
       "schema:distribution": [
         {
@@ -80,7 +102,7 @@
             "schema:DataDownload"
           ],
           "schema:name": "10m_wind_speed-2025-2049.nc",
-          "schema:contentUrl": "10m_wind_speed-2025-2049.nc",
+          "schema:contentUrl": "http://www.opengis.net/def/nil/OGC/0/missing",
           "schema:encodingFormat": [
             "application/x-netcdf"
           ]
@@ -93,6 +115,19 @@
         "schema:Dataset"
       ],
       "schema:name": "2m_air_temperature-2025-2049.nc",
+      "schema:identifier": [
+        {
+          "@type": [
+            "schema:PropertyValue"
+          ],
+          "schema:propertyID": "int.esseric",
+          "schema:value": "f4cccd74-9d10-4411-9698-8196e8b3c83f"
+        }
+      ],
+      "schema:dateModified": "2026-11-27",
+      "schema:conditionsOfAccess": [
+        "No license or access conditions are stated in the source DDI-CDI model (climate-profile-BB.jsonld)."
+      ],
       "schema:description": "Merged continuous NetCDF climate dataset (2m air temperature), 2025–2049, one field per emission scenario.",
       "schema:distribution": [
         {
@@ -101,7 +136,7 @@
             "schema:DataDownload"
           ],
           "schema:name": "2m_air_temperature-2025-2049.nc",
-          "schema:contentUrl": "2m_air_temperature-2025-2049.nc",
+          "schema:contentUrl": "http://www.opengis.net/def/nil/OGC/0/missing",
           "schema:encodingFormat": [
             "application/x-netcdf"
           ]
@@ -114,6 +149,19 @@
         "schema:Dataset"
       ],
       "schema:name": "2m_relative_humidity-2025-2049.nc",
+      "schema:identifier": [
+        {
+          "@type": [
+            "schema:PropertyValue"
+          ],
+          "schema:propertyID": "int.esseric",
+          "schema:value": "8c2bffef-5b2d-4cc6-8074-2f7a7ef7dea8"
+        }
+      ],
+      "schema:dateModified": "2026-11-27",
+      "schema:conditionsOfAccess": [
+        "No license or access conditions are stated in the source DDI-CDI model (climate-profile-BB.jsonld)."
+      ],
       "schema:description": "Merged continuous NetCDF climate dataset (2m relative humidity), 2025–2049, one field per emission scenario.",
       "schema:distribution": [
         {
@@ -122,7 +170,7 @@
             "schema:DataDownload"
           ],
           "schema:name": "2m_relative_humidity-2025-2049.nc",
-          "schema:contentUrl": "2m_relative_humidity-2025-2049.nc",
+          "schema:contentUrl": "http://www.opengis.net/def/nil/OGC/0/missing",
           "schema:encodingFormat": [
             "application/x-netcdf"
           ]
@@ -135,6 +183,19 @@
         "schema:Dataset"
       ],
       "schema:name": "minimum_2m_temperature_in_the_last_24_hours-2025-2049.nc",
+      "schema:identifier": [
+        {
+          "@type": [
+            "schema:PropertyValue"
+          ],
+          "schema:propertyID": "int.esseric",
+          "schema:value": "b608d6a2-505c-4fea-8f81-0d4139cf13ac"
+        }
+      ],
+      "schema:dateModified": "2026-11-27",
+      "schema:conditionsOfAccess": [
+        "No license or access conditions are stated in the source DDI-CDI model (climate-profile-BB.jsonld)."
+      ],
       "schema:description": "Merged continuous NetCDF climate dataset (minimum 2m temperature in the last 24 hours), 2025–2049, one field per emission scenario.",
       "schema:distribution": [
         {
@@ -143,7 +204,7 @@
             "schema:DataDownload"
           ],
           "schema:name": "minimum_2m_temperature_in_the_last_24_hours-2025-2049.nc",
-          "schema:contentUrl": "minimum_2m_temperature_in_the_last_24_hours-2025-2049.nc",
+          "schema:contentUrl": "http://www.opengis.net/def/nil/OGC/0/missing",
           "schema:encodingFormat": [
             "application/x-netcdf"
           ]
@@ -156,6 +217,19 @@
         "schema:Dataset"
       ],
       "schema:name": "maximum_2m_temperature_in_the_last_24_hours-2025-2049.nc",
+      "schema:identifier": [
+        {
+          "@type": [
+            "schema:PropertyValue"
+          ],
+          "schema:propertyID": "int.esseric",
+          "schema:value": "5292d260-7edb-4fce-be40-a266b37706b9"
+        }
+      ],
+      "schema:dateModified": "2026-11-27",
+      "schema:conditionsOfAccess": [
+        "No license or access conditions are stated in the source DDI-CDI model (climate-profile-BB.jsonld)."
+      ],
       "schema:description": "Merged continuous NetCDF climate dataset (maximum 2m temperature in the last 24 hours), 2025–2049, one field per emission scenario.",
       "schema:distribution": [
         {
@@ -164,7 +238,7 @@
             "schema:DataDownload"
           ],
           "schema:name": "maximum_2m_temperature_in_the_last_24_hours-2025-2049.nc",
-          "schema:contentUrl": "maximum_2m_temperature_in_the_last_24_hours-2025-2049.nc",
+          "schema:contentUrl": "http://www.opengis.net/def/nil/OGC/0/missing",
           "schema:encodingFormat": [
             "application/x-netcdf"
           ]
@@ -177,6 +251,19 @@
         "schema:Dataset"
       ],
       "schema:name": "surface_solar_radiation_downwards-2025-2049.nc",
+      "schema:identifier": [
+        {
+          "@type": [
+            "schema:PropertyValue"
+          ],
+          "schema:propertyID": "int.esseric",
+          "schema:value": "999a6f60-abef-4bf0-9c28-a2d0d2ee199b"
+        }
+      ],
+      "schema:dateModified": "2026-11-27",
+      "schema:conditionsOfAccess": [
+        "No license or access conditions are stated in the source DDI-CDI model (climate-profile-BB.jsonld)."
+      ],
       "schema:description": "Merged continuous NetCDF climate dataset (surface solar radiation downwards), 2025–2049, one field per emission scenario.",
       "schema:distribution": [
         {
@@ -185,7 +272,7 @@
             "schema:DataDownload"
           ],
           "schema:name": "surface_solar_radiation_downwards-2025-2049.nc",
-          "schema:contentUrl": "surface_solar_radiation_downwards-2025-2049.nc",
+          "schema:contentUrl": "http://www.opengis.net/def/nil/OGC/0/missing",
           "schema:encodingFormat": [
             "application/x-netcdf"
           ]
@@ -198,6 +285,19 @@
         "schema:Dataset"
       ],
       "schema:name": "mean_precipitation_flux-2025-2049.nc",
+      "schema:identifier": [
+        {
+          "@type": [
+            "schema:PropertyValue"
+          ],
+          "schema:propertyID": "int.esseric",
+          "schema:value": "212346bc-26fc-4bfc-9cca-cf05a11b7645"
+        }
+      ],
+      "schema:dateModified": "2026-11-27",
+      "schema:conditionsOfAccess": [
+        "No license or access conditions are stated in the source DDI-CDI model (climate-profile-BB.jsonld)."
+      ],
       "schema:description": "Merged continuous NetCDF climate dataset (mean precipitation flux), 2025–2049, one field per emission scenario.",
       "schema:distribution": [
         {
@@ -206,7 +306,7 @@
             "schema:DataDownload"
           ],
           "schema:name": "mean_precipitation_flux-2025-2049.nc",
-          "schema:contentUrl": "mean_precipitation_flux-2025-2049.nc",
+          "schema:contentUrl": "http://www.opengis.net/def/nil/OGC/0/missing",
           "schema:encodingFormat": [
             "application/x-netcdf"
           ]
@@ -219,6 +319,19 @@
         "schema:Dataset"
       ],
       "schema:name": "wind_speed_2026_2030",
+      "schema:identifier": [
+        {
+          "@type": [
+            "schema:PropertyValue"
+          ],
+          "schema:propertyID": "int.esseric",
+          "schema:value": "ce3e678d-6a06-49c6-a789-d5f298f9691b"
+        }
+      ],
+      "schema:dateModified": "2026-11-27",
+      "schema:conditionsOfAccess": [
+        "No license or access conditions are stated in the source DDI-CDI model (climate-profile-BB.jsonld)."
+      ],
       "schema:description": "wind speed data for 2026_2030",
       "schema:distribution": [
         {
@@ -227,7 +340,7 @@
             "schema:DataDownload"
           ],
           "schema:name": "wind_speed_2026_2030",
-          "schema:contentUrl": "Downloads/10m_wind_speed_2026_2030_CROPPED.nc",
+          "schema:contentUrl": "http://www.opengis.net/def/nil/OGC/0/missing",
           "schema:encodingFormat": [
             "application/x-netcdf"
           ]
@@ -240,6 +353,19 @@
         "schema:Dataset"
       ],
       "schema:name": "Spatial Mean Climate Time Series",
+      "schema:identifier": [
+        {
+          "@type": [
+            "schema:PropertyValue"
+          ],
+          "schema:propertyID": "int.esseric",
+          "schema:value": "30dd2f73-1e8d-4b01-ba05-e9d415d716c3"
+        }
+      ],
+      "schema:dateModified": "2026-11-27",
+      "schema:conditionsOfAccess": [
+        "No license or access conditions are stated in the source DDI-CDI model (climate-profile-BB.jsonld)."
+      ],
       "schema:distribution": [
         {
           "@id": "urn:int-esseric:30dd2f73-1e8d-4b01-ba05-e9d415d716c3-file",
@@ -256,6 +382,19 @@
         "schema:Dataset"
       ],
       "schema:name": "Climate Profile CSV",
+      "schema:identifier": [
+        {
+          "@type": [
+            "schema:PropertyValue"
+          ],
+          "schema:propertyID": "int.esseric",
+          "schema:value": "1c7ba25f-61b5-4be4-96ff-633a38b9d507"
+        }
+      ],
+      "schema:dateModified": "2026-11-27",
+      "schema:conditionsOfAccess": [
+        "No license or access conditions are stated in the source DDI-CDI model (climate-profile-BB.jsonld)."
+      ],
       "schema:description": "Climate profile time series exported as a comma-separated text file.",
       "schema:distribution": [
         {
@@ -276,6 +415,19 @@
         "schema:Dataset"
       ],
       "schema:name": "Climate Profile TXT",
+      "schema:identifier": [
+        {
+          "@type": [
+            "schema:PropertyValue"
+          ],
+          "schema:propertyID": "int.esseric",
+          "schema:value": "55bce2b7-b8ac-4496-9826-a688343f9d66"
+        }
+      ],
+      "schema:dateModified": "2026-11-27",
+      "schema:conditionsOfAccess": [
+        "No license or access conditions are stated in the source DDI-CDI model (climate-profile-BB.jsonld)."
+      ],
       "schema:distribution": [
         {
           "@id": "urn:int-esseric:55bce2b7-b8ac-4496-9826-a688343f9d66-file",
@@ -295,6 +447,19 @@
         "schema:Dataset"
       ],
       "schema:name": "Climate Profile NetCDF",
+      "schema:identifier": [
+        {
+          "@type": [
+            "schema:PropertyValue"
+          ],
+          "schema:propertyID": "int.esseric",
+          "schema:value": "3ae2b2e3-942b-4e2a-a9c6-fec7033154cd"
+        }
+      ],
+      "schema:dateModified": "2026-11-27",
+      "schema:conditionsOfAccess": [
+        "No license or access conditions are stated in the source DDI-CDI model (climate-profile-BB.jsonld)."
+      ],
       "schema:description": "Climate profile time series exported as NetCDF.",
       "schema:distribution": [
         {

@@ -15,6 +15,19 @@
   "schema:name": "Py-GC-MS/MS data for Bennu sample OREX-803003-0",
   "schema:description": "Raw pyrolysis-GC-MS/MS data (full scan and MRM) for OSIRIS-REx sample OREX-803003-0. The lab-protocol scenario of the provenance-approach comparison (implementationTesting/APPROACHES.md), based on examples/Bennu-py-GC-MSarc.cdifprov.json.",
   "schema:dateModified": "2023-11-21",
+  "schema:identifier": [
+    {
+      "@type": [
+        "schema:PropertyValue"
+      ],
+      "schema:propertyID": "RO-Crate metadata file",
+      "schema:value": "examples/ROCRATE/Bennu-py-GC-MSro-crate-metadata.json"
+    }
+  ],
+  "schema:license": [
+    "https://creativecommons.org/licenses/by/4.0/"
+  ],
+  "schema:url": "http://www.opengis.net/def/nil/OGC/0/missing",
   "schema:subjectOf": {
     "@id": "ex:bennuPyGCMSData-record",
     "@type": [

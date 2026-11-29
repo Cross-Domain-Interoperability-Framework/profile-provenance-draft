@@ -29,7 +29,7 @@
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
       "hasPart": {
-        "@id": "https://example.org/cdif-prov/themeValidationResult"
+        "@id": "https://example.org/cdif-prov/themeValidationMetadata"
       },
       "mentions": [
         {
@@ -55,10 +55,25 @@
       "name": "CC BY 4.0"
     },
     {
-      "@id": "https://example.org/cdif-prov/themeValidationResult",
+      "@id": "https://example.org/cdif-prov/themeValidationMetadata",
       "@type": "Dataset",
       "name": "Validation of theme 01",
-      "description": "The outcome of validating theme 01, inferred from coded free-text responses: accepted. The qualitative-assessment scenario of the provenance-approach comparison (implementationTesting/APPROACHES.md), based on examples/cdif_provenance_qualitative.jsonld."
+      "description": "The outcome of validating theme 01, inferred from coded free-text responses: accepted. The qualitative-assessment scenario of the provenance-approach comparison (implementationTesting/APPROACHES.md), based on examples/cdif_provenance_qualitative.jsonld.",
+      "identifier": {
+        "@id": "https://example.org/cdif-prov/themeValidationMetadata-identifier"
+      },
+      "dateModified": "2026-11-05",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "url": "https://example.org/cdif-prov/themeValidationResult"
+    },
+    {
+      "@id": "https://example.org/cdif-prov/themeValidationMetadata-identifier",
+      "@type": "PropertyValue",
+      "propertyID": "example.org",
+      "value": "https://example.org/cdif-prov/themeValidationResult",
+      "url": "https://example.org/cdif-prov/themeValidationResult"
     },
     {
       "@id": "https://example.org/cdif-prov/researcherA-contactPoint",
