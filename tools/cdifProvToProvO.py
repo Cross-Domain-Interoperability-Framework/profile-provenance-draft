@@ -4,6 +4,7 @@
 Usage:
     python tools/cdifProvToProvO.py SRC.json OUT.ttl                 # PROV-O, qualified relations
     python tools/cdifProvToProvO.py SRC.json OUT.ttl --unqualified   # PROV-O, plain relations
+    python tools/cdifProvToProvO.py SRC.json OUT.ttl --generated     # also activity prov:generated result
     python tools/cdifProvToProvO.py --unqualify SRC.ttl OUT.ttl      # qualified PROV-O -> plain
 
 The mapping (implementationTesting/MAPPING.md has the table):
@@ -26,6 +27,10 @@ The mapping (implementationTesting/MAPPING.md has the table):
 - schema:result becomes a prov:qualifiedGeneration at the activity's end time. A step's result that
   its activity also lists is the activity's: the step's generation is dropped, so the run, not its
   last step, generates the dataset (an entity gets one generation; the step is part of the run).
+  With --generated the activity also states prov:generated to that result: the inverse of the
+  prov:wasGeneratedBy the qualified generation implies, so it adds no claim, but it is a link from
+  the activity to its product, which lets a JSON-LD tree nest the product under the activity
+  without @reverse (PROV-O has no qualified generation from the activity's side).
 - Everything else is copied as it is: names, descriptions, versions, identifiers, schema:actionStatus
   (as an IRI), parameters (schema:additionalProperty), and the root's schema:subjectOf catalog record.
   PROV-O has no terms for them. The nodes a copied node links to are copied with it, blank nodes
@@ -59,8 +64,9 @@ MAPPED = {S.additionalType, S.startTime, S.endTime, S.agent, S.participant, S.in
 
 
 class Mapper:
-    def __init__(self, g):
+    def __init__(self, g, generated=False):
         self.g, self.o = g, rdflib.Graph()
+        self.generated = generated
         for p, ns in g.namespaces():
             self.o.bind(p, ns, override=True)
         for p, ns in (("prov", PROV), ("schema", S), ("dcterms", DCT), ("xsd", XSD), ("ex", EX)):
@@ -192,6 +198,8 @@ class Mapper:
             self.entity(r)
             if r not in claimed:
                 self.generation(r, a)
+                if self.generated:
+                    o.add((a, PROV.generated, r))
         for s in steps:
             self.activity(s, parent=a, inherited=agents or inherited, claimed=claimed | results)
 
@@ -259,11 +267,13 @@ def main(argv=None):
     ap.add_argument("src"); ap.add_argument("out")
     ap.add_argument("--unqualified", action="store_true", help="write plain relations")
     ap.add_argument("--unqualify", action="store_true", help="SRC is qualified PROV-O Turtle")
+    ap.add_argument("--generated", action="store_true",
+                    help="also state prov:generated from each activity to each result it generates")
     a = ap.parse_args(argv)
     if a.unqualify:
         out = unqualify(rdflib.Graph().parse(a.src, format="turtle"))
     else:
-        out = Mapper(rdflib.Graph().parse(a.src, format="json-ld")).run()
+        out = Mapper(rdflib.Graph().parse(a.src, format="json-ld"), generated=a.generated).run()
         if a.unqualified:
             out = unqualify(out)
     out.serialize(a.out, format="turtle", encoding="utf-8")
