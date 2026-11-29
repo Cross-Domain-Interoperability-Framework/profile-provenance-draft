@@ -109,6 +109,31 @@ The plain master comes from the qualified master:
 python tools/cdifProvToProvO.py --unqualify implementationTesting/prov-o-qualified/cdif_provenance_quantitative.ttl implementationTesting/prov-o-unqualified/cdif_provenance_quantitative.ttl
 ```
 
+### Version 2 of the laboratory protocol: the product nested under its activity
+
+`cdifprov-schemaorg/cdif_provenance_lab_protocol.v2.json` is the lab-protocol record with its
+root `@id` naming the metadata (`ex:bennuPyGCMSMetadata`) and the data product, the Common Data
+Format file `ex:20231121_002_OREX-803003-0.cdf` that the analysis run generates, as the root's
+`schema:identifier`. Its PROV-O, `prov-o-qualified/` and `prov-o-unqualified/`
+`cdif_provenance_lab_protocol.v2.*`, is written with `--generated`:
+
+```bash
+python tools/cdifProvToProvO.py implementationTesting/cdifprov-schemaorg/cdif_provenance_lab_protocol.v2.json implementationTesting/prov-o-qualified/cdif_provenance_lab_protocol.v2.ttl --generated
+python tools/cdifProvToProvO.py implementationTesting/cdifprov-schemaorg/cdif_provenance_lab_protocol.v2.json implementationTesting/prov-o-unqualified/cdif_provenance_lab_protocol.v2.ttl --generated --unqualified
+```
+
+PROV-O qualifies a generation only from the entity's side (`prov:qualifiedGeneration`), so nothing
+leads from an activity to what it generated, and a tree has to put the product in `@included` or
+under `@reverse`. `--generated` adds `prov:generated` from each activity to each result it
+generates. That is the inverse of the `prov:wasGeneratedBy` the qualified generation already
+implies, so it adds no claim, but it lets the tree nest the product under its activity:
+`prov:qualifiedGeneration` → `prov:activity` `ex:bennuPyGCMSRun` → `prov:generated` →
+the `.cdf` file, which carries its own qualified generation back to the run. Neither v2 tree uses
+`@reverse`, and the qualified one has no `@included`. The plain tree still lists the five protocol
+plans there: plain relations drop each plan's only link, the `prov:hadPlan` of its association.
+The trees and diagrams take the same options as the first version. Only this example is written
+with `--generated` so far.
+
 The converter's Turtle orders blank nodes differently from run to run. The graph is the same, but
 a regenerated `.ttl`, and the trees made from it, show a large textual diff. Compare graphs, not text.
 
