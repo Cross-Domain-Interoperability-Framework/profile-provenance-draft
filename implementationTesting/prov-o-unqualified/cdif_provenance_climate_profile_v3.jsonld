@@ -12,6 +12,7 @@
     "schema:Collection",
     "schema:Dataset"
   ],
+  "schema:conditionsOfAccess": "No license or access conditions are stated in the source DDI-CDI model (climate-profile-BB.jsonld).",
   "schema:contributor": [
     {
       "@id": "urn:int-esseric:08959deb-ba4d-461f-9be9-87ca2eb61cdb",
@@ -30,6 +31,7 @@
       "schema:roleName": "Creator"
     }
   ],
+  "schema:dateModified": "2026-11-27",
   "schema:description": "The output datasets of the climate-profile workflow, each with its file as a distribution, rendered from the DDI-CDI model climate-profile-BB.jsonld. The model gives no file for the four final outputs (the spatial-mean time series and the CSV, TXT and NetCDF exports), so their distribution's contentUrl is the OGC nil value http://www.opengis.net/def/nil/OGC/0/missing. The workflow that produces them is the schema:actionProcess of the generating activity; the model gives no activity that produces or uses wind_speed_2026_2030.",
   "schema:hasPart": [
     {
@@ -292,6 +294,7 @@
       {"@id": "dcat:CatalogRecord"}
     ]
   },
+  "schema:url": "http://www.opengis.net/def/nil/OGC/0/missing",
   "prov:wasGeneratedBy": [
     {
       "@id": "ex:climateProfileWorkflow",
@@ -427,8 +430,8 @@
               "schema:name": "S2: Download and crop climate datasets",
               "schema:position": 2,
               "prov:used": [
-                {"@id": "urn:int-esseric:3db57574-77fd-4e6e-a7bf-f835236c1dae"},
-                {"@id": "https://github.com/CA4EOSC/climate-profile-service/blob/main/copernikus_down.ipynb"}
+                {"@id": "https://github.com/CA4EOSC/climate-profile-service/blob/main/copernikus_down.ipynb"},
+                {"@id": "urn:int-esseric:3db57574-77fd-4e6e-a7bf-f835236c1dae"}
               ]
             }
           ],
@@ -494,8 +497,9 @@
             "schema:name": "S4: Generate annual climate indicators",
             "schema:position": 1,
             "prov:used": [
-              {"@id": "urn:int-esseric:3db57574-77fd-4e6e-a7bf-f835236c1dae"},
+              {"@id": "urn:int-esseric:e9dcba37-9694-4cb4-b45c-b17bf1052bc9"},
               {"@id": "https://github.com/CA4EOSC/climate-profile-service/blob/main/copernikus_down.ipynb"},
+              {"@id": "urn:int-esseric:3db57574-77fd-4e6e-a7bf-f835236c1dae"},
               {
                 "@id": "urn:int-esseric:1f0408b2-4734-44a5-8160-902d07e4a5a6",
                 "@type": [
@@ -519,19 +523,18 @@
                     "schema:name": "Analysis Period"
                   }
                 ]
-              },
-              {"@id": "urn:int-esseric:e9dcba37-9694-4cb4-b45c-b17bf1052bc9"}
+              }
             ]
           },
           "schema:position": 3,
           "prov:used": [
-            {"@id": "urn:int-esseric:b608d6a2-505c-4fea-8f81-0d4139cf13ac"},
-            {"@id": "urn:int-esseric:8c2bffef-5b2d-4cc6-8074-2f7a7ef7dea8"},
-            {"@id": "urn:int-esseric:212346bc-26fc-4bfc-9cca-cf05a11b7645"},
-            {"@id": "urn:int-esseric:5292d260-7edb-4fce-be40-a266b37706b9"},
             {"@id": "urn:int-esseric:e9dcba37-9694-4cb4-b45c-b17bf1052bc9"},
+            {"@id": "urn:int-esseric:999a6f60-abef-4bf0-9c28-a2d0d2ee199b"},
+            {"@id": "urn:int-esseric:b608d6a2-505c-4fea-8f81-0d4139cf13ac"},
             {"@id": "urn:int-esseric:f4cccd74-9d10-4411-9698-8196e8b3c83f"},
-            {"@id": "urn:int-esseric:999a6f60-abef-4bf0-9c28-a2d0d2ee199b"}
+            {"@id": "urn:int-esseric:5292d260-7edb-4fce-be40-a266b37706b9"},
+            {"@id": "urn:int-esseric:212346bc-26fc-4bfc-9cca-cf05a11b7645"},
+            {"@id": "urn:int-esseric:8c2bffef-5b2d-4cc6-8074-2f7a7ef7dea8"}
           ]
         },
         {
@@ -550,6 +553,8 @@
             "schema:name": "S5: Merge Historical and Scenario Climate Indicators",
             "schema:position": 1,
             "prov:used": [
+              {"@id": "urn:int-esseric:1f0408b2-4734-44a5-8160-902d07e4a5a6"},
+              {"@id": "https://github.com/CA4EOSC/climate-profile-service/blob/main/copernikus_down.ipynb"},
               {
                 "@id": "urn:int-esseric:0a33c44b-8935-43b6-b27b-80f03f79c5ef",
                 "@type": [
@@ -561,8 +566,6 @@
                   {"@id": "urn:int-esseric:d79d4725-73c0-4db2-b538-d70adc69fa10"}
                 ]
               },
-              {"@id": "urn:int-esseric:1f0408b2-4734-44a5-8160-902d07e4a5a6"},
-              {"@id": "https://github.com/CA4EOSC/climate-profile-service/blob/main/copernikus_down.ipynb"},
               {
                 "@id": "urn:int-esseric:b44de2bc-d250-4150-9e35-6343f75c4398",
                 "@type": [
@@ -618,7 +621,6 @@
               "schema:name": "S6.2: Compute Spatial Mean Time Series",
               "schema:position": 2,
               "prov:used": [
-                {"@id": "https://github.com/CA4EOSC/climate-profile-service/blob/main/copernikus_down.ipynb"},
                 {
                   "@id": "urn:int-esseric:8d8c2426-1c8f-4150-80a9-9e30a22f414c",
                   "@type": [
@@ -629,7 +631,8 @@
                   "prov:wasGeneratedBy": [
                     {"@id": "urn:int-esseric:1d12ef34-74f2-4566-8e2b-dc430e019e16"}
                   ]
-                }
+                },
+                {"@id": "https://github.com/CA4EOSC/climate-profile-service/blob/main/copernikus_down.ipynb"}
               ]
             },
             {

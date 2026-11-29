@@ -423,20 +423,22 @@
 <!-- n12 -->
 <g id="node11" class="node">
 <title>n12</title>
-<polygon fill="#fffc87" stroke="none" points="0,-272 0,-382 329,-382 329,-272 0,-272"/>
-<text xml:space="preserve" text-anchor="start" x="118.75" y="-369.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:olivineKilaueaIki</text>
-<text xml:space="preserve" text-anchor="start" x="102.25" y="-351.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Entity, schema:Dataset</text>
-<text xml:space="preserve" text-anchor="start" x="4" y="-332.5" font-family="Helvetica,sans-Serif" font-size="10.00">prov:generatedAtTime: 2024&#45;06&#45;10T17:30:00+00:00</text>
-<text xml:space="preserve" text-anchor="start" x="4" y="-314.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:dateModified: 2024&#45;08&#45;15</text>
+<polygon fill="#fffc87" stroke="none" points="0,-254 0,-400 329,-400 329,-254 0,-254"/>
+<text xml:space="preserve" text-anchor="start" x="118.75" y="-387.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:olivineKilaueaIki</text>
+<text xml:space="preserve" text-anchor="start" x="102.25" y="-369.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Entity, schema:Dataset</text>
+<text xml:space="preserve" text-anchor="start" x="4" y="-350.5" font-family="Helvetica,sans-Serif" font-size="10.00">prov:generatedAtTime: 2024&#45;06&#45;10T17:30:00+00:00</text>
+<text xml:space="preserve" text-anchor="start" x="4" y="-332.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:dateModified: 2024&#45;08&#45;15</text>
 <g id="a_node11_8"><a xlink:href="#" xlink:title="EPMA major and minor element compositions of olivine from Kilauea Iki drill core KI81&#45;1. The field&#45;sample scenario of the provenance&#45;approach comparison (implementationTesting/APPROACHES.md), based on examples/exampleEPMAProvenance.json.">
-<text xml:space="preserve" text-anchor="start" x="4" y="-296.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: EPMA major and minor element compositions of ol…</text>
+<text xml:space="preserve" text-anchor="start" x="4" y="-314.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: EPMA major and minor element compositions of ol…</text>
 </a>
 </g>
+<text xml:space="preserve" text-anchor="start" x="4" y="-296.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:license: https://creativecommons.org/licenses/by/4.0/</text>
 <g id="a_node11_9"><a xlink:href="#" xlink:title="Olivine major element compositions, Kilauea Iki lava lake">
 <text xml:space="preserve" text-anchor="start" x="4" y="-278.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: Olivine major element compositions, Kilauea Iki…</text>
 </a>
 </g>
-<polygon fill="none" stroke="black" points="0,-272 0,-382 329,-382 329,-272 0,-272"/>
+<text xml:space="preserve" text-anchor="start" x="4" y="-260.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:url: https://doi.org/10.1234/olivine&#45;kilauea&#45;2024</text>
+<polygon fill="none" stroke="black" points="0,-254 0,-400 329,-400 329,-254 0,-254"/>
 </g>
 <!-- n12&#45;&gt;n3 -->
 <g id="edge28" class="edge">
@@ -456,15 +458,15 @@
 <!-- n12&#45;&gt;n13 -->
 <g id="edge27" class="edge">
 <title>n12&#45;&gt;n13</title>
-<path fill="none" stroke="#555555" d="M316.66,-381.89C321,-385.37 325.13,-389.07 329,-393 348.05,-412.35 331.26,-431.36 351,-450 404.79,-500.8 488.06,-522.28 548.62,-531.35"/>
-<polygon fill="#555555" stroke="#555555" points="547.76,-534.77 558.15,-532.7 548.74,-527.84 547.76,-534.77"/>
-<text xml:space="preserve" text-anchor="middle" x="396.38" y="-504.17" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:subjectOf</text>
+<path fill="none" stroke="#555555" d="M316.33,-399.8C320.74,-403.39 324.97,-407.13 329,-411 343.34,-424.79 335.58,-437.42 351,-450 407.67,-496.22 489.13,-518.36 548.43,-528.84"/>
+<polygon fill="#555555" stroke="#555555" points="547.67,-532.27 558.11,-530.48 548.83,-525.36 547.67,-532.27"/>
+<text xml:space="preserve" text-anchor="middle" x="396.38" y="-501.19" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:subjectOf</text>
 </g>
 <!-- n12&#45;&gt;n13 -->
 <g id="edge31" class="edge">
 <title>n12&#45;&gt;n13</title>
-<path fill="none" stroke="#555555" d="M328.95,-386.12C366.45,-400.92 405.84,-417.46 441.75,-434.5 497.12,-460.77 558.58,-497.14 594.28,-519.03"/>
-<polygon fill="#555555" stroke="#555555" points="330.43,-382.94 319.84,-382.55 327.87,-389.46 330.43,-382.94"/>
+<path fill="none" stroke="#555555" d="M339.53,-390.32C373.79,-404.02 409.2,-419.05 441.75,-434.5 497.12,-460.77 558.58,-497.14 594.28,-519.03"/>
+<polygon fill="#555555" stroke="#555555" points="340.93,-387.11 330.34,-386.67 338.34,-393.62 340.93,-387.11"/>
 <text xml:space="preserve" text-anchor="middle" x="396.38" y="-436.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:about</text>
 </g>
 <!-- n29 -->
@@ -479,8 +481,8 @@
 <!-- n12&#45;&gt;n29 -->
 <g id="edge26" class="edge">
 <title>n12&#45;&gt;n29</title>
-<path fill="none" stroke="#555555" d="M274.6,-272.11C363.12,-227.57 485,-166.25 559.11,-128.96"/>
-<polygon fill="#555555" stroke="#555555" points="560.53,-132.17 567.89,-124.55 557.38,-125.91 560.53,-132.17"/>
+<path fill="none" stroke="#555555" d="M310.45,-254.07C393.89,-212.09 494.67,-161.39 559.19,-128.92"/>
+<polygon fill="#555555" stroke="#555555" points="560.51,-132.18 567.87,-124.56 557.36,-125.92 560.51,-132.18"/>
 <text xml:space="preserve" text-anchor="middle" x="396.38" y="-234.14" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:identifier</text>
 </g>
 <!-- n13&#45;&gt;n1 -->
@@ -570,10 +572,10 @@
 <!-- n18 -->
 <g id="node17" class="node">
 <title>n18</title>
-<polygon fill="#fffc87" stroke="none" points="1.12,-404 1.12,-442 327.88,-442 327.88,-404 1.12,-404"/>
-<text xml:space="preserve" text-anchor="start" x="5.12" y="-429.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">&lt;https://registry.onegeochemistry.org/methods/jeol&#45;8530f&#45;olivine&#45;v1&gt;</text>
-<text xml:space="preserve" text-anchor="start" x="117.62" y="-411.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Entity, prov:Plan</text>
-<polygon fill="none" stroke="black" points="1.12,-404 1.12,-442 327.88,-442 327.88,-404 1.12,-404"/>
+<polygon fill="#fffc87" stroke="none" points="1.12,-422 1.12,-460 327.88,-460 327.88,-422 1.12,-422"/>
+<text xml:space="preserve" text-anchor="start" x="5.12" y="-447.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">&lt;https://registry.onegeochemistry.org/methods/jeol&#45;8530f&#45;olivine&#45;v1&gt;</text>
+<text xml:space="preserve" text-anchor="start" x="117.62" y="-429.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Entity, prov:Plan</text>
+<polygon fill="none" stroke="black" points="1.12,-422 1.12,-460 327.88,-460 327.88,-422 1.12,-422"/>
 </g>
 <!-- n24 -->
 <g id="node22" class="node">

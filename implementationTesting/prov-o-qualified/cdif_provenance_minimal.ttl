@@ -31,6 +31,7 @@ ex:line07Migrated a schema:Dataset,
     schema:license "https://creativecommons.org/licenses/by/4.0/" ;
     schema:name "Processed seismic reflection data, line 07" ;
     schema:subjectOf ex:line07Migrated-record ;
+    schema:url "https://doi.org/10.1234/seismic-2025" ;
     prov:qualifiedGeneration [ a prov:Generation ;
             prov:activity ex:line07Processing ;
             prov:atTime "2025-03-20T00:00:00+00:00"^^xsd:dateTime ] .
