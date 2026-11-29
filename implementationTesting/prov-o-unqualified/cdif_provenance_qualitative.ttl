@@ -15,6 +15,9 @@ ex:codebookV2 a prov:Entity,
 ex:processingGuide a prov:Entity,
         prov:Plan .
 
+ex:themeValidationResult a prov:Entity ;
+    prov:wasGeneratedBy ex:themeValidation .
+
 ex:codingActivity a prov:Activity,
         ex:Derivation,
         ex:QualitativeCoding,
@@ -95,28 +98,24 @@ ex:themeDevelopment a prov:Activity,
     prov:used ex:codeAssignment ;
     prov:wasAssociatedWith ex:researcherA .
 
-ex:themeValidation a prov:Activity,
-        ex:Assessment,
-        ex:Validation,
-        cdifact:DataValidation ;
-    schema1:actionStatus schema1:CompletedActionStatus ;
-    schema1:description "The theme was checked against the coded data, taking the coding uncertainty into account, and accepted." ;
-    schema1:name "Theme validation" ;
-    prov:used ex:codingUncertainty,
-        ex:theme01 ;
-    prov:wasAssociatedWith ex:researcherB .
-
-ex:themeValidationResult a schema1:Dataset,
+ex:themeValidationMetadata a schema1:Dataset,
         prov:Entity ;
     schema1:additionalType ex:ValidationObject ;
+    schema1:dateModified "2026-11-05" ;
     schema1:description "The outcome of validating theme 01, inferred from coded free-text responses: accepted. The qualitative-assessment scenario of the provenance-approach comparison (implementationTesting/APPROACHES.md), based on examples/cdif_provenance_qualitative.jsonld." ;
+    schema1:identifier [ a schema1:PropertyValue ;
+            schema1:propertyID "example.org" ;
+            schema1:url "https://example.org/cdif-prov/themeValidationResult" ;
+            schema1:value "https://example.org/cdif-prov/themeValidationResult" ] ;
+    schema1:license "https://creativecommons.org/licenses/by/4.0/" ;
     schema1:name "Validation of theme 01" ;
-    schema1:subjectOf ex:themeValidationResult-record ;
+    schema1:subjectOf ex:themeValidationMetadata-record ;
+    schema1:url "https://example.org/cdif-prov/themeValidationResult" ;
     prov:wasGeneratedBy ex:themeValidation .
 
-ex:themeValidationResult-record a schema1:Dataset ;
+ex:themeValidationMetadata-record a schema1:Dataset ;
     dcterms:conformsTo <https://w3id.org/cdif/provenance/2.0> ;
-    schema1:about ex:themeValidationResult ;
+    schema1:about ex:themeValidationMetadata ;
     schema1:additionalType dcat:CatalogRecord .
 
 ex:codeAssignment a schema1:Thing,
@@ -132,6 +131,17 @@ ex:researcherB a schema1:Person,
     schema1:contactPoint [ a schema1:ContactPoint ;
             schema1:email "researcher.b@example.org" ] ;
     schema1:name "Researcher B" .
+
+ex:themeValidation a prov:Activity,
+        ex:Assessment,
+        ex:Validation,
+        cdifact:DataValidation ;
+    schema1:actionStatus schema1:CompletedActionStatus ;
+    schema1:description "The theme was checked against the coded data, taking the coding uncertainty into account, and accepted." ;
+    schema1:name "Theme validation" ;
+    prov:used ex:codingUncertainty,
+        ex:theme01 ;
+    prov:wasAssociatedWith ex:researcherB .
 
 ex:researcherA a schema1:Person,
         prov:Person ;

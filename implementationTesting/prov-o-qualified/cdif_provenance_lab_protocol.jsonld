@@ -94,8 +94,8 @@
               ],
               "schema:name": "Sample mass",
               "schema:propertyID": {"@id": "ex:param_sampleMass"},
-              "schema:value": 1,
-              "schema:unitText": "mg"
+              "schema:unitText": "mg",
+              "schema:value": 1
             }
           ],
           "schema:position": 1,
@@ -113,13 +113,6 @@
             }
           },
           "prov:qualifiedUsage": [
-            {
-              "@type": [
-                "prov:Usage"
-              ],
-              "prov:entity": {"@id": "ex:OREX-803003-0"},
-              "prov:hadRole": {"@id": "ex:InputData"}
-            },
             {
               "@type": [
                 "prov:Usage"
@@ -160,6 +153,13 @@
                 ]
               },
               "prov:hadRole": {"@id": "ex:Instrument"}
+            },
+            {
+              "@type": [
+                "prov:Usage"
+              ],
+              "prov:entity": {"@id": "ex:OREX-803003-0"},
+              "prov:hadRole": {"@id": "ex:InputData"}
             }
           ]
         },
@@ -178,8 +178,8 @@
               ],
               "schema:name": "Target temperature",
               "schema:propertyID": {"@id": "ex:param_pyrolysisTemp"},
-              "schema:value": 600,
-              "schema:unitText": "°C"
+              "schema:unitText": "°C",
+              "schema:value": 600
             },
             {
               "@type": [
@@ -187,8 +187,8 @@
               ],
               "schema:name": "Heating rate",
               "schema:propertyID": {"@id": "ex:param_pyrolysisRate"},
-              "schema:value": 10,
-              "schema:unitText": "°C/ms"
+              "schema:unitText": "°C/ms",
+              "schema:value": 10
             },
             {
               "@type": [
@@ -196,8 +196,8 @@
               ],
               "schema:name": "Transfer line temperature",
               "schema:propertyID": {"@id": "ex:param_transferLineTemp"},
-              "schema:value": 300,
-              "schema:unitText": "°C"
+              "schema:unitText": "°C",
+              "schema:value": 300
             }
           ],
           "schema:position": 2,
@@ -215,13 +215,6 @@
             }
           },
           "prov:qualifiedUsage": [
-            {
-              "@type": [
-                "prov:Usage"
-              ],
-              "prov:entity": {"@id": "ex:pyrolysisOven"},
-              "prov:hadRole": {"@id": "ex:Instrument"}
-            },
             {
               "@type": [
                 "prov:Usage"
@@ -244,6 +237,13 @@
                   "prov:Role"
                 ]
               }
+            },
+            {
+              "@type": [
+                "prov:Usage"
+              ],
+              "prov:entity": {"@id": "ex:pyrolysisOven"},
+              "prov:hadRole": {"@id": "ex:Instrument"}
             },
             {
               "@type": [
@@ -284,15 +284,6 @@
               "@type": [
                 "schema:PropertyValue"
               ],
-              "schema:name": "Inlet temperature",
-              "schema:propertyID": {"@id": "ex:param_inletTemp"},
-              "schema:value": 300,
-              "schema:unitText": "°C"
-            },
-            {
-              "@type": [
-                "schema:PropertyValue"
-              ],
               "schema:name": "Column",
               "schema:propertyID": {"@id": "ex:param_columnType"},
               "schema:value": "Rtx-5ms, 30 m × 0.250 mm × 0.50 µm + 5 m guard"
@@ -303,8 +294,8 @@
               ],
               "schema:name": "Carrier gas flow",
               "schema:propertyID": {"@id": "ex:param_carrierGasFlow"},
-              "schema:value": 1.5,
-              "schema:unitText": "mL/min"
+              "schema:unitText": "mL/min",
+              "schema:value": 1.5
             },
             {
               "@type": [
@@ -313,6 +304,15 @@
               "schema:name": "Split ratio",
               "schema:propertyID": {"@id": "ex:param_splitRatio"},
               "schema:value": "10:1"
+            },
+            {
+              "@type": [
+                "schema:PropertyValue"
+              ],
+              "schema:name": "Inlet temperature",
+              "schema:propertyID": {"@id": "ex:param_inletTemp"},
+              "schema:unitText": "°C",
+              "schema:value": 300
             }
           ],
           "schema:position": 3,
@@ -330,24 +330,6 @@
             }
           },
           "prov:qualifiedUsage": [
-            {
-              "@type": [
-                "prov:Usage"
-              ],
-              "prov:entity": {
-                "@id": "ex:gasChromatograph",
-                "@type": [
-                  "prov:Entity",
-                  "schema:Product"
-                ],
-                "schema:description": "GC with an Rtx-5ms (5% diphenyl / 95% dimethyl polysiloxane) fused silica capillary column, 30 m × 0.250 mm × 0.50 µm, with a 5 m × 0.250 mm guard column.",
-                "schema:name": "Gas chromatograph with Rtx-5ms column",
-                "schema:additionalType": [
-                  {"@id": "https://www.wikidata.org/entity/Q3099911"}
-                ]
-              },
-              "prov:hadRole": {"@id": "ex:Instrument"}
-            },
             {
               "@type": [
                 "prov:Usage"
@@ -376,6 +358,24 @@
               "@type": [
                 "prov:Usage"
               ],
+              "prov:entity": {
+                "@id": "ex:gasChromatograph",
+                "@type": [
+                  "prov:Entity",
+                  "schema:Product"
+                ],
+                "schema:description": "GC with an Rtx-5ms (5% diphenyl / 95% dimethyl polysiloxane) fused silica capillary column, 30 m × 0.250 mm × 0.50 µm, with a 5 m × 0.250 mm guard column.",
+                "schema:name": "Gas chromatograph with Rtx-5ms column",
+                "schema:additionalType": [
+                  {"@id": "https://www.wikidata.org/entity/Q3099911"}
+                ]
+              },
+              "prov:hadRole": {"@id": "ex:Instrument"}
+            },
+            {
+              "@type": [
+                "prov:Usage"
+              ],
               "prov:entity": {"@id": "ex:helium"},
               "prov:hadRole": {"@id": "ex:Reagent"}
             }
@@ -394,9 +394,10 @@
               "@type": [
                 "schema:PropertyValue"
               ],
-              "schema:name": "MRM target compounds",
-              "schema:propertyID": {"@id": "ex:param_mrmCompoundCount"},
-              "schema:value": 38
+              "schema:name": "Full scan time",
+              "schema:propertyID": "full scan time",
+              "schema:unitText": "s",
+              "schema:value": 0.1
             },
             {
               "@type": [
@@ -410,27 +411,26 @@
               "@type": [
                 "schema:PropertyValue"
               ],
+              "schema:name": "Ion source temperature",
+              "schema:propertyID": "ion source temperature",
+              "schema:unitText": "°C",
+              "schema:value": 300
+            },
+            {
+              "@type": [
+                "schema:PropertyValue"
+              ],
+              "schema:name": "MRM target compounds",
+              "schema:propertyID": {"@id": "ex:param_mrmCompoundCount"},
+              "schema:value": 38
+            },
+            {
+              "@type": [
+                "schema:PropertyValue"
+              ],
               "schema:name": "Ionization mode",
               "schema:propertyID": {"@id": "ex:param_ionizationMode"},
               "schema:value": "electron ionization (EI), positive polarity"
-            },
-            {
-              "@type": [
-                "schema:PropertyValue"
-              ],
-              "schema:name": "Ion source temperature",
-              "schema:propertyID": "ion source temperature",
-              "schema:value": 300,
-              "schema:unitText": "°C"
-            },
-            {
-              "@type": [
-                "schema:PropertyValue"
-              ],
-              "schema:name": "Full scan time",
-              "schema:propertyID": "full scan time",
-              "schema:value": 0.1,
-              "schema:unitText": "s"
             }
           ],
           "schema:position": 4,
@@ -463,8 +463,8 @@
                 "schema:additionalType": [
                   {"@id": "https://www.wikidata.org/entity/Q3099911"}
                 ],
-                "schema:serialNumber": "TSQ96CI2301004",
-                "schema:url": "https://www.thermofisher.com/"
+                "schema:url": "https://www.thermofisher.com/",
+                "schema:serialNumber": "TSQ96CI2301004"
               },
               "prov:hadRole": {"@id": "ex:Instrument"}
             },
@@ -501,6 +501,14 @@
     "prov:atTime": "2023-11-21T23:59:59+00:00"
   },
   "schema:dateModified": "2023-11-21",
+  "schema:identifier": {
+    "@type": [
+      "schema:PropertyValue"
+    ],
+    "schema:propertyID": "RO-Crate metadata file",
+    "schema:value": "examples/ROCRATE/Bennu-py-GC-MSro-crate-metadata.json"
+  },
+  "schema:license": "https://creativecommons.org/licenses/by/4.0/",
   "schema:subjectOf": {
     "@id": "ex:bennuPyGCMSData-record",
     "@type": [
@@ -514,6 +522,7 @@
     ],
     "schema:about": {"@id": "ex:bennuPyGCMSData"}
   },
+  "schema:url": "http://www.opengis.net/def/nil/OGC/0/missing",
   "@included": [
     {
       "@id": "ex:20231121_002_OREX-803003-0.cdf",

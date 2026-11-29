@@ -10,12 +10,21 @@
     "prov:endedAtTime": {"@type": "xsd:dateTime"},
     "prov:startedAtTime": {"@type": "xsd:dateTime"}
   },
-  "@id": "urn:int-esseric:9b46ea10-67eb-4faa-862b-4c38566b0b85",
+  "@id": "ex:sogreenRawDailyWeatherMetadata",
   "@type": [
     "schema:Dataset",
     "prov:Entity"
   ],
+  "schema:conditionsOfAccess": "No license or access conditions are stated in the source DDI-CDI model (sogreen-air-quality-100-locations-BB.jsonld).",
+  "schema:dateModified": "2026-09-22T07:39:01Z",
   "schema:description": "TEST OUTPUT. One Parquet file per location (100 files, ~47 KB each), daily values in local calendar days from 2024-01-01 to 2026-09-14 (988 days) from the Open-Meteo Historical Weather API, model era5_seamless (ERA5-Land 0.1° for temperature, ERA5 0.25° for wind), wind in m/s. Run record: output_test/weather_run_20260921T200756Z.json. Estimated ~0.5 GB for the ~10k production locations. The SoGreen air-quality workflow, rendered from the DDI-CDI model sogreen-air-quality-100-locations-BB.jsonld and rooted on this dataset.",
+  "schema:identifier": {
+    "@type": [
+      "schema:PropertyValue"
+    ],
+    "schema:propertyID": "int.esseric",
+    "schema:value": "9b46ea10-67eb-4faa-862b-4c38566b0b85"
+  },
   "schema:name": "Raw daily weather – ERA5-Seamless (test run)",
   "prov:qualifiedGeneration": {
     "@type": [
@@ -37,26 +46,11 @@
             "prov:Association"
           ],
           "prov:agent": {
-            "@id": "urn:int-esseric:56b09350-298d-4a37-b764-889df8d91b43",
-            "@type": [
-              "schema:Organization",
-              "prov:Organization"
-            ],
-            "schema:name": "Sikt - Norwegian Agency for Shared Services in Education and Research",
-            "schema:url": "https://www.sikt.no/"
-          }
-        },
-        {
-          "@type": [
-            "prov:Association"
-          ],
-          "prov:agent": {
             "@id": "urn:int-esseric:e2a3d6c6-4b9d-44d2-afc1-d42be5a34802",
             "@type": [
               "schema:Person",
               "prov:Person"
             ],
-            "schema:name": "Benjamin Beuster",
             "schema:identifier": {
               "@type": [
                 "schema:PropertyValue"
@@ -65,12 +59,27 @@
               "schema:value": "0000-0002-1117-4124",
               "schema:url": "https://orcid.org/0000-0002-1117-4124"
             },
+            "schema:name": "Benjamin Beuster",
             "schema:contactPoint": {
               "@type": [
                 "schema:ContactPoint"
               ],
               "schema:email": "benjamin.beuster@sikt.no"
             }
+          }
+        },
+        {
+          "@type": [
+            "prov:Association"
+          ],
+          "prov:agent": {
+            "@id": "urn:int-esseric:56b09350-298d-4a37-b764-889df8d91b43",
+            "@type": [
+              "schema:Organization",
+              "prov:Organization"
+            ],
+            "schema:name": "Sikt - Norwegian Agency for Shared Services in Education and Research",
+            "schema:url": "https://www.sikt.no/"
           }
         }
       ],
@@ -106,12 +115,6 @@
                     "@type": [
                       "prov:Association"
                     ],
-                    "prov:agent": {"@id": "urn:int-esseric:56b09350-298d-4a37-b764-889df8d91b43"}
-                  },
-                  {
-                    "@type": [
-                      "prov:Association"
-                    ],
                     "prov:agent": {"@id": "urn:int-esseric:e2a3d6c6-4b9d-44d2-afc1-d42be5a34802"},
                     "prov:hadPlan": {
                       "@id": "https://gitlab.sikt.no/nsd-no/dataforvaltning/dataprosessering/faggruppe/sogreen-open-meteo/-/blob/6f3b4ce71575c68898d4e23fb52266af5171c698/make_test_locations.py",
@@ -120,6 +123,12 @@
                         "prov:Plan"
                       ]
                     }
+                  },
+                  {
+                    "@type": [
+                      "prov:Association"
+                    ],
+                    "prov:agent": {"@id": "urn:int-esseric:56b09350-298d-4a37-b764-889df8d91b43"}
                   }
                 ],
                 "prov:qualifiedUsage": {
@@ -177,8 +186,6 @@
     },
     "prov:atTime": "2026-09-22T07:39:01+00:00"
   },
-  "schema:conditionsOfAccess": "No license or access conditions are stated in the source DDI-CDI model (sogreen-air-quality-100-locations-BB.jsonld).",
-  "schema:dateModified": "2026-09-22T07:39:01Z",
   "schema:distribution": {
     "@id": "urn:int-esseric:9b46ea10-67eb-4faa-862b-4c38566b0b85-file",
     "@type": [
@@ -187,15 +194,8 @@
     "schema:contentUrl": "http://www.opengis.net/def/nil/OGC/0/missing",
     "schema:encodingFormat": "application/vnd.apache.parquet"
   },
-  "schema:identifier": {
-    "@type": [
-      "schema:PropertyValue"
-    ],
-    "schema:propertyID": "int.esseric",
-    "schema:value": "9b46ea10-67eb-4faa-862b-4c38566b0b85"
-  },
   "schema:subjectOf": {
-    "@id": "urn:int-esseric:9b46ea10-67eb-4faa-862b-4c38566b0b85-record",
+    "@id": "ex:sogreenRawDailyWeatherMetadata-record",
     "@type": [
       "schema:Dataset"
     ],
@@ -206,7 +206,7 @@
       {"@id": "https://w3id.org/cdif/core/2.0"},
       {"@id": "https://w3id.org/cdif/provenance/2.0"}
     ],
-    "schema:about": {"@id": "urn:int-esseric:9b46ea10-67eb-4faa-862b-4c38566b0b85"}
+    "schema:about": {"@id": "ex:sogreenRawDailyWeatherMetadata"}
   },
   "@included": [
     {
@@ -215,8 +215,18 @@
         "schema:Dataset",
         "prov:Entity"
       ],
+      "schema:conditionsOfAccess": "No license or access conditions are stated in the source DDI-CDI model (sogreen-air-quality-100-locations-BB.jsonld).",
+      "schema:dateModified": "2026-09-22T07:39:01Z",
       "schema:description": "PLANNED, not produced in the test run. Same columns, model and variables as the daily weather files, for the fixed WMO normal period 1991-01-01 to 2020-12-31. Needed only for the multi-year means and anomalies of D7.3 Table 4.",
+      "schema:identifier": {
+        "@type": [
+          "schema:PropertyValue"
+        ],
+        "schema:propertyID": "int.esseric",
+        "schema:value": "cf50818c-c272-41d1-898b-9b93e8698c1b"
+      },
       "schema:name": "Raw daily weather baseline 1991–2020 – ERA5-Seamless (planned)",
+      "schema:url": "http://www.opengis.net/def/nil/OGC/0/missing",
       "prov:qualifiedGeneration": {
         "@type": [
           "prov:Generation"
