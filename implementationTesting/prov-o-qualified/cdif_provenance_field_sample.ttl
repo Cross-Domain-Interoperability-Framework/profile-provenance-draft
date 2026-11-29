@@ -12,14 +12,15 @@ ex:EPMAAnalysis a prov:Activity,
         cdifact:Measurement ;
     schema:actionStatus schema:CompletedActionStatus ;
     schema:additionalProperty [ a schema:PropertyValue ;
+            schema:name "Beam current" ;
+            schema:propertyID "beam current" ;
+            schema:unitText "nA" ;
+            schema:value 20 ],
+        [ a schema:PropertyValue ;
             schema:name "Accelerating voltage" ;
             schema:propertyID "accelerating voltage" ;
             schema:unitText "kV" ;
             schema:value 15 ],
-        [ a schema:PropertyValue ;
-            schema:name "Matrix correction model" ;
-            schema:propertyID "matrix correction model" ;
-            schema:value "ZAF (LINEMU MACs)" ],
         [ a schema:PropertyValue ;
             schema:name "Beam diameter" ;
             schema:propertyID "beam diameter" ;
@@ -29,10 +30,9 @@ ex:EPMAAnalysis a prov:Activity,
             schema:propertyID "number of analyses" ;
             schema:value 142 ],
         [ a schema:PropertyValue ;
-            schema:name "Beam current" ;
-            schema:propertyID "beam current" ;
-            schema:unitText "nA" ;
-            schema:value 20 ] ;
+            schema:name "Matrix correction model" ;
+            schema:propertyID "matrix correction model" ;
+            schema:value "ZAF (LINEMU MACs)" ] ;
     schema:description "Quantitative WDS electron microprobe analysis of olivine for major and minor elements, at 15 kV and 20 nA: 142 point analyses of oxide concentrations (wt%), with detection limits and analytical totals." ;
     schema:name "EPMA major element analysis of olivine" ;
     prov:atLocation [ a schema:Place,
@@ -46,11 +46,11 @@ ex:EPMAAnalysis a prov:Activity,
             prov:entity ex:jeolJXA8530F ;
             prov:hadRole ex:Instrument ],
         [ a prov:Usage ;
-            prov:entity ex:polishedMountA ;
-            prov:hadRole ex:InputData ],
-        [ a prov:Usage ;
             prov:entity ex:probeForEPMA ;
-            prov:hadRole ex:Software ] ;
+            prov:hadRole ex:Software ],
+        [ a prov:Usage ;
+            prov:entity ex:polishedMountA ;
+            prov:hadRole ex:InputData ] ;
     prov:startedAtTime "2024-06-10T08:00:00+00:00"^^xsd:dateTime .
 
 ex:EPMASamplePreparation a prov:Activity,
@@ -59,24 +59,16 @@ ex:EPMASamplePreparation a prov:Activity,
     schema:description "Olivine grains from drill core KI81-1 were mounted in epoxy, ground, polished, and carbon coated for electron microprobe analysis." ;
     schema:name "Sample preparation for EPMA" ;
     prov:endedAtTime "2024-06-03T00:00:00"^^xsd:dateTime ;
+    prov:generated ex:polishedMountA ;
     prov:qualifiedAssociation [ a prov:Association ;
             prov:agent ex:chenWei ] ;
     prov:qualifiedUsage [ a prov:Usage ;
-            prov:entity ex:KI81-1 ;
-            prov:hadRole ex:InputData ],
-        [ a prov:Usage ;
             prov:entity ex:dentonDV502A ;
-            prov:hadRole ex:Instrument ] ;
+            prov:hadRole ex:Instrument ],
+        [ a prov:Usage ;
+            prov:entity ex:KI81-1 ;
+            prov:hadRole ex:InputData ] ;
     prov:startedAtTime "2024-06-01T00:00:00"^^xsd:dateTime .
-
-ex:KI81-1 a schema:Thing,
-        prov:Entity ;
-    schema:additionalType bios:Sample ;
-    schema:description "Drill core from the Kilauea Iki lava lake." ;
-    schema:identifier "KI81-1" ;
-    schema:name "Drill core KI81-1" ;
-    prov:qualifiedGeneration [ a prov:Generation ;
-            prov:activity ex:KI81Drilling ] .
 
 ex:KI81Drilling a prov:Activity,
         cdifact:Sampling ;
@@ -89,6 +81,7 @@ ex:KI81Drilling a prov:Activity,
                     schema:latitude 1.9414e+01 ;
                     schema:longitude -1.55249e+02 ] ;
             schema:name "Kilauea Iki lava lake, Hawaii" ] ;
+    prov:generated ex:KI81-1 ;
     prov:qualifiedAssociation [ a prov:Association ;
             prov:agent ex:USGS ] ;
     prov:qualifiedUsage [ a prov:Usage ;
@@ -144,15 +137,6 @@ ex:olivineKilaueaIki-record a schema:Dataset ;
     schema:about ex:olivineKilaueaIki ;
     schema:additionalType dcat:CatalogRecord .
 
-ex:polishedMountA a schema:Thing,
-        prov:Entity ;
-    schema:additionalType bios:Sample ;
-    schema:description "Hand-picked olivine grains (Fo85-88) from KI81-1 in a 1-inch epoxy round." ;
-    schema:name "Polished and carbon-coated epoxy mount A" ;
-    prov:qualifiedGeneration [ a prov:Generation ;
-            prov:activity ex:EPMASamplePreparation ;
-            prov:atTime "2024-06-03T00:00:00"^^xsd:dateTime ] .
-
 ex:probeForEPMA a schema:SoftwareApplication,
         prov:Entity ;
     schema:additionalType <https://www.wikidata.org/entity/Q7397> ;
@@ -165,6 +149,15 @@ ex:probeForEPMA a schema:SoftwareApplication,
 
 ex:Instrument a prov:Role .
 
+ex:KI81-1 a schema:Thing,
+        prov:Entity ;
+    schema:additionalType bios:Sample ;
+    schema:description "Drill core from the Kilauea Iki lava lake." ;
+    schema:identifier "KI81-1" ;
+    schema:name "Drill core KI81-1" ;
+    prov:qualifiedGeneration [ a prov:Generation ;
+            prov:activity ex:KI81Drilling ] .
+
 ex:chenWei a schema:Person,
         prov:Person ;
     schema:contactPoint [ a schema:ContactPoint ;
@@ -174,6 +167,15 @@ ex:chenWei a schema:Person,
             schema:url "https://orcid.org/0000-0002-5555-6666" ;
             schema:value "0000-0002-5555-6666" ] ;
     schema:name "Chen, Wei" .
+
+ex:polishedMountA a schema:Thing,
+        prov:Entity ;
+    schema:additionalType bios:Sample ;
+    schema:description "Hand-picked olivine grains (Fo85-88) from KI81-1 in a 1-inch epoxy round." ;
+    schema:name "Polished and carbon-coated epoxy mount A" ;
+    prov:qualifiedGeneration [ a prov:Generation ;
+            prov:activity ex:EPMASamplePreparation ;
+            prov:atTime "2024-06-03T00:00:00"^^xsd:dateTime ] .
 
 ex:InputData a prov:Role .
 

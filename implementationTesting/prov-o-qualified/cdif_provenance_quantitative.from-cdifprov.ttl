@@ -6,10 +6,6 @@
 @prefix schema: <http://schema.org/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-ex:validationResult a prov:Entity ;
-    prov:qualifiedGeneration [ a prov:Generation ;
-            prov:activity ex:concentrationRun ] .
-
 ex:HostingInstitution a prov:Role .
 
 ex:absorbanceMeasurementAttempt01 a prov:Activity ;
@@ -28,29 +24,8 @@ ex:absorbanceMeasurementAttempt01 a prov:Activity ;
 ex:absorbanceProcedure a prov:Entity,
         prov:Plan .
 
-ex:absorbanceSource a schema:CreativeWork,
-        prov:Entity ;
-    schema:about ex:waterSample01 ;
-    schema:description "Raw absorbance readings of the sample and the reagent blank." ;
-    schema:encodingFormat "text/csv" ;
-    schema:name "Absorbance data" ;
-    schema:url "https://example.org/cdif-prov/data/absorbance.csv" ;
-    prov:qualifiedGeneration [ a prov:Generation ;
-            prov:activity ex:absorbanceMeasurement ;
-            prov:atTime "2026-11-05T10:19:00+00:00"^^xsd:dateTime ] .
-
 ex:blankCorrectionSpec a prov:Entity,
         prov:Plan .
-
-ex:calibrationCurve a schema:CreativeWork,
-        prov:Entity ;
-    schema:description "Linear fit of absorbance against standard concentration." ;
-    schema:encodingFormat "text/csv" ;
-    schema:name "Calibration curve" ;
-    schema:url "https://example.org/cdif-prov/data/calibration-curve.csv" ;
-    prov:qualifiedGeneration [ a prov:Generation ;
-            prov:activity ex:instrumentCalibration01 ;
-            prov:atTime "2026-11-05T10:05:00+00:00"^^xsd:dateTime ] .
 
 ex:calibrationRelationship a prov:Entity,
         prov:Plan .
@@ -69,23 +44,6 @@ ex:colourReagent01 a schema:ChemicalSubstance,
 
 ex:concentrationDeterminationPlan a prov:Entity,
         prov:Plan .
-
-ex:concentrationUncertainty a schema:CreativeWork,
-        prov:Entity ;
-    schema:encodingFormat "text/csv" ;
-    schema:name "Concentration uncertainty" ;
-    schema:url "https://example.org/cdif-prov/data/uncertainty.csv" ;
-    prov:qualifiedGeneration [ a prov:Generation ;
-            prov:activity ex:uncertaintyAssessment ] .
-
-ex:correctedAbsorbance a schema:CreativeWork,
-        prov:Entity ;
-    schema:encodingFormat "text/csv" ;
-    schema:name "Blank-corrected absorbance" ;
-    schema:url "https://example.org/cdif-prov/data/corrected-absorbance.csv" ;
-    prov:qualifiedGeneration [ a prov:Generation ;
-            prov:activity ex:blankCorrection ;
-            prov:atTime "2026-11-05T10:21:04+00:00"^^xsd:dateTime ] .
 
 ex:cuvette01 a schema:Product,
         schema:Thing,
@@ -109,16 +67,16 @@ ex:validation a prov:Activity ;
             prov:agent ex:analyst01 ;
             prov:hadRole ex:Supervisor ] ;
     prov:qualifiedUsage [ a prov:Usage ;
-            prov:entity ex:concentrationUncertainty ;
+            prov:entity ex:analysisSoftware ;
+            prov:hadRole ex:Software ],
+        [ a prov:Usage ;
+            prov:entity ex:validationCriterion ;
             prov:hadRole ex:InputData ],
         [ a prov:Usage ;
             prov:entity ex:concentration ;
             prov:hadRole ex:InputData ],
         [ a prov:Usage ;
-            prov:entity ex:analysisSoftware ;
-            prov:hadRole ex:Software ],
-        [ a prov:Usage ;
-            prov:entity ex:validationCriterion ;
+            prov:entity ex:concentrationUncertainty ;
             prov:hadRole ex:InputData ] .
 
 ex:validationCriterion a schema:CreativeWork,
@@ -146,6 +104,10 @@ ex:validationMetadata-record a schema:Dataset ;
     schema:about ex:validationMetadata ;
     schema:additionalType dcat:CatalogRecord .
 
+ex:validationResult a prov:Entity ;
+    prov:qualifiedGeneration [ a prov:Generation ;
+            prov:activity ex:concentrationRun ] .
+
 ex:waterSampling01 a prov:Activity,
         cdifact:Sampling ;
     schema:actionStatus schema:CompletedActionStatus ;
@@ -159,6 +121,7 @@ ex:waterSampling01 a prov:Activity,
                     schema:longitude 7.45e+00 ] ;
             schema:name "Sampling point on the river reach" ] ;
     prov:endedAtTime "2026-11-04T08:15:00+00:00"^^xsd:dateTime ;
+    prov:generated ex:waterSample01 ;
     prov:qualifiedAssociation [ a prov:Association ;
             prov:agent ex:analyst01 ;
             prov:hadRole ex:DataCollector ] ;
@@ -196,26 +159,38 @@ ex:absorbanceMeasurement a prov:Activity ;
             schema:identifier "LAB-B12" ;
             schema:name "Analytical laboratory, room B12" ] ;
     prov:endedAtTime "2026-11-05T10:19:00+00:00"^^xsd:dateTime ;
+    prov:generated ex:absorbanceSource ;
     prov:qualifiedAssociation [ a prov:Association ;
-            prov:agent ex:laboratory01 ;
-            prov:hadRole ex:HostingInstitution ],
-        [ a prov:Association ;
             prov:agent ex:analyst01 ;
             prov:hadPlan ex:absorbanceProcedure ;
-            prov:hadRole ex:DataCollector ] ;
+            prov:hadRole ex:DataCollector ],
+        [ a prov:Association ;
+            prov:agent ex:laboratory01 ;
+            prov:hadRole ex:HostingInstitution ] ;
     prov:qualifiedUsage [ a prov:Usage ;
-            prov:entity ex:waterSample01 ;
-            prov:hadRole ex:InputData ],
-        [ a prov:Usage ;
-            prov:entity ex:cuvette01 ;
-            prov:hadRole ex:Instrument ],
-        [ a prov:Usage ;
             prov:entity ex:spectrophotometer01 ;
             prov:hadRole ex:Instrument ],
         [ a prov:Usage ;
             prov:entity ex:colourReagent01 ;
-            prov:hadRole ex:Reagent ] ;
+            prov:hadRole ex:Reagent ],
+        [ a prov:Usage ;
+            prov:entity ex:cuvette01 ;
+            prov:hadRole ex:Instrument ],
+        [ a prov:Usage ;
+            prov:entity ex:waterSample01 ;
+            prov:hadRole ex:InputData ] ;
     prov:startedAtTime "2026-11-05T10:18:00+00:00"^^xsd:dateTime .
+
+ex:absorbanceSource a schema:CreativeWork,
+        prov:Entity ;
+    schema:about ex:waterSample01 ;
+    schema:description "Raw absorbance readings of the sample and the reagent blank." ;
+    schema:encodingFormat "text/csv" ;
+    schema:name "Absorbance data" ;
+    schema:url "https://example.org/cdif-prov/data/absorbance.csv" ;
+    prov:qualifiedGeneration [ a prov:Generation ;
+            prov:activity ex:absorbanceMeasurement ;
+            prov:atTime "2026-11-05T10:19:00+00:00"^^xsd:dateTime ] .
 
 ex:blankCorrection a prov:Activity ;
     schema:actionStatus schema:CompletedActionStatus ;
@@ -223,6 +198,7 @@ ex:blankCorrection a prov:Activity ;
     schema:name "Blank correction" ;
     schema:position 4 ;
     prov:endedAtTime "2026-11-05T10:21:04+00:00"^^xsd:dateTime ;
+    prov:generated ex:correctedAbsorbance ;
     prov:qualifiedAssociation [ a prov:Association ;
             prov:agent ex:analyst01 ;
             prov:hadPlan ex:blankCorrectionSpec ;
@@ -234,6 +210,16 @@ ex:blankCorrection a prov:Activity ;
             prov:entity ex:absorbanceSource ;
             prov:hadRole ex:InputData ] ;
     prov:startedAtTime "2026-11-05T10:21:00+00:00"^^xsd:dateTime .
+
+ex:calibrationCurve a schema:CreativeWork,
+        prov:Entity ;
+    schema:description "Linear fit of absorbance against standard concentration." ;
+    schema:encodingFormat "text/csv" ;
+    schema:name "Calibration curve" ;
+    schema:url "https://example.org/cdif-prov/data/calibration-curve.csv" ;
+    prov:qualifiedGeneration [ a prov:Generation ;
+            prov:activity ex:instrumentCalibration01 ;
+            prov:atTime "2026-11-05T10:05:00+00:00"^^xsd:dateTime ] .
 
 ex:calibrationDerivation a prov:Activity ;
     schema:actionStatus schema:CompletedActionStatus ;
@@ -247,42 +233,33 @@ ex:calibrationDerivation a prov:Activity ;
             schema:propertyID "treatment of values below the limit of detection" ;
             schema:value "Reported as '<0.02'; no value substituted." ],
         [ a schema:PropertyValue ;
-            schema:name "Calibration intercept" ;
-            schema:propertyID "calibration intercept" ;
-            schema:value 3e-03 ],
-        [ a schema:PropertyValue ;
             schema:name "Calibration slope" ;
             schema:propertyID "calibration slope" ;
             schema:unitText "L/mg" ;
-            schema:value 4.12e-01 ] ;
+            schema:value 4.12e-01 ],
+        [ a schema:PropertyValue ;
+            schema:name "Calibration intercept" ;
+            schema:propertyID "calibration intercept" ;
+            schema:value 3e-03 ] ;
     schema:description "Concentration computed from corrected absorbance with the calibration curve." ;
     schema:name "Calibration-based derivation" ;
     schema:position 5 ;
     prov:endedAtTime "2026-11-05T10:23:18+00:00"^^xsd:dateTime ;
+    prov:generated ex:concentration ;
     prov:qualifiedAssociation [ a prov:Association ;
             prov:agent ex:analyst01 ;
             prov:hadPlan ex:calibrationRelationship ;
             prov:hadRole ex:Researcher ] ;
     prov:qualifiedUsage [ a prov:Usage ;
-            prov:entity ex:analysisSoftware ;
-            prov:hadRole ex:Software ],
+            prov:entity ex:calibrationCurve ;
+            prov:hadRole ex:InputData ],
         [ a prov:Usage ;
             prov:entity ex:correctedAbsorbance ;
             prov:hadRole ex:InputData ],
         [ a prov:Usage ;
-            prov:entity ex:calibrationCurve ;
-            prov:hadRole ex:InputData ] ;
+            prov:entity ex:analysisSoftware ;
+            prov:hadRole ex:Software ] ;
     prov:startedAtTime "2026-11-05T10:23:14+00:00"^^xsd:dateTime .
-
-ex:concentration a schema:CreativeWork,
-        prov:Entity ;
-    schema:about ex:waterSample01 ;
-    schema:encodingFormat "text/csv" ;
-    schema:name "Analyte concentration" ;
-    schema:url "https://example.org/cdif-prov/data/concentration.csv" ;
-    prov:qualifiedGeneration [ a prov:Generation ;
-            prov:activity ex:calibrationDerivation ;
-            prov:atTime "2026-11-05T10:23:18+00:00"^^xsd:dateTime ] .
 
 ex:concentrationRun a prov:Activity,
         cdifact:Analysis ;
@@ -299,6 +276,7 @@ ex:concentrationRun a prov:Activity,
             schema:propertyID "laboratory run number" ;
             schema:value "RUN-2026-11-05-01" ] ;
     schema:name "Concentration determination run" ;
+    prov:generated ex:validationResult ;
     prov:qualifiedAssociation [ a prov:Association ;
             prov:agent ex:analyst01 ;
             prov:hadPlan ex:concentrationDeterminationPlan ;
@@ -308,36 +286,54 @@ ex:concentrationRun a prov:Activity,
             prov:hadRole ex:InputData ] ;
     prov:startedAtTime "2026-11-05T09:40:00+00:00"^^xsd:dateTime .
 
+ex:concentrationUncertainty a schema:CreativeWork,
+        prov:Entity ;
+    schema:encodingFormat "text/csv" ;
+    schema:name "Concentration uncertainty" ;
+    schema:url "https://example.org/cdif-prov/data/uncertainty.csv" ;
+    prov:qualifiedGeneration [ a prov:Generation ;
+            prov:activity ex:uncertaintyAssessment ] .
+
+ex:correctedAbsorbance a schema:CreativeWork,
+        prov:Entity ;
+    schema:encodingFormat "text/csv" ;
+    schema:name "Blank-corrected absorbance" ;
+    schema:url "https://example.org/cdif-prov/data/corrected-absorbance.csv" ;
+    prov:qualifiedGeneration [ a prov:Generation ;
+            prov:activity ex:blankCorrection ;
+            prov:atTime "2026-11-05T10:21:04+00:00"^^xsd:dateTime ] .
+
 ex:instrumentCalibration01 a prov:Activity ;
     schema:actionStatus schema:CompletedActionStatus ;
     schema:description "Absorbance of five certified standards measured to fit the response line used to convert sample absorbance to concentration." ;
     schema:name "Instrument calibration" ;
     schema:position 1 ;
     prov:endedAtTime "2026-11-05T10:05:00+00:00"^^xsd:dateTime ;
+    prov:generated ex:calibrationCurve ;
     prov:qualifiedAssociation [ a prov:Association ;
             prov:agent ex:analyst01 ;
             prov:hadRole ex:DataCollector ] ;
     prov:qualifiedUsage [ a prov:Usage ;
-            prov:entity ex:spectrophotometer01 ;
-            prov:hadRole ex:Instrument ],
-        [ a prov:Usage ;
             prov:entity ex:calibrationStandards01 ;
-            prov:hadRole ex:Reagent ] ;
+            prov:hadRole ex:Reagent ],
+        [ a prov:Usage ;
+            prov:entity ex:spectrophotometer01 ;
+            prov:hadRole ex:Instrument ] ;
     prov:startedAtTime "2026-11-05T09:40:00+00:00"^^xsd:dateTime .
 
 ex:spectrophotometer01 a schema:Product,
         schema:Thing,
         prov:Entity ;
     schema:additionalProperty [ a schema:PropertyValue ;
-            schema:name "Spectral bandwidth" ;
-            schema:propertyID "spectral bandwidth" ;
-            schema:unitText "nm" ;
-            schema:value 2 ],
-        [ a schema:PropertyValue ;
             schema:name "Measurement wavelength" ;
             schema:propertyID "measurement wavelength" ;
             schema:unitText "nm" ;
-            schema:value 540 ] ;
+            schema:value 540 ],
+        [ a schema:PropertyValue ;
+            schema:name "Spectral bandwidth" ;
+            schema:propertyID "spectral bandwidth" ;
+            schema:unitText "nm" ;
+            schema:value 2 ] ;
     schema:additionalType <https://www.wikidata.org/entity/Q3099911> ;
     schema:category [ a schema:DefinedTerm ;
             schema:name "UV-Vis spectrophotometer" ] ;
@@ -345,9 +341,9 @@ ex:spectrophotometer01 a schema:Product,
     schema:hasPart [ a schema:Thing ;
             schema:name "Silicon photodiode detector" ],
         [ a schema:Thing ;
-            schema:name "Deuterium and tungsten lamps" ],
+            schema:name "Grating monochromator" ],
         [ a schema:Thing ;
-            schema:name "Grating monochromator" ] ;
+            schema:name "Deuterium and tungsten lamps" ] ;
     schema:identifier [ a schema:PropertyValue ;
             schema:propertyID "manufacturer serial number" ;
             schema:value "SN-000123" ] ;
@@ -367,22 +363,33 @@ ex:uncertaintyAssessment a prov:Activity ;
     schema:description "Combined standard uncertainty of the concentration from calibration, repeatability and volume contributions." ;
     schema:name "Uncertainty assessment" ;
     schema:position 6 ;
+    prov:generated ex:concentrationUncertainty ;
     prov:qualifiedAssociation [ a prov:Association ;
             prov:agent ex:analyst01 ;
             prov:hadPlan ex:uncertaintySpec ;
             prov:hadRole ex:Researcher ] ;
     prov:qualifiedUsage [ a prov:Usage ;
-            prov:entity ex:analysisSoftware ;
-            prov:hadRole ex:Software ],
-        [ a prov:Usage ;
             prov:entity ex:concentration ;
-            prov:hadRole ex:InputData ] .
+            prov:hadRole ex:InputData ],
+        [ a prov:Usage ;
+            prov:entity ex:analysisSoftware ;
+            prov:hadRole ex:Software ] .
 
 ex:DataCollector a prov:Role .
 
 ex:Instrument a prov:Role .
 
 ex:Researcher a prov:Role .
+
+ex:concentration a schema:CreativeWork,
+        prov:Entity ;
+    schema:about ex:waterSample01 ;
+    schema:encodingFormat "text/csv" ;
+    schema:name "Analyte concentration" ;
+    schema:url "https://example.org/cdif-prov/data/concentration.csv" ;
+    prov:qualifiedGeneration [ a prov:Generation ;
+            prov:activity ex:calibrationDerivation ;
+            prov:atTime "2026-11-05T10:23:18+00:00"^^xsd:dateTime ] .
 
 ex:laboratory01 a schema:Organization,
         prov:Organization ;

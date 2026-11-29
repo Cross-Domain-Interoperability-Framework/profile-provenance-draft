@@ -6,10 +6,6 @@
 @prefix schema: <http://schema.org/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-ex:themeValidationResult a prov:Entity ;
-    prov:qualifiedGeneration [ a prov:Generation ;
-            prov:activity ex:themeValidation ] .
-
 ex:Analyst a prov:Role .
 
 ex:Assessor a prov:Role .
@@ -37,6 +33,7 @@ ex:codingActivity a prov:Activity,
             schema:value "response segment" ] ;
     schema:description "Codes from version 2 of the codebook were assigned to the response segment." ;
     schema:name "Qualitative coding" ;
+    prov:generated ex:codeAssignment ;
     prov:qualifiedAssociation [ a prov:Association ;
             prov:agent ex:researcherA ;
             prov:hadPlan ex:codebookV2 ;
@@ -52,6 +49,7 @@ ex:codingAssessment a prov:Activity,
     schema:actionStatus schema:CompletedActionStatus ;
     schema:description "A second researcher coded the segment independently, and the two codings were compared." ;
     schema:name "Coding uncertainty assessment" ;
+    prov:generated ex:codingUncertainty ;
     prov:qualifiedAssociation [ a prov:Association ;
             prov:agent ex:researcherB ;
             prov:hadRole ex:Assessor ] ;
@@ -59,30 +57,8 @@ ex:codingAssessment a prov:Activity,
             prov:entity ex:codeAssignment ;
             prov:hadRole ex:InputData ] .
 
-ex:codingUncertainty a schema:Thing,
-        prov:Entity ;
-    schema:additionalProperty [ a schema:PropertyValue ;
-            schema:name "Inter-coder agreement (Cohen's kappa)" ;
-            schema:propertyID "Cohen's kappa" ;
-            schema:value 7.8e-01 ] ;
-    schema:additionalType ex:UncertaintyObject ;
-    schema:description "Agreement between the first coding and an independent second coding." ;
-    schema:name "Coding uncertainty" ;
-    prov:qualifiedGeneration [ a prov:Generation ;
-            prov:activity ex:codingAssessment ] .
-
 ex:processingGuide a prov:Entity,
         prov:Plan .
-
-ex:responseSegment a schema:Thing,
-        prov:Entity ;
-    schema:additionalType ex:ProcessedData,
-        ex:ResponseSegment ;
-    schema:description "A segment of the submitted response, the unit of coding." ;
-    schema:name "Response segment" ;
-    prov:qualifiedGeneration [ a prov:Generation ;
-            prov:activity ex:textProcessing ;
-            prov:atTime "2026-11-05T09:10:00+00:00"^^xsd:dateTime ] .
 
 ex:submittedResponse a schema:Thing,
         prov:Entity ;
@@ -98,6 +74,7 @@ ex:textProcessing a prov:Activity,
     schema:description "The submitted response was cleaned and split into segments, following the processing guide." ;
     schema:name "Text processing" ;
     prov:endedAtTime "2026-11-05T09:10:00+00:00"^^xsd:dateTime ;
+    prov:generated ex:responseSegment ;
     prov:qualifiedAssociation [ a prov:Association ;
             prov:agent ex:researcherA ;
             prov:hadPlan ex:processingGuide ;
@@ -107,15 +84,6 @@ ex:textProcessing a prov:Activity,
             prov:hadRole ex:InputData ] ;
     prov:startedAtTime "2026-11-05T09:00:00+00:00"^^xsd:dateTime .
 
-ex:theme01 a schema:Thing,
-        prov:Entity ;
-    schema:additionalType ex:Finding,
-        ex:Theme ;
-    schema:description "A theme inferred from the code assignments." ;
-    schema:name "Theme 01" ;
-    prov:qualifiedGeneration [ a prov:Generation ;
-            prov:activity ex:themeDevelopment ] .
-
 ex:themeDevelopment a prov:Activity,
         ex:Inference,
         ex:ThematicSynthesis,
@@ -123,6 +91,7 @@ ex:themeDevelopment a prov:Activity,
     schema:actionStatus schema:CompletedActionStatus ;
     schema:description "The code assignments were synthesized into a theme, following the analytical framework." ;
     schema:name "Theme development" ;
+    prov:generated ex:theme01 ;
     prov:qualifiedAssociation [ a prov:Association ;
             prov:agent ex:researcherA ;
             prov:hadPlan ex:analyticalFramework ;
@@ -152,20 +121,46 @@ ex:themeValidationMetadata-record a schema:Dataset ;
     schema:about ex:themeValidationMetadata ;
     schema:additionalType dcat:CatalogRecord .
 
-ex:codeAssignment a schema:Thing,
-        prov:Entity ;
-    schema:additionalType ex:CodeAssignment,
-        ex:DerivedData ;
-    schema:description "The codes assigned to the response segment, with the coder's memos." ;
-    schema:name "Code assignment" ;
+ex:themeValidationResult a prov:Entity ;
     prov:qualifiedGeneration [ a prov:Generation ;
-            prov:activity ex:codingActivity ] .
+            prov:activity ex:themeValidation ] .
+
+ex:codingUncertainty a schema:Thing,
+        prov:Entity ;
+    schema:additionalProperty [ a schema:PropertyValue ;
+            schema:name "Inter-coder agreement (Cohen's kappa)" ;
+            schema:propertyID "Cohen's kappa" ;
+            schema:value 7.8e-01 ] ;
+    schema:additionalType ex:UncertaintyObject ;
+    schema:description "Agreement between the first coding and an independent second coding." ;
+    schema:name "Coding uncertainty" ;
+    prov:qualifiedGeneration [ a prov:Generation ;
+            prov:activity ex:codingAssessment ] .
 
 ex:researcherB a schema:Person,
         prov:Person ;
     schema:contactPoint [ a schema:ContactPoint ;
             schema:email "researcher.b@example.org" ] ;
     schema:name "Researcher B" .
+
+ex:responseSegment a schema:Thing,
+        prov:Entity ;
+    schema:additionalType ex:ProcessedData,
+        ex:ResponseSegment ;
+    schema:description "A segment of the submitted response, the unit of coding." ;
+    schema:name "Response segment" ;
+    prov:qualifiedGeneration [ a prov:Generation ;
+            prov:activity ex:textProcessing ;
+            prov:atTime "2026-11-05T09:10:00+00:00"^^xsd:dateTime ] .
+
+ex:theme01 a schema:Thing,
+        prov:Entity ;
+    schema:additionalType ex:Finding,
+        ex:Theme ;
+    schema:description "A theme inferred from the code assignments." ;
+    schema:name "Theme 01" ;
+    prov:qualifiedGeneration [ a prov:Generation ;
+            prov:activity ex:themeDevelopment ] .
 
 ex:themeValidation a prov:Activity,
         ex:Assessment,
@@ -174,6 +169,7 @@ ex:themeValidation a prov:Activity,
     schema:actionStatus schema:CompletedActionStatus ;
     schema:description "The theme was checked against the coded data, taking the coding uncertainty into account, and accepted." ;
     schema:name "Theme validation" ;
+    prov:generated ex:themeValidationResult ;
     prov:qualifiedAssociation [ a prov:Association ;
             prov:agent ex:researcherB ;
             prov:hadRole ex:Validator ] ;
@@ -183,6 +179,15 @@ ex:themeValidation a prov:Activity,
         [ a prov:Usage ;
             prov:entity ex:codingUncertainty ;
             prov:hadRole ex:InputData ] .
+
+ex:codeAssignment a schema:Thing,
+        prov:Entity ;
+    schema:additionalType ex:CodeAssignment,
+        ex:DerivedData ;
+    schema:description "The codes assigned to the response segment, with the coder's memos." ;
+    schema:name "Code assignment" ;
+    prov:qualifiedGeneration [ a prov:Generation ;
+            prov:activity ex:codingActivity ] .
 
 ex:researcherA a schema:Person,
         prov:Person ;

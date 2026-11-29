@@ -12,12 +12,21 @@
   },
   "@id": "ex:sogreenRawDailyWeatherMetadata",
   "@type": [
-    "schema:Dataset",
-    "prov:Entity"
+    "prov:Entity",
+    "schema:Dataset"
   ],
+  "schema:description": "TEST OUTPUT. One Parquet file per location (100 files, ~47 KB each), daily values in local calendar days from 2024-01-01 to 2026-09-14 (988 days) from the Open-Meteo Historical Weather API, model era5_seamless (ERA5-Land 0.1° for temperature, ERA5 0.25° for wind), wind in m/s. Run record: output_test/weather_run_20260921T200756Z.json. Estimated ~0.5 GB for the ~10k production locations. The SoGreen air-quality workflow, rendered from the DDI-CDI model sogreen-air-quality-100-locations-BB.jsonld and rooted on this dataset.",
+  "schema:name": "Raw daily weather – ERA5-Seamless (test run)",
   "schema:conditionsOfAccess": "No license or access conditions are stated in the source DDI-CDI model (sogreen-air-quality-100-locations-BB.jsonld).",
   "schema:dateModified": "2026-09-22T07:39:01Z",
-  "schema:description": "TEST OUTPUT. One Parquet file per location (100 files, ~47 KB each), daily values in local calendar days from 2024-01-01 to 2026-09-14 (988 days) from the Open-Meteo Historical Weather API, model era5_seamless (ERA5-Land 0.1° for temperature, ERA5 0.25° for wind), wind in m/s. Run record: output_test/weather_run_20260921T200756Z.json. Estimated ~0.5 GB for the ~10k production locations. The SoGreen air-quality workflow, rendered from the DDI-CDI model sogreen-air-quality-100-locations-BB.jsonld and rooted on this dataset.",
+  "schema:distribution": {
+    "@id": "urn:int-esseric:9b46ea10-67eb-4faa-862b-4c38566b0b85-file",
+    "@type": [
+      "schema:DataDownload"
+    ],
+    "schema:contentUrl": "http://www.opengis.net/def/nil/OGC/0/missing",
+    "schema:encodingFormat": "application/vnd.apache.parquet"
+  },
   "schema:identifier": {
     "@type": [
       "schema:PropertyValue"
@@ -25,7 +34,20 @@
     "schema:propertyID": "int.esseric",
     "schema:value": "9b46ea10-67eb-4faa-862b-4c38566b0b85"
   },
-  "schema:name": "Raw daily weather – ERA5-Seamless (test run)",
+  "schema:subjectOf": {
+    "@id": "ex:sogreenRawDailyWeatherMetadata-record",
+    "@type": [
+      "schema:Dataset"
+    ],
+    "schema:additionalType": [
+      {"@id": "dcat:CatalogRecord"}
+    ],
+    "dcterms:conformsTo": [
+      {"@id": "https://w3id.org/cdif/core/2.0"},
+      {"@id": "https://w3id.org/cdif/provenance/2.0"}
+    ],
+    "schema:about": {"@id": "ex:sogreenRawDailyWeatherMetadata"}
+  },
   "prov:qualifiedGeneration": {
     "@type": [
       "prov:Generation"
@@ -40,6 +62,32 @@
       "schema:name": "Retrieve raw weather data – Open-Meteo Historical Weather API",
       "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
       "prov:endedAtTime": "2026-09-22T07:39:01+00:00",
+      "prov:generated": {
+        "@id": "urn:int-esseric:cf50818c-c272-41d1-898b-9b93e8698c1b",
+        "@type": [
+          "prov:Entity",
+          "schema:Dataset"
+        ],
+        "schema:description": "PLANNED, not produced in the test run. Same columns, model and variables as the daily weather files, for the fixed WMO normal period 1991-01-01 to 2020-12-31. Needed only for the multi-year means and anomalies of D7.3 Table 4.",
+        "schema:name": "Raw daily weather baseline 1991–2020 – ERA5-Seamless (planned)",
+        "schema:conditionsOfAccess": "No license or access conditions are stated in the source DDI-CDI model (sogreen-air-quality-100-locations-BB.jsonld).",
+        "schema:dateModified": "2026-09-22T07:39:01Z",
+        "schema:identifier": {
+          "@type": [
+            "schema:PropertyValue"
+          ],
+          "schema:propertyID": "int.esseric",
+          "schema:value": "cf50818c-c272-41d1-898b-9b93e8698c1b"
+        },
+        "prov:qualifiedGeneration": {
+          "@type": [
+            "prov:Generation"
+          ],
+          "prov:activity": {"@id": "urn:int-esseric:96032b1d-6add-4cb0-8f4c-6e6cb2a03173"},
+          "prov:atTime": "2026-09-22T07:39:01+00:00"
+        },
+        "schema:url": "http://www.opengis.net/def/nil/OGC/0/missing"
+      },
       "prov:qualifiedAssociation": [
         {
           "@type": [
@@ -51,6 +99,7 @@
               "schema:Person",
               "prov:Person"
             ],
+            "schema:name": "Benjamin Beuster",
             "schema:identifier": {
               "@type": [
                 "schema:PropertyValue"
@@ -59,7 +108,6 @@
               "schema:value": "0000-0002-1117-4124",
               "schema:url": "https://orcid.org/0000-0002-1117-4124"
             },
-            "schema:name": "Benjamin Beuster",
             "schema:contactPoint": {
               "@type": [
                 "schema:ContactPoint"
@@ -89,10 +137,33 @@
             "prov:Usage"
           ],
           "prov:entity": {
+            "@id": "https://archive-api.open-meteo.com/v1/archive",
+            "@type": [
+              "schema:SoftwareApplication",
+              "prov:Entity"
+            ],
+            "schema:additionalType": [
+              {"@id": "https://www.wikidata.org/entity/Q7397"}
+            ],
+            "schema:description": "Historical reanalysis weather API; model pinned to era5_seamless (ERA5-Land 0.1° + ERA5 0.25°), daily values, wind in m/s, timezone=auto.",
+            "schema:name": "Open-Meteo Historical Weather API"
+          },
+          "prov:hadRole": {
+            "@id": "ex:Software",
+            "@type": [
+              "prov:Role"
+            ]
+          }
+        },
+        {
+          "@type": [
+            "prov:Usage"
+          ],
+          "prov:entity": {
             "@id": "urn:int-esseric:e9d264d0-e979-43bb-856c-e4c89dde8d44",
             "@type": [
-              "schema:Dataset",
-              "prov:Entity"
+              "prov:Entity",
+              "schema:Dataset"
             ],
             "schema:description": "TEST INPUT. 100 CRONOS3 ids sampled by country (at least one per country, rest proportional) with their real interview date and a random coordinate inside the country's bounding box. The coordinates are synthetic stand-ins for the D7.1 geo-imputed points and must not be read as respondent locations. Postcodes are not carried over.",
             "schema:name": "Test locations – 100 synthetic points",
@@ -110,6 +181,7 @@
                 "schema:name": "Prepare the location file",
                 "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
                 "prov:endedAtTime": "2026-09-21T20:20:00+00:00",
+                "prov:generated": {"@id": "urn:int-esseric:e9d264d0-e979-43bb-856c-e4c89dde8d44"},
                 "prov:qualifiedAssociation": [
                   {
                     "@type": [
@@ -138,8 +210,8 @@
                   "prov:entity": {
                     "@id": "urn:int-esseric:0a2c46eb-f2e4-49ce-919d-13320f7c1bbd",
                     "@type": [
-                      "schema:Dataset",
-                      "prov:Entity"
+                      "prov:Entity",
+                      "schema:Dataset"
                     ],
                     "schema:description": "Restricted (non-public) CRONOS3 wave 6 file with the SoGreen module, merged with the respondents' postcodes: 9,677 respondents in 11 countries, 150 columns. Only the columns used by this workflow are documented here. Source of ids and interview dates for the test locations; input to the geo-imputation for the production run.",
                     "schema:name": "CRONOS3 SoGreen respondents with postcodes"
@@ -157,83 +229,10 @@
             }
           },
           "prov:hadRole": {"@id": "ex:InputData"}
-        },
-        {
-          "@type": [
-            "prov:Usage"
-          ],
-          "prov:entity": {
-            "@id": "https://archive-api.open-meteo.com/v1/archive",
-            "@type": [
-              "prov:Entity",
-              "schema:SoftwareApplication"
-            ],
-            "schema:description": "Historical reanalysis weather API; model pinned to era5_seamless (ERA5-Land 0.1° + ERA5 0.25°), daily values, wind in m/s, timezone=auto.",
-            "schema:name": "Open-Meteo Historical Weather API",
-            "schema:additionalType": [
-              {"@id": "https://www.wikidata.org/entity/Q7397"}
-            ]
-          },
-          "prov:hadRole": {
-            "@id": "ex:Software",
-            "@type": [
-              "prov:Role"
-            ]
-          }
         }
       ],
       "prov:startedAtTime": "2026-09-21T20:07:56+00:00"
     },
     "prov:atTime": "2026-09-22T07:39:01+00:00"
-  },
-  "schema:distribution": {
-    "@id": "urn:int-esseric:9b46ea10-67eb-4faa-862b-4c38566b0b85-file",
-    "@type": [
-      "schema:DataDownload"
-    ],
-    "schema:contentUrl": "http://www.opengis.net/def/nil/OGC/0/missing",
-    "schema:encodingFormat": "application/vnd.apache.parquet"
-  },
-  "schema:subjectOf": {
-    "@id": "ex:sogreenRawDailyWeatherMetadata-record",
-    "@type": [
-      "schema:Dataset"
-    ],
-    "schema:additionalType": [
-      {"@id": "dcat:CatalogRecord"}
-    ],
-    "dcterms:conformsTo": [
-      {"@id": "https://w3id.org/cdif/core/2.0"},
-      {"@id": "https://w3id.org/cdif/provenance/2.0"}
-    ],
-    "schema:about": {"@id": "ex:sogreenRawDailyWeatherMetadata"}
-  },
-  "@included": [
-    {
-      "@id": "urn:int-esseric:cf50818c-c272-41d1-898b-9b93e8698c1b",
-      "@type": [
-        "schema:Dataset",
-        "prov:Entity"
-      ],
-      "schema:conditionsOfAccess": "No license or access conditions are stated in the source DDI-CDI model (sogreen-air-quality-100-locations-BB.jsonld).",
-      "schema:dateModified": "2026-09-22T07:39:01Z",
-      "schema:description": "PLANNED, not produced in the test run. Same columns, model and variables as the daily weather files, for the fixed WMO normal period 1991-01-01 to 2020-12-31. Needed only for the multi-year means and anomalies of D7.3 Table 4.",
-      "schema:identifier": {
-        "@type": [
-          "schema:PropertyValue"
-        ],
-        "schema:propertyID": "int.esseric",
-        "schema:value": "cf50818c-c272-41d1-898b-9b93e8698c1b"
-      },
-      "schema:name": "Raw daily weather baseline 1991–2020 – ERA5-Seamless (planned)",
-      "schema:url": "http://www.opengis.net/def/nil/OGC/0/missing",
-      "prov:qualifiedGeneration": {
-        "@type": [
-          "prov:Generation"
-        ],
-        "prov:activity": {"@id": "urn:int-esseric:96032b1d-6add-4cb0-8f4c-6e6cb2a03173"},
-        "prov:atTime": "2026-09-22T07:39:01+00:00"
-      }
-    }
-  ]
+  }
 }

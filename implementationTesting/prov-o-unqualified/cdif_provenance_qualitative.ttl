@@ -15,9 +15,6 @@ ex:codebookV2 a prov:Entity,
 ex:processingGuide a prov:Entity,
         prov:Plan .
 
-ex:themeValidationResult a prov:Entity ;
-    prov:wasGeneratedBy ex:themeValidation .
-
 ex:codingActivity a prov:Activity,
         ex:Derivation,
         ex:QualitativeCoding,
@@ -29,6 +26,7 @@ ex:codingActivity a prov:Activity,
             schema1:value "response segment" ] ;
     schema1:description "Codes from version 2 of the codebook were assigned to the response segment." ;
     schema1:name "Qualitative coding" ;
+    prov:generated ex:codeAssignment ;
     prov:used ex:responseSegment ;
     prov:wasAssociatedWith ex:researcherA .
 
@@ -39,28 +37,9 @@ ex:codingAssessment a prov:Activity,
     schema1:actionStatus schema1:CompletedActionStatus ;
     schema1:description "A second researcher coded the segment independently, and the two codings were compared." ;
     schema1:name "Coding uncertainty assessment" ;
+    prov:generated ex:codingUncertainty ;
     prov:used ex:codeAssignment ;
     prov:wasAssociatedWith ex:researcherB .
-
-ex:codingUncertainty a schema1:Thing,
-        prov:Entity ;
-    schema1:additionalProperty [ a schema1:PropertyValue ;
-            schema1:name "Inter-coder agreement (Cohen's kappa)" ;
-            schema1:propertyID "Cohen's kappa" ;
-            schema1:value 7.8e-01 ] ;
-    schema1:additionalType ex:UncertaintyObject ;
-    schema1:description "Agreement between the first coding and an independent second coding." ;
-    schema1:name "Coding uncertainty" ;
-    prov:wasGeneratedBy ex:codingAssessment .
-
-ex:responseSegment a schema1:Thing,
-        prov:Entity ;
-    schema1:additionalType ex:ProcessedData,
-        ex:ResponseSegment ;
-    schema1:description "A segment of the submitted response, the unit of coding." ;
-    schema1:name "Response segment" ;
-    prov:generatedAtTime "2026-11-05T09:10:00+00:00"^^xsd:dateTime ;
-    prov:wasGeneratedBy ex:textProcessing .
 
 ex:submittedResponse a schema1:Thing,
         prov:Entity ;
@@ -76,17 +55,10 @@ ex:textProcessing a prov:Activity,
     schema1:description "The submitted response was cleaned and split into segments, following the processing guide." ;
     schema1:name "Text processing" ;
     prov:endedAtTime "2026-11-05T09:10:00+00:00"^^xsd:dateTime ;
+    prov:generated ex:responseSegment ;
     prov:startedAtTime "2026-11-05T09:00:00+00:00"^^xsd:dateTime ;
     prov:used ex:submittedResponse ;
     prov:wasAssociatedWith ex:researcherA .
-
-ex:theme01 a schema1:Thing,
-        prov:Entity ;
-    schema1:additionalType ex:Finding,
-        ex:Theme ;
-    schema1:description "A theme inferred from the code assignments." ;
-    schema1:name "Theme 01" ;
-    prov:wasGeneratedBy ex:themeDevelopment .
 
 ex:themeDevelopment a prov:Activity,
         ex:Inference,
@@ -95,6 +67,7 @@ ex:themeDevelopment a prov:Activity,
     schema1:actionStatus schema1:CompletedActionStatus ;
     schema1:description "The code assignments were synthesized into a theme, following the analytical framework." ;
     schema1:name "Theme development" ;
+    prov:generated ex:theme01 ;
     prov:used ex:codeAssignment ;
     prov:wasAssociatedWith ex:researcherA .
 
@@ -118,19 +91,42 @@ ex:themeValidationMetadata-record a schema1:Dataset ;
     schema1:about ex:themeValidationMetadata ;
     schema1:additionalType dcat:CatalogRecord .
 
-ex:codeAssignment a schema1:Thing,
+ex:themeValidationResult a prov:Entity ;
+    prov:wasGeneratedBy ex:themeValidation .
+
+ex:codingUncertainty a schema1:Thing,
         prov:Entity ;
-    schema1:additionalType ex:CodeAssignment,
-        ex:DerivedData ;
-    schema1:description "The codes assigned to the response segment, with the coder's memos." ;
-    schema1:name "Code assignment" ;
-    prov:wasGeneratedBy ex:codingActivity .
+    schema1:additionalProperty [ a schema1:PropertyValue ;
+            schema1:name "Inter-coder agreement (Cohen's kappa)" ;
+            schema1:propertyID "Cohen's kappa" ;
+            schema1:value 7.8e-01 ] ;
+    schema1:additionalType ex:UncertaintyObject ;
+    schema1:description "Agreement between the first coding and an independent second coding." ;
+    schema1:name "Coding uncertainty" ;
+    prov:wasGeneratedBy ex:codingAssessment .
 
 ex:researcherB a schema1:Person,
         prov:Person ;
     schema1:contactPoint [ a schema1:ContactPoint ;
             schema1:email "researcher.b@example.org" ] ;
     schema1:name "Researcher B" .
+
+ex:responseSegment a schema1:Thing,
+        prov:Entity ;
+    schema1:additionalType ex:ProcessedData,
+        ex:ResponseSegment ;
+    schema1:description "A segment of the submitted response, the unit of coding." ;
+    schema1:name "Response segment" ;
+    prov:generatedAtTime "2026-11-05T09:10:00+00:00"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:textProcessing .
+
+ex:theme01 a schema1:Thing,
+        prov:Entity ;
+    schema1:additionalType ex:Finding,
+        ex:Theme ;
+    schema1:description "A theme inferred from the code assignments." ;
+    schema1:name "Theme 01" ;
+    prov:wasGeneratedBy ex:themeDevelopment .
 
 ex:themeValidation a prov:Activity,
         ex:Assessment,
@@ -139,9 +135,18 @@ ex:themeValidation a prov:Activity,
     schema1:actionStatus schema1:CompletedActionStatus ;
     schema1:description "The theme was checked against the coded data, taking the coding uncertainty into account, and accepted." ;
     schema1:name "Theme validation" ;
+    prov:generated ex:themeValidationResult ;
     prov:used ex:codingUncertainty,
         ex:theme01 ;
     prov:wasAssociatedWith ex:researcherB .
+
+ex:codeAssignment a schema1:Thing,
+        prov:Entity ;
+    schema1:additionalType ex:CodeAssignment,
+        ex:DerivedData ;
+    schema1:description "The codes assigned to the response segment, with the coder's memos." ;
+    schema1:name "Code assignment" ;
+    prov:wasGeneratedBy ex:codingActivity .
 
 ex:researcherA a schema1:Person,
         prov:Person ;

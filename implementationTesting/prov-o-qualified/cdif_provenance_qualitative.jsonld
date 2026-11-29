@@ -16,6 +16,35 @@
     "prov:Entity",
     "schema:Dataset"
   ],
+  "schema:name": "Validation of theme 01",
+  "schema:description": "The outcome of validating theme 01, inferred from coded free-text responses: accepted. The qualitative-assessment scenario of the provenance-approach comparison (implementationTesting/APPROACHES.md), based on examples/cdif_provenance_qualitative.jsonld.",
+  "schema:additionalType": [
+    {"@id": "ex:ValidationObject"}
+  ],
+  "schema:dateModified": "2026-11-05",
+  "schema:identifier": {
+    "@type": [
+      "schema:PropertyValue"
+    ],
+    "schema:propertyID": "example.org",
+    "schema:value": "https://example.org/cdif-prov/themeValidationResult",
+    "schema:url": "https://example.org/cdif-prov/themeValidationResult"
+  },
+  "schema:url": "https://example.org/cdif-prov/themeValidationResult",
+  "schema:license": "https://creativecommons.org/licenses/by/4.0/",
+  "schema:subjectOf": {
+    "@id": "ex:themeValidationMetadata-record",
+    "@type": [
+      "schema:Dataset"
+    ],
+    "schema:additionalType": [
+      {"@id": "dcat:CatalogRecord"}
+    ],
+    "dcterms:conformsTo": [
+      {"@id": "https://w3id.org/cdif/provenance/2.0"}
+    ],
+    "schema:about": {"@id": "ex:themeValidationMetadata"}
+  },
   "prov:qualifiedGeneration": {
     "@type": [
       "prov:Generation"
@@ -31,6 +60,18 @@
       "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
       "schema:name": "Theme validation",
       "schema:description": "The theme was checked against the coded data, taking the coding uncertainty into account, and accepted.",
+      "prov:generated": {
+        "@id": "ex:themeValidationResult",
+        "@type": [
+          "prov:Entity"
+        ],
+        "prov:qualifiedGeneration": {
+          "@type": [
+            "prov:Generation"
+          ],
+          "prov:activity": {"@id": "ex:themeValidation"}
+        }
+      },
       "prov:qualifiedAssociation": {
         "@type": [
           "prov:Association"
@@ -73,6 +114,12 @@
               "prov:Entity",
               "schema:Thing"
             ],
+            "schema:name": "Theme 01",
+            "schema:description": "A theme inferred from the code assignments.",
+            "schema:additionalType": [
+              {"@id": "ex:Finding"},
+              {"@id": "ex:Theme"}
+            ],
             "prov:qualifiedGeneration": {
               "@type": [
                 "prov:Generation"
@@ -88,6 +135,7 @@
                 "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
                 "schema:name": "Theme development",
                 "schema:description": "The code assignments were synthesized into a theme, following the analytical framework.",
+                "prov:generated": {"@id": "ex:theme01"},
                 "prov:qualifiedAssociation": {
                   "@type": [
                     "prov:Association"
@@ -131,6 +179,12 @@
                       "prov:Entity",
                       "schema:Thing"
                     ],
+                    "schema:name": "Code assignment",
+                    "schema:description": "The codes assigned to the response segment, with the coder's memos.",
+                    "schema:additionalType": [
+                      {"@id": "ex:CodeAssignment"},
+                      {"@id": "ex:DerivedData"}
+                    ],
                     "prov:qualifiedGeneration": {
                       "@type": [
                         "prov:Generation"
@@ -156,6 +210,7 @@
                         ],
                         "schema:name": "Qualitative coding",
                         "schema:description": "Codes from version 2 of the codebook were assigned to the response segment.",
+                        "prov:generated": {"@id": "ex:codeAssignment"},
                         "prov:qualifiedAssociation": {
                           "@type": [
                             "prov:Association"
@@ -186,6 +241,12 @@
                               "prov:Entity",
                               "schema:Thing"
                             ],
+                            "schema:name": "Response segment",
+                            "schema:description": "A segment of the submitted response, the unit of coding.",
+                            "schema:additionalType": [
+                              {"@id": "ex:ProcessedData"},
+                              {"@id": "ex:ResponseSegment"}
+                            ],
                             "prov:qualifiedGeneration": {
                               "@type": [
                                 "prov:Generation"
@@ -200,6 +261,7 @@
                                 "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
                                 "schema:name": "Text processing",
                                 "schema:description": "The submitted response was cleaned and split into segments, following the processing guide.",
+                                "prov:generated": {"@id": "ex:responseSegment"},
                                 "prov:qualifiedAssociation": {
                                   "@type": [
                                     "prov:Association"
@@ -242,33 +304,15 @@
                                 "prov:startedAtTime": "2026-11-05T09:00:00+00:00"
                               },
                               "prov:atTime": "2026-11-05T09:10:00+00:00"
-                            },
-                            "schema:name": "Response segment",
-                            "schema:description": "A segment of the submitted response, the unit of coding.",
-                            "schema:additionalType": [
-                              {"@id": "ex:ProcessedData"},
-                              {"@id": "ex:ResponseSegment"}
-                            ]
+                            }
                           }
                         }
                       }
-                    },
-                    "schema:name": "Code assignment",
-                    "schema:description": "The codes assigned to the response segment, with the coder's memos.",
-                    "schema:additionalType": [
-                      {"@id": "ex:CodeAssignment"},
-                      {"@id": "ex:DerivedData"}
-                    ]
+                    }
                   }
                 }
               }
-            },
-            "schema:name": "Theme 01",
-            "schema:description": "A theme inferred from the code assignments.",
-            "schema:additionalType": [
-              {"@id": "ex:Finding"},
-              {"@id": "ex:Theme"}
-            ]
+            }
           }
         },
         {
@@ -281,6 +325,21 @@
             "@type": [
               "prov:Entity",
               "schema:Thing"
+            ],
+            "schema:additionalProperty": [
+              {
+                "@type": [
+                  "schema:PropertyValue"
+                ],
+                "schema:name": "Inter-coder agreement (Cohen's kappa)",
+                "schema:propertyID": "Cohen's kappa",
+                "schema:value": 0.78
+              }
+            ],
+            "schema:name": "Coding uncertainty",
+            "schema:description": "Agreement between the first coding and an independent second coding.",
+            "schema:additionalType": [
+              {"@id": "ex:UncertaintyObject"}
             ],
             "prov:qualifiedGeneration": {
               "@type": [
@@ -297,6 +356,7 @@
                 "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
                 "schema:name": "Coding uncertainty assessment",
                 "schema:description": "A second researcher coded the segment independently, and the two codings were compared.",
+                "prov:generated": {"@id": "ex:codingUncertainty"},
                 "prov:qualifiedAssociation": {
                   "@type": [
                     "prov:Association"
@@ -317,68 +377,10 @@
                   "prov:entity": {"@id": "ex:codeAssignment"}
                 }
               }
-            },
-            "schema:additionalProperty": [
-              {
-                "@type": [
-                  "schema:PropertyValue"
-                ],
-                "schema:name": "Inter-coder agreement (Cohen's kappa)",
-                "schema:propertyID": "Cohen's kappa",
-                "schema:value": 0.78
-              }
-            ],
-            "schema:name": "Coding uncertainty",
-            "schema:description": "Agreement between the first coding and an independent second coding.",
-            "schema:additionalType": [
-              {"@id": "ex:UncertaintyObject"}
-            ]
+            }
           }
         }
       ]
     }
-  },
-  "schema:name": "Validation of theme 01",
-  "schema:description": "The outcome of validating theme 01, inferred from coded free-text responses: accepted. The qualitative-assessment scenario of the provenance-approach comparison (implementationTesting/APPROACHES.md), based on examples/cdif_provenance_qualitative.jsonld.",
-  "schema:additionalType": [
-    {"@id": "ex:ValidationObject"}
-  ],
-  "schema:dateModified": "2026-11-05",
-  "schema:identifier": {
-    "@type": [
-      "schema:PropertyValue"
-    ],
-    "schema:propertyID": "example.org",
-    "schema:value": "https://example.org/cdif-prov/themeValidationResult",
-    "schema:url": "https://example.org/cdif-prov/themeValidationResult"
-  },
-  "schema:url": "https://example.org/cdif-prov/themeValidationResult",
-  "schema:license": "https://creativecommons.org/licenses/by/4.0/",
-  "schema:subjectOf": {
-    "@id": "ex:themeValidationMetadata-record",
-    "@type": [
-      "schema:Dataset"
-    ],
-    "schema:additionalType": [
-      {"@id": "dcat:CatalogRecord"}
-    ],
-    "dcterms:conformsTo": [
-      {"@id": "https://w3id.org/cdif/provenance/2.0"}
-    ],
-    "schema:about": {"@id": "ex:themeValidationMetadata"}
-  },
-  "@included": [
-    {
-      "@id": "ex:themeValidationResult",
-      "@type": [
-        "prov:Entity"
-      ],
-      "prov:qualifiedGeneration": {
-        "@type": [
-          "prov:Generation"
-        ],
-        "prov:activity": {"@id": "ex:themeValidation"}
-      }
-    }
-  ]
+  }
 }

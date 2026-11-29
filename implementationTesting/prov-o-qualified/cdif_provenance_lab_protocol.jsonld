@@ -66,16 +66,33 @@
           ],
           "schema:description": "About 1 mg aggregate of material from asteroid Bennu, collected by the OSIRIS-REx Touch-and-Go Sample Acquisition Mechanism (TAGSAM).",
           "schema:name": "Bennu asteroid sample OREX-803003-0",
+          "schema:identifier": "OREX-803003-0",
           "schema:additionalType": [
             {"@id": "bios:Sample"}
-          ],
-          "schema:identifier": "OREX-803003-0"
+          ]
         },
         "prov:hadRole": {
           "@id": "ex:InputData",
           "@type": [
             "prov:Role"
           ]
+        }
+      },
+      "prov:generated": {
+        "@id": "ex:20231121_002_OREX-803003-0.cdf",
+        "@type": [
+          "schema:MediaObject",
+          "prov:Entity"
+        ],
+        "schema:description": "Raw analytical data (full scan and MRM) in Common Data Format, from Chromeleon sequence 20231929_Bennu_01.seq.",
+        "schema:encodingFormat": "application/x-netcdf",
+        "schema:name": "20231121_002_OREX-803003-0.cdf",
+        "prov:qualifiedGeneration": {
+          "@type": [
+            "prov:Generation"
+          ],
+          "prov:activity": {"@id": "ex:bennuPyGCMSRun"},
+          "prov:atTime": "2023-11-21T23:59:59+00:00"
         }
       },
       "dcterms:hasPart": [
@@ -118,13 +135,13 @@
                 "prov:Usage"
               ],
               "prov:entity": {
-                "@id": "ex:quartzTubes",
+                "@id": "ex:pyrolysisOven",
                 "@type": [
                   "prov:Entity",
                   "schema:Product"
                 ],
-                "schema:description": "Quartz tubes used for loading and weighing solid samples for pyrolysis.",
-                "schema:name": "Quartz sample tubes",
+                "schema:description": "Pyrolysis front-end interface coupled to the GC-MS. Flash heats at 10 °C/ms to temperatures up to 1300 °C.",
+                "schema:name": "Pyrolysis oven",
                 "schema:additionalType": [
                   {"@id": "https://www.wikidata.org/entity/Q3099911"}
                 ]
@@ -140,28 +157,46 @@
               "@type": [
                 "prov:Usage"
               ],
-              "prov:entity": {
-                "@id": "ex:pyrolysisOven",
-                "@type": [
-                  "prov:Entity",
-                  "schema:Product"
-                ],
-                "schema:description": "Pyrolysis front-end interface coupled to the GC-MS. Flash heats at 10 °C/ms to temperatures up to 1300 °C.",
-                "schema:name": "Pyrolysis oven",
-                "schema:additionalType": [
-                  {"@id": "https://www.wikidata.org/entity/Q3099911"}
-                ]
-              },
-              "prov:hadRole": {"@id": "ex:Instrument"}
+              "prov:entity": {"@id": "ex:OREX-803003-0"},
+              "prov:hadRole": {"@id": "ex:InputData"}
             },
             {
               "@type": [
                 "prov:Usage"
               ],
-              "prov:entity": {"@id": "ex:OREX-803003-0"},
-              "prov:hadRole": {"@id": "ex:InputData"}
+              "prov:entity": {
+                "@id": "ex:quartzTubes",
+                "@type": [
+                  "prov:Entity",
+                  "schema:Product"
+                ],
+                "schema:description": "Quartz tubes used for loading and weighing solid samples for pyrolysis.",
+                "schema:name": "Quartz sample tubes",
+                "schema:additionalType": [
+                  {"@id": "https://www.wikidata.org/entity/Q3099911"}
+                ]
+              },
+              "prov:hadRole": {"@id": "ex:Instrument"}
             }
-          ]
+          ],
+          "prov:generated": {
+            "@id": "ex:bennuPreparedSample",
+            "@type": [
+              "prov:Entity",
+              "schema:Thing"
+            ],
+            "schema:description": "About 1 mg of Bennu aggregate, loaded and weighed in a quartz tube, ready for pyrolysis.",
+            "schema:name": "Prepared sample in quartz tube",
+            "prov:qualifiedGeneration": {
+              "@type": [
+                "prov:Generation"
+              ],
+              "prov:activity": {"@id": "ex:bennuSamplePrep"}
+            },
+            "schema:additionalType": [
+              {"@id": "bios:Sample"}
+            ]
+          }
         },
         {
           "@id": "ex:bennuPyrolysis",
@@ -172,15 +207,6 @@
           "schema:name": "Flash pyrolysis at about 600 °C",
           "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
           "schema:additionalProperty": [
-            {
-              "@type": [
-                "schema:PropertyValue"
-              ],
-              "schema:name": "Target temperature",
-              "schema:propertyID": {"@id": "ex:param_pyrolysisTemp"},
-              "schema:unitText": "°C",
-              "schema:value": 600
-            },
             {
               "@type": [
                 "schema:PropertyValue"
@@ -198,6 +224,15 @@
               "schema:propertyID": {"@id": "ex:param_transferLineTemp"},
               "schema:unitText": "°C",
               "schema:value": 300
+            },
+            {
+              "@type": [
+                "schema:PropertyValue"
+              ],
+              "schema:name": "Target temperature",
+              "schema:propertyID": {"@id": "ex:param_pyrolysisTemp"},
+              "schema:unitText": "°C",
+              "schema:value": 600
             }
           ],
           "schema:position": 2,
@@ -215,6 +250,20 @@
             }
           },
           "prov:qualifiedUsage": [
+            {
+              "@type": [
+                "prov:Usage"
+              ],
+              "prov:entity": {"@id": "ex:pyrolysisOven"},
+              "prov:hadRole": {"@id": "ex:Instrument"}
+            },
+            {
+              "@type": [
+                "prov:Usage"
+              ],
+              "prov:entity": {"@id": "ex:bennuPreparedSample"},
+              "prov:hadRole": {"@id": "ex:InputData"}
+            },
             {
               "@type": [
                 "prov:Usage"
@@ -237,39 +286,26 @@
                   "prov:Role"
                 ]
               }
-            },
-            {
-              "@type": [
-                "prov:Usage"
-              ],
-              "prov:entity": {"@id": "ex:pyrolysisOven"},
-              "prov:hadRole": {"@id": "ex:Instrument"}
-            },
-            {
-              "@type": [
-                "prov:Usage"
-              ],
-              "prov:entity": {
-                "@id": "ex:bennuPreparedSample",
-                "@type": [
-                  "prov:Entity",
-                  "schema:Thing"
-                ],
-                "schema:description": "About 1 mg of Bennu aggregate, loaded and weighed in a quartz tube, ready for pyrolysis.",
-                "schema:name": "Prepared sample in quartz tube",
-                "prov:qualifiedGeneration": {
-                  "@type": [
-                    "prov:Generation"
-                  ],
-                  "prov:activity": {"@id": "ex:bennuSamplePrep"}
-                },
-                "schema:additionalType": [
-                  {"@id": "bios:Sample"}
-                ]
-              },
-              "prov:hadRole": {"@id": "ex:InputData"}
             }
-          ]
+          ],
+          "prov:generated": {
+            "@id": "ex:bennuPyrolysisProducts",
+            "@type": [
+              "prov:Entity",
+              "schema:Thing"
+            ],
+            "schema:description": "Thermally extracted volatiles from flash pyrolysis, carried in helium through the heated transfer line at 300 °C to the GC inlet.",
+            "schema:name": "Pyrolysis volatiles in helium carrier stream",
+            "prov:qualifiedGeneration": {
+              "@type": [
+                "prov:Generation"
+              ],
+              "prov:activity": {"@id": "ex:bennuPyrolysis"}
+            },
+            "schema:additionalType": [
+              {"@id": "bios:Sample"}
+            ]
+          }
         },
         {
           "@id": "ex:bennuGCSeparation",
@@ -292,6 +328,15 @@
               "@type": [
                 "schema:PropertyValue"
               ],
+              "schema:name": "Inlet temperature",
+              "schema:propertyID": {"@id": "ex:param_inletTemp"},
+              "schema:unitText": "°C",
+              "schema:value": 300
+            },
+            {
+              "@type": [
+                "schema:PropertyValue"
+              ],
               "schema:name": "Carrier gas flow",
               "schema:propertyID": {"@id": "ex:param_carrierGasFlow"},
               "schema:unitText": "mL/min",
@@ -304,15 +349,6 @@
               "schema:name": "Split ratio",
               "schema:propertyID": {"@id": "ex:param_splitRatio"},
               "schema:value": "10:1"
-            },
-            {
-              "@type": [
-                "schema:PropertyValue"
-              ],
-              "schema:name": "Inlet temperature",
-              "schema:propertyID": {"@id": "ex:param_inletTemp"},
-              "schema:unitText": "°C",
-              "schema:value": 300
             }
           ],
           "schema:position": 3,
@@ -334,25 +370,15 @@
               "@type": [
                 "prov:Usage"
               ],
-              "prov:entity": {
-                "@id": "ex:bennuPyrolysisProducts",
-                "@type": [
-                  "prov:Entity",
-                  "schema:Thing"
-                ],
-                "schema:description": "Thermally extracted volatiles from flash pyrolysis, carried in helium through the heated transfer line at 300 °C to the GC inlet.",
-                "schema:name": "Pyrolysis volatiles in helium carrier stream",
-                "prov:qualifiedGeneration": {
-                  "@type": [
-                    "prov:Generation"
-                  ],
-                  "prov:activity": {"@id": "ex:bennuPyrolysis"}
-                },
-                "schema:additionalType": [
-                  {"@id": "bios:Sample"}
-                ]
-              },
+              "prov:entity": {"@id": "ex:bennuPyrolysisProducts"},
               "prov:hadRole": {"@id": "ex:InputData"}
+            },
+            {
+              "@type": [
+                "prov:Usage"
+              ],
+              "prov:entity": {"@id": "ex:helium"},
+              "prov:hadRole": {"@id": "ex:Reagent"}
             },
             {
               "@type": [
@@ -371,15 +397,26 @@
                 ]
               },
               "prov:hadRole": {"@id": "ex:Instrument"}
-            },
-            {
-              "@type": [
-                "prov:Usage"
-              ],
-              "prov:entity": {"@id": "ex:helium"},
-              "prov:hadRole": {"@id": "ex:Reagent"}
             }
-          ]
+          ],
+          "prov:generated": {
+            "@id": "ex:bennuSeparatedEluent",
+            "@type": [
+              "prov:Entity",
+              "schema:Thing"
+            ],
+            "schema:description": "Time-resolved stream of separated compounds eluting from the GC column into the mass spectrometer.",
+            "schema:name": "Chromatographically separated eluent",
+            "prov:qualifiedGeneration": {
+              "@type": [
+                "prov:Generation"
+              ],
+              "prov:activity": {"@id": "ex:bennuGCSeparation"}
+            },
+            "schema:additionalType": [
+              {"@id": "bios:Sample"}
+            ]
+          }
         },
         {
           "@id": "ex:bennuMSDetection",
@@ -394,27 +431,19 @@
               "@type": [
                 "schema:PropertyValue"
               ],
-              "schema:name": "Full scan time",
-              "schema:propertyID": "full scan time",
-              "schema:unitText": "s",
-              "schema:value": 0.1
-            },
-            {
-              "@type": [
-                "schema:PropertyValue"
-              ],
-              "schema:name": "Full scan range",
-              "schema:propertyID": {"@id": "ex:param_scanRange"},
-              "schema:value": "m/z 50–500"
-            },
-            {
-              "@type": [
-                "schema:PropertyValue"
-              ],
               "schema:name": "Ion source temperature",
               "schema:propertyID": "ion source temperature",
               "schema:unitText": "°C",
               "schema:value": 300
+            },
+            {
+              "@type": [
+                "schema:PropertyValue"
+              ],
+              "schema:name": "Full scan time",
+              "schema:propertyID": "full scan time",
+              "schema:unitText": "s",
+              "schema:value": 0.1
             },
             {
               "@type": [
@@ -431,6 +460,14 @@
               "schema:name": "Ionization mode",
               "schema:propertyID": {"@id": "ex:param_ionizationMode"},
               "schema:value": "electron ionization (EI), positive polarity"
+            },
+            {
+              "@type": [
+                "schema:PropertyValue"
+              ],
+              "schema:name": "Full scan range",
+              "schema:propertyID": {"@id": "ex:param_scanRange"},
+              "schema:value": "m/z 50–500"
             }
           ],
           "schema:position": 4,
@@ -460,10 +497,10 @@
                 ],
                 "schema:description": "TSQ triple-quadrupole MS, operated in EI mode, positive polarity, with simultaneous full scan and timed SRM/MRM.",
                 "schema:name": "Thermo Scientific TSQ triple-quadrupole mass spectrometer",
+                "schema:url": "https://www.thermofisher.com/",
                 "schema:additionalType": [
                   {"@id": "https://www.wikidata.org/entity/Q3099911"}
                 ],
-                "schema:url": "https://www.thermofisher.com/",
                 "schema:serialNumber": "TSQ96CI2301004"
               },
               "prov:hadRole": {"@id": "ex:Instrument"}
@@ -472,24 +509,7 @@
               "@type": [
                 "prov:Usage"
               ],
-              "prov:entity": {
-                "@id": "ex:bennuSeparatedEluent",
-                "@type": [
-                  "prov:Entity",
-                  "schema:Thing"
-                ],
-                "schema:description": "Time-resolved stream of separated compounds eluting from the GC column into the mass spectrometer.",
-                "schema:name": "Chromatographically separated eluent",
-                "prov:qualifiedGeneration": {
-                  "@type": [
-                    "prov:Generation"
-                  ],
-                  "prov:activity": {"@id": "ex:bennuGCSeparation"}
-                },
-                "schema:additionalType": [
-                  {"@id": "bios:Sample"}
-                ]
-              },
+              "prov:entity": {"@id": "ex:bennuSeparatedEluent"},
               "prov:hadRole": {"@id": "ex:InputData"}
             }
           ]
@@ -514,32 +534,13 @@
     "@type": [
       "schema:Dataset"
     ],
-    "schema:additionalType": [
-      {"@id": "dcat:CatalogRecord"}
-    ],
     "dcterms:conformsTo": [
       {"@id": "https://w3id.org/cdif/provenance/2.0"}
     ],
-    "schema:about": {"@id": "ex:bennuPyGCMSData"}
+    "schema:about": {"@id": "ex:bennuPyGCMSData"},
+    "schema:additionalType": [
+      {"@id": "dcat:CatalogRecord"}
+    ]
   },
-  "schema:url": "http://www.opengis.net/def/nil/OGC/0/missing",
-  "@included": [
-    {
-      "@id": "ex:20231121_002_OREX-803003-0.cdf",
-      "@type": [
-        "schema:MediaObject",
-        "prov:Entity"
-      ],
-      "schema:description": "Raw analytical data (full scan and MRM) in Common Data Format, from Chromeleon sequence 20231929_Bennu_01.seq.",
-      "schema:encodingFormat": "application/x-netcdf",
-      "schema:name": "20231121_002_OREX-803003-0.cdf",
-      "prov:qualifiedGeneration": {
-        "@type": [
-          "prov:Generation"
-        ],
-        "prov:activity": {"@id": "ex:bennuPyGCMSRun"},
-        "prov:atTime": "2023-11-21T23:59:59+00:00"
-      }
-    }
-  ]
+  "schema:url": "http://www.opengis.net/def/nil/OGC/0/missing"
 }

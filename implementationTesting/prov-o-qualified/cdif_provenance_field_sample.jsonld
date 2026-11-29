@@ -19,6 +19,8 @@
   ],
   "schema:name": "Olivine major element compositions, Kilauea Iki lava lake",
   "schema:description": "EPMA major and minor element compositions of olivine from Kilauea Iki drill core KI81-1. The field-sample scenario of the provenance-approach comparison (implementationTesting/APPROACHES.md), based on examples/exampleEPMAProvenance.json.",
+  "schema:url": "https://doi.org/10.1234/olivine-kilauea-2024",
+  "schema:dateModified": "2024-08-15",
   "schema:identifier": {
     "@type": [
       "schema:PropertyValue"
@@ -26,6 +28,21 @@
     "schema:propertyID": {"@id": "https://registry.identifiers.org/registry/doi"},
     "schema:value": "doi:10.1234/olivine-kilauea-2024",
     "schema:url": "https://doi.org/10.1234/olivine-kilauea-2024"
+  },
+  "schema:license": "https://creativecommons.org/licenses/by/4.0/",
+  "schema:subjectOf": {
+    "@id": "ex:olivineKilaueaIki-record",
+    "@type": [
+      "schema:Dataset"
+    ],
+    "schema:additionalType": [
+      {"@id": "dcat:CatalogRecord"}
+    ],
+    "dcterms:conformsTo": [
+      {"@id": "https://w3id.org/cdif/core/2.0"},
+      {"@id": "https://w3id.org/cdif/provenance/2.0"}
+    ],
+    "schema:about": {"@id": "ex:olivineKilaueaIki"}
   },
   "prov:qualifiedGeneration": {
     "@type": [
@@ -44,18 +61,19 @@
           "@type": [
             "schema:PropertyValue"
           ],
-          "schema:name": "Accelerating voltage",
-          "schema:propertyID": "accelerating voltage",
-          "schema:unitText": "kV",
-          "schema:value": 15
+          "schema:name": "Beam current",
+          "schema:propertyID": "beam current",
+          "schema:unitText": "nA",
+          "schema:value": 20
         },
         {
           "@type": [
             "schema:PropertyValue"
           ],
-          "schema:name": "Matrix correction model",
-          "schema:propertyID": "matrix correction model",
-          "schema:value": "ZAF (LINEMU MACs)"
+          "schema:name": "Accelerating voltage",
+          "schema:propertyID": "accelerating voltage",
+          "schema:unitText": "kV",
+          "schema:value": 15
         },
         {
           "@type": [
@@ -77,10 +95,9 @@
           "@type": [
             "schema:PropertyValue"
           ],
-          "schema:name": "Beam current",
-          "schema:propertyID": "beam current",
-          "schema:unitText": "nA",
-          "schema:value": 20
+          "schema:name": "Matrix correction model",
+          "schema:propertyID": "matrix correction model",
+          "schema:value": "ZAF (LINEMU MACs)"
         }
       ],
       "schema:name": "EPMA major element analysis of olivine",
@@ -135,8 +152,8 @@
           "prov:entity": {
             "@id": "ex:jeolJXA8530F",
             "@type": [
-              "prov:Entity",
-              "schema:Product"
+              "schema:Product",
+              "prov:Entity"
             ],
             "schema:name": "JEOL JXA-8530F Plus field emission electron microprobe",
             "schema:additionalType": [
@@ -167,10 +184,34 @@
             "prov:Usage"
           ],
           "prov:entity": {
+            "@id": "ex:probeForEPMA",
+            "@type": [
+              "prov:Entity",
+              "schema:SoftwareApplication"
+            ],
+            "schema:name": "Probe for EPMA",
+            "schema:description": "Used for the ZAF matrix correction and quantification.",
+            "schema:additionalType": [
+              {"@id": "https://www.wikidata.org/entity/Q7397"}
+            ],
+            "schema:version": "13.0.6"
+          },
+          "prov:hadRole": {
+            "@id": "ex:Software",
+            "@type": [
+              "prov:Role"
+            ]
+          }
+        },
+        {
+          "@type": [
+            "prov:Usage"
+          ],
+          "prov:entity": {
             "@id": "ex:polishedMountA",
             "@type": [
-              "schema:Thing",
-              "prov:Entity"
+              "prov:Entity",
+              "schema:Thing"
             ],
             "schema:name": "Polished and carbon-coated epoxy mount A",
             "schema:description": "Hand-picked olivine grains (Fo85-88) from KI81-1 in a 1-inch epoxy round.",
@@ -203,10 +244,28 @@
                       "prov:Usage"
                     ],
                     "prov:entity": {
+                      "@id": "ex:dentonDV502A",
+                      "@type": [
+                        "schema:Product",
+                        "prov:Entity"
+                      ],
+                      "schema:name": "Denton DV-502A vacuum evaporator",
+                      "schema:description": "Used to coat the polished mounts with carbon.",
+                      "schema:additionalType": [
+                        {"@id": "https://www.wikidata.org/entity/Q3099911"}
+                      ]
+                    },
+                    "prov:hadRole": {"@id": "ex:Instrument"}
+                  },
+                  {
+                    "@type": [
+                      "prov:Usage"
+                    ],
+                    "prov:entity": {
                       "@id": "ex:KI81-1",
                       "@type": [
-                        "schema:Thing",
-                        "prov:Entity"
+                        "prov:Entity",
+                        "schema:Thing"
                       ],
                       "schema:name": "Drill core KI81-1",
                       "schema:description": "Drill core from the Kilauea Iki lava lake.",
@@ -274,82 +333,25 @@
                                 "prov:Role"
                               ]
                             }
-                          }
+                          },
+                          "prov:generated": {"@id": "ex:KI81-1"}
                         }
                       }
                     },
                     "prov:hadRole": {"@id": "ex:InputData"}
-                  },
-                  {
-                    "@type": [
-                      "prov:Usage"
-                    ],
-                    "prov:entity": {
-                      "@id": "ex:dentonDV502A",
-                      "@type": [
-                        "prov:Entity",
-                        "schema:Product"
-                      ],
-                      "schema:name": "Denton DV-502A vacuum evaporator",
-                      "schema:description": "Used to coat the polished mounts with carbon.",
-                      "schema:additionalType": [
-                        {"@id": "https://www.wikidata.org/entity/Q3099911"}
-                      ]
-                    },
-                    "prov:hadRole": {"@id": "ex:Instrument"}
                   }
                 ],
-                "prov:startedAtTime": "2024-06-01T00:00:00"
+                "prov:startedAtTime": "2024-06-01T00:00:00",
+                "prov:generated": {"@id": "ex:polishedMountA"}
               },
               "prov:atTime": "2024-06-03T00:00:00"
             }
           },
           "prov:hadRole": {"@id": "ex:InputData"}
-        },
-        {
-          "@type": [
-            "prov:Usage"
-          ],
-          "prov:entity": {
-            "@id": "ex:probeForEPMA",
-            "@type": [
-              "prov:Entity",
-              "schema:SoftwareApplication"
-            ],
-            "schema:name": "Probe for EPMA",
-            "schema:description": "Used for the ZAF matrix correction and quantification.",
-            "schema:additionalType": [
-              {"@id": "https://www.wikidata.org/entity/Q7397"}
-            ],
-            "schema:version": "13.0.6"
-          },
-          "prov:hadRole": {
-            "@id": "ex:Software",
-            "@type": [
-              "prov:Role"
-            ]
-          }
         }
       ],
       "prov:startedAtTime": "2024-06-10T08:00:00+00:00"
     },
     "prov:atTime": "2024-06-10T17:30:00+00:00"
-  },
-  "schema:url": "https://doi.org/10.1234/olivine-kilauea-2024",
-  "schema:dateModified": "2024-08-15",
-  "schema:license": "https://creativecommons.org/licenses/by/4.0/",
-  "schema:subjectOf": {
-    "@id": "ex:olivineKilaueaIki-record",
-    "@type": [
-      "schema:Dataset"
-    ],
-    "schema:additionalType": [
-      {"@id": "dcat:CatalogRecord"}
-    ],
-    "dcterms:conformsTo": [
-      {"@id": "https://w3id.org/cdif/core/2.0"},
-      {"@id": "https://w3id.org/cdif/provenance/2.0"}
-    ],
-    "schema:about": {"@id": "ex:olivineKilaueaIki"}
   }
 }
