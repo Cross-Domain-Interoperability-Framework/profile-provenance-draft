@@ -10,8 +10,10 @@
 ex:climateProfileDatasetCollection a schema1:Collection,
         schema1:Dataset,
         prov:Entity ;
+    schema1:conditionsOfAccess "No license or access conditions are stated in the source DDI-CDI model (climate-profile-BB.jsonld)." ;
     schema1:contributor <urn:int-esseric:08959deb-ba4d-461f-9be9-87ca2eb61cdb>,
         <urn:int-esseric:25ed6904-282d-466d-a8b7-995031504343> ;
+    schema1:dateModified "2026-11-27" ;
     schema1:description "The output datasets of the climate-profile workflow, each with its file as a distribution, rendered from the DDI-CDI model climate-profile-BB.jsonld. The model gives no file for the four final outputs (the spatial-mean time series and the CSV, TXT and NetCDF exports), so their distribution's contentUrl is the OGC nil value http://www.opengis.net/def/nil/OGC/0/missing. The workflow that produces them is the schema:actionProcess of the generating activity; the model gives no activity that produces or uses wind_speed_2026_2030." ;
     schema1:hasPart <urn:int-esseric:1c7ba25f-61b5-4be4-96ff-633a38b9d507>,
         <urn:int-esseric:212346bc-26fc-4bfc-9cca-cf05a11b7645>,
@@ -28,6 +30,7 @@ ex:climateProfileDatasetCollection a schema1:Collection,
     schema1:identifier "ex:climateProfileDatasetCollection" ;
     schema1:name "Climate Profile Dataset Collection" ;
     schema1:subjectOf ex:climateProfileDatasetCollection-record ;
+    schema1:url "http://www.opengis.net/def/nil/OGC/0/missing" ;
     prov:wasGeneratedBy ex:climateProfileWorkflow .
 
 ex:climateProfileDatasetCollection-record a schema1:Dataset ;

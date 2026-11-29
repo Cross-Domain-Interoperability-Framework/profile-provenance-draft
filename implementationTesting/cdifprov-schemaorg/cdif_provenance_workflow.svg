@@ -32,9 +32,9 @@
 <!-- n0 -->
 <g id="node1" class="node">
 <title>n0</title>
-<polygon fill="#ffffff" stroke="none" points="366.62,-598 366.62,-618 466.88,-618 466.88,-598 366.62,-598"/>
-<text xml:space="preserve" text-anchor="start" x="370.62" y="-605.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">dcat:CatalogRecord</text>
-<polygon fill="none" stroke="black" points="366.62,-598 366.62,-618 466.88,-618 466.88,-598 366.62,-598"/>
+<polygon fill="#ffffff" stroke="none" points="366.62,-616 366.62,-636 466.88,-636 466.88,-616 366.62,-616"/>
+<text xml:space="preserve" text-anchor="start" x="370.62" y="-623.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">dcat:CatalogRecord</text>
+<polygon fill="none" stroke="black" points="366.62,-616 366.62,-636 466.88,-636 466.88,-616 366.62,-616"/>
 </g>
 <!-- n1 -->
 <g id="node2" class="node">
@@ -122,16 +122,18 @@
 <!-- n7 -->
 <g id="node8" class="node">
 <title>n7</title>
-<polygon fill="#ffffff" stroke="none" points="259.75,-484 259.75,-576 573.75,-576 573.75,-484 259.75,-484"/>
-<text xml:space="preserve" text-anchor="start" x="377" y="-563.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:fes2FitResults</text>
-<text xml:space="preserve" text-anchor="start" x="380.75" y="-545.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:Dataset</text>
-<text xml:space="preserve" text-anchor="start" x="263.75" y="-526.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:dateModified: 2024&#45;10&#45;23</text>
+<polygon fill="#ffffff" stroke="none" points="259.75,-466 259.75,-594 573.75,-594 573.75,-466 259.75,-466"/>
+<text xml:space="preserve" text-anchor="start" x="377" y="-581.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:fes2FitResults</text>
+<text xml:space="preserve" text-anchor="start" x="380.75" y="-563.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:Dataset</text>
+<text xml:space="preserve" text-anchor="start" x="263.75" y="-544.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:dateModified: 2024&#45;10&#45;23</text>
 <g id="a_node8_1"><a xlink:href="#" xlink:title="Results of fitting the room&#45;temperature Fe K&#45;edge EXAFS of FeS2 with Larch in Galaxy: the fit report and the fit plots. The computational&#45;workflow scenario of the provenance&#45;approach comparison (implementationTesting/APPROACHES.md), based on the Galaxy run in examples/FeS2&#45;Analysis.actions.cdifprov.json.">
-<text xml:space="preserve" text-anchor="start" x="263.75" y="-508.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: Results of fitting the room&#45;temperature Fe K&#45;ed…</text>
+<text xml:space="preserve" text-anchor="start" x="263.75" y="-526.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: Results of fitting the room&#45;temperature Fe K&#45;ed…</text>
 </a>
 </g>
+<text xml:space="preserve" text-anchor="start" x="263.75" y="-508.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:license: https://creativecommons.org/licenses/by/4.0/</text>
 <text xml:space="preserve" text-anchor="start" x="263.75" y="-490.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: EXAFS fit of FeS2 (pyrite) at room temperature</text>
-<polygon fill="none" stroke="black" points="259.75,-484 259.75,-576 573.75,-576 573.75,-484 259.75,-484"/>
+<text xml:space="preserve" text-anchor="start" x="263.75" y="-472.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:url: https://doi.org/10.0000/example&#45;fes2&#45;exafs</text>
+<polygon fill="none" stroke="black" points="259.75,-466 259.75,-594 573.75,-594 573.75,-466 259.75,-466"/>
 </g>
 <!-- n8 -->
 <g id="node9" class="node">
@@ -190,9 +192,9 @@
 <!-- n8&#45;&gt;n0 -->
 <g id="edge10" class="edge">
 <title>n8&#45;&gt;n0</title>
-<path fill="none" stroke="#555555" d="M92.67,-510.86C130.8,-532.84 197.7,-568.48 259.75,-587 290.61,-596.21 326.12,-601.39 355.46,-604.3"/>
-<polygon fill="#555555" stroke="#555555" points="355,-607.78 365.28,-605.21 355.64,-600.8 355,-607.78"/>
-<text xml:space="preserve" text-anchor="middle" x="190.12" y="-581.54" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:additionalType</text>
+<path fill="none" stroke="#555555" d="M86.68,-510.79C123.03,-536.61 192.87,-582.42 259.75,-605 290.38,-615.34 326.01,-620.61 355.48,-623.29"/>
+<polygon fill="#555555" stroke="#555555" points="355.11,-626.77 365.36,-624.1 355.68,-619.79 355.11,-626.77"/>
+<text xml:space="preserve" text-anchor="middle" x="190.12" y="-598.3" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:additionalType</text>
 </g>
 <!-- n8&#45;&gt;n7 -->
 <g id="edge9" class="edge">
@@ -204,30 +206,30 @@
 <!-- n29 -->
 <g id="node30" class="node">
 <title>n29</title>
-<polygon fill="#ffffff" stroke="none" points="340.38,-442 340.38,-462 493.12,-462 493.12,-442 340.38,-442"/>
-<text xml:space="preserve" text-anchor="start" x="344.38" y="-449.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">&lt;https://w3id.org/cdif/core/2.0&gt;</text>
-<polygon fill="none" stroke="black" points="340.38,-442 340.38,-462 493.12,-462 493.12,-442 340.38,-442"/>
+<polygon fill="#ffffff" stroke="none" points="340.38,-424 340.38,-444 493.12,-444 493.12,-424 340.38,-424"/>
+<text xml:space="preserve" text-anchor="start" x="344.38" y="-431.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">&lt;https://w3id.org/cdif/core/2.0&gt;</text>
+<polygon fill="none" stroke="black" points="340.38,-424 340.38,-444 493.12,-444 493.12,-424 340.38,-424"/>
 </g>
 <!-- n8&#45;&gt;n29 -->
 <g id="edge7" class="edge">
 <title>n8&#45;&gt;n29</title>
-<path fill="none" stroke="#555555" d="M120.08,-477.55C127.59,-476.01 135.21,-474.61 142.5,-473.5 204.65,-464.03 275.42,-458.61 329.36,-455.58"/>
-<polygon fill="#555555" stroke="#555555" points="329.3,-459.09 339.1,-455.05 328.92,-452.1 329.3,-459.09"/>
+<path fill="none" stroke="#555555" d="M120.17,-478.09C127.67,-476.47 135.25,-474.89 142.5,-473.5 204.68,-461.53 275.45,-451.4 329.38,-444.39"/>
+<polygon fill="#555555" stroke="#555555" points="329.66,-447.88 339.13,-443.14 328.76,-440.94 329.66,-447.88"/>
 <text xml:space="preserve" text-anchor="middle" x="190.12" y="-475.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">dcterms:conformsTo</text>
 </g>
 <!-- n30 -->
 <g id="node31" class="node">
 <title>n30</title>
-<polygon fill="#ffffff" stroke="none" points="323.5,-400 323.5,-420 510,-420 510,-400 323.5,-400"/>
-<text xml:space="preserve" text-anchor="start" x="327.5" y="-407.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">&lt;https://w3id.org/cdif/provenance/2.0&gt;</text>
-<polygon fill="none" stroke="black" points="323.5,-400 323.5,-420 510,-420 510,-400 323.5,-400"/>
+<polygon fill="#ffffff" stroke="none" points="323.5,-382 323.5,-402 510,-402 510,-382 323.5,-382"/>
+<text xml:space="preserve" text-anchor="start" x="327.5" y="-389.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">&lt;https://w3id.org/cdif/provenance/2.0&gt;</text>
+<polygon fill="none" stroke="black" points="323.5,-382 323.5,-402 510,-402 510,-382 323.5,-382"/>
 </g>
 <!-- n8&#45;&gt;n30 -->
 <g id="edge8" class="edge">
 <title>n8&#45;&gt;n30</title>
-<path fill="none" stroke="#555555" d="M89.8,-473.04C104.87,-463.91 124.03,-453.63 142.5,-447.5 197.01,-429.41 260.43,-420.04 312.44,-415.19"/>
-<polygon fill="#555555" stroke="#555555" points="312.54,-418.69 322.19,-414.32 311.92,-411.72 312.54,-418.69"/>
-<text xml:space="preserve" text-anchor="middle" x="190.12" y="-449.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">dcterms:conformsTo</text>
+<path fill="none" stroke="#555555" d="M87.61,-473.14C103.01,-462.85 123.15,-450.61 142.5,-442.5 196.18,-420 259.95,-407.5 312.38,-400.56"/>
+<polygon fill="#555555" stroke="#555555" points="312.75,-404.04 322.23,-399.31 311.87,-397.09 312.75,-404.04"/>
+<text xml:space="preserve" text-anchor="middle" x="190.12" y="-444.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">dcterms:conformsTo</text>
 </g>
 <!-- n9 -->
 <g id="node10" class="node">

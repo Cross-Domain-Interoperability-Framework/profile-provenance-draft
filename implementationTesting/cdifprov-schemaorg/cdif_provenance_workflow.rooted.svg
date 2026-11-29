@@ -165,16 +165,18 @@
 <!-- n7 -->
 <g id="node8" class="node">
 <title>n7</title>
-<polygon fill="#ffffff" stroke="none" points="0,-639 0,-731 314,-731 314,-639 0,-639"/>
-<text xml:space="preserve" text-anchor="start" x="117.25" y="-718.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:fes2FitResults</text>
-<text xml:space="preserve" text-anchor="start" x="121" y="-700.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:Dataset</text>
-<text xml:space="preserve" text-anchor="start" x="4" y="-681.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:dateModified: 2024&#45;10&#45;23</text>
+<polygon fill="#ffffff" stroke="none" points="0,-621 0,-749 314,-749 314,-621 0,-621"/>
+<text xml:space="preserve" text-anchor="start" x="117.25" y="-736.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:fes2FitResults</text>
+<text xml:space="preserve" text-anchor="start" x="121" y="-718.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:Dataset</text>
+<text xml:space="preserve" text-anchor="start" x="4" y="-699.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:dateModified: 2024&#45;10&#45;23</text>
 <g id="a_node8_2"><a xlink:href="#" xlink:title="Results of fitting the room&#45;temperature Fe K&#45;edge EXAFS of FeS2 with Larch in Galaxy: the fit report and the fit plots. The computational&#45;workflow scenario of the provenance&#45;approach comparison (implementationTesting/APPROACHES.md), based on the Galaxy run in examples/FeS2&#45;Analysis.actions.cdifprov.json.">
-<text xml:space="preserve" text-anchor="start" x="4" y="-663.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: Results of fitting the room&#45;temperature Fe K&#45;ed…</text>
+<text xml:space="preserve" text-anchor="start" x="4" y="-681.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: Results of fitting the room&#45;temperature Fe K&#45;ed…</text>
 </a>
 </g>
+<text xml:space="preserve" text-anchor="start" x="4" y="-663.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:license: https://creativecommons.org/licenses/by/4.0/</text>
 <text xml:space="preserve" text-anchor="start" x="4" y="-645.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: EXAFS fit of FeS2 (pyrite) at room temperature</text>
-<polygon fill="none" stroke="black" points="0,-639 0,-731 314,-731 314,-639 0,-639"/>
+<text xml:space="preserve" text-anchor="start" x="4" y="-627.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:url: https://doi.org/10.0000/example&#45;fes2&#45;exafs</text>
+<polygon fill="none" stroke="black" points="0,-621 0,-749 314,-749 314,-621 0,-621"/>
 </g>
 <!-- n8 -->
 <g id="node9" class="node">
@@ -187,15 +189,15 @@
 <!-- n7&#45;&gt;n8 -->
 <g id="edge5" class="edge">
 <title>n7&#45;&gt;n8</title>
-<path fill="none" stroke="#555555" d="M206.87,-730.76C241.68,-762.4 290.22,-804.64 336,-838 413.34,-894.36 510.06,-950.53 565.57,-981.52"/>
+<path fill="none" stroke="#555555" d="M226.89,-748.75C259.05,-777.31 298.46,-810.64 336,-838 413.34,-894.36 510.06,-950.53 565.57,-981.52"/>
 <polygon fill="#555555" stroke="#555555" points="563.68,-984.47 574.12,-986.27 567.08,-978.36 563.68,-984.47"/>
 <text xml:space="preserve" text-anchor="middle" x="381.38" y="-899.36" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:subjectOf</text>
 </g>
 <!-- n7&#45;&gt;n8 -->
 <g id="edge9" class="edge">
 <title>n7&#45;&gt;n8</title>
-<path fill="none" stroke="#555555" d="M276.7,-735.85C325.22,-759.1 380.66,-788.96 426.75,-822.5 496.9,-873.54 565.38,-951.58 595.04,-987.15"/>
-<polygon fill="#555555" stroke="#555555" points="278.36,-732.76 267.82,-731.64 275.35,-739.09 278.36,-732.76"/>
+<path fill="none" stroke="#555555" d="M313.63,-754.23C352.01,-774.06 392.03,-797.24 426.75,-822.5 496.9,-873.54 565.38,-951.58 595.04,-987.15"/>
+<polygon fill="#555555" stroke="#555555" points="315.23,-751.11 304.73,-749.68 312.04,-757.35 315.23,-751.11"/>
 <text xml:space="preserve" text-anchor="middle" x="381.38" y="-824.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:about</text>
 </g>
 <!-- n10 -->
@@ -233,8 +235,8 @@
 <!-- n7&#45;&gt;n33 -->
 <g id="edge4" class="edge">
 <title>n7&#45;&gt;n33</title>
-<path fill="none" stroke="#555555" d="M205.13,-639.26C295.6,-551.47 491.85,-361.02 573.54,-281.75"/>
-<polygon fill="#555555" stroke="#555555" points="575.72,-284.51 580.45,-275.04 570.84,-279.49 575.72,-284.51"/>
+<path fill="none" stroke="#555555" d="M223.78,-621.17C320.36,-527.44 497.34,-355.69 573.7,-281.59"/>
+<polygon fill="#555555" stroke="#555555" points="575.82,-284.42 580.55,-274.94 570.94,-279.39 575.82,-284.42"/>
 <text xml:space="preserve" text-anchor="middle" x="381.38" y="-506.77" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:identifier</text>
 </g>
 <!-- n8&#45;&gt;n0 -->

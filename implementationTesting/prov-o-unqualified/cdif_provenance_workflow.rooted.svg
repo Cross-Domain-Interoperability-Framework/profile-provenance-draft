@@ -126,17 +126,19 @@
 <!-- n8 -->
 <g id="node8" class="node">
 <title>n8</title>
-<polygon fill="#fffc87" stroke="none" points="0,-829.71 0,-939.71 314,-939.71 314,-829.71 0,-829.71"/>
-<text xml:space="preserve" text-anchor="start" x="117.25" y="-927.21" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:fes2FitResults</text>
-<text xml:space="preserve" text-anchor="start" x="94.75" y="-909.21" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Entity, schema:Dataset</text>
-<text xml:space="preserve" text-anchor="start" x="4" y="-890.21" font-family="Helvetica,sans-Serif" font-size="10.00">prov:generatedAtTime: 2024&#45;10&#45;23T14:10:18.969215</text>
-<text xml:space="preserve" text-anchor="start" x="4" y="-872.21" font-family="Helvetica,sans-Serif" font-size="10.00">schema:dateModified: 2024&#45;10&#45;23</text>
+<polygon fill="#fffc87" stroke="none" points="0,-811.71 0,-957.71 314,-957.71 314,-811.71 0,-811.71"/>
+<text xml:space="preserve" text-anchor="start" x="117.25" y="-945.21" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:fes2FitResults</text>
+<text xml:space="preserve" text-anchor="start" x="94.75" y="-927.21" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Entity, schema:Dataset</text>
+<text xml:space="preserve" text-anchor="start" x="4" y="-908.21" font-family="Helvetica,sans-Serif" font-size="10.00">prov:generatedAtTime: 2024&#45;10&#45;23T14:10:18.969215</text>
+<text xml:space="preserve" text-anchor="start" x="4" y="-890.21" font-family="Helvetica,sans-Serif" font-size="10.00">schema:dateModified: 2024&#45;10&#45;23</text>
 <g id="a_node8_1"><a xlink:href="#" xlink:title="Results of fitting the room&#45;temperature Fe K&#45;edge EXAFS of FeS2 with Larch in Galaxy: the fit report and the fit plots. The computational&#45;workflow scenario of the provenance&#45;approach comparison (implementationTesting/APPROACHES.md), based on the Galaxy run in examples/FeS2&#45;Analysis.actions.cdifprov.json.">
-<text xml:space="preserve" text-anchor="start" x="4" y="-854.21" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: Results of fitting the room&#45;temperature Fe K&#45;ed…</text>
+<text xml:space="preserve" text-anchor="start" x="4" y="-872.21" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: Results of fitting the room&#45;temperature Fe K&#45;ed…</text>
 </a>
 </g>
+<text xml:space="preserve" text-anchor="start" x="4" y="-854.21" font-family="Helvetica,sans-Serif" font-size="10.00">schema:license: https://creativecommons.org/licenses/by/4.0/</text>
 <text xml:space="preserve" text-anchor="start" x="4" y="-836.21" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: EXAFS fit of FeS2 (pyrite) at room temperature</text>
-<polygon fill="none" stroke="black" points="0,-829.71 0,-939.71 314,-939.71 314,-829.71 0,-829.71"/>
+<text xml:space="preserve" text-anchor="start" x="4" y="-818.21" font-family="Helvetica,sans-Serif" font-size="10.00">schema:url: https://doi.org/10.0000/example&#45;fes2&#45;exafs</text>
+<polygon fill="none" stroke="black" points="0,-811.71 0,-957.71 314,-957.71 314,-811.71 0,-811.71"/>
 </g>
 <!-- n9 -->
 <g id="node9" class="node">
@@ -149,16 +151,16 @@
 <!-- n8&#45;&gt;n9 -->
 <g id="edge9" class="edge">
 <title>n8&#45;&gt;n9</title>
-<path fill="none" stroke="#555555" d="M304.75,-939.54C308.09,-943.04 311.19,-946.75 314,-950.71 356.25,-1010.03 308.81,-1210.14 336,-1277.71 389.16,-1409.8 517.08,-1527.81 577.59,-1578.47"/>
-<polygon fill="#555555" stroke="#555555" points="575.26,-1581.08 585.2,-1584.77 579.73,-1575.69 575.26,-1581.08"/>
-<text xml:space="preserve" text-anchor="middle" x="381.38" y="-1427.9" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:subjectOf</text>
+<path fill="none" stroke="#555555" d="M305.8,-957.57C308.75,-961.12 311.49,-964.83 314,-968.71 351.38,-1026.52 310.17,-1213.89 336,-1277.71 389.42,-1409.69 517.21,-1527.76 577.64,-1578.45"/>
+<polygon fill="#555555" stroke="#555555" points="575.3,-1581.06 585.23,-1584.75 579.77,-1575.67 575.3,-1581.06"/>
+<text xml:space="preserve" text-anchor="middle" x="381.38" y="-1427.84" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:subjectOf</text>
 </g>
 <!-- n8&#45;&gt;n9 -->
 <g id="edge13" class="edge">
 <title>n8&#45;&gt;n9</title>
-<path fill="none" stroke="#555555" d="M309.78,-946.76C311.22,-948.05 312.62,-949.37 314,-950.71 513.92,-1145.64 590.89,-1500.16 607.01,-1585.74"/>
-<polygon fill="#555555" stroke="#555555" points="312.34,-944.34 302.42,-940.61 307.85,-949.71 312.34,-944.34"/>
-<text xml:space="preserve" text-anchor="middle" x="381.38" y="-1089.49" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:about</text>
+<path fill="none" stroke="#555555" d="M310.92,-965.53C311.96,-966.58 312.99,-967.64 314,-968.71 500.66,-1166.49 587.15,-1502.99 606.23,-1585.85"/>
+<polygon fill="#555555" stroke="#555555" points="313.41,-963.07 303.74,-958.74 308.6,-968.15 313.41,-963.07"/>
+<text xml:space="preserve" text-anchor="middle" x="381.38" y="-1107.41" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:about</text>
 </g>
 <!-- n10 -->
 <g id="node10" class="node">
@@ -194,8 +196,8 @@
 <!-- n8&#45;&gt;n32 -->
 <g id="edge8" class="edge">
 <title>n8&#45;&gt;n32</title>
-<path fill="none" stroke="#555555" d="M202.82,-829.72C294.93,-716.71 503.34,-461.03 580.72,-366.09"/>
-<polygon fill="#555555" stroke="#555555" points="583.23,-368.55 586.83,-358.59 577.8,-364.13 583.23,-368.55"/>
+<path fill="none" stroke="#555555" d="M217.37,-811.86C315.17,-691.88 506.65,-456.96 580.42,-366.46"/>
+<polygon fill="#555555" stroke="#555555" points="583.03,-368.79 586.63,-358.83 577.6,-364.37 583.03,-368.79"/>
 <text xml:space="preserve" text-anchor="middle" x="381.38" y="-658.87" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:identifier</text>
 </g>
 <!-- n9&#45;&gt;n1 -->
@@ -684,10 +686,10 @@
 <!-- n15 -->
 <g id="node15" class="node">
 <title>n15</title>
-<polygon fill="#fffc87" stroke="none" points="106.12,-961.71 106.12,-999.71 207.88,-999.71 207.88,-961.71 106.12,-961.71"/>
-<text xml:space="preserve" text-anchor="start" x="119.12" y="-987.21" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:fes2Workflow</text>
-<text xml:space="preserve" text-anchor="start" x="110.12" y="-969.21" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Entity, prov:Plan</text>
-<polygon fill="none" stroke="black" points="106.12,-961.71 106.12,-999.71 207.88,-999.71 207.88,-961.71 106.12,-961.71"/>
+<polygon fill="#fffc87" stroke="none" points="106.12,-979.71 106.12,-1017.71 207.88,-1017.71 207.88,-979.71 106.12,-979.71"/>
+<text xml:space="preserve" text-anchor="start" x="119.12" y="-1005.21" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:fes2Workflow</text>
+<text xml:space="preserve" text-anchor="start" x="110.12" y="-987.21" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Entity, prov:Plan</text>
+<polygon fill="none" stroke="black" points="106.12,-979.71 106.12,-1017.71 207.88,-1017.71 207.88,-979.71 106.12,-979.71"/>
 </g>
 <!-- n30_41 -->
 <g id="node37" class="node">

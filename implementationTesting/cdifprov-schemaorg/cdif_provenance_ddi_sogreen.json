@@ -19,6 +19,22 @@
     "schema:propertyID": "int.esseric",
     "schema:value": "9b46ea10-67eb-4faa-862b-4c38566b0b85"
   },
+  "schema:dateModified": "2026-09-22T07:39:01Z",
+  "schema:conditionsOfAccess": [
+    "No license or access conditions are stated in the source DDI-CDI model (sogreen-air-quality-100-locations-BB.jsonld)."
+  ],
+  "schema:distribution": [
+    {
+      "@id": "urn:int-esseric:9b46ea10-67eb-4faa-862b-4c38566b0b85-file",
+      "@type": [
+        "schema:DataDownload"
+      ],
+      "schema:contentUrl": "http://www.opengis.net/def/nil/OGC/0/missing",
+      "schema:encodingFormat": [
+        "application/vnd.apache.parquet"
+      ]
+    }
+  ],
   "schema:subjectOf": {
     "@id": "urn:int-esseric:9b46ea10-67eb-4faa-862b-4c38566b0b85-record",
     "@type": [

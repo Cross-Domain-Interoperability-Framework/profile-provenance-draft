@@ -12,6 +12,11 @@ ex:EPMAAnalysis a prov:Activity,
         cdifact:Measurement ;
     schema:actionStatus schema:CompletedActionStatus ;
     schema:additionalProperty [ a schema:PropertyValue ;
+            schema:name "Accelerating voltage" ;
+            schema:propertyID "accelerating voltage" ;
+            schema:unitText "kV" ;
+            schema:value 15 ],
+        [ a schema:PropertyValue ;
             schema:name "Matrix correction model" ;
             schema:propertyID "matrix correction model" ;
             schema:value "ZAF (LINEMU MACs)" ],
@@ -19,11 +24,6 @@ ex:EPMAAnalysis a prov:Activity,
             schema:name "Beam diameter" ;
             schema:propertyID "beam diameter" ;
             schema:value "focused (~1 µm)" ],
-        [ a schema:PropertyValue ;
-            schema:name "Accelerating voltage" ;
-            schema:propertyID "accelerating voltage" ;
-            schema:unitText "kV" ;
-            schema:value 15 ],
         [ a schema:PropertyValue ;
             schema:name "Number of analyses" ;
             schema:propertyID "number of analyses" ;
@@ -43,14 +43,14 @@ ex:EPMAAnalysis a prov:Activity,
             prov:agent ex:chenWei ;
             prov:hadPlan <https://registry.onegeochemistry.org/methods/jeol-8530f-olivine-v1> ] ;
     prov:qualifiedUsage [ a prov:Usage ;
-            prov:entity ex:probeForEPMA ;
-            prov:hadRole ex:Software ],
-        [ a prov:Usage ;
             prov:entity ex:jeolJXA8530F ;
             prov:hadRole ex:Instrument ],
         [ a prov:Usage ;
             prov:entity ex:polishedMountA ;
-            prov:hadRole ex:InputData ] ;
+            prov:hadRole ex:InputData ],
+        [ a prov:Usage ;
+            prov:entity ex:probeForEPMA ;
+            prov:hadRole ex:Software ] ;
     prov:startedAtTime "2024-06-10T08:00:00+00:00"^^xsd:dateTime .
 
 ex:EPMASamplePreparation a prov:Activity,
@@ -62,11 +62,11 @@ ex:EPMASamplePreparation a prov:Activity,
     prov:qualifiedAssociation [ a prov:Association ;
             prov:agent ex:chenWei ] ;
     prov:qualifiedUsage [ a prov:Usage ;
-            prov:entity ex:dentonDV502A ;
-            prov:hadRole ex:Instrument ],
-        [ a prov:Usage ;
             prov:entity ex:KI81-1 ;
-            prov:hadRole ex:InputData ] ;
+            prov:hadRole ex:InputData ],
+        [ a prov:Usage ;
+            prov:entity ex:dentonDV502A ;
+            prov:hadRole ex:Instrument ] ;
     prov:startedAtTime "2024-06-01T00:00:00"^^xsd:dateTime .
 
 ex:KI81-1 a schema:Thing,
@@ -130,8 +130,10 @@ ex:olivineKilaueaIki a schema:Dataset,
             schema:propertyID <https://registry.identifiers.org/registry/doi> ;
             schema:url "https://doi.org/10.1234/olivine-kilauea-2024" ;
             schema:value "doi:10.1234/olivine-kilauea-2024" ] ;
+    schema:license "https://creativecommons.org/licenses/by/4.0/" ;
     schema:name "Olivine major element compositions, Kilauea Iki lava lake" ;
     schema:subjectOf ex:olivineKilaueaIki-record ;
+    schema:url "https://doi.org/10.1234/olivine-kilauea-2024" ;
     prov:qualifiedGeneration [ a prov:Generation ;
             prov:activity ex:EPMAAnalysis ;
             prov:atTime "2024-06-10T17:30:00+00:00"^^xsd:dateTime ] .

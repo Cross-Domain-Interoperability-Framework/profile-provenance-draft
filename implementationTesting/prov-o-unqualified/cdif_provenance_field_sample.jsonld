@@ -41,6 +41,15 @@
           "@type": [
             "schema:PropertyValue"
           ],
+          "schema:name": "Accelerating voltage",
+          "schema:propertyID": "accelerating voltage",
+          "schema:unitText": "kV",
+          "schema:value": 15
+        },
+        {
+          "@type": [
+            "schema:PropertyValue"
+          ],
           "schema:name": "Matrix correction model",
           "schema:propertyID": "matrix correction model",
           "schema:value": "ZAF (LINEMU MACs)"
@@ -57,15 +66,6 @@
           "@type": [
             "schema:PropertyValue"
           ],
-          "schema:name": "Accelerating voltage",
-          "schema:propertyID": "accelerating voltage",
-          "schema:value": 15,
-          "schema:unitText": "kV"
-        },
-        {
-          "@type": [
-            "schema:PropertyValue"
-          ],
           "schema:name": "Number of analyses",
           "schema:propertyID": "number of analyses",
           "schema:value": 142
@@ -76,8 +76,8 @@
           ],
           "schema:name": "Beam current",
           "schema:propertyID": "beam current",
-          "schema:value": 20,
-          "schema:unitText": "nA"
+          "schema:unitText": "nA",
+          "schema:value": 20
         }
       ],
       "schema:name": "EPMA major element analysis of olivine",
@@ -113,19 +113,6 @@
         }
       },
       "prov:used": [
-        {
-          "@id": "ex:probeForEPMA",
-          "@type": [
-            "prov:Entity",
-            "schema:SoftwareApplication"
-          ],
-          "schema:name": "Probe for EPMA",
-          "schema:description": "Used for the ZAF matrix correction and quantification.",
-          "schema:additionalType": [
-            {"@id": "https://www.wikidata.org/entity/Q7397"}
-          ],
-          "schema:version": "13.0.6"
-        },
         {
           "@id": "ex:jeolJXA8530F",
           "@type": [
@@ -173,18 +160,6 @@
               "prov:endedAtTime": "2024-06-03T00:00:00",
               "prov:wasAssociatedWith": {"@id": "ex:chenWei"},
               "prov:used": [
-                {
-                  "@id": "ex:dentonDV502A",
-                  "@type": [
-                    "prov:Entity",
-                    "schema:Product"
-                  ],
-                  "schema:name": "Denton DV-502A vacuum evaporator",
-                  "schema:description": "Used to coat the polished mounts with carbon.",
-                  "schema:additionalType": [
-                    {"@id": "https://www.wikidata.org/entity/Q3099911"}
-                  ]
-                },
                 {
                   "@id": "ex:KI81-1",
                   "@type": [
@@ -243,19 +218,46 @@
                       ]
                     }
                   ]
+                },
+                {
+                  "@id": "ex:dentonDV502A",
+                  "@type": [
+                    "prov:Entity",
+                    "schema:Product"
+                  ],
+                  "schema:name": "Denton DV-502A vacuum evaporator",
+                  "schema:description": "Used to coat the polished mounts with carbon.",
+                  "schema:additionalType": [
+                    {"@id": "https://www.wikidata.org/entity/Q3099911"}
+                  ]
                 }
               ],
               "prov:startedAtTime": "2024-06-01T00:00:00"
             }
           ],
           "prov:generatedAtTime": "2024-06-03T00:00:00"
+        },
+        {
+          "@id": "ex:probeForEPMA",
+          "@type": [
+            "prov:Entity",
+            "schema:SoftwareApplication"
+          ],
+          "schema:name": "Probe for EPMA",
+          "schema:description": "Used for the ZAF matrix correction and quantification.",
+          "schema:additionalType": [
+            {"@id": "https://www.wikidata.org/entity/Q7397"}
+          ],
+          "schema:version": "13.0.6"
         }
       ],
       "prov:startedAtTime": "2024-06-10T08:00:00+00:00"
     }
   ],
   "prov:generatedAtTime": "2024-06-10T17:30:00+00:00",
+  "schema:url": "https://doi.org/10.1234/olivine-kilauea-2024",
   "schema:dateModified": "2024-08-15",
+  "schema:license": "https://creativecommons.org/licenses/by/4.0/",
   "schema:subjectOf": {
     "@id": "ex:olivineKilaueaIki-record",
     "@type": [

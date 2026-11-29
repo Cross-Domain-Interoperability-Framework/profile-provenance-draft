@@ -44,6 +44,15 @@
           "@type": [
             "schema:PropertyValue"
           ],
+          "schema:name": "Accelerating voltage",
+          "schema:propertyID": "accelerating voltage",
+          "schema:unitText": "kV",
+          "schema:value": 15
+        },
+        {
+          "@type": [
+            "schema:PropertyValue"
+          ],
           "schema:name": "Matrix correction model",
           "schema:propertyID": "matrix correction model",
           "schema:value": "ZAF (LINEMU MACs)"
@@ -60,15 +69,6 @@
           "@type": [
             "schema:PropertyValue"
           ],
-          "schema:name": "Accelerating voltage",
-          "schema:propertyID": "accelerating voltage",
-          "schema:value": 15,
-          "schema:unitText": "kV"
-        },
-        {
-          "@type": [
-            "schema:PropertyValue"
-          ],
           "schema:name": "Number of analyses",
           "schema:propertyID": "number of analyses",
           "schema:value": 142
@@ -79,8 +79,8 @@
           ],
           "schema:name": "Beam current",
           "schema:propertyID": "beam current",
-          "schema:value": 20,
-          "schema:unitText": "nA"
+          "schema:unitText": "nA",
+          "schema:value": 20
         }
       ],
       "schema:name": "EPMA major element analysis of olivine",
@@ -128,30 +128,6 @@
         }
       },
       "prov:qualifiedUsage": [
-        {
-          "@type": [
-            "prov:Usage"
-          ],
-          "prov:entity": {
-            "@id": "ex:probeForEPMA",
-            "@type": [
-              "prov:Entity",
-              "schema:SoftwareApplication"
-            ],
-            "schema:name": "Probe for EPMA",
-            "schema:description": "Used for the ZAF matrix correction and quantification.",
-            "schema:additionalType": [
-              {"@id": "https://www.wikidata.org/entity/Q7397"}
-            ],
-            "schema:version": "13.0.6"
-          },
-          "prov:hadRole": {
-            "@id": "ex:Software",
-            "@type": [
-              "prov:Role"
-            ]
-          }
-        },
         {
           "@type": [
             "prov:Usage"
@@ -222,24 +198,6 @@
                   "prov:agent": {"@id": "ex:chenWei"}
                 },
                 "prov:qualifiedUsage": [
-                  {
-                    "@type": [
-                      "prov:Usage"
-                    ],
-                    "prov:entity": {
-                      "@id": "ex:dentonDV502A",
-                      "@type": [
-                        "prov:Entity",
-                        "schema:Product"
-                      ],
-                      "schema:name": "Denton DV-502A vacuum evaporator",
-                      "schema:description": "Used to coat the polished mounts with carbon.",
-                      "schema:additionalType": [
-                        {"@id": "https://www.wikidata.org/entity/Q3099911"}
-                      ]
-                    },
-                    "prov:hadRole": {"@id": "ex:Instrument"}
-                  },
                   {
                     "@type": [
                       "prov:Usage"
@@ -321,6 +279,24 @@
                       }
                     },
                     "prov:hadRole": {"@id": "ex:InputData"}
+                  },
+                  {
+                    "@type": [
+                      "prov:Usage"
+                    ],
+                    "prov:entity": {
+                      "@id": "ex:dentonDV502A",
+                      "@type": [
+                        "prov:Entity",
+                        "schema:Product"
+                      ],
+                      "schema:name": "Denton DV-502A vacuum evaporator",
+                      "schema:description": "Used to coat the polished mounts with carbon.",
+                      "schema:additionalType": [
+                        {"@id": "https://www.wikidata.org/entity/Q3099911"}
+                      ]
+                    },
+                    "prov:hadRole": {"@id": "ex:Instrument"}
                   }
                 ],
                 "prov:startedAtTime": "2024-06-01T00:00:00"
@@ -329,13 +305,39 @@
             }
           },
           "prov:hadRole": {"@id": "ex:InputData"}
+        },
+        {
+          "@type": [
+            "prov:Usage"
+          ],
+          "prov:entity": {
+            "@id": "ex:probeForEPMA",
+            "@type": [
+              "prov:Entity",
+              "schema:SoftwareApplication"
+            ],
+            "schema:name": "Probe for EPMA",
+            "schema:description": "Used for the ZAF matrix correction and quantification.",
+            "schema:additionalType": [
+              {"@id": "https://www.wikidata.org/entity/Q7397"}
+            ],
+            "schema:version": "13.0.6"
+          },
+          "prov:hadRole": {
+            "@id": "ex:Software",
+            "@type": [
+              "prov:Role"
+            ]
+          }
         }
       ],
       "prov:startedAtTime": "2024-06-10T08:00:00+00:00"
     },
     "prov:atTime": "2024-06-10T17:30:00+00:00"
   },
+  "schema:url": "https://doi.org/10.1234/olivine-kilauea-2024",
   "schema:dateModified": "2024-08-15",
+  "schema:license": "https://creativecommons.org/licenses/by/4.0/",
   "schema:subjectOf": {
     "@id": "ex:olivineKilaueaIki-record",
     "@type": [

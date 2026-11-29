@@ -47,6 +47,13 @@ profile). The climate profile's two text-only steps ("Compute temperature indice
 indices") are not `schema:Action`s, so its PROV-O has no activity for them; its crate keeps them as
 `HowToStep`s.
 
+Neither source model gives a license, a modification date or an access link for the root dataset,
+all of which CDIF Core requires. Both records therefore say in `schema:conditionsOfAccess` that the
+source model states no license or access conditions. Sogreen's `schema:dateModified` is the end of
+its last generating activity; the climate collection's is the date the record was rendered
+(2026-11-27). The access link is the OGC nil value `http://www.opengis.net/def/nil/OGC/0/missing`:
+the climate collection's `schema:url`, and the `contentUrl` of sogreen's Parquet distribution.
+
 ## What is hand-written and what is generated
 
 | folder | hand-written | generated |
