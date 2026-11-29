@@ -15,15 +15,19 @@ ex:EPMAAnalysis a prov:Activity,
         cdifact:Measurement ;
     schema1:actionStatus schema1:CompletedActionStatus ;
     schema1:additionalProperty [ a schema1:PropertyValue ;
-            schema1:name "Beam current" ;
-            schema1:propertyID "beam current" ;
-            schema1:unitText "nA" ;
-            schema1:value 20 ],
-        [ a schema1:PropertyValue ;
             schema1:name "Accelerating voltage" ;
             schema1:propertyID "accelerating voltage" ;
             schema1:unitText "kV" ;
             schema1:value 15 ],
+        [ a schema1:PropertyValue ;
+            schema1:name "Beam diameter" ;
+            schema1:propertyID "beam diameter" ;
+            schema1:value "focused (~1 µm)" ],
+        [ a schema1:PropertyValue ;
+            schema1:name "Beam current" ;
+            schema1:propertyID "beam current" ;
+            schema1:unitText "nA" ;
+            schema1:value 20 ],
         [ a schema1:PropertyValue ;
             schema1:name "Matrix correction model" ;
             schema1:propertyID "matrix correction model" ;
@@ -31,11 +35,7 @@ ex:EPMAAnalysis a prov:Activity,
         [ a schema1:PropertyValue ;
             schema1:name "Number of analyses" ;
             schema1:propertyID "number of analyses" ;
-            schema1:value 142 ],
-        [ a schema1:PropertyValue ;
-            schema1:name "Beam diameter" ;
-            schema1:propertyID "beam diameter" ;
-            schema1:value "focused (~1 µm)" ] ;
+            schema1:value 142 ] ;
     schema1:description "Quantitative WDS electron microprobe analysis of olivine for major and minor elements, at 15 kV and 20 nA: 142 point analyses of oxide concentrations (wt%), with detection limits and analytical totals." ;
     schema1:name "EPMA major element analysis of olivine" ;
     prov:atLocation [ a schema1:Place,
@@ -54,18 +54,11 @@ ex:EPMASamplePreparation a prov:Activity,
     schema1:description "Olivine grains from drill core KI81-1 were mounted in epoxy, ground, polished, and carbon coated for electron microprobe analysis." ;
     schema1:name "Sample preparation for EPMA" ;
     prov:endedAtTime "2024-06-03T00:00:00"^^xsd:dateTime ;
+    prov:generated ex:polishedMountA ;
     prov:startedAtTime "2024-06-01T00:00:00"^^xsd:dateTime ;
     prov:used ex:KI81-1,
         ex:dentonDV502A ;
     prov:wasAssociatedWith ex:chenWei .
-
-ex:KI81-1 a schema1:Thing,
-        prov:Entity ;
-    schema1:additionalType bios:Sample ;
-    schema1:description "Drill core from the Kilauea Iki lava lake." ;
-    schema1:identifier "KI81-1" ;
-    schema1:name "Drill core KI81-1" ;
-    prov:wasGeneratedBy ex:KI81Drilling .
 
 ex:KI81Drilling a prov:Activity,
         cdifact:Sampling ;
@@ -78,6 +71,7 @@ ex:KI81Drilling a prov:Activity,
                     schema1:latitude 1.9414e+01 ;
                     schema1:longitude -1.55249e+02 ] ;
             schema1:name "Kilauea Iki lava lake, Hawaii" ] ;
+    prov:generated ex:KI81-1 ;
     prov:used ex:kilaueaIkiLavaLake ;
     prov:wasAssociatedWith ex:USGS .
 
@@ -127,20 +121,20 @@ ex:olivineKilaueaIki-record a schema1:Dataset ;
     schema1:about ex:olivineKilaueaIki ;
     schema1:additionalType dcat:CatalogRecord .
 
-ex:polishedMountA a schema1:Thing,
-        prov:Entity ;
-    schema1:additionalType bios:Sample ;
-    schema1:description "Hand-picked olivine grains (Fo85-88) from KI81-1 in a 1-inch epoxy round." ;
-    schema1:name "Polished and carbon-coated epoxy mount A" ;
-    prov:generatedAtTime "2024-06-03T00:00:00"^^xsd:dateTime ;
-    prov:wasGeneratedBy ex:EPMASamplePreparation .
-
 ex:probeForEPMA a schema1:SoftwareApplication,
         prov:Entity ;
     schema1:additionalType <https://www.wikidata.org/entity/Q7397> ;
     schema1:description "Used for the ZAF matrix correction and quantification." ;
     schema1:name "Probe for EPMA" ;
     schema1:version "13.0.6" .
+
+ex:KI81-1 a schema1:Thing,
+        prov:Entity ;
+    schema1:additionalType bios:Sample ;
+    schema1:description "Drill core from the Kilauea Iki lava lake." ;
+    schema1:identifier "KI81-1" ;
+    schema1:name "Drill core KI81-1" ;
+    prov:wasGeneratedBy ex:KI81Drilling .
 
 ex:chenWei a schema1:Person,
         prov:Person ;
@@ -151,4 +145,12 @@ ex:chenWei a schema1:Person,
             schema1:url "https://orcid.org/0000-0002-5555-6666" ;
             schema1:value "0000-0002-5555-6666" ] ;
     schema1:name "Chen, Wei" .
+
+ex:polishedMountA a schema1:Thing,
+        prov:Entity ;
+    schema1:additionalType bios:Sample ;
+    schema1:description "Hand-picked olivine grains (Fo85-88) from KI81-1 in a 1-inch epoxy round." ;
+    schema1:name "Polished and carbon-coated epoxy mount A" ;
+    prov:generatedAtTime "2024-06-03T00:00:00"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:EPMASamplePreparation .
 

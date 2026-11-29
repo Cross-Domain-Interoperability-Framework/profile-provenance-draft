@@ -57,19 +57,6 @@ ex:climateProfileWorkflow a prov:Activity ;
     schema:name "Thanasis Sfetsos" ;
     schema:roleName "Creator" .
 
-<urn:int-esseric:1c7ba25f-61b5-4be4-96ff-633a38b9d507> a schema:Dataset,
-        prov:Entity ;
-    schema:conditionsOfAccess "No license or access conditions are stated in the source DDI-CDI model (climate-profile-BB.jsonld)." ;
-    schema:dateModified "2026-11-27" ;
-    schema:description "Climate profile time series exported as a comma-separated text file." ;
-    schema:distribution <urn:int-esseric:1c7ba25f-61b5-4be4-96ff-633a38b9d507-file> ;
-    schema:identifier [ a schema:PropertyValue ;
-            schema:propertyID "int.esseric" ;
-            schema:value "1c7ba25f-61b5-4be4-96ff-633a38b9d507" ] ;
-    schema:name "Climate Profile CSV" ;
-    prov:qualifiedGeneration [ a prov:Generation ;
-            prov:activity <urn:int-esseric:1d12ef34-74f2-4566-8e2b-dc430e019e16> ] .
-
 <urn:int-esseric:1c7ba25f-61b5-4be4-96ff-633a38b9d507-file> a schema:DataDownload ;
     schema:contentUrl "http://www.opengis.net/def/nil/OGC/0/missing" ;
     schema:encodingFormat "text/csv" .
@@ -95,16 +82,16 @@ Converting into a table with a variable per column""" ;
     schema:name "S4: Generate annual climate indicators" ;
     schema:position 1 ;
     prov:qualifiedUsage [ a prov:Usage ;
-            prov:entity <urn:int-esseric:e9dcba37-9694-4cb4-b45c-b17bf1052bc9> ;
+            prov:entity <urn:int-esseric:3db57574-77fd-4e6e-a7bf-f835236c1dae> ;
             prov:hadRole ex:InputData ],
         [ a prov:Usage ;
-            prov:entity <urn:int-esseric:3db57574-77fd-4e6e-a7bf-f835236c1dae> ;
+            prov:entity <urn:int-esseric:1f0408b2-4734-44a5-8160-902d07e4a5a6> ;
             prov:hadRole ex:InputData ],
         [ a prov:Usage ;
             prov:entity <https://github.com/CA4EOSC/climate-profile-service/blob/main/copernikus_down.ipynb> ;
             prov:hadRole ex:Software ],
         [ a prov:Usage ;
-            prov:entity <urn:int-esseric:1f0408b2-4734-44a5-8160-902d07e4a5a6> ;
+            prov:entity <urn:int-esseric:e9dcba37-9694-4cb4-b45c-b17bf1052bc9> ;
             prov:hadRole ex:InputData ] .
 
 <urn:int-esseric:212346bc-26fc-4bfc-9cca-cf05a11b7645-file> a schema:DataDownload ;
@@ -122,33 +109,8 @@ Converting into a table with a variable per column""" ;
     schema:name "Nandia Politi" ;
     schema:roleName "Creator" .
 
-<urn:int-esseric:30dd2f73-1e8d-4b01-ba05-e9d415d716c3> a schema:Dataset,
-        prov:Entity ;
-    schema:conditionsOfAccess "No license or access conditions are stated in the source DDI-CDI model (climate-profile-BB.jsonld)." ;
-    schema:dateModified "2026-11-27" ;
-    schema:distribution <urn:int-esseric:30dd2f73-1e8d-4b01-ba05-e9d415d716c3-file> ;
-    schema:identifier [ a schema:PropertyValue ;
-            schema:propertyID "int.esseric" ;
-            schema:value "30dd2f73-1e8d-4b01-ba05-e9d415d716c3" ] ;
-    schema:name "Spatial Mean Climate Time Series" ;
-    prov:qualifiedGeneration [ a prov:Generation ;
-            prov:activity <urn:int-esseric:1d12ef34-74f2-4566-8e2b-dc430e019e16> ] .
-
 <urn:int-esseric:30dd2f73-1e8d-4b01-ba05-e9d415d716c3-file> a schema:DataDownload ;
     schema:contentUrl "http://www.opengis.net/def/nil/OGC/0/missing" .
-
-<urn:int-esseric:3ae2b2e3-942b-4e2a-a9c6-fec7033154cd> a schema:Dataset,
-        prov:Entity ;
-    schema:conditionsOfAccess "No license or access conditions are stated in the source DDI-CDI model (climate-profile-BB.jsonld)." ;
-    schema:dateModified "2026-11-27" ;
-    schema:description "Climate profile time series exported as NetCDF." ;
-    schema:distribution <urn:int-esseric:3ae2b2e3-942b-4e2a-a9c6-fec7033154cd-file> ;
-    schema:identifier [ a schema:PropertyValue ;
-            schema:propertyID "int.esseric" ;
-            schema:value "3ae2b2e3-942b-4e2a-a9c6-fec7033154cd" ] ;
-    schema:name "Climate Profile NetCDF" ;
-    prov:qualifiedGeneration [ a prov:Generation ;
-            prov:activity <urn:int-esseric:1d12ef34-74f2-4566-8e2b-dc430e019e16> ] .
 
 <urn:int-esseric:3ae2b2e3-942b-4e2a-a9c6-fec7033154cd-file> a schema:DataDownload ;
     schema:contentUrl "http://www.opengis.net/def/nil/OGC/0/missing" ;
@@ -158,18 +120,6 @@ Converting into a table with a variable per column""" ;
     schema:contentUrl "http://www.opengis.net/def/nil/OGC/0/missing" ;
     schema:encodingFormat "application/x-netcdf" ;
     schema:name "maximum_2m_temperature_in_the_last_24_hours-2025-2049.nc" .
-
-<urn:int-esseric:55bce2b7-b8ac-4496-9826-a688343f9d66> a schema:Dataset,
-        prov:Entity ;
-    schema:conditionsOfAccess "No license or access conditions are stated in the source DDI-CDI model (climate-profile-BB.jsonld)." ;
-    schema:dateModified "2026-11-27" ;
-    schema:distribution <urn:int-esseric:55bce2b7-b8ac-4496-9826-a688343f9d66-file> ;
-    schema:identifier [ a schema:PropertyValue ;
-            schema:propertyID "int.esseric" ;
-            schema:value "55bce2b7-b8ac-4496-9826-a688343f9d66" ] ;
-    schema:name "Climate Profile TXT" ;
-    prov:qualifiedGeneration [ a prov:Generation ;
-            prov:activity <urn:int-esseric:1d12ef34-74f2-4566-8e2b-dc430e019e16> ] .
 
 <urn:int-esseric:55bce2b7-b8ac-4496-9826-a688343f9d66-file> a schema:DataDownload ;
     schema:contentUrl "http://www.opengis.net/def/nil/OGC/0/missing" ;
@@ -183,11 +133,11 @@ Converting into a table with a variable per column""" ;
     schema:name "S1: Configure climate data request" ;
     schema:position 1 ;
     prov:qualifiedUsage [ a prov:Usage ;
-            prov:entity <https://github.com/CA4EOSC/climate-profile-service/blob/main/copernikus_down.ipynb> ;
-            prov:hadRole ex:Software ],
-        [ a prov:Usage ;
             prov:entity <urn:int-esseric:3db57574-77fd-4e6e-a7bf-f835236c1dae> ;
-            prov:hadRole ex:InputData ] .
+            prov:hadRole ex:InputData ],
+        [ a prov:Usage ;
+            prov:entity <https://github.com/CA4EOSC/climate-profile-service/blob/main/copernikus_down.ipynb> ;
+            prov:hadRole ex:Software ] .
 
 <urn:int-esseric:611efbd7-69bb-4553-aa59-75e2b3799477> a prov:Activity ;
     schema:description "Identify all cropped NetCDF files corresponding to the selected climate variable and scenario, merge them into a single chronological dataset, remove duplicate timestamps, subset to the requested analysis period, and generate a final continuous NetCDF file." ;
@@ -235,19 +185,19 @@ Converting into a table with a variable per column""" ;
     schema:name "S5: Merge Historical and Scenario Climate Indicators" ;
     schema:position 1 ;
     prov:qualifiedUsage [ a prov:Usage ;
-            prov:entity <urn:int-esseric:1f0408b2-4734-44a5-8160-902d07e4a5a6> ;
-            prov:hadRole ex:InputData ],
+            prov:entity <https://github.com/CA4EOSC/climate-profile-service/blob/main/copernikus_down.ipynb> ;
+            prov:hadRole ex:Software ],
         [ a prov:Usage ;
             prov:entity <urn:int-esseric:b44de2bc-d250-4150-9e35-6343f75c4398> ;
             prov:hadRole ex:InputData ],
         [ a prov:Usage ;
-            prov:entity <urn:int-esseric:0a33c44b-8935-43b6-b27b-80f03f79c5ef> ;
+            prov:entity <urn:int-esseric:3db57574-77fd-4e6e-a7bf-f835236c1dae> ;
             prov:hadRole ex:InputData ],
         [ a prov:Usage ;
-            prov:entity <https://github.com/CA4EOSC/climate-profile-service/blob/main/copernikus_down.ipynb> ;
-            prov:hadRole ex:Software ],
+            prov:entity <urn:int-esseric:1f0408b2-4734-44a5-8160-902d07e4a5a6> ;
+            prov:hadRole ex:InputData ],
         [ a prov:Usage ;
-            prov:entity <urn:int-esseric:3db57574-77fd-4e6e-a7bf-f835236c1dae> ;
+            prov:entity <urn:int-esseric:0a33c44b-8935-43b6-b27b-80f03f79c5ef> ;
             prov:hadRole ex:InputData ] .
 
 <urn:int-esseric:ae9c5764-7373-4a2d-a749-96e94166ac1b> a schema:PropertyValue ;
@@ -323,17 +273,123 @@ Converting into a table with a variable per column""" ;
 <urn:int-esseric:fe988828-2f99-47b0-8cf2-a739c19ae690> a schema:PropertyValue ;
     schema:name "variable_name" .
 
-<urn:int-esseric:0a33c44b-8935-43b6-b27b-80f03f79c5ef> a schema:Dataset,
+<urn:int-esseric:1c7ba25f-61b5-4be4-96ff-633a38b9d507> a schema:Dataset,
         prov:Entity ;
-    schema:name "Annual Climate Indicator Dataset" ;
+    schema:conditionsOfAccess "No license or access conditions are stated in the source DDI-CDI model (climate-profile-BB.jsonld)." ;
+    schema:dateModified "2026-11-27" ;
+    schema:description "Climate profile time series exported as a comma-separated text file." ;
+    schema:distribution <urn:int-esseric:1c7ba25f-61b5-4be4-96ff-633a38b9d507-file> ;
+    schema:identifier [ a schema:PropertyValue ;
+            schema:propertyID "int.esseric" ;
+            schema:value "1c7ba25f-61b5-4be4-96ff-633a38b9d507" ] ;
+    schema:name "Climate Profile CSV" ;
     prov:qualifiedGeneration [ a prov:Generation ;
-            prov:activity <urn:int-esseric:d79d4725-73c0-4db2-b538-d70adc69fa10> ] .
+            prov:activity <urn:int-esseric:1d12ef34-74f2-4566-8e2b-dc430e019e16> ] .
 
 <urn:int-esseric:1f0408b2-4734-44a5-8160-902d07e4a5a6> a schema:Dataset,
         prov:Entity ;
     schema:name "Climate Datasets Step 4" ;
     schema:variableMeasured <urn:int-esseric:ae9c5764-7373-4a2d-a749-96e94166ac1b>,
         <urn:int-esseric:f05c5922-9dc2-4865-afaf-e4cb211ef3a3> .
+
+<urn:int-esseric:263bd85c-0263-4cb7-8451-8c66a414d580> a prov:Activity ;
+    dcterms:hasPart <urn:int-esseric:610f06b7-e0ca-4654-bd4c-d58a8be070fa>,
+        <urn:int-esseric:d3a8ba05-68a4-4c2d-b07a-3558aa975086> ;
+    schema:description "Download historical and future climate projections from the Copernicus Climate Data Store (CDS) using the EU-CORDEX regional climate model. Data are retrieved for the selected area of interest and cropped to the study area before storage." ;
+    schema:name "Raw Data Collection" ;
+    schema:position 1 ;
+    prov:generated <urn:int-esseric:7f1974c3-e0cd-4059-9f9e-c728aea4e649> ;
+    prov:qualifiedUsage [ a prov:Usage ;
+            prov:entity <https://cds.climate.copernicus.eu/datasets/projections-cordex-domains-single-levels> ;
+            prov:hadRole ex:InputData ] .
+
+<urn:int-esseric:30dd2f73-1e8d-4b01-ba05-e9d415d716c3> a schema:Dataset,
+        prov:Entity ;
+    schema:conditionsOfAccess "No license or access conditions are stated in the source DDI-CDI model (climate-profile-BB.jsonld)." ;
+    schema:dateModified "2026-11-27" ;
+    schema:distribution <urn:int-esseric:30dd2f73-1e8d-4b01-ba05-e9d415d716c3-file> ;
+    schema:identifier [ a schema:PropertyValue ;
+            schema:propertyID "int.esseric" ;
+            schema:value "30dd2f73-1e8d-4b01-ba05-e9d415d716c3" ] ;
+    schema:name "Spatial Mean Climate Time Series" ;
+    prov:qualifiedGeneration [ a prov:Generation ;
+            prov:activity <urn:int-esseric:1d12ef34-74f2-4566-8e2b-dc430e019e16> ] .
+
+<urn:int-esseric:3ae2b2e3-942b-4e2a-a9c6-fec7033154cd> a schema:Dataset,
+        prov:Entity ;
+    schema:conditionsOfAccess "No license or access conditions are stated in the source DDI-CDI model (climate-profile-BB.jsonld)." ;
+    schema:dateModified "2026-11-27" ;
+    schema:description "Climate profile time series exported as NetCDF." ;
+    schema:distribution <urn:int-esseric:3ae2b2e3-942b-4e2a-a9c6-fec7033154cd-file> ;
+    schema:identifier [ a schema:PropertyValue ;
+            schema:propertyID "int.esseric" ;
+            schema:value "3ae2b2e3-942b-4e2a-a9c6-fec7033154cd" ] ;
+    schema:name "Climate Profile NetCDF" ;
+    prov:qualifiedGeneration [ a prov:Generation ;
+            prov:activity <urn:int-esseric:1d12ef34-74f2-4566-8e2b-dc430e019e16> ] .
+
+<urn:int-esseric:55bce2b7-b8ac-4496-9826-a688343f9d66> a schema:Dataset,
+        prov:Entity ;
+    schema:conditionsOfAccess "No license or access conditions are stated in the source DDI-CDI model (climate-profile-BB.jsonld)." ;
+    schema:dateModified "2026-11-27" ;
+    schema:distribution <urn:int-esseric:55bce2b7-b8ac-4496-9826-a688343f9d66-file> ;
+    schema:identifier [ a schema:PropertyValue ;
+            schema:propertyID "int.esseric" ;
+            schema:value "55bce2b7-b8ac-4496-9826-a688343f9d66" ] ;
+    schema:name "Climate Profile TXT" ;
+    prov:qualifiedGeneration [ a prov:Generation ;
+            prov:activity <urn:int-esseric:1d12ef34-74f2-4566-8e2b-dc430e019e16> ] .
+
+<urn:int-esseric:837b63f7-de5c-4b15-b2f7-33ee051a416d> a prov:Activity ;
+    dcterms:hasPart <urn:int-esseric:a7fb8c52-9898-408f-809b-393d31053ccd> ;
+    schema:description "Combine historical climate indicators with future climate scenario indicators to produce continuous climate projection datasets covering the full analysis horizon." ;
+    schema:name "Climate Scenario Integration" ;
+    schema:position 4 ;
+    prov:generated <urn:int-esseric:a0d0b61d-7419-4abb-9897-358df8b85a75> ;
+    prov:qualifiedUsage [ a prov:Usage ;
+            prov:entity <urn:int-esseric:b44de2bc-d250-4150-9e35-6343f75c4398> ;
+            prov:hadRole ex:InputData ],
+        [ a prov:Usage ;
+            prov:entity <urn:int-esseric:0a33c44b-8935-43b6-b27b-80f03f79c5ef> ;
+            prov:hadRole ex:InputData ] .
+
+<urn:int-esseric:b44de2bc-d250-4150-9e35-6343f75c4398> a schema:Dataset,
+        prov:Entity ;
+    schema:name "Historical Annual Climate Dataset" .
+
+<urn:int-esseric:d79d4725-73c0-4db2-b538-d70adc69fa10> a prov:Activity ;
+    dcterms:hasPart <urn:int-esseric:2000d200-c47e-4fee-901d-95a7411e0b79> ;
+    schema:description "Transform daily climate datasets into annual climate indicators through unit conversion and temporal aggregation." ;
+    schema:name "Climate Indicator Generation" ;
+    schema:position 3 ;
+    prov:generated <urn:int-esseric:0a33c44b-8935-43b6-b27b-80f03f79c5ef> ;
+    prov:qualifiedUsage [ a prov:Usage ;
+            prov:entity <urn:int-esseric:b608d6a2-505c-4fea-8f81-0d4139cf13ac> ;
+            prov:hadRole ex:InputData ],
+        [ a prov:Usage ;
+            prov:entity <urn:int-esseric:212346bc-26fc-4bfc-9cca-cf05a11b7645> ;
+            prov:hadRole ex:InputData ],
+        [ a prov:Usage ;
+            prov:entity <urn:int-esseric:e9dcba37-9694-4cb4-b45c-b17bf1052bc9> ;
+            prov:hadRole ex:InputData ],
+        [ a prov:Usage ;
+            prov:entity <urn:int-esseric:f4cccd74-9d10-4411-9698-8196e8b3c83f> ;
+            prov:hadRole ex:InputData ],
+        [ a prov:Usage ;
+            prov:entity <urn:int-esseric:999a6f60-abef-4bf0-9c28-a2d0d2ee199b> ;
+            prov:hadRole ex:InputData ],
+        [ a prov:Usage ;
+            prov:entity <urn:int-esseric:8c2bffef-5b2d-4cc6-8074-2f7a7ef7dea8> ;
+            prov:hadRole ex:InputData ],
+        [ a prov:Usage ;
+            prov:entity <urn:int-esseric:5292d260-7edb-4fce-be40-a266b37706b9> ;
+            prov:hadRole ex:InputData ] .
+
+<urn:int-esseric:0a33c44b-8935-43b6-b27b-80f03f79c5ef> a schema:Dataset,
+        prov:Entity ;
+    schema:name "Annual Climate Indicator Dataset" ;
+    prov:qualifiedGeneration [ a prov:Generation ;
+            prov:activity <urn:int-esseric:d79d4725-73c0-4db2-b538-d70adc69fa10> ] .
 
 <urn:int-esseric:212346bc-26fc-4bfc-9cca-cf05a11b7645> a schema:Dataset,
         prov:Entity ;
@@ -347,16 +403,6 @@ Converting into a table with a variable per column""" ;
     schema:name "mean_precipitation_flux-2025-2049.nc" ;
     prov:qualifiedGeneration [ a prov:Generation ;
             prov:activity <urn:int-esseric:23011d98-d87a-493a-b06e-202d3a41242f> ] .
-
-<urn:int-esseric:263bd85c-0263-4cb7-8451-8c66a414d580> a prov:Activity ;
-    dcterms:hasPart <urn:int-esseric:610f06b7-e0ca-4654-bd4c-d58a8be070fa>,
-        <urn:int-esseric:d3a8ba05-68a4-4c2d-b07a-3558aa975086> ;
-    schema:description "Download historical and future climate projections from the Copernicus Climate Data Store (CDS) using the EU-CORDEX regional climate model. Data are retrieved for the selected area of interest and cropped to the study area before storage." ;
-    schema:name "Raw Data Collection" ;
-    schema:position 1 ;
-    prov:qualifiedUsage [ a prov:Usage ;
-            prov:entity <https://cds.climate.copernicus.eu/datasets/projections-cordex-domains-single-levels> ;
-            prov:hadRole ex:InputData ] .
 
 <urn:int-esseric:5292d260-7edb-4fce-be40-a266b37706b9> a schema:Dataset,
         prov:Entity ;
@@ -376,18 +422,6 @@ Converting into a table with a variable per column""" ;
     schema:name "cropped_climate_dataset" ;
     prov:qualifiedGeneration [ a prov:Generation ;
             prov:activity <urn:int-esseric:263bd85c-0263-4cb7-8451-8c66a414d580> ] .
-
-<urn:int-esseric:837b63f7-de5c-4b15-b2f7-33ee051a416d> a prov:Activity ;
-    dcterms:hasPart <urn:int-esseric:a7fb8c52-9898-408f-809b-393d31053ccd> ;
-    schema:description "Combine historical climate indicators with future climate scenario indicators to produce continuous climate projection datasets covering the full analysis horizon." ;
-    schema:name "Climate Scenario Integration" ;
-    schema:position 4 ;
-    prov:qualifiedUsage [ a prov:Usage ;
-            prov:entity <urn:int-esseric:b44de2bc-d250-4150-9e35-6343f75c4398> ;
-            prov:hadRole ex:InputData ],
-        [ a prov:Usage ;
-            prov:entity <urn:int-esseric:0a33c44b-8935-43b6-b27b-80f03f79c5ef> ;
-            prov:hadRole ex:InputData ] .
 
 <urn:int-esseric:8c2bffef-5b2d-4cc6-8074-2f7a7ef7dea8> a schema:Dataset,
         prov:Entity ;
@@ -421,10 +455,6 @@ Converting into a table with a variable per column""" ;
     prov:qualifiedGeneration [ a prov:Generation ;
             prov:activity <urn:int-esseric:23011d98-d87a-493a-b06e-202d3a41242f> ] .
 
-<urn:int-esseric:b44de2bc-d250-4150-9e35-6343f75c4398> a schema:Dataset,
-        prov:Entity ;
-    schema:name "Historical Annual Climate Dataset" .
-
 <urn:int-esseric:b608d6a2-505c-4fea-8f81-0d4139cf13ac> a schema:Dataset,
         prov:Entity ;
     schema:conditionsOfAccess "No license or access conditions are stated in the source DDI-CDI model (climate-profile-BB.jsonld)." ;
@@ -437,33 +467,6 @@ Converting into a table with a variable per column""" ;
     schema:name "minimum_2m_temperature_in_the_last_24_hours-2025-2049.nc" ;
     prov:qualifiedGeneration [ a prov:Generation ;
             prov:activity <urn:int-esseric:23011d98-d87a-493a-b06e-202d3a41242f> ] .
-
-<urn:int-esseric:d79d4725-73c0-4db2-b538-d70adc69fa10> a prov:Activity ;
-    dcterms:hasPart <urn:int-esseric:2000d200-c47e-4fee-901d-95a7411e0b79> ;
-    schema:description "Transform daily climate datasets into annual climate indicators through unit conversion and temporal aggregation." ;
-    schema:name "Climate Indicator Generation" ;
-    schema:position 3 ;
-    prov:qualifiedUsage [ a prov:Usage ;
-            prov:entity <urn:int-esseric:e9dcba37-9694-4cb4-b45c-b17bf1052bc9> ;
-            prov:hadRole ex:InputData ],
-        [ a prov:Usage ;
-            prov:entity <urn:int-esseric:999a6f60-abef-4bf0-9c28-a2d0d2ee199b> ;
-            prov:hadRole ex:InputData ],
-        [ a prov:Usage ;
-            prov:entity <urn:int-esseric:8c2bffef-5b2d-4cc6-8074-2f7a7ef7dea8> ;
-            prov:hadRole ex:InputData ],
-        [ a prov:Usage ;
-            prov:entity <urn:int-esseric:212346bc-26fc-4bfc-9cca-cf05a11b7645> ;
-            prov:hadRole ex:InputData ],
-        [ a prov:Usage ;
-            prov:entity <urn:int-esseric:f4cccd74-9d10-4411-9698-8196e8b3c83f> ;
-            prov:hadRole ex:InputData ],
-        [ a prov:Usage ;
-            prov:entity <urn:int-esseric:5292d260-7edb-4fce-be40-a266b37706b9> ;
-            prov:hadRole ex:InputData ],
-        [ a prov:Usage ;
-            prov:entity <urn:int-esseric:b608d6a2-505c-4fea-8f81-0d4139cf13ac> ;
-            prov:hadRole ex:InputData ] .
 
 <urn:int-esseric:f4cccd74-9d10-4411-9698-8196e8b3c83f> a schema:Dataset,
         prov:Entity ;
@@ -526,11 +529,16 @@ ex:Software a prov:Role .
         <urn:int-esseric:f6aaec6c-4545-4903-a575-6343b42bb4ec> ;
     schema:name "Climate Profile Generation" ;
     schema:position 5 ;
+    prov:generated <urn:int-esseric:1c7ba25f-61b5-4be4-96ff-633a38b9d507>,
+        <urn:int-esseric:30dd2f73-1e8d-4b01-ba05-e9d415d716c3>,
+        <urn:int-esseric:3ae2b2e3-942b-4e2a-a9c6-fec7033154cd>,
+        <urn:int-esseric:55bce2b7-b8ac-4496-9826-a688343f9d66>,
+        <urn:int-esseric:8d8c2426-1c8f-4150-80a9-9e30a22f414c> ;
     prov:qualifiedUsage [ a prov:Usage ;
-            prov:entity <urn:int-esseric:a0d0b61d-7419-4abb-9897-358df8b85a75> ;
+            prov:entity <urn:int-esseric:8d8c2426-1c8f-4150-80a9-9e30a22f414c> ;
             prov:hadRole ex:InputData ],
         [ a prov:Usage ;
-            prov:entity <urn:int-esseric:8d8c2426-1c8f-4150-80a9-9e30a22f414c> ;
+            prov:entity <urn:int-esseric:a0d0b61d-7419-4abb-9897-358df8b85a75> ;
             prov:hadRole ex:InputData ] .
 
 <urn:int-esseric:23011d98-d87a-493a-b06e-202d3a41242f> a prov:Activity ;
@@ -538,6 +546,13 @@ ex:Software a prov:Role .
     schema:description "Combine cropped NetCDF files covering consecutive time periods into a single continuous climate dataset for the selected variable and scenario." ;
     schema:name "Climate Data Preparation" ;
     schema:position 2 ;
+    prov:generated <urn:int-esseric:212346bc-26fc-4bfc-9cca-cf05a11b7645>,
+        <urn:int-esseric:5292d260-7edb-4fce-be40-a266b37706b9>,
+        <urn:int-esseric:8c2bffef-5b2d-4cc6-8074-2f7a7ef7dea8>,
+        <urn:int-esseric:999a6f60-abef-4bf0-9c28-a2d0d2ee199b>,
+        <urn:int-esseric:b608d6a2-505c-4fea-8f81-0d4139cf13ac>,
+        <urn:int-esseric:e9dcba37-9694-4cb4-b45c-b17bf1052bc9>,
+        <urn:int-esseric:f4cccd74-9d10-4411-9698-8196e8b3c83f> ;
     prov:qualifiedUsage [ a prov:Usage ;
             prov:entity <urn:int-esseric:7f1974c3-e0cd-4059-9f9e-c728aea4e649> ;
             prov:hadRole ex:InputData ] .
