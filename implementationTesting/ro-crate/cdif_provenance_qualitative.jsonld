@@ -20,11 +20,23 @@
   },
   "schema:hasPart": [
     {
-      "@id": "ex:themeValidationResult",
+      "@id": "ex:themeValidationMetadata",
       "@type": [
         "schema:Dataset"
       ],
       "schema:name": "Validation of theme 01",
+      "schema:identifier": {
+        "@id": "ex:themeValidationMetadata-identifier",
+        "@type": [
+          "schema:PropertyValue"
+        ],
+        "schema:propertyID": "example.org",
+        "schema:value": "https://example.org/cdif-prov/themeValidationResult",
+        "schema:url": "https://example.org/cdif-prov/themeValidationResult"
+      },
+      "schema:dateModified": "2026-11-05",
+      "schema:license": {"@id": "https://creativecommons.org/licenses/by/4.0/"},
+      "schema:url": "https://example.org/cdif-prov/themeValidationResult",
       "schema:description": "The outcome of validating theme 01, inferred from coded free-text responses: accepted. The qualitative-assessment scenario of the provenance-approach comparison (implementationTesting/APPROACHES.md), based on examples/cdif_provenance_qualitative.jsonld."
     }
   ],

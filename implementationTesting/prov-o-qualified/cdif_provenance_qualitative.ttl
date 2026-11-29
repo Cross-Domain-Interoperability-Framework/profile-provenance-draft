@@ -6,6 +6,10 @@
 @prefix schema: <http://schema.org/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
+ex:themeValidationResult a prov:Entity ;
+    prov:qualifiedGeneration [ a prov:Generation ;
+            prov:activity ex:themeValidation ] .
+
 ex:Analyst a prov:Role .
 
 ex:Assessor a prov:Role .
@@ -127,35 +131,25 @@ ex:themeDevelopment a prov:Activity,
             prov:entity ex:codeAssignment ;
             prov:hadRole ex:InputData ] .
 
-ex:themeValidation a prov:Activity,
-        ex:Assessment,
-        ex:Validation,
-        cdifact:DataValidation ;
-    schema:actionStatus schema:CompletedActionStatus ;
-    schema:description "The theme was checked against the coded data, taking the coding uncertainty into account, and accepted." ;
-    schema:name "Theme validation" ;
-    prov:qualifiedAssociation [ a prov:Association ;
-            prov:agent ex:researcherB ;
-            prov:hadRole ex:Validator ] ;
-    prov:qualifiedUsage [ a prov:Usage ;
-            prov:entity ex:codingUncertainty ;
-            prov:hadRole ex:InputData ],
-        [ a prov:Usage ;
-            prov:entity ex:theme01 ;
-            prov:hadRole ex:InputData ] .
-
-ex:themeValidationResult a schema:Dataset,
+ex:themeValidationMetadata a schema:Dataset,
         prov:Entity ;
     schema:additionalType ex:ValidationObject ;
+    schema:dateModified "2026-11-05" ;
     schema:description "The outcome of validating theme 01, inferred from coded free-text responses: accepted. The qualitative-assessment scenario of the provenance-approach comparison (implementationTesting/APPROACHES.md), based on examples/cdif_provenance_qualitative.jsonld." ;
+    schema:identifier [ a schema:PropertyValue ;
+            schema:propertyID "example.org" ;
+            schema:url "https://example.org/cdif-prov/themeValidationResult" ;
+            schema:value "https://example.org/cdif-prov/themeValidationResult" ] ;
+    schema:license "https://creativecommons.org/licenses/by/4.0/" ;
     schema:name "Validation of theme 01" ;
-    schema:subjectOf ex:themeValidationResult-record ;
+    schema:subjectOf ex:themeValidationMetadata-record ;
+    schema:url "https://example.org/cdif-prov/themeValidationResult" ;
     prov:qualifiedGeneration [ a prov:Generation ;
             prov:activity ex:themeValidation ] .
 
-ex:themeValidationResult-record a schema:Dataset ;
+ex:themeValidationMetadata-record a schema:Dataset ;
     dcterms:conformsTo <https://w3id.org/cdif/provenance/2.0> ;
-    schema:about ex:themeValidationResult ;
+    schema:about ex:themeValidationMetadata ;
     schema:additionalType dcat:CatalogRecord .
 
 ex:codeAssignment a schema:Thing,
@@ -172,6 +166,23 @@ ex:researcherB a schema:Person,
     schema:contactPoint [ a schema:ContactPoint ;
             schema:email "researcher.b@example.org" ] ;
     schema:name "Researcher B" .
+
+ex:themeValidation a prov:Activity,
+        ex:Assessment,
+        ex:Validation,
+        cdifact:DataValidation ;
+    schema:actionStatus schema:CompletedActionStatus ;
+    schema:description "The theme was checked against the coded data, taking the coding uncertainty into account, and accepted." ;
+    schema:name "Theme validation" ;
+    prov:qualifiedAssociation [ a prov:Association ;
+            prov:agent ex:researcherB ;
+            prov:hadRole ex:Validator ] ;
+    prov:qualifiedUsage [ a prov:Usage ;
+            prov:entity ex:theme01 ;
+            prov:hadRole ex:InputData ],
+        [ a prov:Usage ;
+            prov:entity ex:codingUncertainty ;
+            prov:hadRole ex:InputData ] .
 
 ex:researcherA a schema:Person,
         prov:Person ;

@@ -27,6 +27,16 @@
       ],
       "schema:name": "Py-GC-MS/MS data for Bennu sample OREX-803003-0",
       "schema:description": "Raw pyrolysis-GC-MS/MS data (full scan and MRM) for OSIRIS-REx sample OREX-803003-0. The lab-protocol scenario of the provenance-approach comparison (implementationTesting/APPROACHES.md), based on examples/Bennu-py-GC-MSarc.cdifprov.json.",
+      "schema:dateModified": "2023-11-21",
+      "schema:identifier": {
+        "@id": "ex:bennuPyGCMSData-identifier",
+        "@type": [
+          "schema:PropertyValue"
+        ],
+        "schema:propertyID": "RO-Crate metadata file",
+        "schema:value": "examples/ROCRATE/Bennu-py-GC-MSro-crate-metadata.json"
+      },
+      "schema:license": {"@id": "https://creativecommons.org/licenses/by/4.0/"},
       "schema:hasPart": [
         {
           "@id": "ex:20231121_002_OREX-803003-0.cdf",
@@ -38,9 +48,8 @@
           "schema:encodingFormat": "application/x-netcdf"
         }
       ],
-      "schema:dateModified": "2023-11-21"
-    },
-    {"@id": "ex:20231121_002_OREX-803003-0.cdf"}
+      "schema:url": "http://www.opengis.net/def/nil/OGC/0/missing"
+    }
   ],
   "schema:mentions": [
     {
@@ -132,9 +141,9 @@
                   "schema:PropertyValue"
                 ],
                 "schema:name": "Sample mass",
+                "schema:propertyID": "https://example.org/cdif-prov/param_sampleMass",
                 "schema:value": 1,
-                "schema:unitText": "mg",
-                "schema:propertyID": "https://example.org/cdif-prov/param_sampleMass"
+                "schema:unitText": "mg"
               }
             ],
             "schema:result": {
@@ -219,9 +228,9 @@
                   "schema:PropertyValue"
                 ],
                 "schema:name": "Target temperature",
+                "schema:propertyID": "https://example.org/cdif-prov/param_pyrolysisTemp",
                 "schema:value": 600,
-                "schema:unitText": "°C",
-                "schema:propertyID": "https://example.org/cdif-prov/param_pyrolysisTemp"
+                "schema:unitText": "°C"
               },
               {
                 "@id": "ex:bennuPyrolysis/parameter-2",
@@ -229,9 +238,9 @@
                   "schema:PropertyValue"
                 ],
                 "schema:name": "Heating rate",
+                "schema:propertyID": "https://example.org/cdif-prov/param_pyrolysisRate",
                 "schema:value": 10,
-                "schema:unitText": "°C/ms",
-                "schema:propertyID": "https://example.org/cdif-prov/param_pyrolysisRate"
+                "schema:unitText": "°C/ms"
               },
               {
                 "@id": "ex:bennuPyrolysis/parameter-3",
@@ -239,9 +248,9 @@
                   "schema:PropertyValue"
                 ],
                 "schema:name": "Transfer line temperature",
+                "schema:propertyID": "https://example.org/cdif-prov/param_transferLineTemp",
                 "schema:value": 300,
-                "schema:unitText": "°C",
-                "schema:propertyID": "https://example.org/cdif-prov/param_transferLineTemp"
+                "schema:unitText": "°C"
               }
             ],
             "schema:result": {
@@ -300,8 +309,8 @@
                   "schema:PropertyValue"
                 ],
                 "schema:name": "Column",
-                "schema:value": "Rtx-5ms, 30 m × 0.250 mm × 0.50 µm + 5 m guard",
-                "schema:propertyID": "https://example.org/cdif-prov/param_columnType"
+                "schema:propertyID": "https://example.org/cdif-prov/param_columnType",
+                "schema:value": "Rtx-5ms, 30 m × 0.250 mm × 0.50 µm + 5 m guard"
               },
               {
                 "@id": "ex:bennuGCSeparation/parameter-2",
@@ -309,9 +318,9 @@
                   "schema:PropertyValue"
                 ],
                 "schema:name": "Carrier gas flow",
+                "schema:propertyID": "https://example.org/cdif-prov/param_carrierGasFlow",
                 "schema:value": 1.5,
-                "schema:unitText": "mL/min",
-                "schema:propertyID": "https://example.org/cdif-prov/param_carrierGasFlow"
+                "schema:unitText": "mL/min"
               },
               {
                 "@id": "ex:bennuGCSeparation/parameter-3",
@@ -319,8 +328,8 @@
                   "schema:PropertyValue"
                 ],
                 "schema:name": "Split ratio",
-                "schema:value": "10:1",
-                "schema:propertyID": "https://example.org/cdif-prov/param_splitRatio"
+                "schema:propertyID": "https://example.org/cdif-prov/param_splitRatio",
+                "schema:value": "10:1"
               },
               {
                 "@id": "ex:bennuGCSeparation/parameter-4",
@@ -328,9 +337,9 @@
                   "schema:PropertyValue"
                 ],
                 "schema:name": "Inlet temperature",
+                "schema:propertyID": "https://example.org/cdif-prov/param_inletTemp",
                 "schema:value": 300,
-                "schema:unitText": "°C",
-                "schema:propertyID": "https://example.org/cdif-prov/param_inletTemp"
+                "schema:unitText": "°C"
               }
             ],
             "schema:result": {
@@ -416,8 +425,8 @@
                   "schema:PropertyValue"
                 ],
                 "schema:name": "Full scan range",
-                "schema:value": "m/z 50–500",
-                "schema:propertyID": "https://example.org/cdif-prov/param_scanRange"
+                "schema:propertyID": "https://example.org/cdif-prov/param_scanRange",
+                "schema:value": "m/z 50–500"
               },
               {
                 "@id": "ex:bennuMSDetection/parameter-2",
@@ -425,8 +434,8 @@
                   "schema:PropertyValue"
                 ],
                 "schema:name": "Ionization mode",
-                "schema:value": "electron ionization (EI), positive polarity",
-                "schema:propertyID": "https://example.org/cdif-prov/param_ionizationMode"
+                "schema:propertyID": "https://example.org/cdif-prov/param_ionizationMode",
+                "schema:value": "electron ionization (EI), positive polarity"
               },
               {
                 "@id": "ex:bennuMSDetection/parameter-3",
@@ -434,8 +443,8 @@
                   "schema:PropertyValue"
                 ],
                 "schema:name": "MRM target compounds",
-                "schema:value": 38,
-                "schema:propertyID": "https://example.org/cdif-prov/param_mrmCompoundCount"
+                "schema:propertyID": "https://example.org/cdif-prov/param_mrmCompoundCount",
+                "schema:value": 38
               },
               {
                 "@id": "ex:bennuMSDetection/parameter-4",
@@ -443,9 +452,9 @@
                   "schema:PropertyValue"
                 ],
                 "schema:name": "Ion source temperature",
+                "schema:propertyID": "ion source temperature",
                 "schema:value": 300,
-                "schema:unitText": "°C",
-                "schema:propertyID": "ion source temperature"
+                "schema:unitText": "°C"
               },
               {
                 "@id": "ex:bennuMSDetection/parameter-5",
@@ -453,9 +462,9 @@
                   "schema:PropertyValue"
                 ],
                 "schema:name": "Full scan time",
+                "schema:propertyID": "full scan time",
                 "schema:value": 0.1,
-                "schema:unitText": "s",
-                "schema:propertyID": "full scan time"
+                "schema:unitText": "s"
               }
             ],
             "schema:result": {"@id": "ex:20231121_002_OREX-803003-0.cdf"},

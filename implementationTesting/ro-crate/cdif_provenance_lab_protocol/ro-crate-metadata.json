@@ -28,14 +28,9 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "hasPart": [
-        {
-          "@id": "https://example.org/cdif-prov/bennuPyGCMSData"
-        },
-        {
-          "@id": "https://example.org/cdif-prov/20231121_002_OREX-803003-0.cdf"
-        }
-      ],
+      "hasPart": {
+        "@id": "https://example.org/cdif-prov/bennuPyGCMSData"
+      },
       "mentions": [
         {
           "@id": "https://example.org/cdif-prov/bennuPyGCMSRun"
@@ -64,10 +59,23 @@
       "@type": "Dataset",
       "name": "Py-GC-MS/MS data for Bennu sample OREX-803003-0",
       "description": "Raw pyrolysis-GC-MS/MS data (full scan and MRM) for OSIRIS-REx sample OREX-803003-0. The lab-protocol scenario of the provenance-approach comparison (implementationTesting/APPROACHES.md), based on examples/Bennu-py-GC-MSarc.cdifprov.json.",
+      "identifier": {
+        "@id": "https://example.org/cdif-prov/bennuPyGCMSData-identifier"
+      },
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "url": "http://www.opengis.net/def/nil/OGC/0/missing",
       "dateModified": "2023-11-21",
       "hasPart": {
         "@id": "https://example.org/cdif-prov/20231121_002_OREX-803003-0.cdf"
       }
+    },
+    {
+      "@id": "https://example.org/cdif-prov/bennuPyGCMSData-identifier",
+      "@type": "PropertyValue",
+      "propertyID": "RO-Crate metadata file",
+      "value": "examples/ROCRATE/Bennu-py-GC-MSro-crate-metadata.json"
     },
     {
       "@id": "https://example.org/cdif-prov/NASA_GSFC",

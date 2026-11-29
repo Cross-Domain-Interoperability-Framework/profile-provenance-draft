@@ -7,7 +7,7 @@
 
 <https://cds.climate.copernicus.eu/datasets/projections-cordex-domains-single-levels> a prov:Entity .
 
-ex:climateProfileDatasetCollection a schema1:Collection,
+ex:climateProfileMetadata a schema1:Collection,
         schema1:Dataset,
         prov:Entity ;
     schema1:conditionsOfAccess "No license or access conditions are stated in the source DDI-CDI model (climate-profile-BB.jsonld)." ;
@@ -27,18 +27,21 @@ ex:climateProfileDatasetCollection a schema1:Collection,
         <urn:int-esseric:ce3e678d-6a06-49c6-a789-d5f298f9691b>,
         <urn:int-esseric:e9dcba37-9694-4cb4-b45c-b17bf1052bc9>,
         <urn:int-esseric:f4cccd74-9d10-4411-9698-8196e8b3c83f> ;
-    schema1:identifier "ex:climateProfileDatasetCollection" ;
+    schema1:identifier [ a schema1:PropertyValue ;
+            schema1:propertyID "example.org" ;
+            schema1:url "https://example.org/cdif-prov/climateProfileDatasetCollection" ;
+            schema1:value "https://example.org/cdif-prov/climateProfileDatasetCollection" ] ;
     schema1:name "Climate Profile Dataset Collection" ;
-    schema1:subjectOf ex:climateProfileDatasetCollection-record ;
+    schema1:subjectOf ex:climateProfileMetadata-record ;
     schema1:url "http://www.opengis.net/def/nil/OGC/0/missing" ;
     prov:wasGeneratedBy ex:climateProfileWorkflow .
 
-ex:climateProfileDatasetCollection-record a schema1:Dataset ;
+ex:climateProfileMetadata-record a schema1:Dataset ;
     dcterms:conformsTo <https://w3id.org/cdif/core/2.0>,
         <https://w3id.org/cdif/discovery/2.0>,
         <https://w3id.org/cdif/manifest/2.0>,
         <https://w3id.org/cdif/provenance/2.0> ;
-    schema1:about ex:climateProfileDatasetCollection ;
+    schema1:about ex:climateProfileMetadata ;
     schema1:additionalType dcat:CatalogRecord .
 
 ex:climateProfileWorkflow a prov:Activity ;
@@ -55,8 +58,13 @@ ex:climateProfileWorkflow a prov:Activity ;
 
 <urn:int-esseric:1c7ba25f-61b5-4be4-96ff-633a38b9d507> a schema1:Dataset,
         prov:Entity ;
+    schema1:conditionsOfAccess "No license or access conditions are stated in the source DDI-CDI model (climate-profile-BB.jsonld)." ;
+    schema1:dateModified "2026-11-27" ;
     schema1:description "Climate profile time series exported as a comma-separated text file." ;
     schema1:distribution <urn:int-esseric:1c7ba25f-61b5-4be4-96ff-633a38b9d507-file> ;
+    schema1:identifier [ a schema1:PropertyValue ;
+            schema1:propertyID "int.esseric" ;
+            schema1:value "1c7ba25f-61b5-4be4-96ff-633a38b9d507" ] ;
     schema1:name "Climate Profile CSV" ;
     prov:wasGeneratedBy <urn:int-esseric:1d12ef34-74f2-4566-8e2b-dc430e019e16> .
 
@@ -88,7 +96,7 @@ Converting into a table with a variable per column""" ;
         <urn:int-esseric:e9dcba37-9694-4cb4-b45c-b17bf1052bc9> .
 
 <urn:int-esseric:212346bc-26fc-4bfc-9cca-cf05a11b7645-file> a schema1:DataDownload ;
-    schema1:contentUrl "mean_precipitation_flux-2025-2049.nc" ;
+    schema1:contentUrl "http://www.opengis.net/def/nil/OGC/0/missing" ;
     schema1:encodingFormat "application/x-netcdf" ;
     schema1:name "mean_precipitation_flux-2025-2049.nc" .
 
@@ -104,7 +112,12 @@ Converting into a table with a variable per column""" ;
 
 <urn:int-esseric:30dd2f73-1e8d-4b01-ba05-e9d415d716c3> a schema1:Dataset,
         prov:Entity ;
+    schema1:conditionsOfAccess "No license or access conditions are stated in the source DDI-CDI model (climate-profile-BB.jsonld)." ;
+    schema1:dateModified "2026-11-27" ;
     schema1:distribution <urn:int-esseric:30dd2f73-1e8d-4b01-ba05-e9d415d716c3-file> ;
+    schema1:identifier [ a schema1:PropertyValue ;
+            schema1:propertyID "int.esseric" ;
+            schema1:value "30dd2f73-1e8d-4b01-ba05-e9d415d716c3" ] ;
     schema1:name "Spatial Mean Climate Time Series" ;
     prov:wasGeneratedBy <urn:int-esseric:1d12ef34-74f2-4566-8e2b-dc430e019e16> .
 
@@ -113,8 +126,13 @@ Converting into a table with a variable per column""" ;
 
 <urn:int-esseric:3ae2b2e3-942b-4e2a-a9c6-fec7033154cd> a schema1:Dataset,
         prov:Entity ;
+    schema1:conditionsOfAccess "No license or access conditions are stated in the source DDI-CDI model (climate-profile-BB.jsonld)." ;
+    schema1:dateModified "2026-11-27" ;
     schema1:description "Climate profile time series exported as NetCDF." ;
     schema1:distribution <urn:int-esseric:3ae2b2e3-942b-4e2a-a9c6-fec7033154cd-file> ;
+    schema1:identifier [ a schema1:PropertyValue ;
+            schema1:propertyID "int.esseric" ;
+            schema1:value "3ae2b2e3-942b-4e2a-a9c6-fec7033154cd" ] ;
     schema1:name "Climate Profile NetCDF" ;
     prov:wasGeneratedBy <urn:int-esseric:1d12ef34-74f2-4566-8e2b-dc430e019e16> .
 
@@ -123,13 +141,18 @@ Converting into a table with a variable per column""" ;
     schema1:encodingFormat "application/x-netcdf" .
 
 <urn:int-esseric:5292d260-7edb-4fce-be40-a266b37706b9-file> a schema1:DataDownload ;
-    schema1:contentUrl "maximum_2m_temperature_in_the_last_24_hours-2025-2049.nc" ;
+    schema1:contentUrl "http://www.opengis.net/def/nil/OGC/0/missing" ;
     schema1:encodingFormat "application/x-netcdf" ;
     schema1:name "maximum_2m_temperature_in_the_last_24_hours-2025-2049.nc" .
 
 <urn:int-esseric:55bce2b7-b8ac-4496-9826-a688343f9d66> a schema1:Dataset,
         prov:Entity ;
+    schema1:conditionsOfAccess "No license or access conditions are stated in the source DDI-CDI model (climate-profile-BB.jsonld)." ;
+    schema1:dateModified "2026-11-27" ;
     schema1:distribution <urn:int-esseric:55bce2b7-b8ac-4496-9826-a688343f9d66-file> ;
+    schema1:identifier [ a schema1:PropertyValue ;
+            schema1:propertyID "int.esseric" ;
+            schema1:value "55bce2b7-b8ac-4496-9826-a688343f9d66" ] ;
     schema1:name "Climate Profile TXT" ;
     prov:wasGeneratedBy <urn:int-esseric:1d12ef34-74f2-4566-8e2b-dc430e019e16> .
 
@@ -165,12 +188,12 @@ Converting into a table with a variable per column""" ;
     schema1:name "longitude_min" .
 
 <urn:int-esseric:8c2bffef-5b2d-4cc6-8074-2f7a7ef7dea8-file> a schema1:DataDownload ;
-    schema1:contentUrl "2m_relative_humidity-2025-2049.nc" ;
+    schema1:contentUrl "http://www.opengis.net/def/nil/OGC/0/missing" ;
     schema1:encodingFormat "application/x-netcdf" ;
     schema1:name "2m_relative_humidity-2025-2049.nc" .
 
 <urn:int-esseric:999a6f60-abef-4bf0-9c28-a2d0d2ee199b-file> a schema1:DataDownload ;
-    schema1:contentUrl "surface_solar_radiation_downwards-2025-2049.nc" ;
+    schema1:contentUrl "http://www.opengis.net/def/nil/OGC/0/missing" ;
     schema1:encodingFormat "application/x-netcdf" ;
     schema1:name "surface_solar_radiation_downwards-2025-2049.nc" .
 
@@ -194,7 +217,7 @@ Converting into a table with a variable per column""" ;
     schema1:name "Climate Variable" .
 
 <urn:int-esseric:b608d6a2-505c-4fea-8f81-0d4139cf13ac-file> a schema1:DataDownload ;
-    schema1:contentUrl "minimum_2m_temperature_in_the_last_24_hours-2025-2049.nc" ;
+    schema1:contentUrl "http://www.opengis.net/def/nil/OGC/0/missing" ;
     schema1:encodingFormat "application/x-netcdf" ;
     schema1:name "minimum_2m_temperature_in_the_last_24_hours-2025-2049.nc" .
 
@@ -202,12 +225,17 @@ Converting into a table with a variable per column""" ;
     schema1:name "longitude_max" .
 
 <urn:int-esseric:ce3e678d-6a06-49c6-a789-d5f298f9691b> a schema1:Dataset ;
+    schema1:conditionsOfAccess "No license or access conditions are stated in the source DDI-CDI model (climate-profile-BB.jsonld)." ;
+    schema1:dateModified "2026-11-27" ;
     schema1:description "wind speed data for 2026_2030" ;
     schema1:distribution <urn:int-esseric:ce3e678d-6a06-49c6-a789-d5f298f9691b-file> ;
+    schema1:identifier [ a schema1:PropertyValue ;
+            schema1:propertyID "int.esseric" ;
+            schema1:value "ce3e678d-6a06-49c6-a789-d5f298f9691b" ] ;
     schema1:name "wind_speed_2026_2030" .
 
 <urn:int-esseric:ce3e678d-6a06-49c6-a789-d5f298f9691b-file> a schema1:DataDownload ;
-    schema1:contentUrl "Downloads/10m_wind_speed_2026_2030_CROPPED.nc" ;
+    schema1:contentUrl "http://www.opengis.net/def/nil/OGC/0/missing" ;
     schema1:encodingFormat "application/x-netcdf" ;
     schema1:name "wind_speed_2026_2030" .
 
@@ -225,7 +253,7 @@ Converting into a table with a variable per column""" ;
         <urn:int-esseric:3db57574-77fd-4e6e-a7bf-f835236c1dae> .
 
 <urn:int-esseric:e9dcba37-9694-4cb4-b45c-b17bf1052bc9-file> a schema1:DataDownload ;
-    schema1:contentUrl "10m_wind_speed-2025-2049.nc" ;
+    schema1:contentUrl "http://www.opengis.net/def/nil/OGC/0/missing" ;
     schema1:encodingFormat "application/x-netcdf" ;
     schema1:name "10m_wind_speed-2025-2049.nc" .
 
@@ -236,7 +264,7 @@ Converting into a table with a variable per column""" ;
     schema1:name "Analysis Period" .
 
 <urn:int-esseric:f4cccd74-9d10-4411-9698-8196e8b3c83f-file> a schema1:DataDownload ;
-    schema1:contentUrl "2m_air_temperature-2025-2049.nc" ;
+    schema1:contentUrl "http://www.opengis.net/def/nil/OGC/0/missing" ;
     schema1:encodingFormat "application/x-netcdf" ;
     schema1:name "2m_air_temperature-2025-2049.nc" .
 
@@ -263,8 +291,13 @@ Converting into a table with a variable per column""" ;
 
 <urn:int-esseric:212346bc-26fc-4bfc-9cca-cf05a11b7645> a schema1:Dataset,
         prov:Entity ;
+    schema1:conditionsOfAccess "No license or access conditions are stated in the source DDI-CDI model (climate-profile-BB.jsonld)." ;
+    schema1:dateModified "2026-11-27" ;
     schema1:description "Merged continuous NetCDF climate dataset (mean precipitation flux), 2025–2049, one field per emission scenario." ;
     schema1:distribution <urn:int-esseric:212346bc-26fc-4bfc-9cca-cf05a11b7645-file> ;
+    schema1:identifier [ a schema1:PropertyValue ;
+            schema1:propertyID "int.esseric" ;
+            schema1:value "212346bc-26fc-4bfc-9cca-cf05a11b7645" ] ;
     schema1:name "mean_precipitation_flux-2025-2049.nc" ;
     prov:wasGeneratedBy <urn:int-esseric:23011d98-d87a-493a-b06e-202d3a41242f> .
 
@@ -278,8 +311,13 @@ Converting into a table with a variable per column""" ;
 
 <urn:int-esseric:5292d260-7edb-4fce-be40-a266b37706b9> a schema1:Dataset,
         prov:Entity ;
+    schema1:conditionsOfAccess "No license or access conditions are stated in the source DDI-CDI model (climate-profile-BB.jsonld)." ;
+    schema1:dateModified "2026-11-27" ;
     schema1:description "Merged continuous NetCDF climate dataset (maximum 2m temperature in the last 24 hours), 2025–2049, one field per emission scenario." ;
     schema1:distribution <urn:int-esseric:5292d260-7edb-4fce-be40-a266b37706b9-file> ;
+    schema1:identifier [ a schema1:PropertyValue ;
+            schema1:propertyID "int.esseric" ;
+            schema1:value "5292d260-7edb-4fce-be40-a266b37706b9" ] ;
     schema1:name "maximum_2m_temperature_in_the_last_24_hours-2025-2049.nc" ;
     prov:wasGeneratedBy <urn:int-esseric:23011d98-d87a-493a-b06e-202d3a41242f> .
 
@@ -298,8 +336,13 @@ Converting into a table with a variable per column""" ;
 
 <urn:int-esseric:8c2bffef-5b2d-4cc6-8074-2f7a7ef7dea8> a schema1:Dataset,
         prov:Entity ;
+    schema1:conditionsOfAccess "No license or access conditions are stated in the source DDI-CDI model (climate-profile-BB.jsonld)." ;
+    schema1:dateModified "2026-11-27" ;
     schema1:description "Merged continuous NetCDF climate dataset (2m relative humidity), 2025–2049, one field per emission scenario." ;
     schema1:distribution <urn:int-esseric:8c2bffef-5b2d-4cc6-8074-2f7a7ef7dea8-file> ;
+    schema1:identifier [ a schema1:PropertyValue ;
+            schema1:propertyID "int.esseric" ;
+            schema1:value "8c2bffef-5b2d-4cc6-8074-2f7a7ef7dea8" ] ;
     schema1:name "2m_relative_humidity-2025-2049.nc" ;
     prov:wasGeneratedBy <urn:int-esseric:23011d98-d87a-493a-b06e-202d3a41242f> .
 
@@ -310,8 +353,13 @@ Converting into a table with a variable per column""" ;
 
 <urn:int-esseric:999a6f60-abef-4bf0-9c28-a2d0d2ee199b> a schema1:Dataset,
         prov:Entity ;
+    schema1:conditionsOfAccess "No license or access conditions are stated in the source DDI-CDI model (climate-profile-BB.jsonld)." ;
+    schema1:dateModified "2026-11-27" ;
     schema1:description "Merged continuous NetCDF climate dataset (surface solar radiation downwards), 2025–2049, one field per emission scenario." ;
     schema1:distribution <urn:int-esseric:999a6f60-abef-4bf0-9c28-a2d0d2ee199b-file> ;
+    schema1:identifier [ a schema1:PropertyValue ;
+            schema1:propertyID "int.esseric" ;
+            schema1:value "999a6f60-abef-4bf0-9c28-a2d0d2ee199b" ] ;
     schema1:name "surface_solar_radiation_downwards-2025-2049.nc" ;
     prov:wasGeneratedBy <urn:int-esseric:23011d98-d87a-493a-b06e-202d3a41242f> .
 
@@ -321,8 +369,13 @@ Converting into a table with a variable per column""" ;
 
 <urn:int-esseric:b608d6a2-505c-4fea-8f81-0d4139cf13ac> a schema1:Dataset,
         prov:Entity ;
+    schema1:conditionsOfAccess "No license or access conditions are stated in the source DDI-CDI model (climate-profile-BB.jsonld)." ;
+    schema1:dateModified "2026-11-27" ;
     schema1:description "Merged continuous NetCDF climate dataset (minimum 2m temperature in the last 24 hours), 2025–2049, one field per emission scenario." ;
     schema1:distribution <urn:int-esseric:b608d6a2-505c-4fea-8f81-0d4139cf13ac-file> ;
+    schema1:identifier [ a schema1:PropertyValue ;
+            schema1:propertyID "int.esseric" ;
+            schema1:value "b608d6a2-505c-4fea-8f81-0d4139cf13ac" ] ;
     schema1:name "minimum_2m_temperature_in_the_last_24_hours-2025-2049.nc" ;
     prov:wasGeneratedBy <urn:int-esseric:23011d98-d87a-493a-b06e-202d3a41242f> .
 
@@ -341,8 +394,13 @@ Converting into a table with a variable per column""" ;
 
 <urn:int-esseric:f4cccd74-9d10-4411-9698-8196e8b3c83f> a schema1:Dataset,
         prov:Entity ;
+    schema1:conditionsOfAccess "No license or access conditions are stated in the source DDI-CDI model (climate-profile-BB.jsonld)." ;
+    schema1:dateModified "2026-11-27" ;
     schema1:description "Merged continuous NetCDF climate dataset (2m air temperature), 2025–2049, one field per emission scenario." ;
     schema1:distribution <urn:int-esseric:f4cccd74-9d10-4411-9698-8196e8b3c83f-file> ;
+    schema1:identifier [ a schema1:PropertyValue ;
+            schema1:propertyID "int.esseric" ;
+            schema1:value "f4cccd74-9d10-4411-9698-8196e8b3c83f" ] ;
     schema1:name "2m_air_temperature-2025-2049.nc" ;
     prov:wasGeneratedBy <urn:int-esseric:23011d98-d87a-493a-b06e-202d3a41242f> .
 
@@ -353,8 +411,13 @@ Converting into a table with a variable per column""" ;
 
 <urn:int-esseric:e9dcba37-9694-4cb4-b45c-b17bf1052bc9> a schema1:Dataset,
         prov:Entity ;
+    schema1:conditionsOfAccess "No license or access conditions are stated in the source DDI-CDI model (climate-profile-BB.jsonld)." ;
+    schema1:dateModified "2026-11-27" ;
     schema1:description "Merged continuous NetCDF climate dataset (10m wind speed), 2025–2049, one field per emission scenario." ;
     schema1:distribution <urn:int-esseric:e9dcba37-9694-4cb4-b45c-b17bf1052bc9-file> ;
+    schema1:identifier [ a schema1:PropertyValue ;
+            schema1:propertyID "int.esseric" ;
+            schema1:value "e9dcba37-9694-4cb4-b45c-b17bf1052bc9" ] ;
     schema1:name "10m_wind_speed-2025-2049.nc" ;
     prov:wasGeneratedBy <urn:int-esseric:23011d98-d87a-493a-b06e-202d3a41242f> .
 

@@ -7,13 +7,27 @@
     "bios": "https://bioschemas.org/",
     "ex": "https://example.org/"
   },
-  "@id": "ex:dataset_epma_olivine_001",
+  "@id": "ex:epma_olivine_001_metadata",
   "@type": [
     "schema:Dataset"
   ],
   "schema:name": "Olivine major element compositions, Kilauea Iki lava lake",
-  "schema:identifier": "https://doi.org/10.1234/olivine-kilauea-2024",
+  "schema:identifier": [
+    "https://doi.org/10.1234/olivine-kilauea-2024",
+    {
+      "@type": [
+        "schema:PropertyValue"
+      ],
+      "schema:propertyID": "example.org",
+      "schema:value": "https://example.org/dataset_epma_olivine_001",
+      "schema:url": "https://example.org/dataset_epma_olivine_001"
+    }
+  ],
   "schema:dateModified": "2024-08-15",
+  "schema:license": [
+    "https://creativecommons.org/licenses/by/4.0/"
+  ],
+  "schema:url": "https://doi.org/10.1234/olivine-kilauea-2024",
   "schema:subjectOf": {
     "@type": [
       "schema:Dataset"
@@ -23,9 +37,9 @@
         "@id": "dcat:CatalogRecord"
       }
     ],
-    "@id": "ex:metadata_epma_olivine_001",
+    "@id": "ex:epma_olivine_001_metadata-record",
     "schema:about": {
-      "@id": "ex:dataset_epma_olivine_001"
+      "@id": "ex:epma_olivine_001_metadata"
     },
     "dcterms:conformsTo": [
       {
@@ -339,6 +353,9 @@
       "schema:result": [
         {
           "@id": "ex:dataset_epma_olivine_001",
+          "@type": [
+            "prov:Entity"
+          ],
           "schema:name": "Final olivine composition dataset"
         }
       ],
