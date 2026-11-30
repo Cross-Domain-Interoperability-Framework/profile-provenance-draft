@@ -1,6 +1,8 @@
-# prov-context-quality
+# CDIF Provenance profile (draft)
 
 Properties for describing the origin of data, the situation of its creation, and assessment of data quality to inform use.
+
+This repository publishes the CDIF Provenance profile, the `cdifProvenance` building block: `prov:wasGeneratedBy` as an array of `cdifProvActivity` activities. The schema, SHACL rules, frame and synced examples come from [metadataBuildingBlocks](https://github.com/usgin/metadataBuildingBlocks), and `FrameAndValidate.py` comes from the [validation](https://github.com/Cross-Domain-Interoperability-Framework/validation) repository. Edit those sources, not the copies here. The repository also has design notes comparing provenance vocabularies, converters to and from cdifProv, and the provenance scenarios in [implementationTesting/](implementationTesting/).
 
 There is a related [Google drive](https://drive.google.com/drive/folders/1TGToyv72qedgMB5vr8ZImSdn79hH0TMc?usp=drive_link) that contains meeting notes and some other documents.
 
@@ -29,7 +31,6 @@ There is a related [Google drive](https://drive.google.com/drive/folders/1TGToyv
     | anything else (a browser) | `vocabularies/docs/activityTypes.html` | `vocabularies/docs/activityTypes.html#<notation>` |
 
     So a browser following a concept IRI lands on that concept in the HTML view, and an RDF client gets the concept's own SKOS description. The rules are in [ids/cdif/.htaccess](https://github.com/perma-id/w3id.org/blob/master/ids/cdif/.htaccess) of the w3id repo; they map the last IRI segment straight onto a file name, which is why a concept's local name must equal its `skos:notation`. For example, `curl -L -H "Accept: text/turtle" https://w3id.org/cdif/provenance/activityType/samplePreparation` returns that concept in Turtle.
-- **[output_uc4 (1).ttl](output_uc4%20(1).ttl)** — PROV-O example: ML model development pipeline (data transformation, model development, model validation) demonstrating `prov:Activity`, `prov:Entity`, and `prov:wasAssociatedWith` patterns.
 
 ### Tools
 
@@ -56,20 +57,36 @@ python tools/galaxyROCrateToCDIFActions.py crate.rocrate.zip -o output.actions.c
 python tools/galaxyROCrateToCDIFActions.py crate-directory/ -o output.actions.cdifprov.json -v
 ```
 
+- **[tools/usedResources.py](tools/usedResources.py)** — Moves what an activity used out of role-keyed `prov:used` wrappers, into `schema:instrument` (instruments, software and reagents, each with a Wikidata kind term) and `schema:object` (inputs). Both converters end with it, and `python tools/usedResources.py <file>…` migrates an existing document in place.
+- **[tools/cdifProvToProvO.py](tools/cdifProvToProvO.py)** — Converts a cdifProv record to PROV-O Turtle, qualified or, with `--unqualified`, as plain relations. `--generated` also states `prov:generated` from each activity to what it generates, so a JSON-LD tree can nest each product under its activity. The mapping is [implementationTesting/MAPPING.md](implementationTesting/MAPPING.md).
+- **[tools/rdfToJsonLdTree.py](tools/rdfToJsonLdTree.py)** — Turns any RDF (Turtle, or flattened JSON-LD) into one compacted JSON-LD tree, rooted on the record's dataset or on `--root`. It exits 1 unless the tree is isomorphic to its source.
+- **[tools/rdfToSvg.py](tools/rdfToSvg.py)** — Draws any RDF as an SVG node-link diagram with Graphviz (`dot` on the PATH). With `--rooted` or `--root`, the diagram is laid out from the record's root.
+- **[tools/buildVocabularyFiles.py](tools/buildVocabularyFiles.py)** — Writes the Turtle copy of a SKOS vocabulary and one JSON-LD and Turtle file per concept (see Semantic Resources).
+
+The commands for every generated file in `implementationTesting/` are in [implementationTesting/README.md](implementationTesting/README.md).
+
 ### Examples
 
-The [Examples/](Examples/) folder contains provenance instance documents in various formats. Source RO-Crate files are in the [Examples/ROCRATE/](Examples/ROCRATE/) subfolder.
+The [examples/](examples/) folder contains provenance instance documents in various formats. Source RO-Crate files are in the [examples/ROCRATE/](examples/ROCRATE/) subfolder.
 
 | File | Description |
 |---|---|
+| `exampleCdifProvenance.json`, `exampleEPMAProvenance.json` | The building block's examples, synced from metadataBuildingBlocks: processed seismic survey data, and olivine compositions from the Kilauea Iki lava lake |
 | `ODIS_provExampleJulesVerne.json` | ODIS/OIH provenance example (schema.org Action pattern) |
 | `Bennu-py-GC-MS*.json` | Bennu asteroid py-GC-MS/MS analytical workflow — standard WRROC and ARC profile versions, with source RO-Crates and cdifProv conversions |
 | `FeS2-Analysis.actions.cdifprov.json` | Galaxy FeS2 workflow |
 | `Paper_1_Pt3Sn.actions.cdifprov.json` | Galaxy Pt3Sn catalyst workflow |
+| `Paper_1_Pt3Sn.steps.cdifprov.json` | The same run as one activity whose `schema:actionProcess` HowTo has its 27 steps typed `schema:HowToStep` and `schema:Action`; written once, by hand, from the `.actions` file |
 | `Paper_2_Diphosphine*.actions.cdifprov.json` | Galaxy Diphosphine workflow |
 | `Paper_3-Au-colloids.actions.cdifprov.json` | Galaxy Au colloids workflow |
 | `Paper_5-LaMnO3*.actions.cdifprov.json` | Galaxy LaMnO3 catalytic behaviour workflow |
 | `Paper_8-EXAFS-fitting.actions.cdifprov.json` | Galaxy EXAFS fitting workflow |
+| `cdif_provenance_*.jsonld` | PROV-O examples: core (a derived dataset; the `-noQaul` version qualifies only the association and the derivation), and qualitative and quantitative assessments |
+| `ddi/` | Two DDI-CDI workflow descriptions (climate profile, sogreen weather data), with a review of the climate-profile model; their cdifProv records are in `implementationTesting/` |
+
+### Implementation testing
+
+[implementationTesting/](implementationTesting/) holds the provenance scenarios: a laboratory measurement, a computational workflow, a minimal record, a laboratory protocol, a field sample, a qualitative assessment, and two records rendered from the DDI-CDI models. Each is a hand-written cdifProv record. The generated renderings beside each record are qualified and plain PROV-O, an RO-Crate 1.1 crate, JSON-LD trees and SVG diagrams. The laboratory measurement is also written in DDI-CDI, P-Plan, ProvONE, SOSA/SSN and PROV-JSON. Start with [implementationTesting/README.md](implementationTesting/README.md), which says how every file is made. [APPROACHES.md](implementationTesting/APPROACHES.md) compares the approaches, and [MAPPING.md](implementationTesting/MAPPING.md) maps cdifProv to PROV-O and RO-Crate.
 
 Galaxy workflow RO-Crates originate from [Zenodo record 13842780](https://zenodo.org/records/13842780). Galaxy `.actions.cdifprov.json` files were generated using [tools/galaxyROCrateToCDIFActions.py](tools/galaxyROCrateToCDIFActions.py) (one action per step). The HowTo/step conversions of the same crates are in [archive/examples/](archive/examples/). Bennu ARC examples were generated using [tools/WRROCToCdifProv.py](tools/WRROCToCdifProv.py).
 
@@ -105,11 +122,51 @@ Equal counts are the invariant; a shortfall means a node was dropped.
 - [Cross-Domain-Interoperability-Framework/packaging](https://github.com/Cross-Domain-Interoperability-Framework/packaging) — CDIF packaging tools including RO-Crate and WRROC converters
 - [Cross-Domain-Interoperability-Framework/validation](https://github.com/Cross-Domain-Interoperability-Framework/validation) — CDIF validation schemas and SHACL shapes
 
-## Changelog — reviewRevision202606 (updates since branched from `main`)
+## Changelog
 
-This release-review branch has diverged from `main` with the following updates,
-synced from the CDIF **metadataBuildingBlocks** source (see
-`git log main..reviewRevision202606` for the full per-commit history):
+### Since the review revision was merged (November 2026)
+
+The pull requests merged into `main` have the details.
+
+- **CDIF 2.0 (2026-11-18)** — schema, SHACL and `FrameAndValidate.py` synced to CDIF 2.0, and the
+  examples moved to the 2.0 conformance URIs.
+- **What an activity used: `schema:instrument` / `schema:object` (2026-11)** — CDIF
+  no longer accepts role-keyed `prov:used` wrappers (metadataBuildingBlocks #81, #82).
+  Instruments, software and reagents are `schema:instrument` items, each with a Wikidata
+  kind term (entity IRI) in `schema:additionalType`; inputs are `schema:object`; the plan
+  is `schema:actionProcess`. Both converters end with `tools/usedResources.py`, which
+  migrated the Galaxy, Bennu and implementation-testing examples; the ARC converter no
+  longer puts the lab protocol in `schema:instrument` (it is the `actionProcess`). See
+  [docs/PROPOSAL_2026-11-11_activity_used_resources.md](docs/PROPOSAL_2026-11-11_activity_used_resources.md).
+- **Frame no longer filters (2026-11-10)** — the activity sub-frames in
+  `cdifProvenance-frame.jsonld` named nested properties, so inputs, Role agents and stepless
+  procedures were silently left out of the framed output and never validated. They are now
+  `@embed` only.
+- **Activity vocabulary (2026-11-12)** — steps are typed with the CDIF provenance activity
+  vocabulary, `vocabularies/CDIF_Activities.json`; `activityTypes.jsonld` (v0.1) is deprecated,
+  each concept pointing at its replacement. The earlier vocabulary drafts are archived.
+- **Galaxy runs one action per step** — the HowTo/step converter and its outputs are in
+  [archive/](archive/). `Paper_1_Pt3Sn.steps.cdifprov.json` shows the HowTo-step form for one run.
+- **Implementation testing** — the provenance scenarios in [implementationTesting/](implementationTesting/),
+  each as a hand-written cdifProv record. From each record come qualified and plain PROV-O
+  (`tools/cdifProvToProvO.py`), an RO-Crate 1.1 crate, JSON-LD trees (`tools/rdfToJsonLdTree.py`)
+  and SVG diagrams (`tools/rdfToSvg.py`). Two more records come from DDI-CDI workflow models.
+- **PROV-O conventions** — the run, not its last step, generates the results it lists; a run lists
+  its steps in `dcterms:hasPart`; and every cdifProv record's PROV-O is written with `--generated`, so
+  its trees nest each product under its activity, with no `@reverse` (2026-11-29).
+- **Diagrams (2026-11-30)** — one diagram per record, `<name>.svg`, laid out from the record's root.
+- **Records meet CDIF Core (2026-11-29)** — the cdifProv records in `implementationTesting/` were
+  given the properties CDIF Core requires. Where a record's root `@id` was also its data product's,
+  the root `@id` now names the metadata (the target of the catalog record's `schema:about`), and
+  the product is identified by the dataset's `schema:identifier`, as in `exampleEPMAProvenance.json`.
+  `cdif_provenance_lab_protocol.v2.json` does the same for the laboratory protocol.
+- **Property spreadsheet** — `cdifProvenanceStructuredSchema_properties.xlsx`, the release
+  schema's property tree.
+
+### 2026-06 review revision (merged into `main` 2026-10-28)
+
+The `reviewRevision202606` branch made these updates, synced from the CDIF
+**metadataBuildingBlocks** source:
 
 - **Populated from metadataBuildingBlocks** — `*StructuredSchema.json`, merged SHACL,
   JSON-LD frame, examples, and the normative `FrameAndValidate.py` generated from the
@@ -123,14 +180,6 @@ synced from the CDIF **metadataBuildingBlocks** source (see
   role-keyed wrappers (`schema:instrument` / `bios:computationalTool` / `prov:reagent`)
   alongside string / `{@id}` / inline `prov:Entity`; profiles pin a wrapper's shape via
   a constraint-only `if/then` (never a narrowed `anyOf`).
-- **What an activity used: `schema:instrument` / `schema:object` (2026-11)** — CDIF
-  no longer accepts role-keyed `prov:used` wrappers (metadataBuildingBlocks #81, #82).
-  Instruments, software and reagents are `schema:instrument` items, each with a Wikidata
-  kind term (entity IRI) in `schema:additionalType`; inputs are `schema:object`; the plan
-  is `schema:actionProcess`. Both converters end with `tools/usedResources.py`, which
-  migrated the Galaxy, Bennu and implementation-testing examples; the ARC converter no
-  longer puts the lab protocol in `schema:instrument` (it is the `actionProcess`). See
-  [docs/PROPOSAL_2026-11-11_activity_used_resources.md](docs/PROPOSAL_2026-11-11_activity_used_resources.md).
 - **`skos:notation` → single string** at concept level (consistent with the codelist
   single-notation design).
 - **`FrameAndValidate.py`** (normative, drift-checked against
