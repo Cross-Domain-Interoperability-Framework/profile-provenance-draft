@@ -1,6 +1,17 @@
 # Proposal: drop `prov:used` from the schema.org activity (cdifProvActivity)
 
-Status: draft for discussion, 2026-11-11. No schema has been changed.
+Status: **adopted** for CDIF, 2026-11-11. Written as a draft for discussion on 2026-11-11; the
+body below is that design, with the decisions recorded in §7, and is not otherwise updated.
+
+- **Schemas:** metadataBuildingBlocks #81 (merged 2026-11-11) and #82 (the at-least-one-of rule,
+  merged the same day), synced into this repository by PR #24.
+- **Converters:** PR #31 (2026-11-13). Both converters here end with `tools/usedResources.py`,
+  which also migrates an existing document.
+- **Deferred:** the PROV mapping (§4.6, §7 item 10) is still not part of any schema. This
+  repository's `tools/cdifProvToProvO.py` writes a PROV-O reading of a cdifProv record, mapped in
+  `implementationTesting/MAPPING.md`.
+- **Not tracked here:** §8, geochemBuildingBlocks' adoption, and the measurements of production
+  stores in §6.
 
 **Scope.** Sections 1–7 are CDIF: metadataBuildingBlocks, the `profile-*` release repos and the
 validation repo. CDIF has no TAPP. Everything about TAPPs is in **§8**, and applies only in
