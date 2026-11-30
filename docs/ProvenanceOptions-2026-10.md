@@ -1,14 +1,14 @@
 # CDIF Provenance Options
 
-**Date:** 2026-10-25
-**Status:** Draft for review.  October 2026 Update: Building Blocks, External Profiles and PROV-JSONLD
-**Based on:** [ProvenanceOptions.md](../archive/ProvenanceOptions.md) (2026-03-11), which is left unchanged. This document carries that comparison forward. The changes are listed in [§15](#15-changes-from-provenanceoptionsmd).
+**Date:** 2026-10-25; updated 2026-11-30
+**Status:** Draft for review.  October 2026 Update: Building Blocks, External Profiles and PROV-JSONLD. November 2026: the activity-used-resources model, CDIF 2.0, HowTo steps that are actions, the PROV-O converter, and the PDS4 Provenance dictionary.
+**Based on:** [ProvenanceOptions.md](../archive/ProvenanceOptions.md) (2026-03-11), which is left unchanged. This document carries that comparison forward. The changes are listed in [§16](#16-changes-from-provenanceoptionsmd).
 
 ## 1\. Overview
 
 CDIF provides multiple building blocks for describing the activities that produce datasets. All follow the W3C PROV pattern: `Dataset --prov:wasGeneratedBy--> Activity`. Each building block uses a different primary vocabulary while describing the same provenance concepts: what was done, who did it, what was used, what was produced, and how it was done.
 
-In addition to the native CDIF building blocks, the research community has developed RO-Crate-based provenance profiles — particularly the **Workflow Run RO-Crate (WRROC)** family and the **ARC Workflow Run RO-Crate** profile — that describe computational and laboratory workflows. This document compares all approaches and discusses how WRROC and ARC provenance can be integrated into CDIF. It also covers the 2024 W3C Member Submission **PROV-JSONLD** ([§13](#13-prov-jsonld-w3c-member-submission-2024)), and how a domain profile, the ADA geochemistry profile in geochemBuildingBlocks, builds on cdifProvActivity ([§12](#12-a-domain-profile-built-on-cdifprovactivity-geochemistry-ada)).  Note that cdifProvActivity is a draft proposal for consideration and review, but was needed for the ADA geochemistry and XAS profile work.
+In addition to the native CDIF building blocks, the research community has developed RO-Crate-based provenance profiles — particularly the **Workflow Run RO-Crate (WRROC)** family and the **ARC Workflow Run RO-Crate** profile — that describe computational and laboratory workflows. This document compares all approaches and discusses how WRROC and ARC provenance can be integrated into CDIF. It also covers the 2024 W3C Member Submission **PROV-JSONLD** ([§13](#13-prov-jsonld-w3c-member-submission-2024)), the NASA Planetary Data System's **PDS4 Provenance discipline dictionary** ([§14](#14-pds4-provenance-discipline-dictionary)), and how a domain profile, the ADA geochemistry profile in geochemBuildingBlocks, builds on cdifProvActivity ([§12](#12-a-domain-profile-built-on-cdifprovactivity-geochemistry-ada)).  Note that cdifProvActivity is a draft proposal for consideration and review, but was needed for the ADA geochemistry and XAS profile work.
 
 ### CDIF Building Blocks
 
@@ -29,8 +29,9 @@ On 2026-10-05 the whole `ddiProperties` tree in metadataBuildingBlocks was moved
 |**Provenance Run Crate**|schema.org + CWLProv|`schema:CreateAction` + `schema:OrganizeAction`|[w3id.org/ro/wfrun/provenance/0.1](https://w3id.org/ro/wfrun/provenance/0.1)|
 |**ARC WR RO-Crate**|schema.org + Bioschemas|`schema:CreateAction` + `LabProcess`|[nfdi4plants/arc-wr-ro-crate-profile](https://github.com/nfdi4plants/arc-wr-ro-crate-profile)|
 |**PROV-JSONLD** *(W3C Member Submission, 2024)*|PROV-DM / PROV-O|`Activity` (qualified relations as their own objects)|[SUBM-prov-jsonld-20240825](https://www.w3.org/submissions/2024/SUBM-prov-jsonld-20240825/)|
+|**PDS4 Provenance dictionary** *(NASA PDS)*|PROV-DM, in PDS4 XML|`prov:Activity` (relations as `prov:Relationship` elements)|[ldd-prov](https://pds-data-dictionaries.github.io/ldd-prov/)|
 
-PROV-JSONLD is not an application profile like the RO-Crate profiles. It is a JSON-LD *serialization of the PROV data model itself*, so it is compared separately in [§13](#13-prov-jsonld-w3c-member-submission-2024).
+PROV-JSONLD is not an application profile like the RO-Crate profiles. It is a JSON-LD *serialization of the PROV data model itself*, so it is compared separately in [§13](#13-prov-jsonld-w3c-member-submission-2024). The PDS4 dictionary is another serialization of PROV-DM, in XML for PDS4 labels; it is compared in [§14](#14-pds4-provenance-discipline-dictionary).
 
 [Activity Streams 2.0](https://www.w3.org/TR/activitystreams-core/) is another activity vocabulary, noted here for completeness; it is not otherwise compared.
 
@@ -43,7 +44,9 @@ PROV-JSONLD is not an application profile like the RO-Crate profiles. It is a JS
 |ddicdiActivity *(archived)*|[ddicdiActivitySchema.json](https://github.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/blob/main/archive/ddiProperties/ddicdiActivity/ddicdiActivitySchema.json)|[exampleDdicdiActivity.json](https://github.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/blob/main/archive/ddiProperties/ddicdiActivity/exampleDdicdiActivity.json)|
 |PROV-JSONLD|[schema.json](https://openprovenance.org/prov-jsonld/schema.json) (JSON Schema draft-07)|[context.jsonld](https://openprovenance.org/prov-jsonld/context.jsonld)|
 
-WRROC conversion examples (Galaxy workflow RO-Crates from [Zenodo record 13842780](https://zenodo.org/records/13842780) and Bennu py-GC-MS analytical workflow) are available in the [prov-context-quality/Examples](../examples/) folder.
+WRROC conversion examples (Galaxy workflow RO-Crates from [Zenodo record 13842780](https://zenodo.org/records/13842780) and Bennu py-GC-MS analytical workflow) are available in the [examples](../examples/) folder.
+
+The provenance scenarios in [implementationTesting/](../implementationTesting/) compare several of these approaches on the same records. Each scenario is a hand-written cdifProv record, rendered as qualified and plain PROV-O and as an RO-Crate 1.1 crate. One laboratory measurement is also written in DDI-CDI, P-Plan, ProvONE, SOSA/SSN and PROV-JSON ([APPROACHES.md](../implementationTesting/APPROACHES.md)). [MAPPING.md](../implementationTesting/MAPPING.md) maps each cdifProv construct to PROV-O and RO-Crate.
 
 ## 2\. CDIF Building Block Design
 
@@ -55,23 +58,30 @@ Activity nodes carry dual types `\["schema:Action", "prov:Activity"]` so that:
 
 * Schema.org-aware consumers (search engines, web crawlers) see a well-typed `Action`
 * PROV-aware consumers (provenance trackers, RDF reasoners) see a `prov:Activity`
-* The `prov:used` property provides backward-compatible input listing
 
-Key properties: `schema:agent`, `schema:participant`, `schema:object` (inputs), `schema:result` (outputs), `prov:used` (what was used, including instruments; see below), `schema:actionProcess` → `schema:HowTo` (methodology), `schema:additionalProperty` (parameters), `schema:startTime`, `schema:endTime`, `schema:location`, `schema:actionStatus`, `schema:error`.
+Key properties: `schema:agent`, `schema:participant`, `schema:object` (inputs), `schema:result` (outputs), `schema:instrument` (instruments, software and reagents), `schema:actionProcess` (the plan, or the procedure as performed), `schema:additionalProperty` (parameters), `schema:startTime`, `schema:endTime`, `schema:location`, `schema:actionStatus`, `schema:error`.
 
-**How `prov:used` items are shaped (2026-08 to 2026-10).** The base `generatedBy` block admits five kinds of `prov:used` item:
+**What an activity used (since 2026-11).** An activity records what it used with schema.org properties, as WRROC does (metadataBuildingBlocks #81 and #82; design in [PROPOSAL_2026-11-11_activity_used_resources.md](PROPOSAL_2026-11-11_activity_used_resources.md)):
+
+* `schema:instrument`, always an array: instruments, software and reagents. Each item is an `{@id}` reference, or a description in place whose `schema:additionalType` carries exactly one Wikidata kind term, as the entity IRI. That term says what the item is and selects the shape it must have: `https://www.wikidata.org/entity/Q3099911` (measuring instrument), `…/Q7397` (software, a `schema:SoftwareApplication`) or `…/Q2356542` (chemical reagent, also used for reference materials). The kind is read from `additionalType` rather than `@type` because a reagent can be a `schema:Product`, just as an instrument is.
+* `schema:object`: the inputs, such as samples and upstream results.
+* `schema:actionProcess`: an `{@id}` reference is the plan the activity followed (a protocol, method or workflow described elsewhere). An inline `schema:HowTo` is the procedure as performed, and links the plan with `schema:isBasedOn`, so one path, `prov:wasGeneratedBy/schema:actionProcess/schema:isBasedOn?`, finds the plan either way.
+
+An activity needs at least one of `schema:instrument`, `schema:object` and `schema:actionProcess`. cdifProvActivity does not use `prov:used`: a `prov:used` a record carries is accepted when it passes the base shape (strings and `@id` references, [§11](#11-shared-infrastructure)) and is checked by nothing more. Role-keyed wrappers are no longer accepted. Both converters in this repository end with `tools/usedResources.py`, which also migrates an existing document to this model.
+
+A `schema:HowToStep` in that HowTo may also be typed `schema:Action` (since 2026-11-13). It can then carry the activity's own properties: what it used, acted on and produced, who performed it, its parameter values, and a sub-procedure ([§6](#6-representing-multi-step-provenance)).
+
+**How `prov:used` items were shaped (2026-08 to 2026-11, retired).** The base `generatedBy` block admitted five kinds of `prov:used` item:
 
 1. a string (URI or free-text reference);
 2. an `{@id}` reference, which is the sealed [objectReference](https://github.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/tree/main/_sources/cdifDataType/objectReference) building block (`additionalProperties: false`, `required: \['@id']`);
 3. an inline entity whose `@type` array includes `prov:Entity`;
-4. a **role-keyed wrapper** under one of three recognized role names: `schema:instrument`, `bios:computationalTool` or `bios:reagent` (`prov:reagent` until 2026-10-25; see [§14](#14-open-issues) item 1);
-5. *(since 2026-10-22, metadataBuildingBlocks #52)* a role-keyed wrapper under **any** prefixed role name, admitted by shape rather than by name.
+4. a **role-keyed wrapper** under one of three recognized role names: `schema:instrument`, `bios:computationalTool` or `bios:reagent` (`prov:reagent` until 2026-10-25; see [§15](#15-open-issues) item 1);
+5. *(2026-10-22, metadataBuildingBlocks #52)* a role-keyed wrapper under **any** prefixed role name, admitted by shape rather than by name.
 
-The wrapper names the role through the property key, e.g. `"prov:used": \[{"schema:instrument": \[ {…Instrument…} ]}]`. cdifProvActivity then *pins* the `schema:instrument` wrapper's value to an array of its Instrument definition, using a constraint-only `if/then`. It deliberately does not narrow the base `anyOf`, because an `allOf` intersection with a narrowed `anyOf` would silently exclude the other base shapes. Domain profiles are expected to **close** the set of role names they accept (see [§12](#12-a-domain-profile-built-on-cdifprovactivity-geochemistry-ada)).
+The wrapper named the role through the property key, e.g. `"prov:used": \[{"schema:instrument": \[ {…Instrument…} ]}]`, and cdifProvActivity pinned the `schema:instrument` wrapper's value to its Instrument definition with a constraint-only `if/then`. In RDF, though, the wrapper made an anonymous node the used entity ([§13.3](#133-what-the-comparison-shows-about-cdif)), and the converters already put instruments directly on the activity, as WRROC does. Both reasons led to the model above.
 
-cdifProvActivity itself has no activity-level `schema:instrument` property; instruments are reached through the `prov:used` wrapper. All 0..*/1..* properties are JSON arrays, and `@type` is always an array, including on inline `schema:Thing` objects (2026-10-03).
-
-The RDF consequence of the wrapper is discussed in [§13.3](#133-what-the-comparison-shows-about-cdif).
+All 0..*/1..* properties are JSON arrays, and `@type` is always an array, including on inline `schema:Thing` objects (2026-10-03).
 
 ### provActivity — PROV-O-first with schema.org fallbacks
 
@@ -127,8 +137,7 @@ Key alignment points:
 Key differences:
 
 * WRROC uses `schema:CreateAction` (no PROV-O dual typing); cdifProvActivity uses `\["schema:Action", "prov:Activity"]`
-* WRROC uses `schema:object`/`schema:result` for action I/O; cdifProvActivity uses `prov:used` for inputs (inherited from the `generatedBy` base building block), with `schema:object` for inputs and  `schema:result` for outputs
-* WRROC uses `schema:instrument` at the action level for the tool/workflow; cdifProvActivity places instruments in a role-keyed `prov:used` wrapper (`{"schema:instrument": \[...]}`)
+* Both use `schema:object`/`schema:result` for action I/O, and `schema:instrument` on the action for what it used (cdifProvActivity since 2026-11). cdifProvActivity also says what kind of thing each instrument item is, with a Wikidata kind term in `schema:additionalType` (instrument, software or reagent)
 * WRROC defines methodology implicitly through the workflow structure; cdifProvActivity uses explicit `schema:actionProcess` → `schema:HowTo` for methodology
 
 ## 4\. ARC Workflow Run RO-Crate Profile
@@ -193,17 +202,17 @@ A converter tool ([tools/WRROCToCdifProv.py](../tools/WRROCToCdifProv.py) in thi
 |-|-|-|
 |`@type: CreateAction`|`@type: \["schema:Action", "prov:Activity"]`|Original type preserved in `schema:additionalType`|
 |`@type: LabProcess`|`schema:additionalType: \["schema:LabProcess"]`|ARC-specific action subtype|
-|`@type: OrganizeAction`|not a generator; recorded as a `bios:computationalTool` role entry on the workflow execution|Corrected 2026-10-01: the Galaxy engine run is never the root's `mentions` and has no `object` or `result`, so it does not belong in `prov:wasGeneratedBy`|
-|`object` (inputs)|`prov:used`|cdifProvActivity inherits `prov:used` from base|
+|`@type: OrganizeAction`|not a generator; its engine is recorded as a software `schema:instrument` item (kind `wd:Q7397`) on the workflow execution|Corrected 2026-10-01: the Galaxy engine run is never the root's `mentions` and has no `object` or `result`, so it does not belong in `prov:wasGeneratedBy`. A `bios:computationalTool` role entry until 2026-11|
+|`object` (inputs)|`schema:object`|Direct mapping (`prov:used` until 2026-11)|
 |`result` (outputs)|`schema:result`|Direct mapping|
-|`instrument` (tool)|`schema:instrument` on the activity, or `schema:actionProcess`|Depends on type — workflows become actionProcess. See §5.4 on the placement difference from the role-keyed wrapper|
+|`instrument` (tool)|`schema:instrument` on the activity, with a Wikidata kind term; or `schema:actionProcess`|Depends on type — workflows become actionProcess|
 |`agent`|`schema:agent`|Direct mapping (Person, Organization)|
 |`startTime` / `endTime`|`schema:startTime` / `schema:endTime`|Direct mapping|
 |`actionStatus`|`schema:actionStatus`|Normalized to prefixed form|
 |`error`|`schema:error`|Direct mapping|
 |`executesLabProtocol`|`schema:actionProcess`|Protocol → HowTo methodology; the converter also keeps `bios:executesLabProtocol`|
 |`parameterValue`|`schema:additionalProperty`|PropertyValue objects preserved; the converter also keeps `bios:parameterValue`|
-|`labEquipment`|`schema:instrument` (on actionProcess node)|Equipment on protocol, not action|
+|`labEquipment`|`bios:labEquipment` on the `schema:actionProcess` HowTo|Equipment the protocol prescribes, not what the action used|
 |`ComputationalWorkflow`|`schema:SoftwareApplication`|With additionalType preserving original|
 |`LabProtocol`|`schema:HowTo`|Methodology description|
 |`FormalParameter`|`schema:MediaObject`|With `additionalType: \["schema:FormalParameter"]`|
@@ -217,13 +226,14 @@ The converter produces a `@graph` array where each execution action (CreateActio
 ```
 RO-Crate flat @graph:          cdifProvActivity nested @graph:
   CreateAction₁                  Activity₁
-  CreateAction₂                    +-- prov:used \[inline entities]
-  OrganizeAction                   +-- schema:result \[inline entities]
+  CreateAction₂                    +-- schema:object \[inline entities]
+  OrganizeAction                   +-- schema:instrument \[kind-typed items]
+                                   +-- schema:result \[inline entities]
   ComputationalWorkflow            +-- schema:actionProcess \[inline workflow]
   FormalParameter₁                 +-- schema:agent \[inline person]
   FormalParameter₂                 +-- schema:additionalProperty \[params]
   SoftwareApplication            Activity₂
-  Person                           +-- prov:used \[inline or @id refs]
+  Person                           +-- schema:object \[inline or @id refs]
   File₁ ... FileN                  +-- ...
 ```
 
@@ -235,22 +245,22 @@ RO-Crate flat @graph:          cdifProvActivity nested @graph:
 * **Action status**: Maps directly with URI normalization.
 * **Parameter values**: ARC's `parameterValue` PropertyValue arrays map cleanly to `schema:additionalProperty`, preserving value, unitText, and propertyID.
 * **Lab protocols**: `executesLabProtocol` → `schema:actionProcess` is a natural fit, as both describe the methodology an activity follows.
-* **Lab equipment**: `labEquipment` on protocols maps to `schema:instrument` on the methodology node.
+* **Lab equipment**: `labEquipment` on protocols is kept as `bios:labEquipment` on the methodology node.
 * **Samples**: Bioschemas `Sample` maps to `schema:Thing` with `schema:additionalType`.
 
 ### 5.4 What Requires Interpretation
 
-* **FormalParameter → MediaObject**: WRROC's `FormalParameter` (which describes expected I/O slots) has no direct schema.org equivalent. Since `schema:object`/`prov:used` and `schema:result` expect `schema:CreativeWork` or similar, and most FormalParameters describe file-like entities, `schema:MediaObject` with `additionalType: \["schema:FormalParameter"]` is used.
-* **Instrument placement**: WRROC places `instrument` directly on the action; cdifProvActivity places instruments in the role-keyed `prov:used` wrapper. The converters currently follow WRROC: they put `schema:instrument` directly on the activity (68 occurrences across the examples here) or on the `schema:actionProcess` node. cdifProvActivity is an open schema, so this validates, but it is not the placement CDIF documents. Software tools, by contrast, are already emitted in the wrapper form (`prov:used` → `bios:computationalTool`). **Open item:** either move the converters' instruments into the wrapper, or document activity-level `schema:instrument` as an accepted alternative.
+* **FormalParameter → MediaObject**: WRROC's `FormalParameter` (which describes expected I/O slots) has no direct schema.org equivalent. Since `schema:object` and `schema:result` expect `schema:CreativeWork` or similar, and most FormalParameters describe file-like entities, `schema:MediaObject` with `additionalType: \["schema:FormalParameter"]` is used.
+* **Instrument placement** *(resolved 2026-11)*: WRROC places `instrument` directly on the action, and so does cdifProvActivity now. Until 2026-11 CDIF documented a role-keyed `prov:used` wrapper while the converters followed WRROC; CDIF adopted the converters' placement instead ([§2](#2-cdif-building-block-design)). The converters' last step, `tools/usedResources.py`, gives each instrument item its Wikidata kind term and moves any software or reagent role entry into `schema:instrument`.
 * **Workflow as methodology vs. instrument**: In WRROC, the `ComputationalWorkflow` is the `instrument` of an `OrganizeAction`. In cdifProvActivity, it's more natural to treat it as `schema:actionProcess` (methodology). The converter maps it to `schema:actionProcess` for actions that `executesLabProtocol`, and as `schema:instrument` context otherwise.
-* **Bioschemas vocabulary**: Terms like `LabProcess`, `LabProtocol`, `Sample` are Bioschemas extensions not in the core schema.org vocabulary. These are preserved as `additionalType` values with the `bios:` prefix (`https://bioschemas.org/`). CDIF defines the Bioschemas properties it uses (`bios:executesLabProtocol`, `bios:parameterValue`, `bios:labEquipment`, `bios:computationalTool`, `bios:reagent`) in the [cdifBioschemasProperties](https://github.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/tree/main/_sources/bioschemasProperties/cdifBioschemasProperties) building block.
+* **Bioschemas vocabulary**: Terms like `LabProcess`, `LabProtocol`, `Sample` are Bioschemas extensions not in the core schema.org vocabulary. These are preserved as `additionalType` values with the `bios:` prefix (`https://bioschemas.org/`). CDIF defines the Bioschemas properties it uses (`bios:executesLabProtocol`, `bios:parameterValue`, `bios:labEquipment`, `bios:computationalTool`, `bios:reagent`; the last two are no longer `prov:used` role keys) in the [cdifBioschemasProperties](https://github.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/tree/main/_sources/bioschemasProperties/cdifBioschemasProperties) building block.
 * **`@id`s that are not valid IRIs**: Galaxy crates carry spaces and pipes in `@id`s (`#input-Sn Foil`). A JSON-LD processor drops such a node *and its incoming triple*, after the JSON Schema check has already passed. The converters now percent-encode `@id`s, applying the same encoding to definitions and references so they still match (2026-10-01).
 
 ### 5.5 Conversion Examples
 
 Six Galaxy workflow RO-Crates from [Zenodo record 13842780](https://zenodo.org/records/13842780) have been converted, demonstrating computational workflow provenance (FeS2 analysis, Pt3Sn catalyst, Au colloids, LaMnO3 catalytic behaviour, EXAFS fitting, Diphosphine workflow). The Bennu py-GC-MS example demonstrates both standard WRROC and ARC profile conversion for laboratory analytical workflows.
 
-All examples are in the [examples](../examples/) folder. Source RO-Crates are in [examples/ROCRATE](../examples/ROCRATE/), and the converted documents are the `.cdifprov.json` (HowTo/step form) and `.actions.cdifprov.json` (one Action per step) files beside them.
+All examples are in the [examples](../examples/) folder, and their source RO-Crates are in [examples/ROCRATE](../examples/ROCRATE/). The Bennu `.cdifprov.json` files are `WRROCToCdifProv.py` conversions, and the Galaxy `.actions.cdifprov.json` files (one Action per step) are `galaxyROCrateToCDIFActions.py` conversions. `Paper_1_Pt3Sn.steps.cdifprov.json` is the same Pt3Sn run written once, by hand, as one activity whose HowTo steps are actions ([§6](#6-representing-multi-step-provenance)). The earlier HowTo/step conversions are in [archive/examples/](../archive/examples/).
 
 ## 6\. Representing Multi-Step Provenance
 
@@ -287,7 +297,7 @@ Each step is a separate `\["schema:Action", "prov:Activity"]` node in the `@grap
 
 ### Option B: Steps as `schema:step` in `schema:actionProcess`
 
-A single `\["schema:Action", "prov:Activity"]` represents the overall process. The detailed steps are `schema:HowToStep` entries within a `schema:HowTo` linked via `schema:actionProcess`.
+A single `\["schema:Action", "prov:Activity"]` represents the overall process. The detailed steps are `schema:HowToStep` entries within a `schema:HowTo` linked via `schema:actionProcess`. The example below shows text-only steps; since 2026-11-13 a step may also be an action (see "Steps that are actions" below).
 
 ```json
 {
@@ -321,19 +331,22 @@ A single `\["schema:Action", "prov:Activity"]` represents the overall process. T
 * Human-readable: steps read like a protocol
 * Search engines understand `schema:HowTo` / `schema:HowToStep`
 
-**Disadvantages:**
+**Disadvantages** (of text-only steps):
 
-* `HowToStep` is not a `prov:Activity` — step-level provenance queries are not possible
+* A text-only `HowToStep` is not a `prov:Activity` — step-level provenance queries are not possible
 * Cannot capture per-step agents, instruments, temporal bounds, or parameter values
 * Steps are prospective (how it *should* be done) rather than retrospective (what *was* done)
 * Less information: actual parameter values, error states, and execution metadata cannot be attached to individual steps
 
+**Steps that are actions (since 2026-11-13).** A step typed both `schema:HowToStep` and `schema:Action` carries the activity's own properties: `schema:instrument`, `schema:object`, `schema:result`, `schema:agent`, its parameter values and a nested sub-procedure. Declaring `schema:Action` is required once a step carries any of them. A step keeps its `schema:position`, so Option B can then say everything Option A does, per step and in order, inside one activity. [Paper_1_Pt3Sn.steps.cdifprov.json](../examples/Paper_1_Pt3Sn.steps.cdifprov.json) writes a Galaxy run this way, beside its Option A conversion. In PROV-O each such step becomes a `prov:Activity` in the activity's `dcterms:hasPart` ([MAPPING.md](../implementationTesting/MAPPING.md)).
+
 ### Recommendation
 
-Both approaches are valid cdifProvActivity. The choice depends on the level of detail:
+Both approaches are valid cdifProvActivity, and with steps that are actions they are alternatives that can say the same things ([MAPPING.md](../implementationTesting/MAPPING.md)). The choice depends on the level of detail and on how the record is produced:
 
-* **Use Option A** (activity list) when each step has its own instruments, parameters, agents, temporal bounds, or when step-level provenance queries matter. This is the natural mapping for WRROC and ARC conversions where each action carries rich execution metadata.
-* **Use Option B** (HowTo steps) when the methodology is the primary concern and step-level execution detail is not needed — e.g., describing a standard operating procedure without per-step timestamps or parameter values.
+* **Use Option A** (activity list) when each step is an execution in its own right, with its own instruments, parameters, agents and temporal bounds, or when step-level provenance queries matter. This is the natural mapping for WRROC and ARC conversions where each action carries rich execution metadata.
+* **Use Option B with steps that are actions** when the steps belong to one procedure and should read as one ordered protocol, but still need per-step detail.
+* **Use Option B with text-only steps** when the methodology is the primary concern and step-level execution detail is not needed — e.g., describing a standard operating procedure without per-step timestamps or parameter values.
 * **Combine both**: Use Option A for the retrospective provenance (what was done) and include `schema:actionProcess` on each activity pointing to the protocol/methodology (how it should be done). This is what the ARC profile naturally produces — `LabProcess` activities with `executesLabProtocol` → `LabProtocol`.
 
 The Galaxy examples were first produced in both forms for side-by-side comparison. Option A was kept, because it lets techniques, agents, inputs and outputs attach to the step that used or produced them: `galaxyROCrateToCDIFActions.py` produces it, and in its output a step's inputs are its `schema:object` (an upstream step's `schema:result`, or a workflow input), which is what orders the steps. The Option B converter, `galaxyROCrateToCDIF.py`, and its outputs are in [archive/](../archive/).
@@ -347,11 +360,11 @@ The geochemistry profile ([§12](#12-a-domain-profile-built-on-cdifprovactivity-
 |**Activity type**|`\["schema:Action", "prov:Activity"]`|`\["prov:Activity"]`|`cdi:Activity`|`CreateAction`|`CreateAction` + `LabProcess`|`Activity`|
 |**Name**|`schema:name`|`schema:name`|`cdi:name`|`name`|`name`|`label` (`rdfs:label`)|
 |**Description**|`schema:description`|`schema:description`|`cdi:description`|`description`|`description`|prefixed attribute (flat value)|
-|**Inputs**|`prov:used`|`prov:used`|`cdi:entityUsed`|`object`|`object`|`Usage` object (`activity`, `entity`)|
+|**Inputs**|`schema:object`|`prov:used`|`cdi:entityUsed`|`object`|`object`|`Usage` object (`activity`, `entity`)|
 |**Outputs**|`schema:result`|`prov:generated`|`cdi:entityProduced`|`result`|`result`|`Generation` object (`entity`, `activity`)|
 |**Agent**|`schema:agent`|`prov:wasAssociatedWith`|`cdi:ProcessingAgent`|`agent`|`agent`|`Association` object (`activity`, `agent`)|
 |**Agent role**|`schema:Role` wrapper|—|implicit|—|—|`role` on `Association` (`prov:hadRole`)|
-|**Instrument**|`prov:used` → `{"schema:instrument": \[...]}`|`schema:instrument` (in `prov:used`)|`cdi:entityUsed`|`instrument`|`labEquipment` (on protocol)|`Usage` with `role`|
+|**Instrument**|`schema:instrument`, with a Wikidata kind term in `schema:additionalType`|`schema:instrument` (in `prov:used`)|`cdi:entityUsed`|`instrument`|`labEquipment` (on protocol)|`Usage` with `role`|
 |**Methodology**|`schema:actionProcess` → `HowTo`|`schema:actionProcess` → `HowTo`|`cdi:has\_Step`|`ComputationalWorkflow`|`executesLabProtocol` → `LabProtocol`|`plan` on `Association` (`prov:hadPlan`)|
 |**Start time**|`schema:startTime`|`prov:startedAtTime`|`cdi:start`|`startTime`|`startTime`|`startTime` (or a `Start` object)|
 |**End time**|`schema:endTime`|`prov:endedAtTime`|`cdi:end`|`endTime`|`endTime`|`endTime` (or an `End` object)|
@@ -359,7 +372,7 @@ The geochemistry profile ([§12](#12-a-domain-profile-built-on-cdifprovactivity-
 |**Status**|`schema:actionStatus`|`schema:actionStatus`|—|`actionStatus`|`actionStatus`|—|
 |**Error**|`schema:error`|`schema:error`|—|`error`|`error`|—|
 |**Activity chain**|`schema:object`/`result`; `prov:wasInformedBy` (multi-activity converter output)|`prov:wasInformedBy`|`cdi:receives`/`produces`|`object`/`result`|`object`/`result`|`Communication` object, or `Usage` of a generated entity|
-|**Samples**|`schema:Thing` (as `prov:used` or `schema:object`)|`prov:Entity`|`cdi:entityUsed`|`File`|`Sample`|`Entity`|
+|**Samples**|`schema:Thing` (as `schema:object`)|`prov:Entity`|`cdi:entityUsed`|`File`|`Sample`|`Entity`|
 
 ## 8\. Benefits and Challenges
 
@@ -443,10 +456,10 @@ The ARC profile's core concepts map directly to cdifProvActivity:
 |`LabProcess` execution|Activity node with `additionalType: \["schema:LabProcess"]`|
 |`executesLabProtocol`|`schema:actionProcess` → `schema:HowTo` node|
 |`parameterValue` array|`schema:additionalProperty` → `PropertyValue` objects|
-|`labEquipment`|`schema:instrument` on the methodology (actionProcess) node|
-|`Sample`|`schema:Thing` with `additionalType: \["bioschemas:Sample"]` in `prov:used`|
+|`labEquipment`|`bios:labEquipment` on the methodology (actionProcess) node|
+|`Sample`|`schema:Thing` with `additionalType: \["bios:Sample"]` in `schema:object`|
 |`DefinedTerm` instruments|`\["schema:Thing", "schema:DefinedTerm"]` with identifier, description|
-|Activity chaining (output → input)|`schema:result` on Activity₁ referenced in `prov:used` on Activity₂|
+|Activity chaining (output → input)|`schema:result` on Activity₁ referenced in `schema:object` on Activity₂|
 
 ### 9.2 What the Bennu Example Demonstrates
 
@@ -464,9 +477,9 @@ The Bennu py-GC-MS/MS analysis ([standard](../examples/Bennu-py-GC-MS.cdifprov.j
 
    * Use `schema:additionalProperty` with PropertyValue objects for instrument parameters
    * Use `schema:actionProcess` → `schema:HowTo` for protocol/methodology
-   * Describe physical instruments with the CDIF [instrument](https://github.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/tree/main/_sources/schemaorgProperties/instrument) building block (a `schema:Thing` with `schema:hasPart` for sub-components), under the `schema:instrument` role in `prov:used`. Describe software with `schema:SoftwareApplication` under the `bios:computationalTool` role. A bare `schema:DefinedTerm` is enough when only the kind of instrument is known.
-   * Chain activities through `schema:object`/`prov:used` → `schema:result` references
-   * If you need a role the three named ones do not cover, define it in your profile as a role-keyed wrapper and close your profile's role set to it ([§12](#12-a-domain-profile-built-on-cdifprovactivity-geochemistry-ada) shows how)
+   * List instruments, software and reagents in the activity's `schema:instrument`, each with its Wikidata kind term in `schema:additionalType`. Describe a physical instrument with the CDIF [instrument](https://github.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/tree/main/_sources/schemaorgProperties/instrument) building block (a `schema:Thing` with `schema:hasPart` for sub-components), and software as a `schema:SoftwareApplication`. A `schema:DefinedTerm` is enough when only the kind of instrument is known.
+   * Chain activities through `schema:object` → `schema:result` references
+   * Link the protocol followed as the `schema:actionProcess` `{@id}`, or as the `schema:isBasedOn` of an inline HowTo
 3. **Preserve domain-specific types** via `schema:additionalType`. When converting from ARC, keep `LabProcess`, `LabProtocol`, `Sample` as additionalType values so domain-specific consumers can identify them.
 
 ## 10\. When to Use Each Approach
@@ -489,11 +502,11 @@ Multiple building blocks can coexist. A Dataset's `prov:wasGeneratedBy` can poin
 
 ### Base generatedBy building block
 
-Both cdifProvActivity and provActivity extend the [generatedBy](https://github.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/tree/main/_sources/provProperties/generatedBy) building block via JSON Schema `allOf`. The base requires only an `@type` array containing `prov:Activity`. `prov:used` is optional, and it defines the five `prov:used` item shapes described in §2. Any consumer that understands these can extract basic provenance from any CDIF document. The layering is deliberate: **the base is permissive and the profile is restrictive**, which `allOf` composes correctly because an intersection can only narrow.
+Both cdifProvActivity and provActivity extend the [generatedBy](https://github.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/tree/main/_sources/provProperties/generatedBy) building block via JSON Schema `allOf`. The base requires only an `@type` array containing `prov:Activity`. `prov:used` is optional; since 2026-11 its items are strings or objects identified by `@id`, the original cdifCore definition, and role-keyed wrappers are not accepted. (From 2026-08 to 2026-11 it defined the five item shapes described in §2.) Any consumer that understands these can extract basic provenance from any CDIF document. The layering is deliberate: **the base is permissive and the profile is restrictive**, which `allOf` composes correctly because an intersection can only narrow.
 
 ### objectReference building block
 
-[objectReference](https://github.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/tree/main/_sources/cdifDataType/objectReference) is the strict node reference `{"@id": "..."}`: `@id` required, nothing else allowed. Since 2026-10-09 the building blocks reference it rather than restating it (115 sites). Every `prov:used`, `schema:location` and `schema:actionProcess` slot that accepts "a reference to something defined elsewhere" uses it.
+[objectReference](https://github.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/tree/main/_sources/cdifDataType/objectReference) is the strict node reference `{"@id": "..."}`: `@id` required, nothing else allowed. Since 2026-10-09 the building blocks reference it rather than restating it (115 sites). Every `schema:object`, `schema:instrument`, `schema:location` and `schema:actionProcess` slot that accepts "a reference to something defined elsewhere" uses it.
 
 ### Instrument building block
 
@@ -506,6 +519,8 @@ cdifProvActivity, provActivity and the archived ddicdiActivity each have a compa
 ## 12\. A Domain Profile Built on cdifProvActivity: Geochemistry (ADA)
 
 The [geochemBuildingBlocks](https://github.com/amds-ldeo/geochemBuildingBlocks) repository (the Astromat Data Archive, ADA) is the most developed consumer of cdifProvActivity. It shows what a domain profile adds once provenance has to describe thousands of real analyses. Several of the 2026 changes to the CDIF base blocks came from this work.
+
+*This section describes the ADA profile as of 2026-10-25. Since 2026-11 CDIF no longer accepts role-keyed `prov:used` wrappers ([§2](#2-cdif-building-block-design)). How geochemBuildingBlocks would move its role-keyed `prov:used`, including the `ada:tappDefinition` plan link, is set out in §8 of the [proposal](PROPOSAL_2026-11-11_activity_used_resources.md); this document does not track geochemBuildingBlocks' progress.*
 
 ### 12.1 Plan and activity are separate documents
 
@@ -571,16 +586,31 @@ The JSON Schema is closed (`additionalProperties: false` on every statement type
 
 Below, the same facts are written in both encodings: a run used an ICP-MS as its instrument and a sample, and followed a plan. Each is followed by the triples it parses to (verified with rdflib).
 
-cdifProvActivity:
+cdifProvActivity (the model since 2026-11):
 
 ```json
-{ "@id": "ex:run1", "@type": \["schema:Action", "prov:Activity"],
-  "prov:used": \[ {"schema:instrument": \[ {"@id": "ex:icpms"} ]}, {"@id": "ex:sample1"} ] }
+{ "@id": "ex:run1", "@type": ["schema:Action", "prov:Activity"],
+  "schema:agent": [ {"@id": "ex:lab"} ],
+  "schema:instrument": [ {"@id": "ex:icpms"} ],
+  "schema:object": [ {"@id": "ex:sample1"} ],
+  "schema:actionProcess": {"@id": "ex:tapp1"} }
 ```
 
 ```turtle
 ex:run1 a schema:Action, prov:Activity ;
-    prov:used \[ schema:instrument ex:icpms ], ex:sample1 .
+    schema:agent ex:lab ; schema:instrument ex:icpms ;
+    schema:object ex:sample1 ; schema:actionProcess ex:tapp1 .
+```
+
+Until 2026-11 the instrument was written as a role-keyed wrapper, `"prov:used": [ {"schema:instrument": [ {"@id": "ex:icpms"} ]}, {"@id": "ex:sample1"} ]`, which parses to `ex:run1 prov:used [ schema:instrument ex:icpms ], ex:sample1`.
+
+The same activity through `tools/cdifProvToProvO.py`, which writes the PROV-O reading of a cdifProv record ([MAPPING.md](../implementationTesting/MAPPING.md)):
+
+```turtle
+ex:run1 a prov:Activity ;
+    prov:qualifiedUsage [ a prov:Usage ; prov:entity ex:icpms ; prov:hadRole ex:Instrument ],
+                        [ a prov:Usage ; prov:entity ex:sample1 ; prov:hadRole ex:InputData ] ;
+    prov:qualifiedAssociation [ a prov:Association ; prov:agent ex:lab ; prov:hadPlan ex:tapp1 ] .
 ```
 
 PROV-JSONLD:
@@ -601,8 +631,8 @@ ex:run1 a prov:Activity ;
 
 ### 13.3 What the comparison shows about CDIF
 
-1. **In RDF, the role-keyed wrapper makes the wrapper the used entity.** `prov:used \[ schema:instrument ex:icpms ]` says the activity used an *anonymous node*, and that node's instrument is the ICP-MS. It does not say the activity used the ICP-MS. A SPARQL query for `?activity prov:used ex:icpms` finds nothing. The wrapper is a sound **JSON** device: the role can be read from the key, and JSON Schema can pin each role's value. But its RDF reading is not PROV's. PROV-O expresses "used X in role R" as a qualified usage, `prov:qualifiedUsage \[ prov:entity X ; prov:hadRole R ]`, which is exactly what PROV-JSONLD produces.
-2. **The plan link.** In PROV-O an activity follows a plan through its association (`prov:qualifiedAssociation` / `prov:hadPlan`). CDIF expresses this as `schema:actionProcess` (methodology), and the ADA profile also as a `prov:used` role (`ada:tappDefinition`). Saying the run *used* the plan is permissible in PROV, since a plan is a `prov:Entity`, but a PROV consumer looking for `prov:hadPlan` will not find it.
+1. **In RDF, the role-keyed wrapper made the wrapper the used entity** *(resolved 2026-11)*. `prov:used [ schema:instrument ex:icpms ]` said the activity used an *anonymous node*, and that node's instrument was the ICP-MS. It did not say the activity used the ICP-MS, so a SPARQL query for `?activity prov:used ex:icpms` found nothing. PROV-O expresses "used X in role R" as a qualified usage, `prov:qualifiedUsage [ prov:entity X ; prov:hadRole R ]`, which is exactly what PROV-JSONLD produces. CDIF now writes `schema:instrument ex:icpms` directly on the activity, which states the right triple in schema.org terms, and `tools/cdifProvToProvO.py` turns it into that qualified usage, with the kind term choosing the role.
+2. **The plan link.** In PROV-O an activity follows a plan through its association (`prov:qualifiedAssociation` / `prov:hadPlan`). CDIF expresses this as `schema:actionProcess`: the `{@id}` form, or an inline HowTo's `schema:isBasedOn`. The PROV-O converter maps either to `prov:hadPlan` on the agent's association. The ADA profile (as of 2026-10) also expressed it as a `prov:used` role (`ada:tappDefinition`). Saying the run *used* the plan is permissible in PROV, since a plan is a `prov:Entity`, but a PROV consumer looking for `prov:hadPlan` will not find it.
 3. **Qualified-only output has its own cost.** A PROV-JSONLD document contains no unqualified `prov:used` / `prov:wasGeneratedBy` triples. Consumers that query the unqualified relations, which is what CDIF's `generatedBy` base and most schema.org-oriented harvesters read, need a rule that derives them.
 4. **The two fit different jobs.** PROV-JSONLD is a faithful, lossless carrier for the PROV *graph*. cdifProvActivity is a validatable, nested JSON description of an activity, carrying rich schema.org content. Because of PROV-JSONLD's closed schema and flat attribute values, a CDIF activity's agents, instruments, parameters and HowTo steps cannot be carried in it except as references to nodes it has no way to describe.
 
@@ -613,25 +643,78 @@ ex:run1 a prov:Activity ;
 |**A. Note only**|Cite PROV-JSONLD; change nothing|Leaves item 1 above unaddressed|
 |**B. Export**|A converter from cdifProvActivity to PROV-JSONLD, so CDIF provenance can be handed to PROV tooling (ProvToolbox, PROV validators)|Lossy by design: descriptive content is reduced to references and flat attributes|
 |**C. Align provActivity**|Give the PROV-O-first block the qualified forms (`prov:qualifiedUsage` with `prov:hadRole`, `prov:qualifiedAssociation` with `prov:hadPlan`), using PROV-JSONLD's shapes as the reference|provActivity currently has no qualified association ([agents.md §3.2](../agents.md)); new schema work|
-|**D. Give the wrapper a PROV reading**|Document the mapping from each role key to a `prov:qualifiedUsage` / `prov:hadRole` (and from `ada:tappDefinition` / `schema:actionProcess` to `prov:hadPlan`), and publish it as a SPARQL CONSTRUCT or SHACL rule a consumer can run|Small; keeps every existing record valid|
+|**D. Give the wrapper a PROV reading**|Document the mapping from each role key to a `prov:qualifiedUsage` / `prov:hadRole` (and from `ada:tappDefinition` / `schema:actionProcess` to `prov:hadPlan`), and publish it as a SPARQL CONSTRUCT or SHACL rule a consumer can run|Small; keeps every existing record valid. *Overtaken (2026-11):* the wrapper was retired, and the mapping is now `tools/cdifProvToProvO.py` and [MAPPING.md](../implementationTesting/MAPPING.md)|
 |**E. Adopt PROV-JSONLD as CDIF's serialization**|Replace the nested activity form|Not recommended: a Member Submission with no endorsement, a closed schema that cannot carry schema.org descriptions, and loss of the search-engine-readable `schema:Action`|
 
-**Recommendation for review: D now, then B, and consider C.** D fixes the semantic gap in item 1 without invalidating any record. B and C give CDIF a standards-shaped path into PROV tooling. cdifProvActivity stays the primary authoring and validation shape.
+**Recommendation for review (2026-10): D now, then B, and consider C.** D fixes the semantic gap in item 1 without invalidating any record. B and C give CDIF a standards-shaped path into PROV tooling. cdifProvActivity stays the primary authoring and validation shape.
 
-## 14\. Open Issues
+**Status (2026-11).** Item 1 was fixed in the model itself, by retiring the wrapper, rather than by D. An export exists, though not to PROV-JSONLD: `tools/cdifProvToProvO.py` writes PROV-O Turtle, qualified (`prov:qualifiedUsage` with `prov:hadRole`, `prov:qualifiedAssociation` with `prov:hadPlan`) or, with `--unqualified`, as plain relations. It is lossy in the way B describes, and the losses are listed in MAPPING.md. A PROV-JSONLD writer could start from its qualified output. C is still open.
+
+## 14\. PDS4 Provenance Discipline Dictionary
+
+### 14.1 What it is
+
+The [PDS4 Provenance discipline dictionary](https://pds-data-dictionaries.github.io/ldd-prov/) is a Local Data Dictionary of NASA's Planetary Data System, stewarded by the PDS Engineering Node ([user guide](https://pds-data-dictionaries.github.io/ldd-prov/user/user-guide.html), last edited 2025-11-25; dictionary version 1210 for PDS4 Information Model 1O00). It implements W3C PROV-DM as XML for the `Discipline_Area` of a PDS4 label, validated by an XML Schema and a Schematron file. Its namespace is `http://pds.nasa.gov/pds4/prov/v1`, abbreviated `prov:`. That is the same prefix as W3C PROV-O (`http://www.w3.org/ns/prov#`) for a different namespace, so a converter must go by the namespace, never by the prefix.
+
+The design follows PROV-DM's own structure rather than an RDF or schema.org one:
+
+* `prov:Provenance` holds four lists: `Provenance_Entities` (`Entity`), `Provenance_Activities` (`Activity`), `Provenance_Agents` (`Agent`) and `Provenance_Relationships` (`Relationship`).
+* `Entity`, `Activity` and `Agent` each have a `title`, a `local_id` that is unique within the label, a `description`, and open `Attributes` (attribute-value pairs, PROV-DM's `attrs`).
+* An `Agent` is a `Person` (given and family name, ORCID), an `Organization` (name, ROR ID) or `Software` (name), with an optional `Affiliation`.
+* Every relation is a `Relationship` element with its own `title`, `local_id`, `description`, optional `time` and `Attributes`. It holds exactly one `Relation_Type`: `Used`, `WasGeneratedBy`, `WasAssociatedWith`, `WasAttributedTo`, `WasDerivedFrom` (spelled `WasDerivedFromUsedUsed`), `WasInformedBy`, `ActedOnBehalfOf` or `WasStartedBy`. That element names its participants by `local_id` in positional slots (`activity1`, `entity1`, `agent1`, `generatedEntity`, `usedEntity`, ...), as PROV-N does.
+* The first specialised class is `SupersededLID`, for the case where one PDS4 Logical Identifier (LID) supersedes another. It is an `Entity` whose `Attributes` give the superseded LID (`Supersedes`) and the reason, for example a product reprocessed with a new clock kernel.
+
+### 14.2 What it adds to this comparison
+
+* **Every relation is a node, as in PROV-JSONLD.** Like PROV-JSONLD ([§13](#13-prov-jsonld-w3c-member-submission-2024)) and qualified PROV-O, PDS4 makes each relation an object that can carry its own description, time and attributes. In XML this is the natural form, since an element cannot point at another except by identifier. cdifProvActivity nests instead: the activity holds its inputs, instruments and agents directly, and only `schema:Role` qualifies an agent.
+* **It is the PDS archive's own form.** PDS4 is the archive format for NASA planetary mission data. A cdifProv record that uses such data can reference the PDS4 products by their LIDs, and the provenance in a PDS4 label can be converted to cdifProv (§14.4) for discovery outside PDS. The Bennu example ([§4.3](#43-bennu-py-gc-ms-example)) analyses a sample from such a mission, OSIRIS-REx.
+* **Version supersession.** `SupersededLID` is a provenance statement CDIF's activity model does not make: a product replaced by a reprocessed one. In PROV-O this is `prov:wasRevisionOf` between the two entities, and in DCAT `dcterms:replaces`. The aggregate-resource examples in the CDIF manifest profile (profile-manifest `docs/demoExamples/`) note that no CDIF building block defines a version link of this kind.
+* **Agents as person, organization or software.** PDS4 makes software an agent. CDIF records software that runs a step as a `schema:instrument` of kind software, not as an agent ([agents.md](../agents.md)), so a converter would move PDS4 `Software` agents into `schema:instrument`.
+
+### 14.3 What it does not have
+
+* **No activity times.** An `Activity` has no start or end; only a `Relationship` has a `time`, which PROV-DM gives to usage and generation. A run's interval has to be read from its usage and generation times, if they are given.
+* **No plan, roles, location, instruments or parameters.** `WasAssociatedWith`'s definition mentions a plan, but the element has no slot for one, and no relation carries a role. There is no location, no instrument other than an `Entity`, and parameters only as free attribute-value pairs.
+* **Identifiers are local strings.** Participants are named by `local_id` within the label, and entities by title or LID; nothing is an IRI. Mapping to RDF needs a rule that mints IRIs, for example from the label's LIDVID plus the `local_id`.
+* **Untyped values.** Every attribute, `time` included, is an `ASCII_Short_String_Collapsed` of at most 255 characters, so neither dates nor long descriptions are checked or possible.
+* **Definition errors in the published dictionary.** `WasInformedBy`, `WasStartedBy` and `ActedOnBehalfOf` repeat the definition of `WasAssociatedWith`, and `Provenance_Relationships` is defined as "contains the Agent definitions". These are worth reporting to the steward.
+
+### 14.4 Mapping to cdifProvActivity
+
+|PDS4 `prov:` (`http://pds.nasa.gov/pds4/prov/v1`)|cdifProvActivity|
+|-|-|
+|`Activity` (`title`, `description`)|an activity in `prov:wasGeneratedBy`: `schema:name`, `schema:description`|
+|`Used` (`activity1`, `entity1`)|the entity in that activity's `schema:object`; an instrument or software entity in `schema:instrument`|
+|`WasGeneratedBy` (`entity1`, `activity1`)|the entity in the activity's `schema:result`, and the activity in the entity's `prov:wasGeneratedBy`|
+|`Relationship` `time` on `Used` / `WasGeneratedBy`|no per-input or per-output time; the activity's `schema:startTime` / `schema:endTime` where the times bound the run|
+|`WasAssociatedWith` (`activity1`, `agent1`)|`schema:agent`, or `schema:participant` for further agents|
+|`Person` (given and family name, ORCID)|`schema:Person` with `schema:givenName`, `schema:familyName` and an ORCID `schema:identifier`|
+|`Organization` (name, ROR ID)|`schema:Organization` with `schema:name` and a ROR `schema:identifier`|
+|`Software` agent|a `schema:instrument` item of kind software (`wd:Q7397`)|
+|`WasInformedBy` (`activity2`, `activity1`)|the second activity's `schema:object` names an output of the first; or `prov:wasInformedBy`|
+|`WasDerivedFrom` (`generatedEntity`, `usedEntity`, `activity1`)|`prov:wasDerivedFrom` on the dataset, or an activity whose `schema:object` is the used entity and whose `schema:result` is the generated one|
+|`WasAttributedTo`, `ActedOnBehalfOf`, `WasStartedBy`|no cdifProvActivity property; `prov:wasAttributedTo`, `prov:actedOnBehalfOf` and `prov:wasStartedBy` in PROV-O ([MAPPING.md](../implementationTesting/MAPPING.md) lists attribution among what cdifProv cannot say)|
+|`Attributes` (attribute, value)|`schema:additionalProperty` `schema:PropertyValue` (`schema:name`, `schema:value`)|
+|`SupersededLID`|outside the activity model: `prov:wasRevisionOf` or `dcterms:replaces` between the two products|
+
+Converting PDS4 provenance to cdifProv is straightforward for activities, inputs, outputs and agents, and gains structure, such as typed agents, kind-typed instruments and IRIs. Converting cdifProv to PDS4 loses the plan, roles, instruments' kinds, parameters' units, locations and activity times, as a conversion to PROV-JSONLD does.
+
+## 15\. Open Issues
 
 1. **RESOLVED (2026-10-25): the reagent role is now `bios:reagent`.** The role was spelled `prov:reagent`, but PROV-O defines no `reagent` term, while the ADA plan already used `bios:reagent`, which cdifBioschemasProperties defines. The role was renamed to `bios:reagent` everywhere, in two waves:
    - **CDIF base:** the `generatedBy` named wrapper branch and the cdifProvActivity description ([metadataBuildingBlocks#53](https://github.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/pull/53), merged and published to gh-pages).
    - **Downstream:** the ADA profile, which also rejects the old key ([geochemBuildingBlocks#220](https://github.com/amds-ldeo/geochemBuildingBlocks/pull/220)); ddeBuildingBlocks; and the CDIF release repos' synced schemas. These were open as draft PRs at the time of writing.
 
    Before the rename, `prov:reagent` occurred 0 times in any JSON column of the ADA stores (`ada2`, `ada_subjects`, `method_registry`), and `bios:reagent` was already in 72 of 500 TAPP plans. Plan and activity now spell the role the same way.
-2. **The RDF reading of role-keyed wrappers** (§13.3 item 1; option D).
-3. **Converter instrument placement** differs from the documented wrapper placement (§5.4).
-4. **No controlled step vocabulary** in the CDIF base for `schema:step` names (§12.4).
+2. **RESOLVED (2026-11): the RDF reading of role-keyed wrappers** (§13.3 item 1; option D). The wrappers were retired; `schema:instrument` and `schema:object` state the triples directly, and `tools/cdifProvToProvO.py` gives the PROV-O reading.
+3. **RESOLVED (2026-11): converter instrument placement.** CDIF adopted the converters' placement, `schema:instrument` on the activity (§5.4).
+4. **No controlled step vocabulary** in the CDIF base for `schema:step` names (§12.4). A step can be *typed* with the CDIF provenance activity vocabulary ([CDIF_Activities.json](../vocabularies/CDIF_Activities.json)) through `schema:additionalType`, but its name stays free text, so a profile that constrains steps by name still needs its own list.
 5. **`schema:actionProcess`** is on the schema.org website (V29.4+) but still not in the downloadable vocabulary files (§8).
-6. **ddicdiActivity is archived.** Decide whether DDI-CDI provenance stays in scope for this document or moves to an appendix.
+6. **ddicdiActivity is archived.** Decide whether DDI-CDI provenance stays in scope for this document or moves to an appendix. (The implementation tests do write one scenario in DDI-CDI, and render two DDI-CDI workflow models as cdifProv records.)
+7. **The ADA profile and the retired wrappers** (§12). geochemBuildingBlocks' move from role-keyed `prov:used` to `schema:instrument` / `schema:object` is described in the proposal's §8 and not tracked here.
+8. **Version supersession** (§14.2). No CDIF building block defines a link from a product to the one it replaces (PDS4 `SupersededLID`, PROV-O `prov:wasRevisionOf`, DCAT `dcterms:replaces`).
 
-## 15\. Changes from ProvenanceOptions.md
+## 16\. Changes from ProvenanceOptions.md
 
 What this document changes relative to [ProvenanceOptions.md](../archive/ProvenanceOptions.md), checked against metadataBuildingBlocks `main` at `31b890a802` and geochemBuildingBlocks `main` on 2026-10-25:
 
@@ -639,10 +722,17 @@ What this document changes relative to [ProvenanceOptions.md](../archive/Provena
 * §2 and §11: the five `prov:used` item shapes, including role-keyed wrappers and the generic profile-defined wrapper (#52, 2026-10-22); the sealed objectReference; the base requiring only `@type`; array `@type` throughout.
 * §5: converter placement of instruments; the `OrganizeAction` and `@id`-encoding corrections of 2026-10-01; `bios:` prefix; converter files in this repository.
 * §7: added PROV-JSONLD and agent-role rows.
-* New §12 (ADA geochemistry profile), §13 (PROV-JSONLD), §14 (open issues).
-* 2026-10-26: the `prov:reagent` → `bios:reagent` rename (§2, §12.2; §14 item 1 marked resolved).
+* New §12 (ADA geochemistry profile), §13 (PROV-JSONLD), §14 (open issues; §15 since 2026-11-30).
+* 2026-10-26: the `prov:reagent` → `bios:reagent` rename (§2, §12.2; Open Issues item 1 marked resolved).
+* 2026-11-30:
+  * §2, §3.2, §5, §7, §9, §11, §13: the activity-used-resources model (metadataBuildingBlocks #81, #82): `schema:instrument` with Wikidata kind terms and `schema:object`, not role-keyed `prov:used`; the base `prov:used` back to strings and `@id` references; §2's description of the wrappers kept as history.
+  * §6: HowTo steps that are actions, `Paper_1_Pt3Sn.steps.cdifprov.json`, and the two options as alternatives.
+  * §5.1, §5.3, §9.1: `labEquipment` is kept as `bios:labEquipment` on the protocol, as the ARC example has it.
+  * §5.5: which converter writes which example file.
+  * §1: the implementation-testing scenarios. §13.2–13.4: the example in the current model, its PROV-O reading from `tools/cdifProvToProvO.py`, and the options' status.
+  * New §14: the PDS4 Provenance discipline dictionary. Open Issues (now §15): items 2 and 3 resolved; items 7 and 8 added.
 
-## 16\. Sources and References
+## 17\. Sources and References
 
 ### Standards and specifications
 
@@ -655,6 +745,7 @@ What this document changes relative to [ProvenanceOptions.md](../archive/Provena
 * [schema.org HowTo](https://schema.org/HowTo) / [HowToStep](https://schema.org/HowToStep)
 * [schema.org instrument](https://schema.org/instrument)
 * [RO-Crate 1.1 Specification](https://w3id.org/ro/crate/1.1)
+* [PDS4 Provenance (prov:) Discipline Dictionary](https://pds-data-dictionaries.github.io/ldd-prov/) — NASA Planetary Data System, Engineering Node ([user guide](https://pds-data-dictionaries.github.io/ldd-prov/user/user-guide.html))
 
 ### Workflow Run RO-Crate profiles
 
