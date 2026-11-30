@@ -80,10 +80,16 @@ cdifd:CDIFDefinedTermShape a sh:NodeShape ;
             sh:path schema:inDefinedTermSet ;
             sh:severity sh:Info ],
         [ sh:datatype xsd:string ;
-            sh:message "termCode is a short code or notation for the term within its vocabulary (analogous to skos:notation)" ;
+            sh:message "schema:termCode (a short code or notation for the term within its vocabulary, analogous to skos:notation), if given, must be a string." ;
             sh:minCount 0 ;
             sh:path schema:termCode ;
-            sh:severity sh:Info ] ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:string ;
+            sh:message "schema:name (label) of a DefinedTerm, if given, must be a string." ;
+            sh:path schema:name ],
+        [ sh:message "schema:identifier of a DefinedTerm, if given, must be a string or a schema:PropertyValue." ;
+            sh:or ( [ sh:datatype xsd:string ] [ sh:class schema:PropertyValue ] ) ;
+            sh:path schema:identifier ] ;
     sh:target [ a sh:SPARQLTarget ;
             sh:select """
       PREFIX schema: <http://schema.org/>
@@ -133,7 +139,13 @@ cdifd:CDIFIdentifierShape a sh:NodeShape ;
             sh:or ( [ sh:nodeKind sh:IRI ] [ sh:datatype xsd:string ;
                         sh:minLength 5 ] [ sh:class schema:DefinedTerm ] ) ;
             sh:path schema:propertyID ;
-            sh:severity sh:Warning ] ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:string ;
+            sh:message "identifier rules. schema:value of an identifier, if given, must be a string." ;
+            sh:path schema:value ],
+        [ sh:datatype xsd:string ;
+            sh:message "identifier rules. schema:url of an identifier, if given, must be a string." ;
+            sh:path schema:url ] ;
     sh:target [ a sh:SPARQLTarget ;
             sh:select """
       PREFIX schema: <http://schema.org/>
@@ -192,6 +204,10 @@ cdifd:CDIFLinkRoleShape a sh:NodeShape ;
             sh:path schema:target ;
             sh:severity sh:Warning ],
         [ a sh:PropertyShape ;
+            sh:class schema:EntryPoint ;
+            sh:message "The schema:target of a schema:LinkRole must be a schema:EntryPoint." ;
+            sh:path schema:target ],
+        [ a sh:PropertyShape ;
             sh:message "A schema:LinkRole should carry a schema:linkRelationship saying how the target relates to the subject." ;
             sh:minCount 1 ;
             sh:path schema:linkRelationship ;
@@ -204,6 +220,9 @@ cdifd:CDIFOrganizationShape a sh:NodeShape ;
                         sh:minCount 1 ;
                         sh:nodeKind sh:IRIOrLiteral ;
                         sh:path schema:identifier ] ] ) ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:message "schema:name of an Organization, if given, must be a string." ;
+            sh:path schema:name ] ;
     sh:targetClass schema:Organization .
 
 cdifd:CDIFPersonShape a sh:NodeShape ;
@@ -212,7 +231,10 @@ cdifd:CDIFPersonShape a sh:NodeShape ;
                         sh:minCount 1 ;
                         sh:nodeKind sh:IRIOrLiteral ;
                         sh:path schema:identifier ] ] [ sh:property cdifd:personNameProperty ] ) ;
-    sh:property cdifd:affiliationProperty,
+    sh:property [ sh:datatype xsd:string ;
+            sh:message "schema:name of a Person, if given, must be a string." ;
+            sh:path schema:name ],
+        cdifd:affiliationProperty,
         cdifd:contactPointProperty ;
     sh:targetClass schema:Person .
 
@@ -367,7 +389,7 @@ cdifd:cdifProvActivityShape a sh:NodeShape ;
         [ sh:in ( "schema:CompletedActionStatus" "schema:ActiveActionStatus" "schema:PotentialActionStatus" "schema:FailedActionStatus" "http://schema.org/CompletedActionStatus" "http://schema.org/ActiveActionStatus" "http://schema.org/PotentialActionStatus" "http://schema.org/FailedActionStatus" "https://schema.org/CompletedActionStatus" "https://schema.org/ActiveActionStatus" "https://schema.org/PotentialActionStatus" "https://schema.org/FailedActionStatus" ) ;
             sh:message "schema:actionStatus should be one of: schema:CompletedActionStatus, schema:ActiveActionStatus, schema:PotentialActionStatus, schema:FailedActionStatus, as the CURIE or the full http:// or https://schema.org/ IRI" ;
             sh:path schema:actionStatus ;
-            sh:severity sh:Info ],
+            sh:severity sh:Warning ],
         [ sh:message "schema:actionProcess should be a HowTo, IRI reference, or descriptive string" ;
             sh:or ( [ sh:class schema:HowTo ] [ sh:nodeKind sh:IRI ] [ sh:datatype xsd:string ] ) ;
             sh:path schema:actionProcess ;
@@ -419,6 +441,15 @@ cdifd:cdifProvHowToStepShape a sh:NodeShape ;
             sh:path schema:position ;
             sh:severity sh:Warning ] ;
     sh:targetClass schema:HowToStep .
+
+cdifd:definedTermValueShape a sh:NodeShape ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:message "schema:name (label) of a DefinedTerm, if given, must be a string." ;
+            sh:path schema:name ],
+        [ sh:message "schema:identifier of a DefinedTerm, if given, must be a string or a schema:PropertyValue." ;
+            sh:or ( [ sh:datatype xsd:string ] [ sh:class schema:PropertyValue ] ) ;
+            sh:path schema:identifier ] ;
+    sh:targetClass schema:DefinedTerm .
 
 cdifd:generatedByNode a sh:NodeShape ;
     sh:property [ sh:message "A prov:used value should be an IRI (an @id reference) or a non-empty string" ;
@@ -475,9 +506,9 @@ cdifd:instrumentNode a sh:NodeShape ;
             sh:path schema:identifier ;
             sh:severity sh:Info ],
         [ sh:datatype xsd:string ;
-            sh:message "An instrument should have a text description." ;
+            sh:message "schema:description of an instrument, if given, must be a string." ;
             sh:path schema:description ;
-            sh:severity sh:Info ],
+            sh:severity sh:Warning ],
         [ sh:message "An instrument should identify its manufacturer (schema:manufacturer)." ;
             sh:path schema:manufacturer ;
             sh:severity sh:Info ],
@@ -535,7 +566,10 @@ cdifd:spatialExtentProperty a sh:NodeShape ;
 <https://cdif.org/validation/0.1/skos#ConceptShape> a sh:NodeShape ;
     sh:message "A SKOS Concept must have at least a prefLabel." ;
     sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property <https://cdif.org/validation/0.1/skos#conceptPrefLabelProperty> ;
+    sh:property [ sh:message "A skos:prefLabel must be a string or a language-tagged string." ;
+            sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
+            sh:path skos:prefLabel ],
+        <https://cdif.org/validation/0.1/skos#conceptPrefLabelProperty> ;
     sh:targetClass skos:Concept .
 
 <https://cdif.org/validation/0.1/skos#conceptBroaderNotSelfShape> a sh:NodeShape ;
