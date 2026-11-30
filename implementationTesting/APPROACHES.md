@@ -154,7 +154,7 @@ E-notation).
 
 Each PROV-O Turtle file in `prov-o-qualified/` and `prov-o-unqualified/`, and each cdifProv record in
 `cdifprov-schemaorg/`, has an SVG diagram beside it with the same name, generated with
-[`tools/rdfToSvg.py`](../tools/rdfToSvg.py) (`python tools/rdfToSvg.py SRC OUT.svg`, Graphviz `dot`
+[`tools/rdfToSvg.py`](../tools/rdfToSvg.py) (`python tools/rdfToSvg.py SRC OUT.svg --rooted`, Graphviz `dot`
 on the PATH). The cdifProv run-rooted tree is the same graph as its record, and the
 `before-schemaorg-validator` file is a superseded snapshot, so neither has one. Each resource is a box:
 its compact IRI and types, then one row per literal-valued property (a long value is cut, and the
@@ -172,27 +172,25 @@ and the lab measurement pair,
 [plain](prov-o-unqualified/cdif_provenance_quantitative.from-cdifprov.svg), with their cdifProv source,
 [cdifprov-schemaorg/cdif\_provenance\_quantitative.svg](cdifprov-schemaorg/cdif_provenance_quantitative.svg).
 
-Each diagram also has a `.rooted.svg` beside it (`python tools/rdfToSvg.py SRC OUT.rooted.svg --rooted`),
-laid out from the record's root, as its JSON-LD tree is: the dataset is the first box, and each node
-follows the node nearer the root that it is linked to. In the other diagrams the longest chain of
-arrows sets the layout, so a node that points into the record, such as its catalog record
-(`schema:about`), can come before the dataset; until 2026-11-23, when each PROV-O step pointed at
-its run (`dcterms:isPartOf`, now the run's `dcterms:hasPart`), a step could. In the rooted ones an arrow that points back toward the root is
-laid out from the root's side, its arrowhead unchanged. The two hand-written `quantitative.ttl`
+Each diagram is laid out from the record's root, as its JSON-LD tree is: the dataset is the first
+box, and each node follows the node nearer the root that it is linked to. An arrow that points back
+toward the root is laid out from the root's side, its arrowhead unchanged. Without `--rooted` the
+longest chain of arrows sets the layout, so a node that points into the record, such as its catalog
+record (`schema:about`), can come before the dataset; until 2026-11-29 each diagram was also drawn
+that way, beside a `.rooted.svg`, and only the rooted layout is kept. The two hand-written `quantitative.ttl`
 files have no `schema:Dataset`, so they are drawn with `--root ex:validationResult`, the final
 output, as their trees are. For example, the workflow:
-[qualified](prov-o-qualified/cdif_provenance_workflow.rooted.svg) starts at `ex:fes2FitResults`,
+[qualified](prov-o-qualified/cdif_provenance_workflow.svg) starts at `ex:fes2FitResults`,
 then its generation by `ex:fes2Run`, then the run's steps.
 
-Each RO-Crate in `ro-crate/` has both diagrams beside its tree, `ro-crate/<name>.svg` and
-`ro-crate/<name>.rooted.svg`, drawn from its `ro-crate-metadata.json` with the tree's base and the
-record's prefix (`--base http://rocrate.invalid/crate/ --prefix ex=https://example.org/cdif-prov/`,
-and `--rooted` for the rooted one). The run-rooted crate tree is the same graph as the
-quantitative crate, so it has only its rooted diagram. The rooted one starts at the crate's root
-dataset, `./`, as the tree does; the run-rooted one starts at `ex:concentrationRun`
-(`--root ex:concentrationRun`), as its tree does. A `CreateAction` is coloured as an activity. For
-example, the workflow crate, [default](ro-crate/cdif_provenance_workflow.svg) and
-[rooted](ro-crate/cdif_provenance_workflow.rooted.svg).
+Each RO-Crate in `ro-crate/` has its diagram beside its tree, `ro-crate/<name>.svg`, drawn from its
+`ro-crate-metadata.json` with the tree's base and the record's prefix
+(`--base http://rocrate.invalid/crate/ --prefix ex=https://example.org/cdif-prov/ --rooted`). It
+starts at the crate's root dataset, `./`, as the tree does. The run-rooted crate tree is the same
+graph as the quantitative crate, drawn again from `ex:concentrationRun`
+(`--root ex:concentrationRun`), as its tree is:
+`ro-crate/cdif_provenance_quantitative.run-rooted.svg`. A `CreateAction` is coloured as an
+activity. For example, the [workflow crate](ro-crate/cdif_provenance_workflow.svg).
 
 How every file here is made is in [README.md](README.md).
 

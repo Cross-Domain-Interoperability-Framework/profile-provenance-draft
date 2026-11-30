@@ -40,7 +40,7 @@ crate: each step that is a `schema:Action` is a `[HowToStep, CreateAction]` in t
 `mentions`, and each blank HowTo, step, contact point and identifier gets an `@id` from its
 parent's (`<parent>-howto`, `<howto>-step-<position>`). Sogreen's plan, a Python script, is a
 `SoftwareSourceCode`; the climate profile's external input (the CDS dataset page) is a `Dataset`.
-Their trees and rooted diagrams take `--root` (the diagrams in place of `--rooted`), because every
+Their trees and diagrams take `--root` (the diagrams in place of `--rooted`), because every
 entity in them is a `schema:Dataset`: `--root https://example.org/cdif-prov/sogreenRawDailyWeatherMetadata`
 (sogreen) and `--root https://example.org/cdif-prov/climateProfileMetadata` (climate
 profile). The climate profile's two text-only steps ("Compute temperature indices", "Heatwave
@@ -168,28 +168,23 @@ python tools/rdfToJsonLdTree.py implementationTesting/ro-crate/cdif_provenance_w
 ## Diagrams
 
 [`tools/rdfToSvg.py`](../tools/rdfToSvg.py) draws a graph with Graphviz (`dot` on the PATH): a box
-per resource with its literal properties, an arrow per link. Each record has up to two diagrams,
-beside its source and with the same name:
-
-| file | options | what it shows |
-|-|-|-|
-| `<name>.svg` | none | the whole graph; the longest chain of arrows runs left to right |
-| `<name>.rooted.svg` | `--rooted` | the whole graph, laid out from the record's root (the dataset first), as its tree is |
+per resource with its literal properties, an arrow per link. Each record has one diagram,
+`<name>.svg`, beside its source: the whole graph, laid out with `--rooted` from the record's root
+(the dataset first), as its tree is.
 
 ```bash
-python tools/rdfToSvg.py implementationTesting/prov-o-qualified/cdif_provenance_workflow.ttl implementationTesting/prov-o-qualified/cdif_provenance_workflow.svg
-python tools/rdfToSvg.py implementationTesting/prov-o-qualified/cdif_provenance_workflow.ttl implementationTesting/prov-o-qualified/cdif_provenance_workflow.rooted.svg --rooted
+python tools/rdfToSvg.py implementationTesting/prov-o-qualified/cdif_provenance_workflow.ttl implementationTesting/prov-o-qualified/cdif_provenance_workflow.svg --rooted
 ```
 
-- **Which records:** every cdifProv record (from its `.json`) and every PROV-O `.ttl` has both.
+- **Which records:** every cdifProv record (from its `.json`) and every PROV-O `.ttl`.
   The cdifProv run-rooted tree is the same graph as its record, and the superseded snapshot is not
   drawn.
 - **The masters** take `--root ex:validationResult` in place of `--rooted`.
-- **RO-Crates** have both, drawn from `ro-crate-metadata.json` with
-  `--base http://rocrate.invalid/crate/ --prefix ex=https://example.org/cdif-prov/`. The run-rooted
-  crate tree is the same graph as the quantitative crate, so it has only
-  `cdif_provenance_quantitative.run-rooted.rooted.svg`, with `--root ex:concentrationRun` in place
-  of `--rooted`.
+- **RO-Crates** are drawn from `ro-crate-metadata.json` with
+  `--base http://rocrate.invalid/crate/ --prefix ex=https://example.org/cdif-prov/ --rooted`. The
+  run-rooted crate tree is the same graph as the quantitative crate, drawn again as
+  `cdif_provenance_quantitative.run-rooted.svg` with `--root ex:concentrationRun` in place of
+  `--rooted`.
 - **Parameters:** every diagram leaves out `schema:additionalProperty` and the PropertyValues in a
   crate step's `object`, with the values only they reach; `--omit PREDICATE[@TYPE]` leaves out more.
   `--parameters` keeps them.
