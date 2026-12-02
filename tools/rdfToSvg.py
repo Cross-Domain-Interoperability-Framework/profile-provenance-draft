@@ -3,15 +3,17 @@
 
 Every IRI or blank node that is a subject, or the object of a predicate other than rdf:type, is a
 box. Its header is its compact IRI (none for a blank node) and its types; below that is one row per
-property with a literal value ("predicate: value"). A value longer than --width characters is cut,
+property with a literal value ("predicate: value"). A schema:additionalType IRI that the graph does
+not describe (a vocabulary concept, such as a CDIF activity, or a Wikidata kind term) is a row too,
+with the IRI compacted, not a box of its own. A value longer than --width characters is cut,
 and the full value is the row's tooltip. Every other triple is an arrow labelled with its predicate.
 schema:additionalProperty is left out, with the nodes only it reaches (a parameter or setting and
 what hangs off it), and so is each schema:PropertyValue in schema:object (where an RO-Crate lists a
 step's parameter values, beside its real inputs): the diagram shows how the record's resources
 link, not each parameter value; --parameters keeps both. A note above the diagram says what was left out, and a legend
 explains the box colours and borders.
-A leaf that several nodes point to (a node with no literals and no links of its own, such as a role,
-an action status or a Wikidata kind term) is drawn once per reference, with a dashed border, so it
+A leaf that several nodes point to (a node with no literals and no links of its own, such as a role
+or an action status) is drawn once per reference, with a dashed border, so it
 does not pull arrows across the whole diagram.
 
 With --rooted (or --root IRI) the diagram is laid out from a root: the --root node, else the
@@ -62,6 +64,8 @@ ACTIVITIES = {PROV.Activity}
 # (predicate, object type or None) left out of every diagram
 OMIT = ([(URIRef(ns + "additionalProperty"), None) for ns in SCHEMA]
         + [(URIRef(ns + "object"), URIRef(ns + "PropertyValue")) for ns in SCHEMA])
+# predicates whose IRI values are rows in the subject's box, when the graph does not describe them
+ROWS = {URIRef(ns + "additionalType") for ns in SCHEMA}
 INFLUENCES = {PROV[n] for n in ("Usage", "Generation", "Association", "Attribution", "Delegation",
                                 "Derivation", "Invalidation", "Start", "End", "Communication",
                                 "Influence", "Revision", "Quotation", "PrimarySource")}
@@ -119,6 +123,9 @@ def main():
     # rdflib binds schema: to https; CDIF uses http://schema.org/, which would show as schema1:
     if any(str(t).startswith(SCHEMA[0]) for tr in g for t in tr if isinstance(t, URIRef)):
         nm.bind("schema", SCHEMA[0], override=True, replace=True)
+    # an additionalType row names a CDIF activity as cdifact:Measurement, also where the source binds
+    # no prefix for it (an RO-Crate)
+    nm.bind("cdifact", "https://w3id.org/cdif/concepts/provenance/activity/", override=False)
     # leave out the OMIT links and each node only they reach, and what only those reach
     drop = [(s, p, o) for p, typ in ([] if args.parameters else OMIT) for s, o in g.subject_objects(p)
             if typ is None or (o, RDF.type, typ) in g]
@@ -173,12 +180,16 @@ def main():
     def esc(s):
         return html.escape(s, quote=True).replace("\n", " ")
 
+    def row(p, o):
+        """A value drawn as a row in its subject's box rather than as an arrow to a box of its own."""
+        return isinstance(o, Literal) or (p in ROWS and isinstance(o, URIRef) and (o, None, None) not in g)
+
     nodes = {s for s in g.subjects() if not isinstance(s, Literal)}
-    nodes |= {o for p, o in g.predicate_objects() if p != RDF.type and not isinstance(o, Literal)}
+    nodes |= {o for p, o in g.predicate_objects() if p != RDF.type and not row(p, o)}
     ids = {n: f"n{i}" for i, n in enumerate(sorted(nodes, key=lambda n: (isinstance(n, BNode), str(n))))}
 
     links = [(s, p, o) for s, p, o in sorted(g, key=lambda t: (str(t[0]), str(t[1]), str(t[2])))
-             if p != RDF.type and not isinstance(o, Literal)]
+             if p != RDF.type and not row(p, o)]
     has_out = {s for s, _, o in g if not isinstance(o, Literal) and _ != RDF.type} |               {s for s, _, o in g if isinstance(o, Literal)}
     refs = {}
     for _, _, o in links:
@@ -236,9 +247,9 @@ def main():
             rows.append(f'<TR><TD ALIGN="CENTER"><B>{esc(curie(n))}</B></TD></TR>')
         if types:
             rows.append(f'<TR><TD ALIGN="CENTER"><I>{esc(", ".join(sorted(curie(t) for t in types)))}</I></TD></TR>')
-        for p, o in sorted(((p, o) for p, o in g.predicate_objects(n) if isinstance(o, Literal)),
+        for p, o in sorted(((p, o) for p, o in g.predicate_objects(n) if p != RDF.type and row(p, o)),
                            key=lambda po: (curie(po[0]), str(po[1]))):
-            v = str(o)
+            v = str(o) if isinstance(o, Literal) else curie(o)
             short = v if len(v) <= args.width else v[:args.width - 1] + "…"
             tip = f' TOOLTIP="{esc(v)}" HREF="#"' if short != v else ""
             rows.append(f'<TR><TD ALIGN="LEFT"{tip}>{esc(curie(p))}: {esc(short)}</TD></TR>')

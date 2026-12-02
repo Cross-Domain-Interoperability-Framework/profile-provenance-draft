@@ -5,695 +5,552 @@
  -->
 <!-- Title: G Pages: 1 -->
 <svg
- viewBox="0.00 0.00 2583.00 884.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 880)">
+ viewBox="0.00 0.00 2568.00 726.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 722)">
 <title>G</title>
-<polygon fill="white" stroke="none" points="-4,4 -4,-880 2579,-880 2579,4 -4,4"/>
-<text xml:space="preserve" text-anchor="start" x="15" y="-856.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">Not shown, to simplify the diagram: schema:additionalProperty values (parameters and settings). They are in the record.</text>
-<polygon fill="#fffc87" stroke="none" points="12,-826 12,-846 128.42,-846 128.42,-826 12,-826"/>
-<polygon fill="none" stroke="black" points="12,-826 12,-846 128.42,-846 128.42,-826 12,-826"/>
-<text xml:space="preserve" text-anchor="start" x="58.21" y="-832.5" font-family="Helvetica,sans-Serif" font-size="10.00">entity</text>
-<polygon fill="#9fb1fc" stroke="none" points="132.42,-826 132.42,-846 256.33,-846 256.33,-826 132.42,-826"/>
-<polygon fill="none" stroke="black" points="132.42,-826 132.42,-846 256.33,-846 256.33,-826 132.42,-826"/>
-<text xml:space="preserve" text-anchor="start" x="178.62" y="-832.5" font-family="Helvetica,sans-Serif" font-size="10.00">activity</text>
-<polygon fill="#fed37f" stroke="none" points="260.33,-826 260.33,-846 376.75,-846 376.75,-826 260.33,-826"/>
-<polygon fill="none" stroke="black" points="260.33,-826 260.33,-846 376.75,-846 376.75,-826 260.33,-826"/>
-<text xml:space="preserve" text-anchor="start" x="306.54" y="-832.5" font-family="Helvetica,sans-Serif" font-size="10.00">agent</text>
-<polygon fill="#e8e8e8" stroke="none" points="380.75,-826 380.75,-846 543.67,-846 543.67,-826 380.75,-826"/>
-<polygon fill="none" stroke="black" points="380.75,-826 380.75,-846 543.67,-846 543.67,-826 380.75,-826"/>
-<text xml:space="preserve" text-anchor="start" x="426.96" y="-832.5" font-family="Helvetica,sans-Serif" font-size="10.00">qualified relation</text>
-<polygon fill="#ffffff" stroke="none" points="547.67,-826 547.67,-846 661.83,-846 661.83,-826 547.67,-826"/>
-<polygon fill="none" stroke="black" points="547.67,-826 547.67,-846 661.83,-846 661.83,-826 547.67,-826"/>
-<text xml:space="preserve" text-anchor="start" x="593.88" y="-832.5" font-family="Helvetica,sans-Serif" font-size="10.00">other</text>
-<polygon fill="#ffffff" stroke="none" points="665.83,-826 665.83,-846 917.25,-846 917.25,-826 665.83,-826"/>
-<polygon fill="none" stroke="black" stroke-dasharray="5,2" points="665.83,-826 665.83,-846 917.25,-846 917.25,-826 665.83,-826"/>
-<text xml:space="preserve" text-anchor="start" x="712.04" y="-832.5" font-family="Helvetica,sans-Serif" font-size="10.00">shared leaf, drawn at each reference</text>
-<text xml:space="preserve" text-anchor="start" x="15" y="-809.5" font-family="Helvetica,sans-Serif" font-size="10.00">entity: prov:Entity, prov:Plan; activity: prov:Activity or a schema.org Action; agent: a prov:Agent, schema:Person or schema:Organization; qualified relation: prov:Usage, prov:Generation, prov:Association, ...</text>
+<polygon fill="white" stroke="none" points="-4,4 -4,-722 2564,-722 2564,4 -4,4"/>
+<text xml:space="preserve" text-anchor="start" x="15" y="-698.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">Not shown, to simplify the diagram: schema:additionalProperty values (parameters and settings). They are in the record.</text>
+<polygon fill="#fffc87" stroke="none" points="12,-668 12,-688 128.42,-688 128.42,-668 12,-668"/>
+<polygon fill="none" stroke="black" points="12,-668 12,-688 128.42,-688 128.42,-668 12,-668"/>
+<text xml:space="preserve" text-anchor="start" x="58.21" y="-674.5" font-family="Helvetica,sans-Serif" font-size="10.00">entity</text>
+<polygon fill="#9fb1fc" stroke="none" points="132.42,-668 132.42,-688 256.33,-688 256.33,-668 132.42,-668"/>
+<polygon fill="none" stroke="black" points="132.42,-668 132.42,-688 256.33,-688 256.33,-668 132.42,-668"/>
+<text xml:space="preserve" text-anchor="start" x="178.62" y="-674.5" font-family="Helvetica,sans-Serif" font-size="10.00">activity</text>
+<polygon fill="#fed37f" stroke="none" points="260.33,-668 260.33,-688 376.75,-688 376.75,-668 260.33,-668"/>
+<polygon fill="none" stroke="black" points="260.33,-668 260.33,-688 376.75,-688 376.75,-668 260.33,-668"/>
+<text xml:space="preserve" text-anchor="start" x="306.54" y="-674.5" font-family="Helvetica,sans-Serif" font-size="10.00">agent</text>
+<polygon fill="#e8e8e8" stroke="none" points="380.75,-668 380.75,-688 543.67,-688 543.67,-668 380.75,-668"/>
+<polygon fill="none" stroke="black" points="380.75,-668 380.75,-688 543.67,-688 543.67,-668 380.75,-668"/>
+<text xml:space="preserve" text-anchor="start" x="426.96" y="-674.5" font-family="Helvetica,sans-Serif" font-size="10.00">qualified relation</text>
+<polygon fill="#ffffff" stroke="none" points="547.67,-668 547.67,-688 661.83,-688 661.83,-668 547.67,-668"/>
+<polygon fill="none" stroke="black" points="547.67,-668 547.67,-688 661.83,-688 661.83,-668 547.67,-668"/>
+<text xml:space="preserve" text-anchor="start" x="593.88" y="-674.5" font-family="Helvetica,sans-Serif" font-size="10.00">other</text>
+<polygon fill="#ffffff" stroke="none" points="665.83,-668 665.83,-688 917.25,-688 917.25,-668 665.83,-668"/>
+<polygon fill="none" stroke="black" stroke-dasharray="5,2" points="665.83,-668 665.83,-688 917.25,-688 917.25,-668 665.83,-668"/>
+<text xml:space="preserve" text-anchor="start" x="712.04" y="-674.5" font-family="Helvetica,sans-Serif" font-size="10.00">shared leaf, drawn at each reference</text>
+<text xml:space="preserve" text-anchor="start" x="15" y="-651.5" font-family="Helvetica,sans-Serif" font-size="10.00">entity: prov:Entity, prov:Plan; activity: prov:Activity or a schema.org Action; agent: a prov:Agent, schema:Person or schema:Organization; qualified relation: prov:Usage, prov:Generation, prov:Association, ...</text>
 <!-- n1 -->
 <g id="node1" class="node">
 <title>n1</title>
-<polygon fill="#ffffff" stroke="none" points="1030.25,-404 1030.25,-424 1130.5,-424 1130.5,-404 1030.25,-404"/>
-<text xml:space="preserve" text-anchor="start" x="1034.25" y="-411.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">dcat:CatalogRecord</text>
-<polygon fill="none" stroke="black" points="1030.25,-404 1030.25,-424 1130.5,-424 1130.5,-404 1030.25,-404"/>
+<polygon fill="#fffc87" stroke="none" points="96.75,-112 96.75,-150 214.25,-150 214.25,-112 96.75,-112"/>
+<text xml:space="preserve" text-anchor="start" x="100.75" y="-137.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:analyticalFramework</text>
+<text xml:space="preserve" text-anchor="start" x="108.62" y="-119.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Entity, prov:Plan</text>
+<polygon fill="none" stroke="black" points="96.75,-112 96.75,-150 214.25,-150 214.25,-112 96.75,-112"/>
 </g>
 <!-- n2 -->
 <g id="node2" class="node">
 <title>n2</title>
-<polygon fill="#ffffff" stroke="none" points="2427.5,-373 2427.5,-393 2530,-393 2530,-373 2427.5,-373"/>
-<text xml:space="preserve" text-anchor="start" x="2431.5" y="-380.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:CodeAssignment</text>
-<polygon fill="none" stroke="black" points="2427.5,-373 2427.5,-393 2530,-393 2530,-373 2427.5,-373"/>
+<polygon fill="#fffc87" stroke="none" points="1913.5,-486 1913.5,-596 2238.75,-596 2238.75,-486 1913.5,-486"/>
+<text xml:space="preserve" text-anchor="start" x="2030" y="-583.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:codeAssignment</text>
+<text xml:space="preserve" text-anchor="start" x="2019.12" y="-565.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Entity, schema:Thing</text>
+<text xml:space="preserve" text-anchor="start" x="1917.5" y="-546.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:additionalType: ex:CodeAssignment</text>
+<text xml:space="preserve" text-anchor="start" x="1917.5" y="-528.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:additionalType: ex:DerivedData</text>
+<g id="a_node2_0"><a xlink:href="#" xlink:title="The codes assigned to the response segment, with the coder&#39;s memos.">
+<text xml:space="preserve" text-anchor="start" x="1917.5" y="-510.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: The codes assigned to the response segment, wit…</text>
+</a>
+</g>
+<text xml:space="preserve" text-anchor="start" x="1917.5" y="-492.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: Code assignment</text>
+<polygon fill="none" stroke="black" points="1913.5,-486 1913.5,-596 2238.75,-596 2238.75,-486 1913.5,-486"/>
 </g>
 <!-- n3 -->
 <g id="node3" class="node">
 <title>n3</title>
-<polygon fill="#ffffff" stroke="none" points="2439.5,-415 2439.5,-435 2518,-435 2518,-415 2439.5,-415"/>
-<text xml:space="preserve" text-anchor="start" x="2443.5" y="-422.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:DerivedData</text>
-<polygon fill="none" stroke="black" points="2439.5,-415 2439.5,-435 2518,-435 2518,-415 2439.5,-415"/>
+<polygon fill="#fffc87" stroke="none" points="104.62,-340 104.62,-378 206.38,-378 206.38,-340 104.62,-340"/>
+<text xml:space="preserve" text-anchor="start" x="119.88" y="-365.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:codebookV2</text>
+<text xml:space="preserve" text-anchor="start" x="108.62" y="-347.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Entity, prov:Plan</text>
+<polygon fill="none" stroke="black" points="104.62,-340 104.62,-378 206.38,-378 206.38,-340 104.62,-340"/>
 </g>
 <!-- n4 -->
 <g id="node4" class="node">
 <title>n4</title>
-<polygon fill="#ffffff" stroke="none" points="1550.62,-511 1550.62,-531 1608.12,-531 1608.12,-511 1550.62,-511"/>
-<text xml:space="preserve" text-anchor="start" x="1554.62" y="-518.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:Finding</text>
-<polygon fill="none" stroke="black" points="1550.62,-511 1550.62,-531 1608.12,-531 1608.12,-511 1550.62,-511"/>
+<polygon fill="#9fb1fc" stroke="none" points="1380,-417 1380,-491 1769.75,-491 1769.75,-417 1380,-417"/>
+<text xml:space="preserve" text-anchor="start" x="1534.38" y="-478.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:codingActivity</text>
+<text xml:space="preserve" text-anchor="start" x="1384" y="-460.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">cdifact:DataClassificationAndCoding, ex:Derivation, ex:QualitativeCoding, prov:Activity</text>
+<g id="a_node4_1"><a xlink:href="#" xlink:title="Codes from version 2 of the codebook were assigned to the response segment.">
+<text xml:space="preserve" text-anchor="start" x="1384" y="-441.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: Codes from version 2 of the codebook were assig…</text>
+</a>
 </g>
-<!-- n5 -->
-<g id="node5" class="node">
-<title>n5</title>
-<polygon fill="#ffffff" stroke="none" points="2433.12,-147 2433.12,-167 2524.38,-167 2524.38,-147 2433.12,-147"/>
-<text xml:space="preserve" text-anchor="start" x="2437.12" y="-154.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:ProcessedData</text>
-<polygon fill="none" stroke="black" points="2433.12,-147 2433.12,-167 2524.38,-167 2524.38,-147 2433.12,-147"/>
+<text xml:space="preserve" text-anchor="start" x="1384" y="-423.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: Qualitative coding</text>
+<polygon fill="none" stroke="black" points="1380,-417 1380,-491 1769.75,-491 1769.75,-417 1380,-417"/>
 </g>
-<!-- n6 -->
-<g id="node6" class="node">
-<title>n6</title>
-<polygon fill="#ffffff" stroke="none" points="2424.12,-189 2424.12,-209 2533.38,-209 2533.38,-189 2424.12,-189"/>
-<text xml:space="preserve" text-anchor="start" x="2428.12" y="-196.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:ResponseSegment</text>
-<polygon fill="none" stroke="black" points="2424.12,-189 2424.12,-209 2533.38,-209 2533.38,-189 2424.12,-189"/>
+<!-- n4&#45;&gt;n2 -->
+<g id="edge1" class="edge">
+<title>n4&#45;&gt;n2</title>
+<path fill="none" stroke="#555555" d="M1781.14,-474.9C1818.02,-479.83 1856,-485.68 1891.5,-492.5 1898.79,-493.9 1906.21,-495.43 1913.69,-497.05"/>
+<polygon fill="#555555" stroke="#555555" points="1781.6,-471.43 1771.23,-473.6 1780.69,-478.37 1781.6,-471.43"/>
+<text xml:space="preserve" text-anchor="middle" x="1841.62" y="-494.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">prov:wasGeneratedBy</text>
 </g>
-<!-- n7 -->
-<g id="node7" class="node">
-<title>n7</title>
-<polygon fill="#ffffff" stroke="none" points="2441,-53 2441,-73 2516.5,-73 2516.5,-53 2441,-53"/>
-<text xml:space="preserve" text-anchor="start" x="2445" y="-60.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:SourceData</text>
-<polygon fill="none" stroke="black" points="2441,-53 2441,-73 2516.5,-73 2516.5,-53 2441,-53"/>
+<!-- n4&#45;&gt;n2 -->
+<g id="edge3" class="edge">
+<title>n4&#45;&gt;n2</title>
+<path fill="none" stroke="#555555" d="M1727.05,-490.98C1748.69,-495.7 1770.74,-500.2 1791.75,-504 1827.37,-510.43 1865.7,-516.21 1902.3,-521.17"/>
+<polygon fill="#555555" stroke="#555555" points="1901.73,-524.62 1912.1,-522.48 1902.66,-517.69 1901.73,-524.62"/>
+<text xml:space="preserve" text-anchor="middle" x="1841.62" y="-520.71" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">prov:generated</text>
 </g>
 <!-- n8 -->
 <g id="node8" class="node">
 <title>n8</title>
-<polygon fill="#ffffff" stroke="none" points="2433.5,-95 2433.5,-115 2524,-115 2524,-95 2433.5,-95"/>
-<text xml:space="preserve" text-anchor="start" x="2437.5" y="-102.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:SubmittedData</text>
-<polygon fill="none" stroke="black" points="2433.5,-95 2433.5,-115 2524,-115 2524,-95 2433.5,-95"/>
+<polygon fill="#fed37f" stroke="none" points="2008.75,-84 2008.75,-140 2143.5,-140 2143.5,-84 2008.75,-84"/>
+<text xml:space="preserve" text-anchor="start" x="2041.25" y="-127.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:researcherA</text>
+<text xml:space="preserve" text-anchor="start" x="2012.75" y="-109.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Person, schema:Person</text>
+<text xml:space="preserve" text-anchor="start" x="2012.75" y="-90.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: Researcher A</text>
+<polygon fill="none" stroke="black" points="2008.75,-84 2008.75,-140 2143.5,-140 2143.5,-84 2008.75,-84"/>
 </g>
-<!-- n9 -->
-<g id="node9" class="node">
-<title>n9</title>
-<polygon fill="#ffffff" stroke="none" points="1552.88,-373 1552.88,-393 1605.88,-393 1605.88,-373 1552.88,-373"/>
-<text xml:space="preserve" text-anchor="start" x="1556.88" y="-380.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:Theme</text>
-<polygon fill="none" stroke="black" points="1552.88,-373 1552.88,-393 1605.88,-393 1605.88,-373 1552.88,-373"/>
+<!-- n4&#45;&gt;n8 -->
+<g id="edge5" class="edge">
+<title>n4&#45;&gt;n8</title>
+<path fill="none" stroke="#555555" d="M1738.63,-417.12C1749.86,-410.87 1760.41,-403.55 1769.75,-395 1789.02,-377.36 1772.25,-357.88 1791.75,-340.5 1826.08,-309.9 1861.23,-347.62 1891.5,-313 1939.32,-258.3 1864.8,-204.93 1913.5,-151 1934.69,-127.53 1967.34,-117.01 1997.77,-112.65"/>
+<polygon fill="#555555" stroke="#555555" points="1997.84,-116.16 2007.35,-111.49 1997,-109.21 1997.84,-116.16"/>
+<text xml:space="preserve" text-anchor="middle" x="1841.62" y="-342.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">prov:wasAssociatedWith</text>
 </g>
 <!-- n10 -->
 <g id="node10" class="node">
 <title>n10</title>
-<polygon fill="#ffffff" stroke="none" points="1527,-716 1527,-736 1631.75,-736 1631.75,-716 1527,-716"/>
-<text xml:space="preserve" text-anchor="start" x="1531" y="-723.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:UncertaintyObject</text>
-<polygon fill="none" stroke="black" points="1527,-716 1527,-736 1631.75,-736 1631.75,-716 1527,-716"/>
-</g>
-<!-- n11 -->
-<g id="node11" class="node">
-<title>n11</title>
-<polygon fill="#ffffff" stroke="none" points="564.25,-644 564.25,-664 662.25,-664 662.25,-644 564.25,-644"/>
-<text xml:space="preserve" text-anchor="start" x="568.25" y="-651.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:ValidationObject</text>
-<polygon fill="none" stroke="black" points="564.25,-644 564.25,-664 662.25,-664 662.25,-644 564.25,-644"/>
-</g>
-<!-- n12 -->
-<g id="node12" class="node">
-<title>n12</title>
-<polygon fill="#fffc87" stroke="none" points="96.75,-577 96.75,-615 214.25,-615 214.25,-577 96.75,-577"/>
-<text xml:space="preserve" text-anchor="start" x="100.75" y="-602.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:analyticalFramework</text>
-<text xml:space="preserve" text-anchor="start" x="108.62" y="-584.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Entity, prov:Plan</text>
-<polygon fill="none" stroke="black" points="96.75,-577 96.75,-615 214.25,-615 214.25,-577 96.75,-577"/>
-</g>
-<!-- n13 -->
-<g id="node13" class="node">
-<title>n13</title>
-<polygon fill="#fffc87" stroke="none" points="1918,-384 1918,-458 2243.25,-458 2243.25,-384 1918,-384"/>
-<text xml:space="preserve" text-anchor="start" x="2034.5" y="-445.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:codeAssignment</text>
-<text xml:space="preserve" text-anchor="start" x="2023.62" y="-427.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Entity, schema:Thing</text>
-<g id="a_node13_0"><a xlink:href="#" xlink:title="The codes assigned to the response segment, with the coder&#39;s memos.">
-<text xml:space="preserve" text-anchor="start" x="1922" y="-408.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: The codes assigned to the response segment, wit…</text>
+<polygon fill="#fffc87" stroke="none" points="1917.62,-294 1917.62,-422 2234.62,-422 2234.62,-294 1917.62,-294"/>
+<text xml:space="preserve" text-anchor="start" x="2027.38" y="-409.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:responseSegment</text>
+<text xml:space="preserve" text-anchor="start" x="2019.12" y="-391.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Entity, schema:Thing</text>
+<text xml:space="preserve" text-anchor="start" x="1921.62" y="-372.5" font-family="Helvetica,sans-Serif" font-size="10.00">prov:generatedAtTime: 2026&#45;11&#45;05T09:10:00+00:00</text>
+<text xml:space="preserve" text-anchor="start" x="1921.62" y="-354.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:additionalType: ex:ProcessedData</text>
+<text xml:space="preserve" text-anchor="start" x="1921.62" y="-336.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:additionalType: ex:ResponseSegment</text>
+<g id="a_node10_2"><a xlink:href="#" xlink:title="A segment of the submitted response, the unit of coding.">
+<text xml:space="preserve" text-anchor="start" x="1921.62" y="-318.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: A segment of the submitted response, the unit o…</text>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="start" x="1922" y="-390.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: Code assignment</text>
-<polygon fill="none" stroke="black" points="1918,-384 1918,-458 2243.25,-458 2243.25,-384 1918,-384"/>
+<text xml:space="preserve" text-anchor="start" x="1921.62" y="-300.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: Response segment</text>
+<polygon fill="none" stroke="black" points="1917.62,-294 1917.62,-422 2234.62,-422 2234.62,-294 1917.62,-294"/>
 </g>
-<!-- n13&#45;&gt;n2 -->
-<g id="edge1" class="edge">
-<title>n13&#45;&gt;n2</title>
-<path fill="none" stroke="#555555" d="M2243.03,-405.52C2304.01,-399.67 2369.79,-393.36 2416.15,-388.91"/>
-<polygon fill="#555555" stroke="#555555" points="2416.38,-392.4 2426,-387.96 2415.71,-385.44 2416.38,-392.4"/>
-<text xml:space="preserve" text-anchor="middle" x="2312.88" y="-405.09" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:additionalType</text>
-</g>
-<!-- n13&#45;&gt;n3 -->
-<g id="edge2" class="edge">
-<title>n13&#45;&gt;n3</title>
-<path fill="none" stroke="#555555" d="M2243.03,-422.63C2309.53,-423.3 2381.75,-424.03 2428.26,-424.5"/>
-<polygon fill="#555555" stroke="#555555" points="2427.97,-428 2438,-424.6 2428.04,-421 2427.97,-428"/>
-<text xml:space="preserve" text-anchor="middle" x="2312.88" y="-425.66" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:additionalType</text>
-</g>
-<!-- n14 -->
-<g id="node14" class="node">
-<title>n14</title>
-<polygon fill="#fffc87" stroke="none" points="104.62,-637 104.62,-675 206.38,-675 206.38,-637 104.62,-637"/>
-<text xml:space="preserve" text-anchor="start" x="119.88" y="-662.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:codebookV2</text>
-<text xml:space="preserve" text-anchor="start" x="108.62" y="-644.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Entity, prov:Plan</text>
-<polygon fill="none" stroke="black" points="104.62,-637 104.62,-675 206.38,-675 206.38,-637 104.62,-637"/>
-</g>
-<!-- n15 -->
-<g id="node15" class="node">
-<title>n15</title>
-<polygon fill="#9fb1fc" stroke="none" points="1384.5,-270 1384.5,-344 1774.25,-344 1774.25,-270 1384.5,-270"/>
-<text xml:space="preserve" text-anchor="start" x="1538.88" y="-331.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:codingActivity</text>
-<text xml:space="preserve" text-anchor="start" x="1388.5" y="-313.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">cdifact:DataClassificationAndCoding, ex:Derivation, ex:QualitativeCoding, prov:Activity</text>
-<g id="a_node15_1"><a xlink:href="#" xlink:title="Codes from version 2 of the codebook were assigned to the response segment.">
-<text xml:space="preserve" text-anchor="start" x="1388.5" y="-294.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: Codes from version 2 of the codebook were assig…</text>
-</a>
-</g>
-<text xml:space="preserve" text-anchor="start" x="1388.5" y="-276.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: Qualitative coding</text>
-<polygon fill="none" stroke="black" points="1384.5,-270 1384.5,-344 1774.25,-344 1774.25,-270 1384.5,-270"/>
-</g>
-<!-- n15&#45;&gt;n13 -->
-<g id="edge3" class="edge">
-<title>n15&#45;&gt;n13</title>
-<path fill="none" stroke="#555555" d="M1750.72,-346.55C1766.11,-350.09 1781.46,-353.62 1796.25,-357 1835.71,-366.02 1878.27,-375.68 1918.12,-384.68"/>
-<polygon fill="#555555" stroke="#555555" points="1751.51,-343.14 1740.98,-344.3 1749.94,-349.96 1751.51,-343.14"/>
-<text xml:space="preserve" text-anchor="middle" x="1846.12" y="-380.21" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">prov:wasGeneratedBy</text>
-</g>
-<!-- n15&#45;&gt;n13 -->
-<g id="edge5" class="edge">
-<title>n15&#45;&gt;n13</title>
-<path fill="none" stroke="#555555" d="M1773.87,-319.21C1825.45,-324.85 1873.16,-332.95 1896,-344.5 1908.77,-350.96 1905.94,-360.31 1918,-368 1924.27,-372 1930.88,-375.73 1937.69,-379.19"/>
-<polygon fill="#555555" stroke="#555555" points="1935.91,-382.22 1946.43,-383.43 1938.96,-375.92 1935.91,-382.22"/>
-<text xml:space="preserve" text-anchor="middle" x="1846.12" y="-346.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">prov:generated</text>
-</g>
-<!-- n19 -->
-<g id="node19" class="node">
-<title>n19</title>
-<polygon fill="#fed37f" stroke="none" points="2013.25,-301 2013.25,-357 2148,-357 2148,-301 2013.25,-301"/>
-<text xml:space="preserve" text-anchor="start" x="2045.75" y="-344.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:researcherA</text>
-<text xml:space="preserve" text-anchor="start" x="2017.25" y="-326.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Person, schema:Person</text>
-<text xml:space="preserve" text-anchor="start" x="2017.25" y="-307.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: Researcher A</text>
-<polygon fill="none" stroke="black" points="2013.25,-301 2013.25,-357 2148,-357 2148,-301 2013.25,-301"/>
-</g>
-<!-- n15&#45;&gt;n19 -->
-<g id="edge7" class="edge">
-<title>n15&#45;&gt;n19</title>
-<path fill="none" stroke="#555555" d="M1774.11,-303.79C1814.42,-304.11 1856.62,-305.17 1896,-307.5 1930.97,-309.57 1969.49,-313.78 2002.19,-317.93"/>
-<polygon fill="#555555" stroke="#555555" points="2001.62,-321.39 2011.99,-319.2 2002.52,-314.45 2001.62,-321.39"/>
-<text xml:space="preserve" text-anchor="middle" x="1846.12" y="-309.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">prov:wasAssociatedWith</text>
-</g>
-<!-- n21 -->
-<g id="node21" class="node">
-<title>n21</title>
-<polygon fill="#fffc87" stroke="none" points="1922.12,-138 1922.12,-230 2239.12,-230 2239.12,-138 1922.12,-138"/>
-<text xml:space="preserve" text-anchor="start" x="2031.88" y="-217.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:responseSegment</text>
-<text xml:space="preserve" text-anchor="start" x="2023.62" y="-199.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Entity, schema:Thing</text>
-<text xml:space="preserve" text-anchor="start" x="1926.12" y="-180.5" font-family="Helvetica,sans-Serif" font-size="10.00">prov:generatedAtTime: 2026&#45;11&#45;05T09:10:00+00:00</text>
-<g id="a_node21_2"><a xlink:href="#" xlink:title="A segment of the submitted response, the unit of coding.">
-<text xml:space="preserve" text-anchor="start" x="1926.12" y="-162.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: A segment of the submitted response, the unit o…</text>
-</a>
-</g>
-<text xml:space="preserve" text-anchor="start" x="1926.12" y="-144.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: Response segment</text>
-<polygon fill="none" stroke="black" points="1922.12,-138 1922.12,-230 2239.12,-230 2239.12,-138 1922.12,-138"/>
-</g>
-<!-- n15&#45;&gt;n21 -->
-<g id="edge6" class="edge">
-<title>n15&#45;&gt;n21</title>
-<path fill="none" stroke="#555555" d="M1633.9,-270.07C1675.95,-243.3 1737.1,-209.16 1796.25,-193.5 1832.74,-183.84 1872.79,-179.12 1911,-177.24"/>
-<polygon fill="#555555" stroke="#555555" points="1910.9,-180.74 1920.75,-176.82 1910.61,-173.75 1910.9,-180.74"/>
-<text xml:space="preserve" text-anchor="middle" x="1846.12" y="-195.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">prov:used</text>
-</g>
-<!-- n0_3 -->
-<g id="node34" class="node">
-<title>n0_3</title>
-<polygon fill="#ffffff" stroke="none" points="2001.62,-259 2001.62,-279 2159.62,-279 2159.62,-259 2001.62,-259"/>
-<text xml:space="preserve" text-anchor="start" x="2005.62" y="-266.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">schema:CompletedActionStatus</text>
-<polygon fill="none" stroke="black" stroke-dasharray="5,2" points="2001.62,-259 2001.62,-279 2159.62,-279 2159.62,-259 2001.62,-259"/>
-</g>
-<!-- n15&#45;&gt;n0_3 -->
+<!-- n4&#45;&gt;n10 -->
 <g id="edge4" class="edge">
-<title>n15&#45;&gt;n0_3</title>
-<path fill="none" stroke="#555555" d="M1774.25,-290.23C1781.68,-289.64 1789.03,-289.06 1796.25,-288.5 1861.22,-283.48 1934.63,-278.45 1990.44,-274.75"/>
-<polygon fill="#555555" stroke="#555555" points="1990.46,-278.26 2000.21,-274.11 1990,-271.27 1990.46,-278.26"/>
-<text xml:space="preserve" text-anchor="middle" x="1846.12" y="-290.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:actionStatus</text>
+<title>n4&#45;&gt;n10</title>
+<path fill="none" stroke="#555555" d="M1717.92,-417.08C1735.75,-410.63 1753.43,-403.28 1769.75,-395 1780.65,-389.47 1780.3,-382.78 1791.75,-378.5 1827.6,-365.09 1867.75,-357.93 1906.3,-354.46"/>
+<polygon fill="#555555" stroke="#555555" points="1906.47,-357.96 1916.15,-353.66 1905.9,-350.98 1906.47,-357.96"/>
+<text xml:space="preserve" text-anchor="middle" x="1841.62" y="-380.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">prov:used</text>
 </g>
-<!-- n16 -->
-<g id="node16" class="node">
-<title>n16</title>
-<polygon fill="#9fb1fc" stroke="none" points="1387.88,-613 1387.88,-687 1770.88,-687 1770.88,-613 1387.88,-613"/>
-<text xml:space="preserve" text-anchor="start" x="1528" y="-674.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:codingAssessment</text>
-<text xml:space="preserve" text-anchor="start" x="1391.88" y="-656.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">cdifact:QualityControlData, ex:Assessment, ex:UncertaintyAssessment, prov:Activity</text>
-<g id="a_node16_3"><a xlink:href="#" xlink:title="A second researcher coded the segment independently, and the two codings were compared.">
-<text xml:space="preserve" text-anchor="start" x="1391.88" y="-637.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: A second researcher coded the segment independe…</text>
+<!-- n0_1 -->
+<g id="node23" class="node">
+<title>n0_1</title>
+<polygon fill="#ffffff" stroke="none" points="1997.12,-444 1997.12,-464 2155.12,-464 2155.12,-444 1997.12,-444"/>
+<text xml:space="preserve" text-anchor="start" x="2001.12" y="-451.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">schema:CompletedActionStatus</text>
+<polygon fill="none" stroke="black" stroke-dasharray="5,2" points="1997.12,-444 1997.12,-464 2155.12,-464 2155.12,-444 1997.12,-444"/>
+</g>
+<!-- n4&#45;&gt;n0_1 -->
+<g id="edge2" class="edge">
+<title>n4&#45;&gt;n0_1</title>
+<path fill="none" stroke="#555555" d="M1769.61,-454C1844.16,-454 1925.71,-454 1985.8,-454"/>
+<polygon fill="#555555" stroke="#555555" points="1985.62,-457.5 1995.62,-454 1985.62,-450.5 1985.62,-457.5"/>
+<text xml:space="preserve" text-anchor="middle" x="1841.62" y="-455.95" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:actionStatus</text>
+</g>
+<!-- n5 -->
+<g id="node5" class="node">
+<title>n5</title>
+<polygon fill="#9fb1fc" stroke="none" points="1383.38,-522 1383.38,-596 1766.38,-596 1766.38,-522 1383.38,-522"/>
+<text xml:space="preserve" text-anchor="start" x="1523.5" y="-583.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:codingAssessment</text>
+<text xml:space="preserve" text-anchor="start" x="1387.38" y="-565.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">cdifact:QualityControlData, ex:Assessment, ex:UncertaintyAssessment, prov:Activity</text>
+<g id="a_node5_3"><a xlink:href="#" xlink:title="A second researcher coded the segment independently, and the two codings were compared.">
+<text xml:space="preserve" text-anchor="start" x="1387.38" y="-546.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: A second researcher coded the segment independe…</text>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="start" x="1391.88" y="-619.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: Coding uncertainty assessment</text>
-<polygon fill="none" stroke="black" points="1387.88,-613 1387.88,-687 1770.88,-687 1770.88,-613 1387.88,-613"/>
+<text xml:space="preserve" text-anchor="start" x="1387.38" y="-528.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: Coding uncertainty assessment</text>
+<polygon fill="none" stroke="black" points="1383.38,-522 1383.38,-596 1766.38,-596 1766.38,-522 1383.38,-522"/>
 </g>
-<!-- n16&#45;&gt;n13 -->
-<g id="edge10" class="edge">
-<title>n16&#45;&gt;n13</title>
-<path fill="none" stroke="#555555" d="M1750.29,-613.08C1758.53,-609.7 1766.57,-606.01 1774.25,-602 1776.6,-600.77 1915.7,-477.33 1918,-476 1926.39,-471.15 1935.28,-466.65 1944.39,-462.47"/>
-<polygon fill="#555555" stroke="#555555" points="1945.64,-465.75 1953.38,-458.51 1942.82,-459.34 1945.64,-465.75"/>
-<text xml:space="preserve" text-anchor="middle" x="1846.12" y="-582.5" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">prov:used</text>
-</g>
-<!-- n0_7 -->
-<g id="node35" class="node">
-<title>n0_7</title>
-<polygon fill="#ffffff" stroke="none" points="2001.62,-640 2001.62,-660 2159.62,-660 2159.62,-640 2001.62,-640"/>
-<text xml:space="preserve" text-anchor="start" x="2005.62" y="-647.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">schema:CompletedActionStatus</text>
-<polygon fill="none" stroke="black" stroke-dasharray="5,2" points="2001.62,-640 2001.62,-660 2159.62,-660 2159.62,-640 2001.62,-640"/>
-</g>
-<!-- n16&#45;&gt;n0_7 -->
+<!-- n5&#45;&gt;n2 -->
 <g id="edge8" class="edge">
-<title>n16&#45;&gt;n0_7</title>
-<path fill="none" stroke="#555555" d="M1770.54,-650C1846.16,-650 1929.51,-650 1990.58,-650"/>
-<polygon fill="#555555" stroke="#555555" points="1990.21,-653.5 2000.21,-650 1990.21,-646.5 1990.21,-653.5"/>
-<text xml:space="preserve" text-anchor="middle" x="1846.12" y="-651.95" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:actionStatus</text>
+<title>n5&#45;&gt;n2</title>
+<path fill="none" stroke="#555555" d="M1766.04,-552.14C1810.79,-550.53 1858.23,-548.82 1902.17,-547.24"/>
+<polygon fill="#555555" stroke="#555555" points="1902.18,-550.74 1912.05,-546.88 1901.93,-543.74 1902.18,-550.74"/>
+<text xml:space="preserve" text-anchor="middle" x="1841.62" y="-553.03" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">prov:used</text>
 </g>
-<!-- n17 -->
-<g id="node17" class="node">
-<title>n17</title>
-<polygon fill="#fffc87" stroke="none" points="920,-680 920,-754 1240.75,-754 1240.75,-680 920,-680"/>
-<text xml:space="preserve" text-anchor="start" x="1030.88" y="-741.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:codingUncertainty</text>
-<text xml:space="preserve" text-anchor="start" x="1023.38" y="-723.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Entity, schema:Thing</text>
-<g id="a_node17_4"><a xlink:href="#" xlink:title="Agreement between the first coding and an independent second coding.">
-<text xml:space="preserve" text-anchor="start" x="924" y="-704.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: Agreement between the first coding and an indep…</text>
+<!-- n0_5 -->
+<g id="node24" class="node">
+<title>n0_5</title>
+<polygon fill="#ffffff" stroke="none" points="1997.12,-618 1997.12,-638 2155.12,-638 2155.12,-618 1997.12,-618"/>
+<text xml:space="preserve" text-anchor="start" x="2001.12" y="-625.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">schema:CompletedActionStatus</text>
+<polygon fill="none" stroke="black" stroke-dasharray="5,2" points="1997.12,-618 1997.12,-638 2155.12,-638 2155.12,-618 1997.12,-618"/>
+</g>
+<!-- n5&#45;&gt;n0_5 -->
+<g id="edge6" class="edge">
+<title>n5&#45;&gt;n0_5</title>
+<path fill="none" stroke="#555555" d="M1765.99,-586.44C1814.1,-593.27 1865.69,-600.5 1913.5,-607 1936.99,-610.2 1962.42,-613.55 1986,-616.62"/>
+<polygon fill="#555555" stroke="#555555" points="1985.54,-620.09 1995.91,-617.9 1986.44,-613.14 1985.54,-620.09"/>
+<text xml:space="preserve" text-anchor="middle" x="1841.62" y="-605.2" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:actionStatus</text>
+</g>
+<!-- n6 -->
+<g id="node6" class="node">
+<title>n6</title>
+<polygon fill="#fffc87" stroke="none" points="915.5,-475 915.5,-567 1236.25,-567 1236.25,-475 915.5,-475"/>
+<text xml:space="preserve" text-anchor="start" x="1026.38" y="-554.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:codingUncertainty</text>
+<text xml:space="preserve" text-anchor="start" x="1018.88" y="-536.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Entity, schema:Thing</text>
+<text xml:space="preserve" text-anchor="start" x="919.5" y="-517.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:additionalType: ex:UncertaintyObject</text>
+<g id="a_node6_4"><a xlink:href="#" xlink:title="Agreement between the first coding and an independent second coding.">
+<text xml:space="preserve" text-anchor="start" x="919.5" y="-499.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: Agreement between the first coding and an indep…</text>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="start" x="924" y="-686.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: Coding uncertainty</text>
-<polygon fill="none" stroke="black" points="920,-680 920,-754 1240.75,-754 1240.75,-680 920,-680"/>
+<text xml:space="preserve" text-anchor="start" x="919.5" y="-481.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: Coding uncertainty</text>
+<polygon fill="none" stroke="black" points="915.5,-475 915.5,-567 1236.25,-567 1236.25,-475 915.5,-475"/>
 </g>
-<!-- n17&#45;&gt;n10 -->
-<g id="edge12" class="edge">
-<title>n17&#45;&gt;n10</title>
-<path fill="none" stroke="#555555" d="M1240.68,-719.88C1334.08,-721.58 1446.87,-723.62 1515.57,-724.86"/>
-<polygon fill="#555555" stroke="#555555" points="1515.47,-728.36 1525.53,-725.04 1515.59,-721.36 1515.47,-728.36"/>
-<text xml:space="preserve" text-anchor="middle" x="1312.62" y="-723.99" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:additionalType</text>
+<!-- n6&#45;&gt;n5 -->
+<g id="edge7" class="edge">
+<title>n6&#45;&gt;n5</title>
+<path fill="none" stroke="#555555" d="M1247.56,-534.05C1291.46,-537.41 1338.97,-541.04 1383.79,-544.47"/>
+<polygon fill="#555555" stroke="#555555" points="1247.93,-530.57 1237.69,-533.3 1247.39,-537.55 1247.93,-530.57"/>
+<text xml:space="preserve" text-anchor="middle" x="1308.12" y="-544.23" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">prov:generated</text>
 </g>
-<!-- n17&#45;&gt;n16 -->
-<g id="edge9" class="edge">
-<title>n17&#45;&gt;n16</title>
-<path fill="none" stroke="#555555" d="M1252.06,-693.99C1295.96,-688.07 1343.47,-681.67 1388.29,-675.63"/>
-<polygon fill="#555555" stroke="#555555" points="1251.62,-690.52 1242.18,-695.32 1252.56,-697.45 1251.62,-690.52"/>
-<text xml:space="preserve" text-anchor="middle" x="1312.62" y="-693.42" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">prov:generated</text>
+<!-- n6&#45;&gt;n5 -->
+<g id="edge10" class="edge">
+<title>n6&#45;&gt;n5</title>
+<path fill="none" stroke="#555555" d="M1236.12,-520.54C1243.6,-520.52 1251.01,-520.51 1258.25,-520.5 1302.58,-520.44 1313.84,-516.59 1358,-520.5 1362.69,-520.92 1367.44,-521.38 1372.21,-521.89"/>
+<polygon fill="#555555" stroke="#555555" points="1371.59,-525.34 1381.92,-522.98 1372.37,-518.38 1371.59,-525.34"/>
+<text xml:space="preserve" text-anchor="middle" x="1308.12" y="-522.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">prov:wasGeneratedBy</text>
 </g>
-<!-- n17&#45;&gt;n16 -->
-<g id="edge13" class="edge">
-<title>n17&#45;&gt;n16</title>
-<path fill="none" stroke="#555555" d="M1202.55,-680.07C1231.16,-671.61 1255.5,-664.71 1262.75,-663.5 1299.44,-657.4 1338.83,-653.58 1376.93,-651.27"/>
-<polygon fill="#555555" stroke="#555555" points="1376.87,-654.78 1386.65,-650.71 1376.47,-647.79 1376.87,-654.78"/>
-<text xml:space="preserve" text-anchor="middle" x="1312.62" y="-665.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">prov:wasGeneratedBy</text>
-</g>
-<!-- n18 -->
-<g id="node18" class="node">
-<title>n18</title>
-<polygon fill="#fffc87" stroke="none" points="104.62,-697 104.62,-735 206.38,-735 206.38,-697 104.62,-697"/>
-<text xml:space="preserve" text-anchor="start" x="109" y="-722.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:processingGuide</text>
-<text xml:space="preserve" text-anchor="start" x="108.62" y="-704.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Entity, prov:Plan</text>
-<polygon fill="none" stroke="black" points="104.62,-697 104.62,-735 206.38,-735 206.38,-697 104.62,-697"/>
-</g>
-<!-- n33 -->
-<g id="node33" class="node">
-<title>n33</title>
-<polygon fill="#ffffff" stroke="none" points="2382.5,-310 2382.5,-348 2575,-348 2575,-310 2382.5,-310"/>
-<text xml:space="preserve" text-anchor="start" x="2431.5" y="-335.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:ContactPoint</text>
-<text xml:space="preserve" text-anchor="start" x="2386.5" y="-316.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:email: researcher.a@example.org</text>
-<polygon fill="none" stroke="black" points="2382.5,-310 2382.5,-348 2575,-348 2575,-310 2382.5,-310"/>
-</g>
-<!-- n19&#45;&gt;n33 -->
-<g id="edge14" class="edge">
-<title>n19&#45;&gt;n33</title>
-<path fill="none" stroke="#555555" d="M2147.93,-329C2208.87,-329 2300.27,-329 2371.41,-329"/>
-<polygon fill="#555555" stroke="#555555" points="2371.13,-332.5 2381.13,-329 2371.13,-325.5 2371.13,-332.5"/>
-<text xml:space="preserve" text-anchor="middle" x="2312.88" y="-330.95" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:contactPoint</text>
-</g>
-<!-- n20 -->
-<g id="node20" class="node">
-<title>n20</title>
-<polygon fill="#fed37f" stroke="none" points="1012.62,-542 1012.62,-598 1148.12,-598 1148.12,-542 1012.62,-542"/>
-<text xml:space="preserve" text-anchor="start" x="1045.5" y="-585.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:researcherB</text>
-<text xml:space="preserve" text-anchor="start" x="1017" y="-567.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Person, schema:Person</text>
-<text xml:space="preserve" text-anchor="start" x="1016.62" y="-548.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: Researcher B</text>
-<polygon fill="none" stroke="black" points="1012.62,-542 1012.62,-598 1148.12,-598 1148.12,-542 1012.62,-542"/>
-</g>
-<!-- n20&#45;&gt;n16 -->
-<g id="edge11" class="edge">
-<title>n20&#45;&gt;n16</title>
-<path fill="none" stroke="#555555" d="M1159,-582.5C1220.25,-592.35 1308.35,-606.54 1388.01,-619.36"/>
-<polygon fill="#555555" stroke="#555555" points="1159.81,-579.08 1149.38,-580.95 1158.7,-585.99 1159.81,-579.08"/>
-<text xml:space="preserve" text-anchor="middle" x="1312.62" y="-616.74" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">prov:wasAssociatedWith</text>
-</g>
-<!-- n31 -->
-<g id="node31" class="node">
-<title>n31</title>
-<polygon fill="#ffffff" stroke="none" points="1483.12,-553 1483.12,-591 1675.62,-591 1675.62,-553 1483.12,-553"/>
-<text xml:space="preserve" text-anchor="start" x="1532.12" y="-578.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:ContactPoint</text>
-<text xml:space="preserve" text-anchor="start" x="1487.12" y="-559.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:email: researcher.b@example.org</text>
-<polygon fill="none" stroke="black" points="1483.12,-553 1483.12,-591 1675.62,-591 1675.62,-553 1483.12,-553"/>
-</g>
-<!-- n20&#45;&gt;n31 -->
-<g id="edge15" class="edge">
-<title>n20&#45;&gt;n31</title>
-<path fill="none" stroke="#555555" d="M1147.89,-570.27C1230.83,-570.6 1373.66,-571.18 1471.9,-571.57"/>
-<polygon fill="#555555" stroke="#555555" points="1471.83,-575.07 1481.84,-571.61 1471.86,-568.07 1471.83,-575.07"/>
-<text xml:space="preserve" text-anchor="middle" x="1312.62" y="-573.07" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:contactPoint</text>
-</g>
-<!-- n21&#45;&gt;n5 -->
-<g id="edge16" class="edge">
-<title>n21&#45;&gt;n5</title>
-<path fill="none" stroke="#555555" d="M2239.04,-173.27C2303.85,-168.85 2374.74,-164.02 2422.29,-160.78"/>
-<polygon fill="#555555" stroke="#555555" points="2422.31,-164.29 2432.05,-160.12 2421.83,-157.3 2422.31,-164.29"/>
-<text xml:space="preserve" text-anchor="middle" x="2312.88" y="-173.26" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:additionalType</text>
-</g>
-<!-- n21&#45;&gt;n6 -->
-<g id="edge17" class="edge">
-<title>n21&#45;&gt;n6</title>
-<path fill="none" stroke="#555555" d="M2239.04,-189.96C2299.87,-192.26 2366.04,-194.77 2413.25,-196.56"/>
-<polygon fill="#555555" stroke="#555555" points="2412.89,-200.05 2423.02,-196.93 2413.16,-193.05 2412.89,-200.05"/>
-<text xml:space="preserve" text-anchor="middle" x="2312.88" y="-196.1" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:additionalType</text>
+<!-- n7 -->
+<g id="node7" class="node">
+<title>n7</title>
+<polygon fill="#fffc87" stroke="none" points="104.62,-400 104.62,-438 206.38,-438 206.38,-400 104.62,-400"/>
+<text xml:space="preserve" text-anchor="start" x="109" y="-425.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:processingGuide</text>
+<text xml:space="preserve" text-anchor="start" x="108.62" y="-407.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Entity, prov:Plan</text>
+<polygon fill="none" stroke="black" points="104.62,-400 104.62,-438 206.38,-438 206.38,-400 104.62,-400"/>
 </g>
 <!-- n22 -->
 <g id="node22" class="node">
 <title>n22</title>
-<polygon fill="#fffc87" stroke="none" points="1924.75,-42 1924.75,-116 2236.5,-116 2236.5,-42 1924.75,-42"/>
-<text xml:space="preserve" text-anchor="start" x="2027.38" y="-103.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:submittedResponse</text>
-<text xml:space="preserve" text-anchor="start" x="2023.62" y="-85.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Entity, schema:Thing</text>
-<g id="a_node22_5"><a xlink:href="#" xlink:title="A free&#45;text response submitted by a study participant.">
-<text xml:space="preserve" text-anchor="start" x="1928.75" y="-66.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: A free&#45;text response submitted by a study parti…</text>
+<polygon fill="#ffffff" stroke="none" points="2367.5,-93 2367.5,-131 2560,-131 2560,-93 2367.5,-93"/>
+<text xml:space="preserve" text-anchor="start" x="2416.5" y="-118.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:ContactPoint</text>
+<text xml:space="preserve" text-anchor="start" x="2371.5" y="-99.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:email: researcher.a@example.org</text>
+<polygon fill="none" stroke="black" points="2367.5,-93 2367.5,-131 2560,-131 2560,-93 2367.5,-93"/>
+</g>
+<!-- n8&#45;&gt;n22 -->
+<g id="edge11" class="edge">
+<title>n8&#45;&gt;n22</title>
+<path fill="none" stroke="#555555" d="M2143.42,-112C2201.96,-112 2288.37,-112 2356.54,-112"/>
+<polygon fill="#555555" stroke="#555555" points="2356.24,-115.5 2366.24,-112 2356.24,-108.5 2356.24,-115.5"/>
+<text xml:space="preserve" text-anchor="middle" x="2303.12" y="-113.95" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:contactPoint</text>
+</g>
+<!-- n9 -->
+<g id="node9" class="node">
+<title>n9</title>
+<polygon fill="#fed37f" stroke="none" points="1008.12,-337 1008.12,-393 1143.62,-393 1143.62,-337 1008.12,-337"/>
+<text xml:space="preserve" text-anchor="start" x="1041" y="-380.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:researcherB</text>
+<text xml:space="preserve" text-anchor="start" x="1012.5" y="-362.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Person, schema:Person</text>
+<text xml:space="preserve" text-anchor="start" x="1012.12" y="-343.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: Researcher B</text>
+<polygon fill="none" stroke="black" points="1008.12,-337 1008.12,-393 1143.62,-393 1143.62,-337 1008.12,-337"/>
+</g>
+<!-- n9&#45;&gt;n5 -->
+<g id="edge9" class="edge">
+<title>n9&#45;&gt;n5</title>
+<path fill="none" stroke="#555555" d="M1154.57,-378.17C1181.16,-384.18 1210.64,-392.59 1236.25,-404 1306.88,-435.47 1310.11,-468.91 1380,-502 1395.7,-509.43 1412.57,-516.12 1429.58,-522.07"/>
+<polygon fill="#555555" stroke="#555555" points="1155.37,-374.76 1144.85,-376.05 1153.88,-381.6 1155.37,-374.76"/>
+<text xml:space="preserve" text-anchor="middle" x="1308.12" y="-492.03" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">prov:wasAssociatedWith</text>
+</g>
+<!-- n20 -->
+<g id="node20" class="node">
+<title>n20</title>
+<polygon fill="#ffffff" stroke="none" points="1478.62,-346 1478.62,-384 1671.12,-384 1671.12,-346 1478.62,-346"/>
+<text xml:space="preserve" text-anchor="start" x="1527.62" y="-371.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:ContactPoint</text>
+<text xml:space="preserve" text-anchor="start" x="1482.62" y="-352.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:email: researcher.b@example.org</text>
+<polygon fill="none" stroke="black" points="1478.62,-346 1478.62,-384 1671.12,-384 1671.12,-346 1478.62,-346"/>
+</g>
+<!-- n9&#45;&gt;n20 -->
+<g id="edge12" class="edge">
+<title>n9&#45;&gt;n20</title>
+<path fill="none" stroke="#555555" d="M1143.39,-365C1226.33,-365 1369.16,-365 1467.4,-365"/>
+<polygon fill="#555555" stroke="#555555" points="1467.34,-368.5 1477.34,-365 1467.34,-361.5 1467.34,-368.5"/>
+<text xml:space="preserve" text-anchor="middle" x="1308.12" y="-366.95" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:contactPoint</text>
+</g>
+<!-- n11 -->
+<g id="node11" class="node">
+<title>n11</title>
+<polygon fill="#fffc87" stroke="none" points="1920.25,-162 1920.25,-272 2232,-272 2232,-162 1920.25,-162"/>
+<text xml:space="preserve" text-anchor="start" x="2022.88" y="-259.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:submittedResponse</text>
+<text xml:space="preserve" text-anchor="start" x="2019.12" y="-241.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Entity, schema:Thing</text>
+<text xml:space="preserve" text-anchor="start" x="1924.25" y="-222.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:additionalType: ex:SourceData</text>
+<text xml:space="preserve" text-anchor="start" x="1924.25" y="-204.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:additionalType: ex:SubmittedData</text>
+<g id="a_node11_5"><a xlink:href="#" xlink:title="A free&#45;text response submitted by a study participant.">
+<text xml:space="preserve" text-anchor="start" x="1924.25" y="-186.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: A free&#45;text response submitted by a study parti…</text>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="start" x="1928.75" y="-48.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: Submitted response</text>
-<polygon fill="none" stroke="black" points="1924.75,-42 1924.75,-116 2236.5,-116 2236.5,-42 1924.75,-42"/>
+<text xml:space="preserve" text-anchor="start" x="1924.25" y="-168.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: Submitted response</text>
+<polygon fill="none" stroke="black" points="1920.25,-162 1920.25,-272 2232,-272 2232,-162 1920.25,-162"/>
 </g>
-<!-- n22&#45;&gt;n7 -->
-<g id="edge19" class="edge">
-<title>n22&#45;&gt;n7</title>
-<path fill="none" stroke="#555555" d="M2236.39,-68.85C2246.15,-68.35 2255.84,-67.89 2265.25,-67.5 2321.82,-65.13 2386.91,-63.98 2429.99,-63.45"/>
-<polygon fill="#555555" stroke="#555555" points="2429.79,-66.95 2439.75,-63.33 2429.71,-59.95 2429.79,-66.95"/>
-<text xml:space="preserve" text-anchor="middle" x="2312.88" y="-69.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:additionalType</text>
-</g>
-<!-- n22&#45;&gt;n8 -->
-<g id="edge20" class="edge">
-<title>n22&#45;&gt;n8</title>
-<path fill="none" stroke="#555555" d="M2236.48,-89.16C2302.03,-93.47 2374.22,-98.2 2422.4,-101.37"/>
-<polygon fill="#555555" stroke="#555555" points="2422.09,-104.85 2432.3,-102.02 2422.55,-97.87 2422.09,-104.85"/>
-<text xml:space="preserve" text-anchor="middle" x="2312.88" y="-98.54" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:additionalType</text>
-</g>
-<!-- n23 -->
-<g id="node23" class="node">
-<title>n23</title>
-<polygon fill="#9fb1fc" stroke="none" points="1419,-62 1419,-172 1739.75,-172 1739.75,-62 1419,-62"/>
-<text xml:space="preserve" text-anchor="start" x="1538.12" y="-159.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:textProcessing</text>
-<text xml:space="preserve" text-anchor="start" x="1456" y="-141.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">cdifact:DataTransformation, ex:Processing, prov:Activity</text>
-<text xml:space="preserve" text-anchor="start" x="1423" y="-122.5" font-family="Helvetica,sans-Serif" font-size="10.00">prov:endedAtTime: 2026&#45;11&#45;05T09:10:00+00:00</text>
-<text xml:space="preserve" text-anchor="start" x="1423" y="-104.5" font-family="Helvetica,sans-Serif" font-size="10.00">prov:startedAtTime: 2026&#45;11&#45;05T09:00:00+00:00</text>
-<g id="a_node23_6"><a xlink:href="#" xlink:title="The submitted response was cleaned and split into segments, following the processing guide.">
-<text xml:space="preserve" text-anchor="start" x="1423" y="-86.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: The submitted response was cleaned and split in…</text>
+<!-- n12 -->
+<g id="node12" class="node">
+<title>n12</title>
+<polygon fill="#9fb1fc" stroke="none" points="1414.5,-180 1414.5,-290 1735.25,-290 1735.25,-180 1414.5,-180"/>
+<text xml:space="preserve" text-anchor="start" x="1533.62" y="-277.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:textProcessing</text>
+<text xml:space="preserve" text-anchor="start" x="1451.5" y="-259.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">cdifact:DataTransformation, ex:Processing, prov:Activity</text>
+<text xml:space="preserve" text-anchor="start" x="1418.5" y="-240.5" font-family="Helvetica,sans-Serif" font-size="10.00">prov:endedAtTime: 2026&#45;11&#45;05T09:10:00+00:00</text>
+<text xml:space="preserve" text-anchor="start" x="1418.5" y="-222.5" font-family="Helvetica,sans-Serif" font-size="10.00">prov:startedAtTime: 2026&#45;11&#45;05T09:00:00+00:00</text>
+<g id="a_node12_6"><a xlink:href="#" xlink:title="The submitted response was cleaned and split into segments, following the processing guide.">
+<text xml:space="preserve" text-anchor="start" x="1418.5" y="-204.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: The submitted response was cleaned and split in…</text>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="start" x="1423" y="-68.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: Text processing</text>
-<polygon fill="none" stroke="black" points="1419,-62 1419,-172 1739.75,-172 1739.75,-62 1419,-62"/>
+<text xml:space="preserve" text-anchor="start" x="1418.5" y="-186.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: Text processing</text>
+<polygon fill="none" stroke="black" points="1414.5,-180 1414.5,-290 1735.25,-290 1735.25,-180 1414.5,-180"/>
 </g>
-<!-- n23&#45;&gt;n19 -->
-<g id="edge24" class="edge">
-<title>n23&#45;&gt;n19</title>
-<path fill="none" stroke="#555555" d="M1725.4,-171.99C1781.34,-196.63 1844.2,-228.71 1896,-266.5 1907.56,-274.93 1905.64,-282.8 1918,-290 1943.54,-304.88 1974.51,-314.1 2002.48,-319.8"/>
-<polygon fill="#555555" stroke="#555555" points="2001.47,-323.17 2011.95,-321.61 2002.78,-316.29 2001.47,-323.17"/>
-<text xml:space="preserve" text-anchor="middle" x="1846.12" y="-268.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">prov:wasAssociatedWith</text>
+<!-- n12&#45;&gt;n8 -->
+<g id="edge17" class="edge">
+<title>n12&#45;&gt;n8</title>
+<path fill="none" stroke="#555555" d="M1735.12,-195.14C1791.45,-181.1 1855.27,-165.27 1913.5,-151 1941.1,-144.24 1971.37,-136.91 1998.18,-130.45"/>
+<polygon fill="#555555" stroke="#555555" points="1998.67,-133.93 2007.57,-128.19 1997.03,-127.13 1998.67,-133.93"/>
+<text xml:space="preserve" text-anchor="middle" x="1841.62" y="-182.75" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">prov:wasAssociatedWith</text>
 </g>
-<!-- n23&#45;&gt;n21 -->
-<g id="edge18" class="edge">
-<title>n23&#45;&gt;n21</title>
-<path fill="none" stroke="#555555" d="M1750.73,-104.7C1798.16,-104.67 1849.43,-107.84 1896,-117.5 1906.43,-119.66 1908.08,-123.12 1918,-127 1927.42,-130.69 1937.19,-134.4 1947.05,-138.07"/>
-<polygon fill="#555555" stroke="#555555" points="1750.89,-101.2 1740.92,-104.76 1750.94,-108.2 1750.89,-101.2"/>
-<text xml:space="preserve" text-anchor="middle" x="1846.12" y="-119.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">prov:wasGeneratedBy</text>
+<!-- n12&#45;&gt;n10 -->
+<g id="edge13" class="edge">
+<title>n12&#45;&gt;n10</title>
+<path fill="none" stroke="#555555" d="M1746.38,-229.43C1794.92,-233.21 1846.74,-242.59 1891.5,-262.5 1903.71,-267.93 1902.41,-275.54 1913.5,-283 1919.15,-286.8 1925.02,-290.5 1931.03,-294.09"/>
+<polygon fill="#555555" stroke="#555555" points="1746.82,-225.96 1736.61,-228.76 1746.34,-232.94 1746.82,-225.96"/>
+<text xml:space="preserve" text-anchor="middle" x="1841.62" y="-264.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">prov:wasGeneratedBy</text>
 </g>
-<!-- n23&#45;&gt;n21 -->
-<g id="edge22" class="edge">
-<title>n23&#45;&gt;n21</title>
-<path fill="none" stroke="#555555" d="M1739.45,-135.38C1789.59,-141.45 1845.15,-148.45 1896,-155.5 1900.99,-156.19 1906.05,-156.9 1911.16,-157.63"/>
-<polygon fill="#555555" stroke="#555555" points="1910.51,-161.08 1920.91,-159.04 1911.51,-154.15 1910.51,-161.08"/>
-<text xml:space="preserve" text-anchor="middle" x="1846.12" y="-157.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">prov:generated</text>
+<!-- n12&#45;&gt;n10 -->
+<g id="edge15" class="edge">
+<title>n12&#45;&gt;n10</title>
+<path fill="none" stroke="#555555" d="M1735.08,-265.6C1785.34,-276.05 1840.94,-288.43 1891.5,-301.5 1896.58,-302.81 1901.73,-304.18 1906.92,-305.59"/>
+<polygon fill="#555555" stroke="#555555" points="1905.6,-308.85 1916.17,-308.13 1907.45,-302.1 1905.6,-308.85"/>
+<text xml:space="preserve" text-anchor="middle" x="1841.62" y="-303.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">prov:generated</text>
 </g>
-<!-- n23&#45;&gt;n22 -->
-<g id="edge23" class="edge">
-<title>n23&#45;&gt;n22</title>
-<path fill="none" stroke="#555555" d="M1739.72,-86.18C1758.71,-83.44 1777.87,-81.1 1796.25,-79.5 1834.17,-76.2 1875.05,-74.85 1913.63,-74.57"/>
-<polygon fill="#555555" stroke="#555555" points="1913.49,-78.07 1923.48,-74.52 1913.46,-71.07 1913.49,-78.07"/>
-<text xml:space="preserve" text-anchor="middle" x="1846.12" y="-81.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">prov:used</text>
+<!-- n12&#45;&gt;n11 -->
+<g id="edge16" class="edge">
+<title>n12&#45;&gt;n11</title>
+<path fill="none" stroke="#555555" d="M1735,-225.09C1754.11,-224.11 1773.37,-223.21 1791.75,-222.5 1829.68,-221.03 1870.48,-219.95 1908.97,-219.16"/>
+<polygon fill="#555555" stroke="#555555" points="1908.86,-222.66 1918.79,-218.96 1908.72,-215.66 1908.86,-222.66"/>
+<text xml:space="preserve" text-anchor="middle" x="1841.62" y="-224.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">prov:used</text>
 </g>
-<!-- n0_20 -->
-<g id="node36" class="node">
-<title>n0_20</title>
-<polygon fill="#ffffff" stroke="none" points="2001.62,0 2001.62,-20 2159.62,-20 2159.62,0 2001.62,0"/>
-<text xml:space="preserve" text-anchor="start" x="2005.62" y="-7.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">schema:CompletedActionStatus</text>
-<polygon fill="none" stroke="black" stroke-dasharray="5,2" points="2001.62,0 2001.62,-20 2159.62,-20 2159.62,0 2001.62,0"/>
-</g>
-<!-- n23&#45;&gt;n0_20 -->
-<g id="edge21" class="edge">
-<title>n23&#45;&gt;n0_20</title>
-<path fill="none" stroke="#555555" d="M1739.52,-71.59C1795.56,-56.9 1859.23,-41.67 1918,-31 1941.33,-26.77 1966.7,-23.05 1990.28,-19.97"/>
-<polygon fill="#555555" stroke="#555555" points="1990.72,-23.45 2000.19,-18.71 1989.83,-16.5 1990.72,-23.45"/>
-<text xml:space="preserve" text-anchor="middle" x="1846.12" y="-59.18" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:actionStatus</text>
-</g>
-<!-- n24 -->
-<g id="node24" class="node">
-<title>n24</title>
-<polygon fill="#fffc87" stroke="none" points="933.5,-446 933.5,-520 1227.25,-520 1227.25,-446 933.5,-446"/>
-<text xml:space="preserve" text-anchor="start" x="1054.12" y="-507.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:theme01</text>
-<text xml:space="preserve" text-anchor="start" x="1023.38" y="-489.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Entity, schema:Thing</text>
-<text xml:space="preserve" text-anchor="start" x="937.5" y="-470.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: A theme inferred from the code assignments.</text>
-<text xml:space="preserve" text-anchor="start" x="937.5" y="-452.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: Theme 01</text>
-<polygon fill="none" stroke="black" points="933.5,-446 933.5,-520 1227.25,-520 1227.25,-446 933.5,-446"/>
-</g>
-<!-- n24&#45;&gt;n4 -->
-<g id="edge25" class="edge">
-<title>n24&#45;&gt;n4</title>
-<path fill="none" stroke="#555555" d="M1227.13,-494.14C1334.67,-502.37 1473.37,-512.97 1539.7,-518.04"/>
-<polygon fill="#555555" stroke="#555555" points="1539.1,-521.51 1549.34,-518.78 1539.63,-514.53 1539.1,-521.51"/>
-<text xml:space="preserve" text-anchor="middle" x="1312.62" y="-506.23" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:additionalType</text>
-</g>
-<!-- n24&#45;&gt;n9 -->
-<g id="edge26" class="edge">
-<title>n24&#45;&gt;n9</title>
-<path fill="none" stroke="#555555" d="M1204.98,-446.02C1224.26,-440.6 1244,-435.25 1262.75,-430.5 1316.43,-416.9 1329.84,-412.88 1384.5,-404 1439.01,-395.14 1502.77,-389.05 1541.86,-385.79"/>
-<polygon fill="#555555" stroke="#555555" points="1541.97,-389.29 1551.65,-384.99 1541.4,-382.31 1541.97,-389.29"/>
-<text xml:space="preserve" text-anchor="middle" x="1312.62" y="-432.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:additionalType</text>
-</g>
-<!-- n25 -->
+<!-- n0_13 -->
 <g id="node25" class="node">
-<title>n25</title>
-<polygon fill="#9fb1fc" stroke="none" points="1417.12,-415 1417.12,-489 1741.62,-489 1741.62,-415 1417.12,-415"/>
-<text xml:space="preserve" text-anchor="start" x="1527.62" y="-476.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:themeDevelopment</text>
-<text xml:space="preserve" text-anchor="start" x="1432.38" y="-458.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">cdifact:Analysis, ex:Inference, ex:ThematicSynthesis, prov:Activity</text>
-<g id="a_node25_7"><a xlink:href="#" xlink:title="The code assignments were synthesized into a theme, following the analytical framework.">
-<text xml:space="preserve" text-anchor="start" x="1421.12" y="-439.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: The code assignments were synthesized into a th…</text>
+<title>n0_13</title>
+<polygon fill="#ffffff" stroke="none" points="1997.12,-42 1997.12,-62 2155.12,-62 2155.12,-42 1997.12,-42"/>
+<text xml:space="preserve" text-anchor="start" x="2001.12" y="-49.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">schema:CompletedActionStatus</text>
+<polygon fill="none" stroke="black" stroke-dasharray="5,2" points="1997.12,-42 1997.12,-62 2155.12,-62 2155.12,-42 1997.12,-42"/>
+</g>
+<!-- n12&#45;&gt;n0_13 -->
+<g id="edge14" class="edge">
+<title>n12&#45;&gt;n0_13</title>
+<path fill="none" stroke="#555555" d="M1734.98,-189.12C1747.16,-183.14 1758.91,-176.46 1769.75,-169 1782.36,-160.32 1778.85,-150.74 1791.75,-142.5 1830.4,-117.79 1855.8,-144.8 1891.5,-116 1908.21,-102.52 1895.95,-85.36 1913.5,-73 1934.46,-58.24 1960.82,-51.3 1986.15,-48.49"/>
+<polygon fill="#555555" stroke="#555555" points="1986.14,-52 1995.79,-47.63 1985.52,-45.03 1986.14,-52"/>
+<text xml:space="preserve" text-anchor="middle" x="1841.62" y="-144.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:actionStatus</text>
+</g>
+<!-- n13 -->
+<g id="node13" class="node">
+<title>n13</title>
+<polygon fill="#fffc87" stroke="none" points="929,-155 929,-265 1222.75,-265 1222.75,-155 929,-155"/>
+<text xml:space="preserve" text-anchor="start" x="1049.62" y="-252.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:theme01</text>
+<text xml:space="preserve" text-anchor="start" x="1018.88" y="-234.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Entity, schema:Thing</text>
+<text xml:space="preserve" text-anchor="start" x="933" y="-215.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:additionalType: ex:Finding</text>
+<text xml:space="preserve" text-anchor="start" x="933" y="-197.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:additionalType: ex:Theme</text>
+<text xml:space="preserve" text-anchor="start" x="933" y="-179.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: A theme inferred from the code assignments.</text>
+<text xml:space="preserve" text-anchor="start" x="933" y="-161.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: Theme 01</text>
+<polygon fill="none" stroke="black" points="929,-155 929,-265 1222.75,-265 1222.75,-155 929,-155"/>
+</g>
+<!-- n14 -->
+<g id="node14" class="node">
+<title>n14</title>
+<polygon fill="#9fb1fc" stroke="none" points="1412.62,-84 1412.62,-158 1737.12,-158 1737.12,-84 1412.62,-84"/>
+<text xml:space="preserve" text-anchor="start" x="1523.12" y="-145.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:themeDevelopment</text>
+<text xml:space="preserve" text-anchor="start" x="1427.88" y="-127.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">cdifact:Analysis, ex:Inference, ex:ThematicSynthesis, prov:Activity</text>
+<g id="a_node14_7"><a xlink:href="#" xlink:title="The code assignments were synthesized into a theme, following the analytical framework.">
+<text xml:space="preserve" text-anchor="start" x="1416.62" y="-108.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: The code assignments were synthesized into a th…</text>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="start" x="1421.12" y="-421.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: Theme development</text>
-<polygon fill="none" stroke="black" points="1417.12,-415 1417.12,-489 1741.62,-489 1741.62,-415 1417.12,-415"/>
+<text xml:space="preserve" text-anchor="start" x="1416.62" y="-90.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: Theme development</text>
+<polygon fill="none" stroke="black" points="1412.62,-84 1412.62,-158 1737.12,-158 1737.12,-84 1412.62,-84"/>
 </g>
-<!-- n24&#45;&gt;n25 -->
-<g id="edge27" class="edge">
-<title>n24&#45;&gt;n25</title>
-<path fill="none" stroke="#555555" d="M1227.13,-473.91C1283.24,-470.41 1347.82,-466.38 1406.19,-462.74"/>
-<polygon fill="#555555" stroke="#555555" points="1406.12,-466.25 1415.88,-462.14 1405.68,-459.26 1406.12,-466.25"/>
-<text xml:space="preserve" text-anchor="middle" x="1312.62" y="-473.14" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">prov:wasGeneratedBy</text>
+<!-- n13&#45;&gt;n14 -->
+<g id="edge18" class="edge">
+<title>n13&#45;&gt;n14</title>
+<path fill="none" stroke="#555555" d="M1222.69,-160.91C1234.64,-157.76 1246.6,-154.9 1258.25,-152.5 1304.31,-143.01 1354.77,-136.34 1401.56,-131.68"/>
+<polygon fill="#555555" stroke="#555555" points="1401.62,-135.19 1411.23,-130.74 1400.94,-128.22 1401.62,-135.19"/>
+<text xml:space="preserve" text-anchor="middle" x="1308.12" y="-154.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">prov:wasGeneratedBy</text>
 </g>
-<!-- n24&#45;&gt;n25 -->
-<g id="edge29" class="edge">
-<title>n24&#45;&gt;n25</title>
-<path fill="none" stroke="#555555" d="M1238.35,-453.11C1246.58,-452.09 1254.75,-451.21 1262.75,-450.5 1312.83,-446.05 1367.55,-444.98 1417.16,-445.44"/>
-<polygon fill="#555555" stroke="#555555" points="1238.06,-449.62 1228.59,-454.38 1238.96,-456.56 1238.06,-449.62"/>
-<text xml:space="preserve" text-anchor="middle" x="1312.62" y="-452.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">prov:generated</text>
+<!-- n13&#45;&gt;n14 -->
+<g id="edge20" class="edge">
+<title>n13&#45;&gt;n14</title>
+<path fill="none" stroke="#555555" d="M1233.92,-185.28C1274.39,-178.64 1317.86,-171.28 1358,-164 1375.77,-160.78 1394.33,-157.28 1412.79,-153.72"/>
+<polygon fill="#555555" stroke="#555555" points="1233.38,-181.82 1224.08,-186.89 1234.51,-188.73 1233.38,-181.82"/>
+<text xml:space="preserve" text-anchor="middle" x="1308.12" y="-182.02" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">prov:generated</text>
 </g>
-<!-- n25&#45;&gt;n13 -->
-<g id="edge30" class="edge">
-<title>n25&#45;&gt;n13</title>
-<path fill="none" stroke="#555555" d="M1741.36,-442.47C1790.95,-439.49 1845.73,-436.16 1896,-433 1899.67,-432.77 1903.37,-432.54 1907.11,-432.3"/>
-<polygon fill="#555555" stroke="#555555" points="1907.14,-435.81 1916.89,-431.68 1906.69,-428.82 1907.14,-435.81"/>
-<text xml:space="preserve" text-anchor="middle" x="1846.12" y="-440.84" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">prov:used</text>
+<!-- n14&#45;&gt;n2 -->
+<g id="edge21" class="edge">
+<title>n14&#45;&gt;n2</title>
+<path fill="none" stroke="#555555" d="M1736.73,-142.96C1749.15,-149.72 1760.44,-158.25 1769.75,-169 1802.06,-206.31 1763.53,-349.51 1791.75,-390 1819.94,-430.44 1855.11,-405.24 1891.5,-438.5 1905.48,-451.28 1899.11,-462.68 1913.5,-475 1915.37,-476.6 1917.29,-478.17 1919.24,-479.7"/>
+<polygon fill="#555555" stroke="#555555" points="1916.7,-482.18 1926.83,-485.3 1920.86,-476.54 1916.7,-482.18"/>
+<text xml:space="preserve" text-anchor="middle" x="1841.62" y="-440.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">prov:used</text>
 </g>
-<!-- n25&#45;&gt;n19 -->
-<g id="edge31" class="edge">
-<title>n25&#45;&gt;n19</title>
-<path fill="none" stroke="#555555" d="M1741.24,-426.57C1811.42,-414.71 1881.18,-401.57 1896,-394 1908.04,-387.85 1906.23,-379.65 1918,-373 1943.82,-358.42 1974.71,-348.48 2002.54,-341.79"/>
-<polygon fill="#555555" stroke="#555555" points="2003,-345.27 2011.97,-339.63 2001.44,-338.45 2003,-345.27"/>
-<text xml:space="preserve" text-anchor="middle" x="1846.12" y="-418.71" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">prov:wasAssociatedWith</text>
+<!-- n14&#45;&gt;n8 -->
+<g id="edge22" class="edge">
+<title>n14&#45;&gt;n8</title>
+<path fill="none" stroke="#555555" d="M1737,-107.33C1755.45,-106.17 1774,-105.18 1791.75,-104.5 1836.05,-102.81 1847.18,-103.6 1891.5,-104.5 1926.31,-105.21 1964.81,-106.68 1997.53,-108.13"/>
+<polygon fill="#555555" stroke="#555555" points="1997.19,-111.62 2007.34,-108.57 1997.51,-104.62 1997.19,-111.62"/>
+<text xml:space="preserve" text-anchor="middle" x="1841.62" y="-106.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">prov:wasAssociatedWith</text>
 </g>
-<!-- n0_27 -->
-<g id="node37" class="node">
-<title>n0_27</title>
-<polygon fill="#ffffff" stroke="none" points="2001.62,-487 2001.62,-507 2159.62,-507 2159.62,-487 2001.62,-487"/>
-<text xml:space="preserve" text-anchor="start" x="2005.62" y="-494.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">schema:CompletedActionStatus</text>
-<polygon fill="none" stroke="black" stroke-dasharray="5,2" points="2001.62,-487 2001.62,-507 2159.62,-507 2159.62,-487 2001.62,-487"/>
-</g>
-<!-- n25&#45;&gt;n0_27 -->
-<g id="edge28" class="edge">
-<title>n25&#45;&gt;n0_27</title>
-<path fill="none" stroke="#555555" d="M1741.43,-466.52C1824.04,-473.96 1921.5,-482.75 1990.53,-488.97"/>
-<polygon fill="#555555" stroke="#555555" points="1990.01,-492.44 2000.28,-489.85 1990.63,-485.46 1990.01,-492.44"/>
-<text xml:space="preserve" text-anchor="middle" x="1846.12" y="-481.8" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:actionStatus</text>
-</g>
-<!-- n26 -->
+<!-- n0_18 -->
 <g id="node26" class="node">
-<title>n26</title>
-<polygon fill="#9fb1fc" stroke="none" points="450.25,-548 450.25,-622 776.25,-622 776.25,-548 450.25,-548"/>
-<text xml:space="preserve" text-anchor="start" x="569" y="-609.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:themeValidation</text>
-<text xml:space="preserve" text-anchor="start" x="467.38" y="-591.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">cdifact:DataValidation, ex:Assessment, ex:Validation, prov:Activity</text>
-<g id="a_node26_8"><a xlink:href="#" xlink:title="The theme was checked against the coded data, taking the coding uncertainty into account, and accepted.">
-<text xml:space="preserve" text-anchor="start" x="454.25" y="-572.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: The theme was checked against the coded data, t…</text>
+<title>n0_18</title>
+<polygon fill="#ffffff" stroke="none" points="1997.12,0 1997.12,-20 2155.12,-20 2155.12,0 1997.12,0"/>
+<text xml:space="preserve" text-anchor="start" x="2001.12" y="-7.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">schema:CompletedActionStatus</text>
+<polygon fill="none" stroke="black" stroke-dasharray="5,2" points="1997.12,0 1997.12,-20 2155.12,-20 2155.12,0 1997.12,0"/>
+</g>
+<!-- n14&#45;&gt;n0_18 -->
+<g id="edge19" class="edge">
+<title>n14&#45;&gt;n0_18</title>
+<path fill="none" stroke="#555555" d="M1698.84,-84.06C1762.45,-66.01 1841.64,-45.18 1913.5,-31 1936.99,-26.36 1962.6,-22.5 1986.37,-19.4"/>
+<polygon fill="#555555" stroke="#555555" points="1986.53,-22.91 1996.01,-18.18 1985.65,-15.97 1986.53,-22.91"/>
+<text xml:space="preserve" text-anchor="middle" x="1841.62" y="-60.88" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:actionStatus</text>
+</g>
+<!-- n15 -->
+<g id="node15" class="node">
+<title>n15</title>
+<polygon fill="#9fb1fc" stroke="none" points="445.75,-366 445.75,-440 771.75,-440 771.75,-366 445.75,-366"/>
+<text xml:space="preserve" text-anchor="start" x="564.5" y="-427.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:themeValidation</text>
+<text xml:space="preserve" text-anchor="start" x="462.88" y="-409.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">cdifact:DataValidation, ex:Assessment, ex:Validation, prov:Activity</text>
+<g id="a_node15_8"><a xlink:href="#" xlink:title="The theme was checked against the coded data, taking the coding uncertainty into account, and accepted.">
+<text xml:space="preserve" text-anchor="start" x="449.75" y="-390.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: The theme was checked against the coded data, t…</text>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="start" x="454.25" y="-554.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: Theme validation</text>
-<polygon fill="none" stroke="black" points="450.25,-548 450.25,-622 776.25,-622 776.25,-548 450.25,-548"/>
+<text xml:space="preserve" text-anchor="start" x="449.75" y="-372.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: Theme validation</text>
+<polygon fill="none" stroke="black" points="445.75,-366 445.75,-440 771.75,-440 771.75,-366 445.75,-366"/>
 </g>
-<!-- n26&#45;&gt;n17 -->
-<g id="edge34" class="edge">
-<title>n26&#45;&gt;n17</title>
-<path fill="none" stroke="#555555" d="M741.38,-621.87C753.2,-625.54 764.97,-629.28 776.25,-633 786.13,-636.26 788.33,-637.86 798.25,-641 838.21,-653.64 881.77,-666.07 922.41,-677.09"/>
-<polygon fill="#555555" stroke="#555555" points="921.48,-680.46 932.05,-679.69 923.3,-673.7 921.48,-680.46"/>
-<text xml:space="preserve" text-anchor="middle" x="848.12" y="-670.22" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">prov:used</text>
+<!-- n15&#45;&gt;n6 -->
+<g id="edge25" class="edge">
+<title>n15&#45;&gt;n6</title>
+<path fill="none" stroke="#555555" d="M755.32,-439.93C802.64,-451.94 855.58,-465.37 904.54,-477.79"/>
+<polygon fill="#555555" stroke="#555555" points="903.55,-481.15 914.11,-480.21 905.28,-474.36 903.55,-481.15"/>
+<text xml:space="preserve" text-anchor="middle" x="843.62" y="-474.52" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">prov:used</text>
 </g>
-<!-- n26&#45;&gt;n20 -->
-<g id="edge36" class="edge">
-<title>n26&#45;&gt;n20</title>
-<path fill="none" stroke="#555555" d="M776.23,-567.81C783.67,-567.3 791.04,-566.86 798.25,-566.5 842.53,-564.28 853.67,-566.07 898,-566.5 932.09,-566.83 969.77,-567.51 1001.92,-568.18"/>
-<polygon fill="#555555" stroke="#555555" points="1001.46,-571.67 1011.53,-568.38 1001.61,-564.67 1001.46,-571.67"/>
-<text xml:space="preserve" text-anchor="middle" x="848.12" y="-568.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">prov:wasAssociatedWith</text>
+<!-- n15&#45;&gt;n9 -->
+<g id="edge27" class="edge">
+<title>n15&#45;&gt;n9</title>
+<path fill="none" stroke="#555555" d="M771.27,-385.51C778.86,-384.81 786.39,-384.13 793.75,-383.5 862.37,-377.61 940.54,-372.6 997.01,-369.29"/>
+<polygon fill="#555555" stroke="#555555" points="997.07,-372.79 1006.85,-368.72 996.66,-365.8 997.07,-372.79"/>
+<text xml:space="preserve" text-anchor="middle" x="843.62" y="-385.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">prov:wasAssociatedWith</text>
 </g>
-<!-- n26&#45;&gt;n24 -->
-<g id="edge35" class="edge">
-<title>n26&#45;&gt;n24</title>
-<path fill="none" stroke="#555555" d="M775.95,-549.54C823.52,-539.11 875.46,-527.72 922.71,-517.36"/>
-<polygon fill="#555555" stroke="#555555" points="923.17,-520.84 932.19,-515.28 921.67,-514 923.17,-520.84"/>
-<text xml:space="preserve" text-anchor="middle" x="848.12" y="-545.09" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">prov:used</text>
+<!-- n15&#45;&gt;n13 -->
+<g id="edge26" class="edge">
+<title>n15&#45;&gt;n13</title>
+<path fill="none" stroke="#555555" d="M698.88,-366.02C764.76,-338.68 855.84,-300.89 931.85,-269.35"/>
+<polygon fill="#555555" stroke="#555555" points="933.18,-272.59 941.07,-265.52 930.49,-266.12 933.18,-272.59"/>
+<text xml:space="preserve" text-anchor="middle" x="843.62" y="-325.74" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">prov:used</text>
 </g>
-<!-- n29 -->
-<g id="node29" class="node">
-<title>n29</title>
-<polygon fill="#fffc87" stroke="none" points="1017.12,-620 1017.12,-658 1143.62,-658 1143.62,-620 1017.12,-620"/>
-<text xml:space="preserve" text-anchor="start" x="1021.12" y="-645.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:themeValidationResult</text>
-<text xml:space="preserve" text-anchor="start" x="1056.75" y="-627.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Entity</text>
-<polygon fill="none" stroke="black" points="1017.12,-620 1017.12,-658 1143.62,-658 1143.62,-620 1017.12,-620"/>
+<!-- n18 -->
+<g id="node18" class="node">
+<title>n18</title>
+<polygon fill="#fffc87" stroke="none" points="1012.62,-415 1012.62,-453 1139.12,-453 1139.12,-415 1012.62,-415"/>
+<text xml:space="preserve" text-anchor="start" x="1016.62" y="-440.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:themeValidationResult</text>
+<text xml:space="preserve" text-anchor="start" x="1052.25" y="-422.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Entity</text>
+<polygon fill="none" stroke="black" points="1012.62,-415 1012.62,-453 1139.12,-453 1139.12,-415 1012.62,-415"/>
 </g>
-<!-- n26&#45;&gt;n29 -->
+<!-- n15&#45;&gt;n18 -->
+<g id="edge24" class="edge">
+<title>n15&#45;&gt;n18</title>
+<path fill="none" stroke="#555555" d="M771.63,-398.68C811.53,-398.89 854.11,-400.18 893.5,-403.5 929.38,-406.53 968.83,-412.8 1001.76,-418.88"/>
+<polygon fill="#555555" stroke="#555555" points="1000.7,-422.24 1011.17,-420.65 1001.99,-415.36 1000.7,-422.24"/>
+<text xml:space="preserve" text-anchor="middle" x="843.62" y="-405.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">prov:generated</text>
+</g>
+<!-- n15&#45;&gt;n18 -->
 <g id="edge33" class="edge">
-<title>n26&#45;&gt;n29</title>
-<path fill="none" stroke="#555555" d="M775.94,-592.37C815.94,-595.23 858.61,-599.14 898,-604.5 907.89,-605.85 910.21,-607.08 920,-609 948.17,-614.53 979.18,-620.42 1006.3,-625.49"/>
-<polygon fill="#555555" stroke="#555555" points="1005.31,-628.87 1015.78,-627.27 1006.59,-621.99 1005.31,-628.87"/>
-<text xml:space="preserve" text-anchor="middle" x="848.12" y="-606.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">prov:generated</text>
+<title>n15&#45;&gt;n18</title>
+<path fill="none" stroke="#555555" d="M782.75,-414.53C863.34,-419.9 954.16,-425.95 1012.83,-429.86"/>
+<polygon fill="#555555" stroke="#555555" points="783.17,-411.05 772.96,-413.88 782.7,-418.04 783.17,-411.05"/>
+<text xml:space="preserve" text-anchor="middle" x="843.62" y="-423.23" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">prov:wasGeneratedBy</text>
 </g>
-<!-- n26&#45;&gt;n29 -->
-<g id="edge44" class="edge">
-<title>n26&#45;&gt;n29</title>
-<path fill="none" stroke="#555555" d="M787.3,-614.59C790.98,-615.08 794.63,-615.55 798.25,-616 873.32,-625.38 960.18,-631.81 1017.25,-635.44"/>
-<polygon fill="#555555" stroke="#555555" points="788.07,-611.16 777.68,-613.27 787.12,-618.09 788.07,-611.16"/>
-<text xml:space="preserve" text-anchor="middle" x="848.12" y="-627.75" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">prov:wasGeneratedBy</text>
-</g>
-<!-- n0_31 -->
-<g id="node38" class="node">
-<title>n0_31</title>
-<polygon fill="#ffffff" stroke="none" points="1001.38,-776 1001.38,-796 1159.38,-796 1159.38,-776 1001.38,-776"/>
-<text xml:space="preserve" text-anchor="start" x="1005.38" y="-783.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">schema:CompletedActionStatus</text>
-<polygon fill="none" stroke="black" stroke-dasharray="5,2" points="1001.38,-776 1001.38,-796 1159.38,-796 1159.38,-776 1001.38,-776"/>
-</g>
-<!-- n26&#45;&gt;n0_31 -->
-<g id="edge32" class="edge">
-<title>n26&#45;&gt;n0_31</title>
-<path fill="none" stroke="#555555" d="M761.88,-621.99C766.94,-625.35 771.75,-629.01 776.25,-633 794.71,-649.38 782.43,-665.05 798.25,-684 839.9,-733.9 859.15,-742.16 920,-765 942.01,-773.26 966.78,-778.36 990.12,-781.48"/>
-<polygon fill="#555555" stroke="#555555" points="989.59,-784.94 999.94,-782.68 990.44,-777.99 989.59,-784.94"/>
-<text xml:space="preserve" text-anchor="middle" x="848.12" y="-758.06" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:actionStatus</text>
-</g>
-<!-- n27 -->
+<!-- n0_22 -->
 <g id="node27" class="node">
-<title>n27</title>
-<polygon fill="#fffc87" stroke="none" points="0,-427 0,-555 311,-555 311,-427 0,-427"/>
-<text xml:space="preserve" text-anchor="start" x="90.62" y="-542.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:themeValidationMetadata</text>
-<text xml:space="preserve" text-anchor="start" x="93.25" y="-524.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Entity, schema:Dataset</text>
-<text xml:space="preserve" text-anchor="start" x="4" y="-505.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:dateModified: 2026&#45;11&#45;05</text>
-<g id="a_node27_9"><a xlink:href="#" xlink:title="The outcome of validating theme 01, inferred from coded free&#45;text responses: accepted. The qualitative&#45;assessment scenario of the provenance&#45;approach comparison (implementationTesting/APPROACHES.md), based on examples/cdif_provenance_qualitative.jsonld.">
-<text xml:space="preserve" text-anchor="start" x="4" y="-487.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: The outcome of validating theme 01, inferred fr…</text>
+<title>n0_22</title>
+<polygon fill="#ffffff" stroke="none" points="996.88,-589 996.88,-609 1154.88,-609 1154.88,-589 996.88,-589"/>
+<text xml:space="preserve" text-anchor="start" x="1000.88" y="-596.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">schema:CompletedActionStatus</text>
+<polygon fill="none" stroke="black" stroke-dasharray="5,2" points="996.88,-589 996.88,-609 1154.88,-609 1154.88,-589 996.88,-589"/>
+</g>
+<!-- n15&#45;&gt;n0_22 -->
+<g id="edge23" class="edge">
+<title>n15&#45;&gt;n0_22</title>
+<path fill="none" stroke="#555555" d="M659.83,-439.91C718.1,-480.82 818.72,-545.34 915.5,-578 937.66,-585.48 962.38,-590.31 985.62,-593.43"/>
+<polygon fill="#555555" stroke="#555555" points="985.04,-596.88 995.39,-594.64 985.9,-589.93 985.04,-596.88"/>
+<text xml:space="preserve" text-anchor="middle" x="843.62" y="-570.17" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:actionStatus</text>
+</g>
+<!-- n16 -->
+<g id="node16" class="node">
+<title>n16</title>
+<polygon fill="#fffc87" stroke="none" points="0,-172 0,-318 311,-318 311,-172 0,-172"/>
+<text xml:space="preserve" text-anchor="start" x="90.62" y="-305.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:themeValidationMetadata</text>
+<text xml:space="preserve" text-anchor="start" x="93.25" y="-287.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Entity, schema:Dataset</text>
+<text xml:space="preserve" text-anchor="start" x="4" y="-268.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:additionalType: ex:ValidationObject</text>
+<text xml:space="preserve" text-anchor="start" x="4" y="-250.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:dateModified: 2026&#45;11&#45;05</text>
+<g id="a_node16_9"><a xlink:href="#" xlink:title="The outcome of validating theme 01, inferred from coded free&#45;text responses: accepted. The qualitative&#45;assessment scenario of the provenance&#45;approach comparison (implementationTesting/APPROACHES.md), based on examples/cdif_provenance_qualitative.jsonld.">
+<text xml:space="preserve" text-anchor="start" x="4" y="-232.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: The outcome of validating theme 01, inferred fr…</text>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="start" x="4" y="-469.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:license: https://creativecommons.org/licenses/by/4.0/</text>
-<text xml:space="preserve" text-anchor="start" x="4" y="-451.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: Validation of theme 01</text>
-<g id="a_node27_10"><a xlink:href="#" xlink:title="https://example.org/cdif&#45;prov/themeValidationResult">
-<text xml:space="preserve" text-anchor="start" x="4" y="-433.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:url: https://example.org/cdif&#45;prov/themeValidationRe…</text>
+<text xml:space="preserve" text-anchor="start" x="4" y="-214.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:license: https://creativecommons.org/licenses/by/4.0/</text>
+<text xml:space="preserve" text-anchor="start" x="4" y="-196.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: Validation of theme 01</text>
+<g id="a_node16_10"><a xlink:href="#" xlink:title="https://example.org/cdif&#45;prov/themeValidationResult">
+<text xml:space="preserve" text-anchor="start" x="4" y="-178.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:url: https://example.org/cdif&#45;prov/themeValidationRe…</text>
 </a>
 </g>
-<polygon fill="none" stroke="black" points="0,-427 0,-555 311,-555 311,-427 0,-427"/>
+<polygon fill="none" stroke="black" points="0,-172 0,-318 311,-318 311,-172 0,-172"/>
 </g>
-<!-- n27&#45;&gt;n11 -->
-<g id="edge37" class="edge">
-<title>n27&#45;&gt;n11</title>
-<path fill="none" stroke="#555555" d="M288.1,-554.9C365.18,-592.28 447.94,-632.31 450.25,-633 483.53,-642.92 522.05,-648.15 553.17,-650.91"/>
-<polygon fill="#555555" stroke="#555555" points="552.51,-654.37 562.77,-651.7 553.08,-647.4 552.51,-654.37"/>
-<text xml:space="preserve" text-anchor="middle" x="380.62" y="-622.33" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:additionalType</text>
+<!-- n16&#45;&gt;n15 -->
+<g id="edge30" class="edge">
+<title>n16&#45;&gt;n15</title>
+<path fill="none" stroke="#555555" d="M310.85,-299.04C369.95,-319.74 436.32,-342.98 491.3,-362.23"/>
+<polygon fill="#555555" stroke="#555555" points="490.11,-365.52 500.71,-365.52 492.43,-358.91 490.11,-365.52"/>
+<text xml:space="preserve" text-anchor="middle" x="378.38" y="-340.1" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">prov:wasGeneratedBy</text>
 </g>
-<!-- n27&#45;&gt;n26 -->
-<g id="edge40" class="edge">
-<title>n27&#45;&gt;n26</title>
-<path fill="none" stroke="#555555" d="M310.8,-522.82C352.04,-531.33 396.89,-540.58 439.08,-549.28"/>
-<polygon fill="#555555" stroke="#555555" points="438.34,-552.7 448.84,-551.3 439.76,-545.85 438.34,-552.7"/>
-<text xml:space="preserve" text-anchor="middle" x="380.62" y="-548.37" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">prov:wasGeneratedBy</text>
+<!-- n17 -->
+<g id="node17" class="node">
+<title>n17</title>
+<polygon fill="#ffffff" stroke="none" points="508.38,-217 508.38,-273 709.12,-273 709.12,-217 508.38,-217"/>
+<text xml:space="preserve" text-anchor="start" x="527.38" y="-260.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:themeValidationMetadata&#45;record</text>
+<text xml:space="preserve" text-anchor="start" x="572.75" y="-242.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:Dataset</text>
+<text xml:space="preserve" text-anchor="start" x="512.38" y="-223.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:additionalType: dcat:CatalogRecord</text>
+<polygon fill="none" stroke="black" points="508.38,-217 508.38,-273 709.12,-273 709.12,-217 508.38,-217"/>
 </g>
-<!-- n28 -->
-<g id="node28" class="node">
-<title>n28</title>
-<polygon fill="#ffffff" stroke="none" points="527.88,-434 527.88,-472 698.62,-472 698.62,-434 527.88,-434"/>
-<text xml:space="preserve" text-anchor="start" x="531.88" y="-459.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:themeValidationMetadata&#45;record</text>
-<text xml:space="preserve" text-anchor="start" x="577.25" y="-441.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:Dataset</text>
-<polygon fill="none" stroke="black" points="527.88,-434 527.88,-472 698.62,-472 698.62,-434 527.88,-434"/>
+<!-- n16&#45;&gt;n17 -->
+<g id="edge29" class="edge">
+<title>n16&#45;&gt;n17</title>
+<path fill="none" stroke="#555555" d="M310.85,-245C372.09,-245 441.15,-245 497.24,-245"/>
+<polygon fill="#555555" stroke="#555555" points="497.13,-248.5 507.13,-245 497.13,-241.5 497.13,-248.5"/>
+<text xml:space="preserve" text-anchor="middle" x="378.38" y="-246.95" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:subjectOf</text>
 </g>
-<!-- n27&#45;&gt;n28 -->
-<g id="edge39" class="edge">
-<title>n27&#45;&gt;n28</title>
-<path fill="none" stroke="#555555" d="M310.7,-456.31C318.22,-455.23 325.68,-454.28 333,-453.5 393.88,-447.05 462.64,-446.84 516.69,-448.29"/>
-<polygon fill="#555555" stroke="#555555" points="516.38,-451.78 526.48,-448.57 516.59,-444.78 516.38,-451.78"/>
-<text xml:space="preserve" text-anchor="middle" x="380.62" y="-455.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:subjectOf</text>
+<!-- n16&#45;&gt;n17 -->
+<g id="edge32" class="edge">
+<title>n16&#45;&gt;n17</title>
+<path fill="none" stroke="#555555" d="M322.4,-230.01C325.97,-229.82 329.5,-229.65 333,-229.5 373.29,-227.73 383.45,-227.81 423.75,-229.5 451.3,-230.66 481.1,-232.79 508.53,-235.1"/>
+<polygon fill="#555555" stroke="#555555" points="322.24,-226.51 312.45,-230.57 322.63,-233.5 322.24,-226.51"/>
+<text xml:space="preserve" text-anchor="middle" x="378.38" y="-231.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:about</text>
 </g>
-<!-- n27&#45;&gt;n28 -->
-<g id="edge42" class="edge">
-<title>n27&#45;&gt;n28</title>
-<path fill="none" stroke="#555555" d="M321.95,-477.2C391.95,-471.37 470.46,-464.82 528.17,-460.01"/>
-<polygon fill="#555555" stroke="#555555" points="321.98,-473.69 312.3,-478.01 322.56,-480.67 321.98,-473.69"/>
-<text xml:space="preserve" text-anchor="middle" x="380.62" y="-477.35" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:about</text>
-</g>
-<!-- n32 -->
-<g id="node32" class="node">
-<title>n32</title>
-<polygon fill="#ffffff" stroke="none" points="466.38,-338 466.38,-412 760.12,-412 760.12,-338 466.38,-338"/>
-<text xml:space="preserve" text-anchor="start" x="564.12" y="-399.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:PropertyValue</text>
-<text xml:space="preserve" text-anchor="start" x="470.38" y="-380.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:propertyID: example.org</text>
-<g id="a_node32_11"><a xlink:href="#" xlink:title="https://example.org/cdif&#45;prov/themeValidationResult">
-<text xml:space="preserve" text-anchor="start" x="470.38" y="-362.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:url: https://example.org/cdif&#45;prov/themeValidationRe…</text>
+<!-- n21 -->
+<g id="node21" class="node">
+<title>n21</title>
+<polygon fill="#ffffff" stroke="none" points="461.88,-121 461.88,-195 755.62,-195 755.62,-121 461.88,-121"/>
+<text xml:space="preserve" text-anchor="start" x="559.62" y="-182.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:PropertyValue</text>
+<text xml:space="preserve" text-anchor="start" x="465.88" y="-163.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:propertyID: example.org</text>
+<g id="a_node21_11"><a xlink:href="#" xlink:title="https://example.org/cdif&#45;prov/themeValidationResult">
+<text xml:space="preserve" text-anchor="start" x="465.88" y="-145.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:url: https://example.org/cdif&#45;prov/themeValidationRe…</text>
 </a>
 </g>
-<g id="a_node32_12"><a xlink:href="#" xlink:title="https://example.org/cdif&#45;prov/themeValidationResult">
-<text xml:space="preserve" text-anchor="start" x="470.38" y="-344.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:value: https://example.org/cdif&#45;prov/themeValidationRe…</text>
+<g id="a_node21_12"><a xlink:href="#" xlink:title="https://example.org/cdif&#45;prov/themeValidationResult">
+<text xml:space="preserve" text-anchor="start" x="465.88" y="-127.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:value: https://example.org/cdif&#45;prov/themeValidationRe…</text>
 </a>
 </g>
-<polygon fill="none" stroke="black" points="466.38,-338 466.38,-412 760.12,-412 760.12,-338 466.38,-338"/>
+<polygon fill="none" stroke="black" points="461.88,-121 461.88,-195 755.62,-195 755.62,-121 461.88,-121"/>
 </g>
-<!-- n27&#45;&gt;n32 -->
-<g id="edge38" class="edge">
-<title>n27&#45;&gt;n32</title>
-<path fill="none" stroke="#555555" d="M310.68,-438.74C318.2,-436.56 325.67,-434.46 333,-432.5 372.33,-421.97 415.23,-412.27 455.33,-403.95"/>
-<polygon fill="#555555" stroke="#555555" points="455.98,-407.39 465.07,-401.95 454.57,-400.54 455.98,-407.39"/>
-<text xml:space="preserve" text-anchor="middle" x="380.62" y="-434.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:identifier</text>
+<!-- n16&#45;&gt;n21 -->
+<g id="edge28" class="edge">
+<title>n16&#45;&gt;n21</title>
+<path fill="none" stroke="#555555" d="M310.85,-215.24C356.12,-206.51 405.66,-196.96 451.07,-188.21"/>
+<polygon fill="#555555" stroke="#555555" points="451.57,-191.68 460.73,-186.35 450.25,-184.8 451.57,-191.68"/>
+<text xml:space="preserve" text-anchor="middle" x="378.38" y="-211.24" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:identifier</text>
 </g>
-<!-- n28&#45;&gt;n1 -->
-<g id="edge43" class="edge">
-<title>n28&#45;&gt;n1</title>
-<path fill="none" stroke="#555555" d="M698.48,-445.94C791.02,-438.18 937.34,-425.91 1019.07,-419.06"/>
-<polygon fill="#555555" stroke="#555555" points="1019.22,-422.56 1028.89,-418.23 1018.64,-415.58 1019.22,-422.56"/>
-<text xml:space="preserve" text-anchor="middle" x="848.12" y="-438.94" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:additionalType</text>
+<!-- n19 -->
+<g id="node19" class="node">
+<title>n19</title>
+<polygon fill="#ffffff" stroke="none" points="982.62,-113 982.62,-133 1169.12,-133 1169.12,-113 982.62,-113"/>
+<text xml:space="preserve" text-anchor="start" x="986.62" y="-120.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">&lt;https://w3id.org/cdif/provenance/2.0&gt;</text>
+<polygon fill="none" stroke="black" points="982.62,-113 982.62,-133 1169.12,-133 1169.12,-113 982.62,-113"/>
 </g>
-<!-- n30 -->
-<g id="node30" class="node">
-<title>n30</title>
-<polygon fill="#ffffff" stroke="none" points="987.12,-362 987.12,-382 1173.62,-382 1173.62,-362 987.12,-362"/>
-<text xml:space="preserve" text-anchor="start" x="991.12" y="-369.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">&lt;https://w3id.org/cdif/provenance/2.0&gt;</text>
-<polygon fill="none" stroke="black" points="987.12,-362 987.12,-382 1173.62,-382 1173.62,-362 987.12,-362"/>
-</g>
-<!-- n28&#45;&gt;n30 -->
-<g id="edge41" class="edge">
-<title>n28&#45;&gt;n30</title>
-<path fill="none" stroke="#555555" d="M698.6,-440.44C723.8,-435.87 751.34,-430.05 776.25,-423 786.34,-420.14 788.15,-417.31 798.25,-414.5 851.18,-399.75 865.69,-401.37 920,-393 941.61,-389.67 964.92,-386.41 986.86,-383.49"/>
-<polygon fill="#555555" stroke="#555555" points="987.24,-386.97 996.7,-382.2 986.33,-380.03 987.24,-386.97"/>
-<text xml:space="preserve" text-anchor="middle" x="848.12" y="-416.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">dcterms:conformsTo</text>
+<!-- n17&#45;&gt;n19 -->
+<g id="edge31" class="edge">
+<title>n17&#45;&gt;n19</title>
+<path fill="none" stroke="#555555" d="M709.03,-223.94C729.93,-218.72 751.72,-212.68 771.75,-206 837.76,-184 848.43,-162.5 915.5,-144 933.41,-139.06 952.78,-135.27 971.64,-132.37"/>
+<polygon fill="#555555" stroke="#555555" points="972.1,-135.84 981.49,-130.93 971.09,-128.91 972.1,-135.84"/>
+<text xml:space="preserve" text-anchor="middle" x="843.62" y="-198.75" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">dcterms:conformsTo</text>
 </g>
 </g>
 </svg>
