@@ -1,10 +1,10 @@
 @prefix cdifact: <https://w3id.org/cdif/concepts/provenance/activity/> .
-@prefix dc: <http://purl.org/dc/terms/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix gsbpm: <https://w3id.org/cdif/concepts/GSBPM-5.2/activity/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 
 gsbpm:QualityManagement a skos:Concept ;
-    dc:references <https://unece.org/statistics/gsbpm-v5.2> ;
+    dcterms:references <https://unece.org/statistics/gsbpm-v5.2> ;
     skos:broader gsbpm:OverarchingActivities ;
     skos:definition """The quality management overarching activity of GSBPM refers specifically to the management of product and process quality that takes place within the scope of the production process.
  More broadly, the concept of quality concerns organisations, products, sources and processes. Quality at an institutional level (e.g. adoption of a Quality Policy or Quality Assurance Framework) or in areas that are not directly related to the production (e.g., quality of new employee onboarding programme) is considered in the GAMSO.

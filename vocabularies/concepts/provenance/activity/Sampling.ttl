@@ -2,9 +2,9 @@
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 
 cdifact:Sampling a skos:Concept ;
+    skos:broader cdifact:activity ;
     skos:definition "An activity through which a portion of an entity is used to represent the whole, for some purpose."@en ;
     skos:inScheme cdifact:conceptScheme ;
     skos:notation "Sampling" ;
-    skos:prefLabel "Sampling"@en ;
-    skos:topConceptOf cdifact:conceptScheme .
+    skos:prefLabel "Sampling"@en .
 
