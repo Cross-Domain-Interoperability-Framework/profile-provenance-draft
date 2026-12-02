@@ -53,8 +53,6 @@
       "@id": "ex:themeValidation",
       "@type": [
         "prov:Activity",
-        "ex:Assessment",
-        "ex:Validation",
         "cdifact:DataValidation"
       ],
       "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
