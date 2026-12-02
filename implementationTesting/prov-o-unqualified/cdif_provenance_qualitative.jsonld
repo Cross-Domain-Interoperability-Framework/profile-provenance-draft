@@ -172,6 +172,13 @@
                       },
                       "prov:used": [
                         {
+                          "@id": "ex:codebookV2",
+                          "@type": [
+                            "prov:Entity",
+                            "prov:Plan"
+                          ]
+                        },
+                        {
                           "@id": "ex:responseSegment",
                           "@type": [
                             "prov:Entity",
@@ -199,6 +206,13 @@
                               "prov:generated": {"@id": "ex:responseSegment"},
                               "prov:wasAssociatedWith": {"@id": "ex:researcherA"},
                               "prov:used": [
+                                {
+                                  "@id": "ex:processingGuide",
+                                  "@type": [
+                                    "prov:Entity",
+                                    "prov:Plan"
+                                  ]
+                                },
                                 {
                                   "@id": "ex:submittedResponse",
                                   "@type": [
@@ -256,34 +270,18 @@
               "prov:generated": {"@id": "ex:theme01"},
               "prov:wasAssociatedWith": {"@id": "ex:researcherA"},
               "prov:used": [
+                {
+                  "@id": "ex:analyticalFramework",
+                  "@type": [
+                    "prov:Entity",
+                    "prov:Plan"
+                  ]
+                },
                 {"@id": "ex:codeAssignment"}
               ]
             }
           ]
         }
-      ]
-    }
-  ],
-  "@included": [
-    {
-      "@id": "ex:analyticalFramework",
-      "@type": [
-        "prov:Entity",
-        "prov:Plan"
-      ]
-    },
-    {
-      "@id": "ex:codebookV2",
-      "@type": [
-        "prov:Entity",
-        "prov:Plan"
-      ]
-    },
-    {
-      "@id": "ex:processingGuide",
-      "@type": [
-        "prov:Entity",
-        "prov:Plan"
       ]
     }
   ]

@@ -4,22 +4,51 @@
     "schema": "http://schema.org/",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "dcterms": "http://purl.org/dc/terms/",
-    "cdifact": "https://w3id.org/cdif/concepts/provenance/activity/"
+    "cdifact": "https://w3id.org/cdif/concepts/provenance/activity/",
+    "wd": "https://www.wikidata.org/entity/"
   },
   "entity": {
     "ex:riverReach01": {
+      "prov:type": {
+        "$": "schema:Place",
+        "type": "xsd:QName"
+      },
       "prov:label": "River reach the water was taken from"
     },
     "ex:waterSample01": {
       "prov:label": "Filtered water sample"
     },
     "ex:spectrophotometer01": {
+      "prov:type": {
+        "$": "schema:Product",
+        "type": "xsd:QName"
+      },
+      "schema:additionalType": {
+        "$": "wd:Q3099911",
+        "type": "xsd:QName"
+      },
       "prov:label": "UV-Vis spectrophotometer"
     },
     "ex:colourReagent01": {
+      "prov:type": {
+        "$": "schema:ChemicalSubstance",
+        "type": "xsd:QName"
+      },
+      "schema:additionalType": {
+        "$": "wd:Q2356542",
+        "type": "xsd:QName"
+      },
       "prov:label": "Colour-forming reagent, 2 mL"
     },
     "ex:cuvette01": {
+      "prov:type": {
+        "$": "schema:Product",
+        "type": "xsd:QName"
+      },
+      "schema:additionalType": {
+        "$": "wd:Q3099911",
+        "type": "xsd:QName"
+      },
       "prov:label": "1 cm quartz cuvette"
     },
     "ex:absorbanceProcedure": {

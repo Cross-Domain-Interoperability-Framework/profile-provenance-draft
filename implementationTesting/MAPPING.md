@@ -45,11 +45,11 @@ the results it lists, and a step only the results its activity does not list.
 | `schema:agent` (Organization) | the same; the agent is a `prov:Organization` | `prov:wasAssociatedWith` | `agent` | lab protocol, field sample |
 | `schema:agent` as `schema:Role` | the Role's agent in `prov:agent`, its `roleName` in `prov:hadRole` (an IRI as it is; a `DefinedTerm`'s `termCode` or a string becomes an `ex:` role) | `prov:wasAssociatedWith` (role lost) | `agent`, the Role's agent; the role is lost (RO-Crate 1.1 has no Role pattern) | lab measurement |
 | `schema:participant` as `schema:Role` | a second `prov:qualifiedAssociation` with that role and no plan | `prov:wasAssociatedWith` | `participant`, the Role's agent; the role is lost | lab measurement |
-| plan: HowTo `schema:isBasedOn` | `prov:hadPlan` on the agent's association; a `prov:Plan` | lost | the workflow: `instrument` of the run's `CreateAction`, and the root's `mainEntity` | workflow |
-| plan: an `{@id}` `schema:actionProcess` | `prov:hadPlan` on the agent's association; a `prov:Plan` with no other statements | lost | `actionProcess` on the `CreateAction`, a term the crate's `@context` adds (it is not in the RO-Crate 1.1 context); the plan is a contextual `HowTo` | minimal |
+| plan: HowTo `schema:isBasedOn` | `prov:hadPlan` on the agent's association; a `prov:Plan` | `prov:used`; the plan keeps `rdf:type prov:Plan` | the workflow: `instrument` of the run's `CreateAction`, and the root's `mainEntity` | workflow |
+| plan: an `{@id}` `schema:actionProcess` | `prov:hadPlan` on the agent's association; a `prov:Plan` with no other statements | `prov:used`; the plan keeps `rdf:type prov:Plan` | `actionProcess` on the `CreateAction`, a term the crate's `@context` adds (it is not in the RO-Crate 1.1 context); the plan is a contextual `HowTo` | minimal |
 | inline `schema:actionProcess` HowTo | no counterpart (its name and description are lost, and so are a procedure's `url`, `prepTime`, `performTime` and `estimatedCost`) | none | the workflow `ComputationalWorkflow`, also typed `HowTo` (workflow); a `HowTo` entity, the run's `actionProcess`, with `isBasedOn` the plan (lab protocol) | workflow, lab protocol |
 | HowTo step `[schema:HowToStep, schema:Action]`, ordered by `schema:position`; a `schema:Action`, not a `prov:Activity` (the alternative to chained activities) | `prov:Activity`, in the activity's `dcterms:hasPart`; `schema:position` copied | same | workflow: a `HowToStep` of the workflow (`position`, `workExample` → its tool), a `ControlAction` (instrument → the step, object → the step's run) and a `CreateAction` (the step's run). Lab protocol: one entity typed `[HowToStep, CreateAction]` | workflow, lab protocol |
-| a step's own `schema:actionProcess` HowTo (a sub-procedure) | its `schema:isBasedOn` is the step's `prov:hadPlan`; the HowTo itself has no counterpart. A step with no agent of its own is associated with its activity's agent | none (the plan is lost) | a `HowTo` entity, the step's `actionProcess` | lab protocol |
+| a step's own `schema:actionProcess` HowTo (a sub-procedure) | its `schema:isBasedOn` is the step's `prov:hadPlan`; the HowTo itself has no counterpart. A step with no agent of its own is associated with its activity's agent | the step's `prov:used` | a `HowTo` entity, the step's `actionProcess` | lab protocol |
 | text-only `schema:HowToStep` (no `schema:Action`) | lost | lost | a `HowToStep` in its HowTo's `step` | lab protocol |
 | `schema:object` (an input) | `prov:qualifiedUsage [prov:entity; prov:hadRole ex:InputData]` | `prov:used` | `object` | workflow |
 | `schema:object` that is a sampled feature (a `schema:Place`) | the same usage; nothing says the result is a sample of it | `prov:used` | `object`, a `Place` entity | field sample |
@@ -73,8 +73,9 @@ the results it lists, and a step only the results its activity does not list.
 - **PROV-O, qualified:** the procedure as performed (the HowTo) as a thing in its own right, at any
   level; text-only steps; step order (kept only as the `schema:position` annotation); parameters
   and status (annotations).
-- **PROV-O, plain:** in addition, every role and the plan: `prov:hadPlan` and `prov:hadRole` live
-  only on qualification nodes.
+- **PROV-O, plain:** in addition, every role, since `prov:hadRole` lives only on qualification
+  nodes. The plan is kept as a `prov:used` of its activity, and a used thing is told apart only by
+  its own type: a plan by `prov:Plan`, an instrument, software or reagent by its Wikidata kind term.
 - **RO-Crate:** roles on agents; a plan for a run that is not a workflow, except through a term
   added to the context; a laboratory process in a run-crate profile, since Process Run Crate requires
   software instruments. For a workflow, Provenance Run Crate separates the plan (the workflow and its

@@ -39,10 +39,12 @@ The mapping (implementationTesting/MAPPING.md has the table):
   HowTo or a step, which the mapping handles.
 
 --unqualified (or --unqualify on a qualified Turtle) replaces each qualified relation by its plain
-form and drops the qualification node: Usage -> prov:used, Association -> prov:wasAssociatedWith
-(the plan and role are lost), Generation -> prov:wasGeneratedBy + prov:generatedAtTime, and the same
-for Derivation, Invalidation, Attribution, Communication, Start, End and Delegation. Roles nothing
-refers to any more are dropped.
+form and drops the qualification node: Usage -> prov:used, Association -> prov:wasAssociatedWith,
+Generation -> prov:wasGeneratedBy + prov:generatedAtTime, and the same for Derivation, Invalidation,
+Attribution, Communication, Start, End and Delegation. An association's plan becomes a prov:used of
+the activity, which its rdf:type prov:Plan tells apart from the other things used. Roles are lost
+(prov:hadRole is a property of a qualification node only), so what a used thing is for is told by
+its own rdf:type or schema:additionalType; roles nothing refers to any more are dropped.
 """
 import argparse
 import re
@@ -253,6 +255,8 @@ def unqualify(g):
             t = g.value(q, PROV.atTime)
             if tprop is not None and t is not None:
                 o.add((s, tprop, t))
+            for plan in g.objects(q, PROV.hadPlan):
+                o.add((s, PROV.used, plan))
     for s, p, v in g:
         if s in drop or p in PLAIN:
             continue

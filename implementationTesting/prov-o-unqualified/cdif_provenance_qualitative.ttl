@@ -12,9 +12,6 @@ ex:analyticalFramework a prov:Entity,
 ex:codebookV2 a prov:Entity,
         prov:Plan .
 
-ex:processingGuide a prov:Entity,
-        prov:Plan .
-
 ex:codingActivity a prov:Activity ;
     schema1:actionStatus schema1:CompletedActionStatus ;
     schema1:additionalProperty [ a schema1:PropertyValue ;
@@ -27,7 +24,8 @@ ex:codingActivity a prov:Activity ;
     schema1:description "Codes from version 2 of the codebook were assigned to the response segment." ;
     schema1:name "Qualitative coding" ;
     prov:generated ex:codeAssignment ;
-    prov:used ex:responseSegment ;
+    prov:used ex:codebookV2,
+        ex:responseSegment ;
     prov:wasAssociatedWith ex:researcherA .
 
 ex:codingAssessment a prov:Activity ;
@@ -40,6 +38,9 @@ ex:codingAssessment a prov:Activity ;
     prov:generated ex:codingUncertainty ;
     prov:used ex:codeAssignment ;
     prov:wasAssociatedWith ex:researcherB .
+
+ex:processingGuide a prov:Entity,
+        prov:Plan .
 
 ex:submittedResponse a schema1:Thing,
         prov:Entity ;
@@ -57,7 +58,8 @@ ex:textProcessing a prov:Activity ;
     prov:endedAtTime "2026-11-05T09:10:00+00:00"^^xsd:dateTime ;
     prov:generated ex:responseSegment ;
     prov:startedAtTime "2026-11-05T09:00:00+00:00"^^xsd:dateTime ;
-    prov:used ex:submittedResponse ;
+    prov:used ex:processingGuide,
+        ex:submittedResponse ;
     prov:wasAssociatedWith ex:researcherA .
 
 ex:themeDevelopment a prov:Activity ;
@@ -68,7 +70,8 @@ ex:themeDevelopment a prov:Activity ;
     schema1:description "The code assignments were synthesized into a theme, following the analytical framework." ;
     schema1:name "Theme development" ;
     prov:generated ex:theme01 ;
-    prov:used ex:codeAssignment ;
+    prov:used ex:analyticalFramework,
+        ex:codeAssignment ;
     prov:wasAssociatedWith ex:researcherA .
 
 ex:themeValidationMetadata a schema1:Dataset,

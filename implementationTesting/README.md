@@ -108,8 +108,8 @@ under `@reverse`. `--generated` adds `prov:generated` from each activity to each
 generates. That is the inverse of the `prov:wasGeneratedBy` the qualified generation already
 implies, so it adds no claim, but it lets a tree nest each product under its activity, where the
 product carries its own qualified generation back to that activity. With it, no tree made from a
-cdifProv record uses `@reverse`, and no qualified one has `@included`. Each plain tree still lists
-its plans there: plain relations drop each plan's only link, the `prov:hadPlan` of its association.
+cdifProv record uses `@reverse`, and no tree has `@included`: plain relations turn each plan's
+`prov:hadPlan` into a `prov:used` of its activity, so a plain tree nests the plan there too.
 
 The same for each scenario; the laboratory measurement writes `cdif_provenance_quantitative.from-cdifprov.ttl`.
 The plain master comes from the qualified master:

@@ -43,6 +43,13 @@
       },
       "prov:used": [
         {
+          "@id": "ex:PyGCMS_Protocol",
+          "@type": [
+            "prov:Entity",
+            "prov:Plan"
+          ]
+        },
+        {
           "@id": "ex:OREX-803003-0",
           "@type": [
             "prov:Entity",
@@ -96,6 +103,13 @@
           "schema:position": 1,
           "prov:wasAssociatedWith": {"@id": "ex:NASA_GSFC"},
           "prov:used": [
+            {
+              "@id": "ex:SamplePrep_Protocol",
+              "@type": [
+                "prov:Entity",
+                "prov:Plan"
+              ]
+            },
             {
               "@id": "ex:quartzTubes",
               "@type": [
@@ -181,6 +195,13 @@
           "schema:position": 2,
           "prov:wasAssociatedWith": {"@id": "ex:NASA_GSFC"},
           "prov:used": [
+            {
+              "@id": "ex:Pyrolysis_Protocol",
+              "@type": [
+                "prov:Entity",
+                "prov:Plan"
+              ]
+            },
             {"@id": "ex:pyrolysisOven"},
             {"@id": "ex:bennuPreparedSample"},
             {
@@ -262,6 +283,13 @@
           "schema:position": 3,
           "prov:wasAssociatedWith": {"@id": "ex:NASA_GSFC"},
           "prov:used": [
+            {
+              "@id": "ex:GCSeparation_Protocol",
+              "@type": [
+                "prov:Entity",
+                "prov:Plan"
+              ]
+            },
             {"@id": "ex:bennuPyrolysisProducts"},
             {
               "@id": "ex:gasChromatograph",
@@ -352,6 +380,13 @@
           "prov:wasAssociatedWith": {"@id": "ex:NASA_GSFC"},
           "prov:used": [
             {
+              "@id": "ex:MSDetection_Protocol",
+              "@type": [
+                "prov:Entity",
+                "prov:Plan"
+              ]
+            },
+            {
               "@id": "ex:tsqMassSpectrometer",
               "@type": [
                 "prov:Entity",
@@ -397,42 +432,5 @@
       {"@id": "https://w3id.org/cdif/provenance/2.0"}
     ],
     "schema:about": {"@id": "ex:bennuPyGCMSMetadata"}
-  },
-  "@included": [
-    {
-      "@id": "ex:GCSeparation_Protocol",
-      "@type": [
-        "prov:Entity",
-        "prov:Plan"
-      ]
-    },
-    {
-      "@id": "ex:MSDetection_Protocol",
-      "@type": [
-        "prov:Entity",
-        "prov:Plan"
-      ]
-    },
-    {
-      "@id": "ex:PyGCMS_Protocol",
-      "@type": [
-        "prov:Entity",
-        "prov:Plan"
-      ]
-    },
-    {
-      "@id": "ex:Pyrolysis_Protocol",
-      "@type": [
-        "prov:Entity",
-        "prov:Plan"
-      ]
-    },
-    {
-      "@id": "ex:SamplePrep_Protocol",
-      "@type": [
-        "prov:Entity",
-        "prov:Plan"
-      ]
-    }
-  ]
+  }
 }

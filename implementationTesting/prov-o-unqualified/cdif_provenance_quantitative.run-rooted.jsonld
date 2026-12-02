@@ -7,6 +7,7 @@
     "dcterms": "http://purl.org/dc/terms/",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "cdifact": "https://w3id.org/cdif/concepts/provenance/activity/",
+    "wd": "https://www.wikidata.org/entity/",
     "prov:endedAtTime": {"@type": "xsd:dateTime"},
     "prov:generatedAtTime": {"@type": "xsd:dateTime"},
     "prov:invalidatedAtTime": {"@type": "xsd:dateTime"},
@@ -21,6 +22,16 @@
   ],
   "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
   "prov:startedAtTime": "2026-11-05T10:18:00+00:00",
+  "prov:used": [
+    {
+      "@id": "ex:concentrationDeterminationPlan",
+      "@type": [
+        "prov:Entity",
+        "prov:Plan"
+      ],
+      "rdfs:label": "Determine analyte concentration from absorbance, with uncertainty and validation"
+    }
+  ],
   "prov:wasAssociatedWith": {
     "@id": "ex:analyst01",
     "@type": [
@@ -52,6 +63,18 @@
       "prov:endedAtTime": "2026-11-05T10:19:00+00:00",
       "prov:used": [
         {
+          "@id": "ex:absorbanceProcedure",
+          "@type": [
+            "prov:Entity",
+            "prov:Plan"
+          ],
+          "schema:prepTime": "PT20M",
+          "rdfs:label": "Absorbance measurement in a 1 cm cuvette",
+          "schema:performTime": "PT5M",
+          "schema:estimatedCost": "12 USD",
+          "rdfs:seeAlso": {"@id": "ex:video/absorbance-procedure.mp4"}
+        },
+        {
           "@id": "ex:waterSample01",
           "@type": [
             "prov:Entity"
@@ -72,7 +95,8 @@
                 {
                   "@id": "ex:riverReach01",
                   "@type": [
-                    "prov:Entity"
+                    "prov:Entity",
+                    "schema:Place"
                   ],
                   "rdfs:label": "River reach the water was taken from"
                 }
@@ -86,14 +110,22 @@
         {
           "@id": "ex:spectrophotometer01",
           "@type": [
-            "prov:Entity"
+            "prov:Entity",
+            "schema:Product"
+          ],
+          "schema:additionalType": [
+            {"@id": "wd:Q3099911"}
           ],
           "rdfs:label": "UV-Vis spectrophotometer"
         },
         {
           "@id": "ex:colourReagent01",
           "@type": [
-            "prov:Entity"
+            "prov:Entity",
+            "schema:ChemicalSubstance"
+          ],
+          "schema:additionalType": [
+            {"@id": "wd:Q2356542"}
           ],
           "rdfs:label": "Colour-forming reagent, 2 mL",
           "prov:wasInvalidatedBy": {"@id": "ex:absorbanceMeasurement"},
@@ -102,7 +134,11 @@
         {
           "@id": "ex:cuvette01",
           "@type": [
-            "prov:Entity"
+            "prov:Entity",
+            "schema:Product"
+          ],
+          "schema:additionalType": [
+            {"@id": "wd:Q3099911"}
           ],
           "rdfs:label": "1 cm quartz cuvette"
         }
@@ -286,28 +322,6 @@
         }
       ],
       "prov:wasAssociatedWith": {"@id": "ex:analysisSoftware"}
-    }
-  ],
-  "@included": [
-    {
-      "@id": "ex:absorbanceProcedure",
-      "@type": [
-        "prov:Entity",
-        "prov:Plan"
-      ],
-      "schema:prepTime": "PT20M",
-      "rdfs:label": "Absorbance measurement in a 1 cm cuvette",
-      "schema:performTime": "PT5M",
-      "schema:estimatedCost": "12 USD",
-      "rdfs:seeAlso": {"@id": "ex:video/absorbance-procedure.mp4"}
-    },
-    {
-      "@id": "ex:concentrationDeterminationPlan",
-      "@type": [
-        "prov:Entity",
-        "prov:Plan"
-      ],
-      "rdfs:label": "Determine analyte concentration from absorbance, with uncertainty and validation"
     }
   ]
 }

@@ -149,6 +149,13 @@
               ],
               "prov:used": [
                 {
+                  "@id": "https://gitlab.sikt.no/nsd-no/dataforvaltning/dataprosessering/faggruppe/sogreen-open-meteo/-/blob/6f3b4ce71575c68898d4e23fb52266af5171c698/make_test_locations.py",
+                  "@type": [
+                    "prov:Entity",
+                    "prov:Plan"
+                  ]
+                },
+                {
                   "@id": "urn:int-esseric:0a2c46eb-f2e4-49ce-919d-13320f7c1bbd",
                   "@type": [
                     "prov:Entity",
@@ -179,14 +186,5 @@
       "prov:startedAtTime": "2026-09-21T20:07:56+00:00"
     }
   ],
-  "prov:generatedAtTime": "2026-09-22T07:39:01+00:00",
-  "@included": [
-    {
-      "@id": "https://gitlab.sikt.no/nsd-no/dataforvaltning/dataprosessering/faggruppe/sogreen-open-meteo/-/blob/6f3b4ce71575c68898d4e23fb52266af5171c698/make_test_locations.py",
-      "@type": [
-        "prov:Entity",
-        "prov:Plan"
-      ]
-    }
-  ]
+  "prov:generatedAtTime": "2026-09-22T07:39:01+00:00"
 }

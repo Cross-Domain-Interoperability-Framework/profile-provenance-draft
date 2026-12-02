@@ -169,6 +169,13 @@
           "schema:version": "13.0.6"
         },
         {
+          "@id": "https://registry.onegeochemistry.org/methods/jeol-8530f-olivine-v1",
+          "@type": [
+            "prov:Entity",
+            "prov:Plan"
+          ]
+        },
+        {
           "@id": "ex:polishedMountA",
           "@type": [
             "prov:Entity",
@@ -280,14 +287,5 @@
       "prov:startedAtTime": "2024-06-10T08:00:00+00:00"
     }
   ],
-  "prov:generatedAtTime": "2024-06-10T17:30:00+00:00",
-  "@included": [
-    {
-      "@id": "https://registry.onegeochemistry.org/methods/jeol-8530f-olivine-v1",
-      "@type": [
-        "prov:Entity",
-        "prov:Plan"
-      ]
-    }
-  ]
+  "prov:generatedAtTime": "2024-06-10T17:30:00+00:00"
 }

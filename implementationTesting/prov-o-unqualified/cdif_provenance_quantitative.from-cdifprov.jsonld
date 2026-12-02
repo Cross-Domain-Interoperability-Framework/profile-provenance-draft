@@ -149,6 +149,13 @@
             }
           ],
           "prov:generatedAtTime": "2026-11-04T08:15:00+00:00"
+        },
+        {
+          "@id": "ex:concentrationDeterminationPlan",
+          "@type": [
+            "prov:Entity",
+            "prov:Plan"
+          ]
         }
       ],
       "prov:startedAtTime": "2026-11-05T09:40:00+00:00",
@@ -347,6 +354,13 @@
             },
             {"@id": "ex:waterSample01"},
             {
+              "@id": "ex:absorbanceProcedure",
+              "@type": [
+                "prov:Entity",
+                "prov:Plan"
+              ]
+            },
+            {
               "@id": "ex:colourReagent01",
               "@type": [
                 "prov:Entity",
@@ -432,6 +446,13 @@
           "prov:wasAssociatedWith": {"@id": "ex:analyst01"},
           "prov:used": [
             {
+              "@id": "ex:blankCorrectionSpec",
+              "@type": [
+                "prov:Entity",
+                "prov:Plan"
+              ]
+            },
+            {
               "@id": "ex:analysisSoftware",
               "@type": [
                 "prov:Entity",
@@ -478,6 +499,13 @@
           "prov:endedAtTime": "2026-11-05T10:23:18+00:00",
           "prov:wasAssociatedWith": {"@id": "ex:analyst01"},
           "prov:used": [
+            {
+              "@id": "ex:calibrationRelationship",
+              "@type": [
+                "prov:Entity",
+                "prov:Plan"
+              ]
+            },
             {"@id": "ex:analysisSoftware"},
             {"@id": "ex:calibrationCurve"},
             {"@id": "ex:correctedAbsorbance"}
@@ -549,6 +577,13 @@
           "schema:position": 6,
           "prov:wasAssociatedWith": {"@id": "ex:analyst01"},
           "prov:used": [
+            {
+              "@id": "ex:uncertaintySpec",
+              "@type": [
+                "prov:Entity",
+                "prov:Plan"
+              ]
+            },
             {"@id": "ex:analysisSoftware"},
             {"@id": "ex:concentration"}
           ],
@@ -605,43 +640,6 @@
           ],
           "schema:description": "Concentration and its uncertainty checked against the acceptance criterion for the method."
         }
-      ]
-    }
-  ],
-  "@included": [
-    {
-      "@id": "ex:absorbanceProcedure",
-      "@type": [
-        "prov:Entity",
-        "prov:Plan"
-      ]
-    },
-    {
-      "@id": "ex:blankCorrectionSpec",
-      "@type": [
-        "prov:Entity",
-        "prov:Plan"
-      ]
-    },
-    {
-      "@id": "ex:calibrationRelationship",
-      "@type": [
-        "prov:Entity",
-        "prov:Plan"
-      ]
-    },
-    {
-      "@id": "ex:concentrationDeterminationPlan",
-      "@type": [
-        "prov:Entity",
-        "prov:Plan"
-      ]
-    },
-    {
-      "@id": "ex:uncertaintySpec",
-      "@type": [
-        "prov:Entity",
-        "prov:Plan"
       ]
     }
   ]

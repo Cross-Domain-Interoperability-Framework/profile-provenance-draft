@@ -33,6 +33,13 @@
       "prov:endedAtTime": "2024-10-23T14:10:18.969215",
       "prov:used": [
         {
+          "@id": "ex:fes2Workflow",
+          "@type": [
+            "prov:Entity",
+            "prov:Plan"
+          ]
+        },
+        {
           "@id": "ex:galaxyEngine",
           "@type": [
             "prov:Entity",
@@ -574,14 +581,5 @@
     "schema:additionalType": [
       {"@id": "dcat:CatalogRecord"}
     ]
-  },
-  "@included": [
-    {
-      "@id": "ex:fes2Workflow",
-      "@type": [
-        "prov:Entity",
-        "prov:Plan"
-      ]
-    }
-  ]
+  }
 }

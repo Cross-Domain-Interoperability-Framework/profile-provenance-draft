@@ -49,7 +49,7 @@ It also tidies four things:
 |---|---|---|---|
 | **cdifProv** (master) | [cdifprov-schemaorg/cdif\_provenance\_minimal.json](cdifprov-schemaorg/cdif_provenance_minimal.json) | hand-written | `FrameAndValidate.py -v` against cdifProvenance 2.0: passes; conformance consistent (core 2.0, provenance 2.0); 48 triples, all kept by framing; `provenanceRules.shacl` (advanced): conforms, no results; key counts = triple counts |
 | **PROV-O, qualified** | [prov-o-qualified/cdif\_provenance\_minimal.ttl](prov-o-qualified/cdif_provenance_minimal.ttl), [.jsonld](prov-o-qualified/cdif_provenance_minimal.jsonld) | generated: `python tools/cdifProvToProvO.py <cdifProv> <out.ttl> --generated` | 67 triples: 2 usages (input, software), 1 generation (the dataset), 1 association with its plan; the tree is isomorphic under rdflib and pyld |
-| **PROV-O, plain** | [prov-o-unqualified/cdif\_provenance\_minimal.ttl](prov-o-unqualified/cdif_provenance_minimal.ttl), [.jsonld](prov-o-unqualified/cdif_provenance_minimal.jsonld) | generated: the same with `--unqualified` | 54 triples: 2 `prov:used`, 1 `prov:wasGeneratedBy` + `prov:generatedAtTime`, 1 `prov:wasAssociatedWith`; the plan is lost; the tree is isomorphic |
+| **PROV-O, plain** | [prov-o-unqualified/cdif\_provenance\_minimal.ttl](prov-o-unqualified/cdif_provenance_minimal.ttl), [.jsonld](prov-o-unqualified/cdif_provenance_minimal.jsonld) | generated: the same with `--unqualified` | 55 triples: 3 `prov:used` (one the plan), 1 `prov:wasGeneratedBy` + `prov:generatedAtTime`, 1 `prov:wasAssociatedWith`; the tree is isomorphic |
 | **RO-Crate, Process Run Crate 0.5** | [ro-crate/cdif\_provenance\_minimal/ro-crate-metadata.json](ro-crate/cdif_provenance_minimal/ro-crate-metadata.json), [tree](ro-crate/cdif_provenance_minimal.jsonld) | written from the cdifProv file | 10 entities; 48 triples; the tree is isomorphic. `rocrate-validator` 0.14.0, `-p process-run-crate-0.5 -m` (metadata only): every REQUIRED check passes; 7 RECOMMENDED checks fail, listed below |
 
 The crate is a Process Run Crate rather than a Provenance Run Crate because there is no workflow,
@@ -71,7 +71,8 @@ To meet the profile, the crate writes the times with `+00:00` in place of `Z`.
 - **A plan named only by `{@id}` is thin in every form.**
   - **PROV-O, qualified:** it becomes a `prov:Plan` with nothing said about it, on the agent's
     association.
-  - **PROV-O, plain:** it is lost.
+  - **PROV-O, plain:** a `prov:used` of the activity, told apart from the inputs only by its
+    `rdf:type prov:Plan`.
   - **RO-Crate:** Process Run Crate has no slot for a plan; Workflow Run Crate's slot is the run's
     `instrument`, which only fits a workflow. The crate keeps `actionProcess`, but that term is not
     in the RO-Crate 1.1 context and JSON-LD drops it without warning. The crate's `@context` adds

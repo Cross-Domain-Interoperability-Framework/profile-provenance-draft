@@ -99,7 +99,7 @@ tree-shaped JSON-LD copy beside its source:
 |approach|JSON-LD tree|roots|
 |-|-|-|
 |PROV-O, qualified|[prov-o-qualified/cdif\_provenance\_quantitative.jsonld](prov-o-qualified/cdif_provenance_quantitative.jsonld)|1: `ex:validationResult`|
-|PROV-O, plain relations|[prov-o-unqualified/cdif\_provenance\_quantitative.jsonld](prov-o-unqualified/cdif_provenance_quantitative.jsonld)|1: `ex:validationResult`; the two plans, cut off once `hadPlan` is dropped, are in its `@included`|
+|PROV-O, plain relations|[prov-o-unqualified/cdif\_provenance\_quantitative.jsonld](prov-o-unqualified/cdif_provenance_quantitative.jsonld)|1: `ex:validationResult`; the two plans are `prov:used` by their activities, in place of `hadPlan`|
 |RO-Crate|[ro-crate/cdif\_provenance\_quantitative.jsonld](ro-crate/cdif_provenance_quantitative.jsonld)|1: the crate's root `schema:Dataset` (`./`), with the metadata descriptor nested under `@reverse`|
 |DDI-CDI|[ddi-cdi/cdif\_provenance\_quantitative.jsonld](ddi-cdi/cdif_provenance_quantitative.jsonld)|4: the agents (`ProcessingAgent\_performs\_Activity` points from agent to activity)|
 |P-Plan|[p-plan/cdif\_provenance\_quantitative.jsonld](p-plan/cdif_provenance_quantitative.jsonld)|20: each activity and entity of the run, with its step or variable, and the plan, nested inside|
@@ -135,7 +135,7 @@ the run shows how each approach ties a step to it:
 |approach|run-rooted tree|under the run|
 |---|---|---|
 |PROV-O, qualified|[prov-o-qualified/cdif\_provenance\_quantitative.run-rooted.jsonld](prov-o-qualified/cdif_provenance_quantitative.run-rooted.jsonld)|5 steps, forward, by `dcterms:hasPart` (the sampling is not part of the run; it is reached through the sample)|
-|PROV-O, plain relations|[prov-o-unqualified/cdif\_provenance\_quantitative.run-rooted.jsonld](prov-o-unqualified/cdif_provenance_quantitative.run-rooted.jsonld)|the same 5 steps; the two plans no longer linked by `hadPlan` are in `@included`|
+|PROV-O, plain relations|[prov-o-unqualified/cdif\_provenance\_quantitative.run-rooted.jsonld](prov-o-unqualified/cdif_provenance_quantitative.run-rooted.jsonld)|the same 5 steps; the two plans are `prov:used` by their activities, in place of `hadPlan`|
 |cdifProv|[cdifprov-schemaorg/cdif\_provenance\_quantitative.run-rooted.jsonld](cdifprov-schemaorg/cdif_provenance_quantitative.run-rooted.jsonld)|7 steps, forward, by `schema:actionProcess` → `schema:step`; the sampling is reached through the sample, the run's `schema:object`|
 |RO-Crate|[ro-crate/cdif\_provenance\_quantitative.run-rooted.jsonld](ro-crate/cdif_provenance_quantitative.run-rooted.jsonld)|the same 7 steps, by `actionProcess` → `step`|
 |DDI-CDI|[ddi-cdi/cdif\_provenance\_quantitative.run-rooted.jsonld](ddi-cdi/cdif_provenance_quantitative.run-rooted.jsonld)|6 steps, forward, by `cdi:Activity\_has\_Step`; the analyst by `@reverse cdi:ProcessingAgent\_performs\_Activity`; the laboratory, which nothing links to (note 11), in `@included`|

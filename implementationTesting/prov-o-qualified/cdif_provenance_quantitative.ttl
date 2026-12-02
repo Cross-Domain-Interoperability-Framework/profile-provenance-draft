@@ -22,6 +22,7 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix cdifact: <https://w3id.org/cdif/concepts/provenance/activity/> .                    # + illustrative
+@prefix wd:      <https://www.wikidata.org/entity/> .                                       # + illustrative
 
 # --- Agents ---------------------------------------------------------------------------------
 
@@ -44,7 +45,7 @@ ex:Operator a prov:Role . ex:ResponsibleAnalyst a prov:Role .                   
 
 # --- What was sampled, and sampling ---------------------------------------------------------
 
-ex:riverReach01 a prov:Entity ;                                           # + illustrative
+ex:riverReach01 a prov:Entity, schema:Place ;                             # + illustrative
     rdfs:label "River reach the water was taken from" .
 
 ex:waterSampling01 a prov:Activity ;                                      # + illustrative
@@ -61,11 +62,17 @@ ex:waterSample01 a prov:Entity ;                                          # + il
 
 # --- Acquisition: measuring absorbance ------------------------------------------------------
 
-ex:spectrophotometer01 a prov:Entity ;                                    # + illustrative
+# Each is typed as CDIF types a schema:instrument item (a schema.org class and a Wikidata kind term:
+# instrument Q3099911, reagent Q2356542), so that it is told apart from the sample by its type
+# alone once plain PROV-O has dropped its usage role.
+ex:spectrophotometer01 a prov:Entity, schema:Product ;                    # + illustrative
+    schema:additionalType wd:Q3099911 ;
     rdfs:label "UV-Vis spectrophotometer" .
-ex:colourReagent01 a prov:Entity ;                                        # + illustrative
+ex:colourReagent01 a prov:Entity, schema:ChemicalSubstance ;              # + illustrative
+    schema:additionalType wd:Q2356542 ;
     rdfs:label "Colour-forming reagent, 2 mL" .
-ex:cuvette01 a prov:Entity ;                                              # + illustrative
+ex:cuvette01 a prov:Entity, schema:Product ;                              # + illustrative
+    schema:additionalType wd:Q3099911 ;
     rdfs:label "1 cm quartz cuvette" .
 
 ex:absorbanceProcedure a prov:Entity, prov:Plan ;                         # + illustrative

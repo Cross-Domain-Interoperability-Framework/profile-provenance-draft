@@ -7,6 +7,7 @@
     "dcterms": "http://purl.org/dc/terms/",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "cdifact": "https://w3id.org/cdif/concepts/provenance/activity/",
+    "wd": "https://www.wikidata.org/entity/",
     "prov:atTime": {"@type": "xsd:dateTime"},
     "prov:endedAtTime": {"@type": "xsd:dateTime"},
     "prov:startedAtTime": {"@type": "xsd:dateTime"}
@@ -112,7 +113,8 @@
                   "prov:entity": {
                     "@id": "ex:riverReach01",
                     "@type": [
-                      "prov:Entity"
+                      "prov:Entity",
+                      "schema:Place"
                     ],
                     "rdfs:label": "River reach the water was taken from"
                   }
@@ -154,7 +156,11 @@
           "prov:entity": {
             "@id": "ex:spectrophotometer01",
             "@type": [
-              "prov:Entity"
+              "prov:Entity",
+              "schema:Product"
+            ],
+            "schema:additionalType": [
+              {"@id": "wd:Q3099911"}
             ],
             "rdfs:label": "UV-Vis spectrophotometer"
           }
@@ -172,7 +178,11 @@
           "prov:entity": {
             "@id": "ex:colourReagent01",
             "@type": [
-              "prov:Entity"
+              "prov:Entity",
+              "schema:ChemicalSubstance"
+            ],
+            "schema:additionalType": [
+              {"@id": "wd:Q2356542"}
             ],
             "rdfs:label": "Colour-forming reagent, 2 mL",
             "prov:qualifiedInvalidation": {
@@ -197,7 +207,11 @@
           "prov:entity": {
             "@id": "ex:cuvette01",
             "@type": [
-              "prov:Entity"
+              "prov:Entity",
+              "schema:Product"
+            ],
+            "schema:additionalType": [
+              {"@id": "wd:Q3099911"}
             ],
             "rdfs:label": "1 cm quartz cuvette"
           }

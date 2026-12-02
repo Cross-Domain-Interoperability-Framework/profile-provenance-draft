@@ -101,19 +101,17 @@
           "schema:name": "line07_raw.segy",
           "schema:description": "Raw shot gathers for line 07, SEG-Y revision 1.",
           "schema:encodingFormat": "application/octet-stream"
+        },
+        {
+          "@id": "ex:reflectionProcessingFlow",
+          "@type": [
+            "prov:Entity",
+            "prov:Plan"
+          ]
         }
       ],
       "prov:startedAtTime": "2025-01-10T00:00:00+00:00"
     }
   ],
-  "prov:generatedAtTime": "2025-03-20T00:00:00+00:00",
-  "@included": [
-    {
-      "@id": "ex:reflectionProcessingFlow",
-      "@type": [
-        "prov:Entity",
-        "prov:Plan"
-      ]
-    }
-  ]
+  "prov:generatedAtTime": "2025-03-20T00:00:00+00:00"
 }

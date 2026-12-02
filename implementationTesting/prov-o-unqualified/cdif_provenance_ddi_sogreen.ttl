@@ -6,9 +6,6 @@
 @prefix schema1: <http://schema.org/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://gitlab.sikt.no/nsd-no/dataforvaltning/dataprosessering/faggruppe/sogreen-open-meteo/-/blob/6f3b4ce71575c68898d4e23fb52266af5171c698/make_test_locations.py> a prov:Entity,
-        prov:Plan .
-
 <https://archive-api.open-meteo.com/v1/archive> a schema1:SoftwareApplication,
         prov:Entity ;
     schema1:additionalType <https://www.wikidata.org/entity/Q7397> ;
@@ -35,6 +32,9 @@ ex:sogreenRawDailyWeatherMetadata-record a schema1:Dataset ;
     schema1:about ex:sogreenRawDailyWeatherMetadata ;
     schema1:additionalType dcat:CatalogRecord .
 
+<https://gitlab.sikt.no/nsd-no/dataforvaltning/dataprosessering/faggruppe/sogreen-open-meteo/-/blob/6f3b4ce71575c68898d4e23fb52266af5171c698/make_test_locations.py> a prov:Entity,
+        prov:Plan .
+
 <urn:int-esseric:0a2c46eb-f2e4-49ce-919d-13320f7c1bbd> a schema1:Dataset,
         prov:Entity ;
     schema1:description "Restricted (non-public) CRONOS3 wave 6 file with the SoGreen module, merged with the respondents' postcodes: 9,677 respondents in 11 countries, 150 columns. Only the columns used by this workflow are documented here. Source of ids and interview dates for the test locations; input to the geo-imputation for the production run." ;
@@ -49,7 +49,8 @@ ex:sogreenRawDailyWeatherMetadata-record a schema1:Dataset ;
     prov:endedAtTime "2026-09-21T20:20:00+00:00"^^xsd:dateTime ;
     prov:generated <urn:int-esseric:e9d264d0-e979-43bb-856c-e4c89dde8d44> ;
     prov:startedAtTime "2026-09-21T20:20:00+00:00"^^xsd:dateTime ;
-    prov:used <urn:int-esseric:0a2c46eb-f2e4-49ce-919d-13320f7c1bbd> ;
+    prov:used <https://gitlab.sikt.no/nsd-no/dataforvaltning/dataprosessering/faggruppe/sogreen-open-meteo/-/blob/6f3b4ce71575c68898d4e23fb52266af5171c698/make_test_locations.py>,
+        <urn:int-esseric:0a2c46eb-f2e4-49ce-919d-13320f7c1bbd> ;
     prov:wasAssociatedWith <urn:int-esseric:56b09350-298d-4a37-b764-889df8d91b43>,
         <urn:int-esseric:e2a3d6c6-4b9d-44d2-afc1-d42be5a34802> .
 

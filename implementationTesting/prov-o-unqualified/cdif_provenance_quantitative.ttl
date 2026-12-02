@@ -4,19 +4,8 @@
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix schema1: <http://schema.org/> .
+@prefix wd: <https://www.wikidata.org/entity/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-
-ex:absorbanceProcedure a prov:Entity,
-        prov:Plan ;
-    rdfs:label "Absorbance measurement in a 1 cm cuvette" ;
-    schema1:estimatedCost "12 USD" ;
-    schema1:performTime "PT5M" ;
-    schema1:prepTime "PT20M" ;
-    rdfs:seeAlso <https://example.org/cdif-prov/video/absorbance-procedure.mp4> .
-
-ex:concentrationDeterminationPlan a prov:Entity,
-        prov:Plan ;
-    rdfs:label "Determine analyte concentration from absorbance, with uncertainty and validation" .
 
 ex:concentrationRun a prov:Activity ;
     dcterms:hasPart ex:absorbanceMeasurement,
@@ -27,12 +16,21 @@ ex:concentrationRun a prov:Activity ;
     schema1:actionStatus schema1:CompletedActionStatus ;
     schema1:additionalType cdifact:Analysis ;
     prov:startedAtTime "2026-11-05T10:18:00+00:00"^^xsd:dateTime ;
+    prov:used ex:concentrationDeterminationPlan ;
     prov:wasAssociatedWith ex:analyst01 .
 
 ex:validationResult a prov:Entity ;
     schema1:additionalType ex:ValidationObject ;
     prov:wasDerivedFrom ex:concentration ;
     prov:wasGeneratedBy ex:validation .
+
+ex:absorbanceProcedure a prov:Entity,
+        prov:Plan ;
+    rdfs:label "Absorbance measurement in a 1 cm cuvette" ;
+    schema1:estimatedCost "12 USD" ;
+    schema1:performTime "PT5M" ;
+    schema1:prepTime "PT20M" ;
+    rdfs:seeAlso <https://example.org/cdif-prov/video/absorbance-procedure.mp4> .
 
 ex:blankCorrectionSpec a prov:Entity,
         prov:Plan ;
@@ -42,21 +40,31 @@ ex:calibrationRelationship a prov:Entity,
         prov:Plan ;
     schema1:additionalType ex:DerivationSpecification .
 
-ex:colourReagent01 a prov:Entity ;
+ex:colourReagent01 a schema1:ChemicalSubstance,
+        prov:Entity ;
     rdfs:label "Colour-forming reagent, 2 mL" ;
+    schema1:additionalType wd:Q2356542 ;
     prov:invalidatedAtTime "2026-11-05T10:19:00+00:00"^^xsd:dateTime ;
     prov:wasInvalidatedBy ex:absorbanceMeasurement .
+
+ex:concentrationDeterminationPlan a prov:Entity,
+        prov:Plan ;
+    rdfs:label "Determine analyte concentration from absorbance, with uncertainty and validation" .
 
 ex:concentrationUncertainty a prov:Entity ;
     schema1:additionalType ex:UncertaintyObject ;
     prov:wasDerivedFrom ex:concentration ;
     prov:wasGeneratedBy ex:uncertaintyAssessment .
 
-ex:cuvette01 a prov:Entity ;
-    rdfs:label "1 cm quartz cuvette" .
+ex:cuvette01 a schema1:Product,
+        prov:Entity ;
+    rdfs:label "1 cm quartz cuvette" ;
+    schema1:additionalType wd:Q3099911 .
 
-ex:spectrophotometer01 a prov:Entity ;
-    rdfs:label "UV-Vis spectrophotometer" .
+ex:spectrophotometer01 a schema1:Product,
+        prov:Entity ;
+    rdfs:label "UV-Vis spectrophotometer" ;
+    schema1:additionalType wd:Q3099911 .
 
 ex:uncertaintySpec a prov:Entity,
         prov:Plan ;
@@ -109,7 +117,8 @@ ex:laboratory01 a prov:Location,
         prov:Organization ;
     rdfs:label "Analytical laboratory" .
 
-ex:riverReach01 a prov:Entity ;
+ex:riverReach01 a schema1:Place,
+        prov:Entity ;
     rdfs:label "River reach the water was taken from" .
 
 ex:uncertaintyAssessment a prov:Activity ;
@@ -135,7 +144,8 @@ ex:absorbanceMeasurement a prov:Activity ;
     prov:atLocation ex:laboratory01 ;
     prov:endedAtTime "2026-11-05T10:19:00+00:00"^^xsd:dateTime ;
     prov:startedAtTime "2026-11-05T10:18:00+00:00"^^xsd:dateTime ;
-    prov:used ex:colourReagent01,
+    prov:used ex:absorbanceProcedure,
+        ex:colourReagent01,
         ex:cuvette01,
         ex:spectrophotometer01,
         ex:waterSample01 ;
