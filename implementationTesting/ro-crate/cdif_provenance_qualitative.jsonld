@@ -270,9 +270,7 @@
         "schema:CreateAction"
       ],
       "schema:additionalType": [
-        {"@id": "ex:Assessment"},
-        {"@id": "https://w3id.org/cdif/concepts/provenance/activity/DataValidation"},
-        {"@id": "ex:Validation"}
+        {"@id": "https://w3id.org/cdif/concepts/provenance/activity/DataValidation"}
       ],
       "schema:name": "Theme validation",
       "schema:description": "The theme was checked against the coded data, taking the coding uncertainty into account, and accepted.",

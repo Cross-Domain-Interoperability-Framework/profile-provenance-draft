@@ -129,8 +129,6 @@ ex:theme01 a schema1:Thing,
     prov:wasGeneratedBy ex:themeDevelopment .
 
 ex:themeValidation a prov:Activity,
-        ex:Assessment,
-        ex:Validation,
         cdifact:DataValidation ;
     schema1:actionStatus schema1:CompletedActionStatus ;
     schema1:description "The theme was checked against the coded data, taking the coding uncertainty into account, and accepted." ;

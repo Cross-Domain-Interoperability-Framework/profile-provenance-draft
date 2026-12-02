@@ -163,8 +163,6 @@ ex:theme01 a schema:Thing,
             prov:activity ex:themeDevelopment ] .
 
 ex:themeValidation a prov:Activity,
-        ex:Assessment,
-        ex:Validation,
         cdifact:DataValidation ;
     schema:actionStatus schema:CompletedActionStatus ;
     schema:description "The theme was checked against the coded data, taking the coding uncertainty into account, and accepted." ;
@@ -174,10 +172,10 @@ ex:themeValidation a prov:Activity,
             prov:agent ex:researcherB ;
             prov:hadRole ex:Validator ] ;
     prov:qualifiedUsage [ a prov:Usage ;
-            prov:entity ex:theme01 ;
+            prov:entity ex:codingUncertainty ;
             prov:hadRole ex:InputData ],
         [ a prov:Usage ;
-            prov:entity ex:codingUncertainty ;
+            prov:entity ex:theme01 ;
             prov:hadRole ex:InputData ] .
 
 ex:codeAssignment a schema:Thing,
