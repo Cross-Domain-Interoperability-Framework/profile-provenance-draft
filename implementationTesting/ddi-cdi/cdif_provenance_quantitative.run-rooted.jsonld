@@ -3,11 +3,17 @@
     "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
     "ex": "https://example.org/cdif-prov/",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "schema": "http://schema.org/",
+    "cdifact": "https://w3id.org/cdif/concepts/provenance/activity/",
+    "wd": "https://www.wikidata.org/entity/",
     "cdi:Reference-uri": {"@type": "xsd:anyURI"}
   },
   "@id": "ex:concentrationRun",
   "@type": [
     "cdi:Activity"
+  ],
+  "schema:additionalType": [
+    {"@id": "cdifact:Analysis"}
   ],
   "cdi:Activity-name": {
     "@type": [
@@ -27,6 +33,9 @@
       "@id": "ex:waterSampling01",
       "@type": [
         "cdi:Step"
+      ],
+      "schema:additionalType": [
+        {"@id": "cdifact:Sampling"}
       ],
       "cdi:Activity-name": {
         "@type": [
@@ -63,6 +72,9 @@
       "@id": "ex:absorbanceMeasurement",
       "@type": [
         "cdi:Step"
+      ],
+      "schema:additionalType": [
+        {"@id": "cdifact:Measurement"}
       ],
       "cdi:Activity-name": {
         "@type": [
@@ -128,6 +140,9 @@
             "cdi:ProcessingAgent",
             "cdi:Machine"
           ],
+          "schema:additionalType": [
+            {"@id": "wd:Q3099911"}
+          ],
           "cdi:ProcessingAgent_operatesOn_ProductionEnvironment": {"@id": "ex:laboratoryEnvironment"},
           "cdi:Machine-name": {
             "@type": [
@@ -142,6 +157,9 @@
       "@id": "ex:blankCorrection",
       "@type": [
         "cdi:Step"
+      ],
+      "schema:additionalType": [
+        {"@id": "cdifact:DataAdjustmentAndNormalization"}
       ],
       "cdi:Activity-name": {
         "@type": [
@@ -219,6 +237,9 @@
       "@type": [
         "cdi:Step"
       ],
+      "schema:additionalType": [
+        {"@id": "cdifact:VariableAndUnitDerivation"}
+      ],
       "cdi:Activity-name": {
         "@type": [
           "cdi:ObjectName"
@@ -275,6 +296,9 @@
       "@type": [
         "cdi:Step"
       ],
+      "schema:additionalType": [
+        {"@id": "cdifact:Analysis"}
+      ],
       "cdi:Activity-name": {
         "@type": [
           "cdi:ObjectName"
@@ -330,6 +354,9 @@
       "@id": "ex:validation",
       "@type": [
         "cdi:Step"
+      ],
+      "schema:additionalType": [
+        {"@id": "cdifact:DataValidation"}
       ],
       "cdi:Activity-name": {
         "@type": [

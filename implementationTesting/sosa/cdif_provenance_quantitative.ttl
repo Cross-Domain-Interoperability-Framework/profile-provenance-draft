@@ -10,7 +10,8 @@
 # prov:Agent, Procedure a prov:Plan, and Sample/Result prov:Entity, so PROV links sit alongside.
 #
 # IRIs are the master's. The only things this file adds that the master lacks are what SOSA itself
-# needs: the two observed properties and the phenomenon interval.
+# needs: the two observed properties and the phenomenon interval. The CDIF typing (last section)
+# is the master's, restated for the activities and the instrument this file describes.
 
 @prefix sosa: <http://www.w3.org/ns/sosa/> .
 @prefix ssn:  <http://www.w3.org/ns/ssn/> .
@@ -19,6 +20,9 @@
 @prefix ex:   <https://example.org/cdif-prov/> .
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema:  <http://schema.org/> .
+@prefix cdifact: <https://w3id.org/cdif/concepts/provenance/activity/> .
+@prefix wd:      <https://www.wikidata.org/entity/> .
 
 # --- What was sampled, and the sample -------------------------------------------------------
 
@@ -94,3 +98,11 @@ ex:concentration a sosa:Result .
 # and validation. They act on data or support the measurement rather than observe a property, so
 # they stay PROV in the master. (SSN's System Capabilities module can give a SENSOR's accuracy,
 # not one result's uncertainty.)
+
+# --- CDIF typing ---------------------------------------------------------------------------
+# As in the master: each activity's concept from the CDIF provenance activity vocabulary, and
+# each instrument's or reagent's Wikidata kind term, as schema:additionalType.
+ex:waterSampling01 schema:additionalType cdifact:Sampling .
+ex:absorbanceMeasurement schema:additionalType cdifact:Measurement .
+ex:calibrationDerivation schema:additionalType cdifact:VariableAndUnitDerivation .
+ex:spectrophotometer01 schema:additionalType wd:Q3099911 .

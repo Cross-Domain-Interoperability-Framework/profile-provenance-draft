@@ -2,7 +2,10 @@
   "@context": {
     "p": "http://purl.org/net/p-plan#",
     "ex": "https://example.org/cdif-prov/",
-    "rdfs": "http://www.w3.org/2000/01/rdf-schema#"
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "schema": "http://schema.org/",
+    "cdifact": "https://w3id.org/cdif/concepts/provenance/activity/",
+    "wd": "https://www.wikidata.org/entity/"
   },
   "@graph": [
     {
@@ -191,42 +194,90 @@
             }
           }
         }
-      }
+      },
+      "schema:additionalType": [
+        {"@id": "cdifact:DataValidation"}
+      ]
     },
     {
       "@id": "ex:uncertaintyAssessment",
       "@type": [
         "p:Activity"
       ],
-      "p:correspondsToStep": {"@id": "ex:uncertaintyStep"}
+      "p:correspondsToStep": {"@id": "ex:uncertaintyStep"},
+      "schema:additionalType": [
+        {"@id": "cdifact:Analysis"}
+      ]
     },
     {
       "@id": "ex:calibrationDerivation",
       "@type": [
         "p:Activity"
       ],
-      "p:correspondsToStep": {"@id": "ex:calibrationStep"}
+      "p:correspondsToStep": {"@id": "ex:calibrationStep"},
+      "schema:additionalType": [
+        {"@id": "cdifact:VariableAndUnitDerivation"}
+      ]
     },
     {
       "@id": "ex:blankCorrection",
       "@type": [
         "p:Activity"
       ],
-      "p:correspondsToStep": {"@id": "ex:blankCorrectionStep"}
+      "p:correspondsToStep": {"@id": "ex:blankCorrectionStep"},
+      "schema:additionalType": [
+        {"@id": "cdifact:DataAdjustmentAndNormalization"}
+      ]
     },
     {
       "@id": "ex:absorbanceMeasurement",
       "@type": [
         "p:Activity"
       ],
-      "p:correspondsToStep": {"@id": "ex:absorbanceStep"}
+      "p:correspondsToStep": {"@id": "ex:absorbanceStep"},
+      "schema:additionalType": [
+        {"@id": "cdifact:Measurement"}
+      ]
     },
     {
       "@id": "ex:waterSampling01",
       "@type": [
         "p:Activity"
       ],
-      "p:correspondsToStep": {"@id": "ex:samplingStep"}
+      "p:correspondsToStep": {"@id": "ex:samplingStep"},
+      "schema:additionalType": [
+        {"@id": "cdifact:Sampling"}
+      ]
+    },
+    {
+      "@id": "ex:spectrophotometer01",
+      "@type": [
+        "p:Entity"
+      ],
+      "p:correspondsToVariable": {"@id": "ex:instrumentVar"},
+      "schema:additionalType": [
+        {"@id": "wd:Q3099911"}
+      ]
+    },
+    {
+      "@id": "ex:colourReagent01",
+      "@type": [
+        "p:Entity"
+      ],
+      "p:correspondsToVariable": {"@id": "ex:reagentVar"},
+      "schema:additionalType": [
+        {"@id": "wd:Q2356542"}
+      ]
+    },
+    {
+      "@id": "ex:cuvette01",
+      "@type": [
+        "p:Entity"
+      ],
+      "p:correspondsToVariable": {"@id": "ex:toolVar"},
+      "schema:additionalType": [
+        {"@id": "wd:Q3099911"}
+      ]
     },
     {
       "@id": "ex:riverReach01",
@@ -241,27 +292,6 @@
         "p:Entity"
       ],
       "p:correspondsToVariable": {"@id": "ex:sampleVar"}
-    },
-    {
-      "@id": "ex:spectrophotometer01",
-      "@type": [
-        "p:Entity"
-      ],
-      "p:correspondsToVariable": {"@id": "ex:instrumentVar"}
-    },
-    {
-      "@id": "ex:colourReagent01",
-      "@type": [
-        "p:Entity"
-      ],
-      "p:correspondsToVariable": {"@id": "ex:reagentVar"}
-    },
-    {
-      "@id": "ex:cuvette01",
-      "@type": [
-        "p:Entity"
-      ],
-      "p:correspondsToVariable": {"@id": "ex:toolVar"}
     },
     {
       "@id": "ex:absorbanceSource",

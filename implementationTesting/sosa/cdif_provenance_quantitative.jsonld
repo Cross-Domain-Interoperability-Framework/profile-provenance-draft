@@ -7,6 +7,9 @@
     "ex": "https://example.org/cdif-prov/",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "schema": "http://schema.org/",
+    "cdifact": "https://w3id.org/cdif/concepts/provenance/activity/",
+    "wd": "https://www.wikidata.org/entity/",
     "sosa:resultTime": {"@type": "xsd:dateTime"},
     "time:inXSDDateTimeStamp": {"@type": "xsd:dateTimeStamp"}
   },
@@ -53,7 +56,10 @@
           "@type": [
             "sosa:Platform"
           ]
-        }
+        },
+        "schema:additionalType": [
+          {"@id": "wd:Q3099911"}
+        ]
       },
       "sosa:usedProcedure": {
         "@id": "ex:absorbanceProcedure",
@@ -77,7 +83,10 @@
           ],
           "time:inXSDDateTimeStamp": "2026-11-05T10:19:00Z"
         }
-      }
+      },
+      "schema:additionalType": [
+        {"@id": "cdifact:Measurement"}
+      ]
     },
     {
       "@id": "ex:calibrationDerivation",
@@ -128,6 +137,9 @@
       },
       "prov:used": [
         {"@id": "ex:correctedAbsorbance"}
+      ],
+      "schema:additionalType": [
+        {"@id": "cdifact:VariableAndUnitDerivation"}
       ]
     },
     {
@@ -143,7 +155,10 @@
         ]
       },
       "sosa:hasResult": {"@id": "ex:waterSample01"},
-      "sosa:resultTime": "2026-11-04T08:15:00Z"
+      "sosa:resultTime": "2026-11-04T08:15:00Z",
+      "schema:additionalType": [
+        {"@id": "cdifact:Sampling"}
+      ]
     }
   ]
 }

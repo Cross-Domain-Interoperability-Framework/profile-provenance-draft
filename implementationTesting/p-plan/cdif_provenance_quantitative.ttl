@@ -7,12 +7,17 @@
 # activity corresponds to a step, each entity to a variable.
 #
 # Merge this file with the master Turtle to get plan + run in one graph. Nothing in the run is
-# restated here except the P-Plan typing that the binding properties need.
+# restated here except the P-Plan typing that the binding properties need, and the master's
+# CDIF typing (last section), so that the file read alone says what each activity and
+# instrument is at a cross-domain level.
 
 @prefix p:    <http://purl.org/net/p-plan#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix ex:   <https://example.org/cdif-prov/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema:  <http://schema.org/> .
+@prefix cdifact: <https://w3id.org/cdif/concepts/provenance/activity/> .
+@prefix wd:      <https://www.wikidata.org/entity/> .
 
 # --- The plan: what is meant to happen ------------------------------------------------------
 
@@ -61,7 +66,8 @@ ex:validationStep a p:Step ;
     p:hasOutputVar ex:validationResultVar .
 
 # Variables: placeholders for whatever entity fills the slot in a given run. A variable says
-# nothing about the KIND of input (sample, instrument, reagent): only its label does.
+# nothing about the KIND of input (sample, instrument, reagent): only its label does. The
+# entity bound to it says its kind by its Wikidata kind term (last section).
 ex:sampledFeatureVar           a p:Variable ; rdfs:label "feature sampled" ;           p:isVariableOfPlan ex:concentrationDeterminationPlan .
 ex:sampleVar                   a p:Variable ; rdfs:label "water sample" ;              p:isVariableOfPlan ex:concentrationDeterminationPlan .
 ex:instrumentVar               a p:Variable ; rdfs:label "spectrophotometer" ;         p:isVariableOfPlan ex:concentrationDeterminationPlan .
@@ -104,3 +110,16 @@ ex:uncertaintySpec           a p:Entity ; p:correspondsToVariable ex:uncertainty
 ex:concentrationUncertainty  a p:Entity ; p:correspondsToVariable ex:concentrationUncertaintyVar .
 ex:validationCriterion       a p:Entity ; p:correspondsToVariable ex:validationCriterionVar .
 ex:validationResult          a p:Entity ; p:correspondsToVariable ex:validationResultVar .
+
+# --- CDIF typing ---------------------------------------------------------------------------
+# As in the master: each activity's concept from the CDIF provenance activity vocabulary, and
+# each instrument's or reagent's Wikidata kind term, as schema:additionalType.
+ex:waterSampling01 schema:additionalType cdifact:Sampling .
+ex:absorbanceMeasurement schema:additionalType cdifact:Measurement .
+ex:blankCorrection schema:additionalType cdifact:DataAdjustmentAndNormalization .
+ex:calibrationDerivation schema:additionalType cdifact:VariableAndUnitDerivation .
+ex:uncertaintyAssessment schema:additionalType cdifact:Analysis .
+ex:validation schema:additionalType cdifact:DataValidation .
+ex:spectrophotometer01 schema:additionalType wd:Q3099911 .
+ex:colourReagent01 schema:additionalType wd:Q2356542 .
+ex:cuvette01 schema:additionalType wd:Q3099911 .

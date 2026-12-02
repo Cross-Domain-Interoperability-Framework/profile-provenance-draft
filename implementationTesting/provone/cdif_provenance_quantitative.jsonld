@@ -5,6 +5,9 @@
     "ex": "https://example.org/cdif-prov/",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "schema": "http://schema.org/",
+    "cdifact": "https://w3id.org/cdif/concepts/provenance/activity/",
+    "wd": "https://www.wikidata.org/entity/",
     "prov:atTime": {"@type": "xsd:dateTime"}
   },
   "@id": "ex:validationResult",
@@ -151,7 +154,12 @@
                     "@type": [
                       "provone:Port"
                     ],
-                    "provone:hasDefaultParam": {"@id": "ex:spectrophotometer01"}
+                    "provone:hasDefaultParam": {
+                      "@id": "ex:spectrophotometer01",
+                      "schema:additionalType": [
+                        {"@id": "wd:Q3099911"}
+                      ]
+                    }
                   },
                   {
                     "@id": "ex:abReagentIn",
@@ -291,7 +299,10 @@
               "provone:connectsTo": {"@id": "ex:chValidation"}
             }
           }
-        }
+        },
+        "schema:additionalType": [
+          {"@id": "cdifact:Analysis"}
+        ]
       },
       "prov:qualifiedUsage": [
         {
@@ -415,7 +426,10 @@
                                                 ],
                                                 "provone:hadInPort": {"@id": "ex:smFeatureIn"},
                                                 "prov:entity": {"@id": "ex:riverReach01"}
-                                              }
+                                              },
+                                              "schema:additionalType": [
+                                                {"@id": "cdifact:Sampling"}
+                                              ]
                                             },
                                             "prov:atTime": "2026-11-04T08:15:00Z"
                                           }
@@ -433,15 +447,28 @@
                                           "prov:Usage"
                                         ],
                                         "provone:hadInPort": {"@id": "ex:abReagentIn"},
-                                        "prov:entity": {"@id": "ex:colourReagent01"}
+                                        "prov:entity": {
+                                          "@id": "ex:colourReagent01",
+                                          "schema:additionalType": [
+                                            {"@id": "wd:Q2356542"}
+                                          ]
+                                        }
                                       },
                                       {
                                         "@type": [
                                           "prov:Usage"
                                         ],
                                         "provone:hadInPort": {"@id": "ex:abToolIn"},
-                                        "prov:entity": {"@id": "ex:cuvette01"}
+                                        "prov:entity": {
+                                          "@id": "ex:cuvette01",
+                                          "schema:additionalType": [
+                                            {"@id": "wd:Q3099911"}
+                                          ]
+                                        }
                                       }
+                                    ],
+                                    "schema:additionalType": [
+                                      {"@id": "cdifact:Measurement"}
                                     ]
                                   },
                                   "prov:atTime": "2026-11-05T10:19:00Z"
@@ -455,6 +482,9 @@
                               "provone:hadInPort": {"@id": "ex:bcSpecIn"},
                               "prov:entity": {"@id": "ex:blankCorrectionSpec"}
                             }
+                          ],
+                          "schema:additionalType": [
+                            {"@id": "cdifact:DataAdjustmentAndNormalization"}
                           ]
                         },
                         "prov:atTime": "2026-11-05T10:21:04Z"
@@ -468,6 +498,9 @@
                     "provone:hadInPort": {"@id": "ex:calRelationshipIn"},
                     "prov:entity": {"@id": "ex:calibrationRelationship"}
                   }
+                ],
+                "schema:additionalType": [
+                  {"@id": "cdifact:VariableAndUnitDerivation"}
                 ]
               },
               "prov:atTime": "2026-11-05T10:23:18Z"
@@ -517,6 +550,9 @@
                     "provone:hadInPort": {"@id": "ex:uncSpecIn"},
                     "prov:entity": {"@id": "ex:uncertaintySpec"}
                   }
+                ],
+                "schema:additionalType": [
+                  {"@id": "cdifact:Analysis"}
                 ]
               }
             }
@@ -529,6 +565,9 @@
           "provone:hadInPort": {"@id": "ex:valCriterionIn"},
           "prov:entity": {"@id": "ex:validationCriterion"}
         }
+      ],
+      "schema:additionalType": [
+        {"@id": "cdifact:DataValidation"}
       ]
     }
   }

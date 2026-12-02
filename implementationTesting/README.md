@@ -94,8 +94,8 @@ where the crate gives none, a `schema:conditionsOfAccess` saying so.
 ## PROV-O from cdifProv
 
 [`tools/cdifProvToProvO.py`](../tools/cdifProvToProvO.py) writes the qualified PROV-O and, with
-`--unqualified`, the plain relations (each qualified relation replaced by its plain form; plans
-and roles are lost). The mapping is [MAPPING.md](MAPPING.md).
+`--unqualified`, the plain relations (each qualified relation replaced by its plain form; roles
+are lost, and each plan becomes a `prov:used` of its activity). The mapping is [MAPPING.md](MAPPING.md).
 
 ```bash
 python tools/cdifProvToProvO.py implementationTesting/cdifprov-schemaorg/cdif_provenance_workflow.json implementationTesting/prov-o-qualified/cdif_provenance_workflow.ttl --generated

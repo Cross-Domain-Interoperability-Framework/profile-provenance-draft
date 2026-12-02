@@ -9,13 +9,17 @@
 #
 # The run reuses the master's IRIs, so merging with the master joins them. ProvONE has no lab
 # vocabulary: the sampling and measuring steps are Programs like any other, and the instrument,
-# reagent and cuvette are just inputs arriving on ports.
+# reagent and cuvette are just inputs arriving on ports. The CDIF typing (last section) says
+# what each is, and what each execution is, at a cross-domain level, as in the master.
 
 @prefix provone: <http://purl.dataone.org/provone/2015/01/15/ontology#> .
 @prefix prov:    <http://www.w3.org/ns/prov#> .
 @prefix ex:      <https://example.org/cdif-prov/> .
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema:  <http://schema.org/> .
+@prefix cdifact: <https://w3id.org/cdif/concepts/provenance/activity/> .
+@prefix wd:      <https://www.wikidata.org/entity/> .
 
 # --- Prospective: the workflow as programs, ports and channels ------------------------------
 
@@ -149,3 +153,17 @@ ex:concentrationUncertainty a provone:Data ;
     prov:qualifiedGeneration [ a prov:Generation ; prov:activity ex:uncertaintyAssessment ; provone:hadOutPort ex:uncUncertaintyOut ] .
 ex:validationResult a provone:Data ;
     prov:qualifiedGeneration [ a prov:Generation ; prov:activity ex:validation ; provone:hadOutPort ex:valResultOut ] .
+
+# --- CDIF typing ---------------------------------------------------------------------------
+# As in the master: each activity's concept from the CDIF provenance activity vocabulary, and
+# each instrument's or reagent's Wikidata kind term, as schema:additionalType.
+ex:concentrationRun schema:additionalType cdifact:Analysis .
+ex:waterSampling01 schema:additionalType cdifact:Sampling .
+ex:absorbanceMeasurement schema:additionalType cdifact:Measurement .
+ex:blankCorrection schema:additionalType cdifact:DataAdjustmentAndNormalization .
+ex:calibrationDerivation schema:additionalType cdifact:VariableAndUnitDerivation .
+ex:uncertaintyAssessment schema:additionalType cdifact:Analysis .
+ex:validation schema:additionalType cdifact:DataValidation .
+ex:spectrophotometer01 schema:additionalType wd:Q3099911 .
+ex:colourReagent01 schema:additionalType wd:Q2356542 .
+ex:cuvette01 schema:additionalType wd:Q3099911 .
