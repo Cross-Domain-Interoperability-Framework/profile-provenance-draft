@@ -3,7 +3,8 @@
     "ex": "https://example.org/cdif-prov/",
     "schema": "http://schema.org/",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
-    "dcterms": "http://purl.org/dc/terms/"
+    "dcterms": "http://purl.org/dc/terms/",
+    "cdifact": "https://w3id.org/cdif/concepts/provenance/activity/"
   },
   "entity": {
     "ex:riverReach01": {
@@ -137,10 +138,18 @@
   },
   "activity": {
     "ex:waterSampling01": {
+      "prov:type": {
+        "$": "cdifact:Sampling",
+        "type": "xsd:QName"
+      },
       "prov:startTime": "2026-11-04T08:10:00Z",
       "prov:endTime": "2026-11-04T08:15:00Z"
     },
     "ex:absorbanceMeasurement": {
+      "prov:type": {
+        "$": "cdifact:Measurement",
+        "type": "xsd:QName"
+      },
       "prov:location": {
         "$": "ex:laboratory01",
         "type": "xsd:QName"
@@ -153,6 +162,10 @@
       "prov:endTime": "2026-11-05T10:19:00Z"
     },
     "ex:concentrationRun": {
+      "prov:type": {
+        "$": "cdifact:Analysis",
+        "type": "xsd:QName"
+      },
       "schema:actionStatus": {
         "$": "schema:CompletedActionStatus",
         "type": "xsd:QName"
@@ -190,6 +203,10 @@
         {
           "$": "ex:Correction",
           "type": "xsd:QName"
+        },
+        {
+          "$": "cdifact:DataAdjustmentAndNormalization",
+          "type": "xsd:QName"
         }
       ],
       "prov:endTime": "2026-11-05T10:21:04Z",
@@ -203,6 +220,10 @@
         },
         {
           "$": "ex:CalibrationBasedDerivation",
+          "type": "xsd:QName"
+        },
+        {
+          "$": "cdifact:VariableAndUnitDerivation",
           "type": "xsd:QName"
         }
       ],
@@ -218,6 +239,10 @@
         {
           "$": "ex:UncertaintyAssessment",
           "type": "xsd:QName"
+        },
+        {
+          "$": "cdifact:Analysis",
+          "type": "xsd:QName"
         }
       ]
     },
@@ -229,6 +254,10 @@
         },
         {
           "$": "ex:Validation",
+          "type": "xsd:QName"
+        },
+        {
+          "$": "cdifact:DataValidation",
           "type": "xsd:QName"
         }
       ]
