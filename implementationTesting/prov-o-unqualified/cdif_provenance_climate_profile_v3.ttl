@@ -1,3 +1,4 @@
+@prefix cdifact: <https://w3id.org/cdif/concepts/provenance/activity/> .
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix ex: <https://example.org/cdif-prov/> .
@@ -44,7 +45,8 @@ ex:climateProfileMetadata-record a schema1:Dataset ;
     schema1:about ex:climateProfileMetadata ;
     schema1:additionalType dcat:CatalogRecord .
 
-ex:climateProfileWorkflow a prov:Activity ;
+ex:climateProfileWorkflow a prov:Activity,
+        cdifact:Derivation ;
     dcterms:hasPart <urn:int-esseric:1d12ef34-74f2-4566-8e2b-dc430e019e16>,
         <urn:int-esseric:23011d98-d87a-493a-b06e-202d3a41242f>,
         <urn:int-esseric:263bd85c-0263-4cb7-8451-8c66a414d580>,
@@ -60,7 +62,8 @@ ex:climateProfileWorkflow a prov:Activity ;
     schema1:contentUrl "http://www.opengis.net/def/nil/OGC/0/missing" ;
     schema1:encodingFormat "text/csv" .
 
-<urn:int-esseric:1d6debee-fbab-405a-a6d5-17b63abf6b27> a prov:Activity ;
+<urn:int-esseric:1d6debee-fbab-405a-a6d5-17b63abf6b27> a prov:Activity,
+        cdifact:FormatStandardization ;
     schema1:description """Combine spacial average for annual scenario for each variable 
 1.	Annual timeseries of RR (total): Sum of daily precipitation values for each year
 2.	Annual timeseries of TX (average): Average of daily values for each year
@@ -74,7 +77,8 @@ Converting into a table with a variable per column""" ;
     schema1:position 3 ;
     prov:used <urn:int-esseric:a0d0b61d-7419-4abb-9897-358df8b85a75> .
 
-<urn:int-esseric:2000d200-c47e-4fee-901d-95a7411e0b79> a prov:Activity ;
+<urn:int-esseric:2000d200-c47e-4fee-901d-95a7411e0b79> a prov:Activity,
+        cdifact:VariableAndUnitDerivation ;
     schema1:description "Convert climate variables to analysis units and aggregate daily observations into annual climate indicators. Temperature variables are converted from Kelvin to Celsius and averaged annually. Precipitation flux is converted to annual precipitation totals. The resulting datasets contain annual climate indicators for each grid point." ;
     schema1:name "S4: Generate annual climate indicators" ;
     schema1:position 1 ;
@@ -117,14 +121,16 @@ Converting into a table with a variable per column""" ;
 <urn:int-esseric:5a98b1e5-14bc-4250-9713-d5b0ecc14ff2> a schema1:PropertyValue ;
     schema1:name "latitude_max" .
 
-<urn:int-esseric:610f06b7-e0ca-4654-bd4c-d58a8be070fa> a prov:Activity ;
+<urn:int-esseric:610f06b7-e0ca-4654-bd4c-d58a8be070fa> a prov:Activity,
+        cdifact:Configuration ;
     schema1:description "Configure the climate model, emission scenario, temporal period, variables, and area of interest. The workflow iterates through the selected climate scenarios and variables." ;
     schema1:name "S1: Configure climate data request" ;
     schema1:position 1 ;
     prov:used <https://github.com/CA4EOSC/climate-profile-service/blob/main/copernikus_down.ipynb>,
         <urn:int-esseric:3db57574-77fd-4e6e-a7bf-f835236c1dae> .
 
-<urn:int-esseric:611efbd7-69bb-4553-aa59-75e2b3799477> a prov:Activity ;
+<urn:int-esseric:611efbd7-69bb-4553-aa59-75e2b3799477> a prov:Activity,
+        cdifact:Aggregation ;
     schema1:description "Identify all cropped NetCDF files corresponding to the selected climate variable and scenario, merge them into a single chronological dataset, remove duplicate timestamps, subset to the requested analysis period, and generate a final continuous NetCDF file." ;
     schema1:name "S3: Merge Cropped Climate Datasets" ;
     schema1:position 1 ;
@@ -151,13 +157,15 @@ Converting into a table with a variable per column""" ;
     schema1:encodingFormat "application/x-netcdf" ;
     schema1:name "surface_solar_radiation_downwards-2025-2049.nc" .
 
-<urn:int-esseric:a66a44c5-7515-4cf7-8aaf-ed1b0a37056f> a prov:Activity ;
+<urn:int-esseric:a66a44c5-7515-4cf7-8aaf-ed1b0a37056f> a prov:Activity,
+        cdifact:DataExtraction ;
     schema1:description "Read annual climate indicator datasets for the selected scenario and identify climate variables available for analysis." ;
     schema1:name "S6.1: Extract Climate Indicator Time Series" ;
     schema1:position 1 ;
     prov:used <urn:int-esseric:a0d0b61d-7419-4abb-9897-358df8b85a75> .
 
-<urn:int-esseric:a7fb8c52-9898-408f-809b-393d31053ccd> a prov:Activity ;
+<urn:int-esseric:a7fb8c52-9898-408f-809b-393d31053ccd> a prov:Activity,
+        cdifact:DataIntegration ;
     schema1:description "Merge annual climate indicator datasets from the historical period and future climate scenarios (RCP4.5 and RCP8.5), remove duplicate years, preserve metadata, and generate continuous climate projection datasets covering the full time horizon." ;
     schema1:name "S5: Merge Historical and Scenario Climate Indicators" ;
     schema1:position 1 ;
@@ -199,7 +207,9 @@ Converting into a table with a variable per column""" ;
 <urn:int-esseric:d33162c9-9acf-4fdd-af51-c2e888132079> a schema1:PropertyValue ;
     schema1:name "latitude_min" .
 
-<urn:int-esseric:d3a8ba05-68a4-4c2d-b07a-3558aa975086> a prov:Activity ;
+<urn:int-esseric:d3a8ba05-68a4-4c2d-b07a-3558aa975086> a prov:Activity,
+        cdifact:Access,
+        cdifact:DataExtraction ;
     schema1:description "For each selected scenario and climate variable, retrieve EU-CORDEX NetCDF files from CDS and crop them to the study area. Store the resulting datasets as NetCDF files. Output put in OUT_DIR" ;
     schema1:name "S2: Download and crop climate datasets" ;
     schema1:position 2 ;
@@ -222,7 +232,8 @@ Converting into a table with a variable per column""" ;
     schema1:encodingFormat "application/x-netcdf" ;
     schema1:name "2m_air_temperature-2025-2049.nc" .
 
-<urn:int-esseric:f6aaec6c-4545-4903-a575-6343b42bb4ec> a prov:Activity ;
+<urn:int-esseric:f6aaec6c-4545-4903-a575-6343b42bb4ec> a prov:Activity,
+        cdifact:VariableAndUnitDerivation ;
     schema1:description "Calculate annual spatial averages for each climate indicator by averaging across all spatial dimensions while preserving the annual dimension." ;
     schema1:name "S6.2: Compute Spatial Mean Time Series" ;
     schema1:position 2 ;
@@ -250,7 +261,8 @@ Converting into a table with a variable per column""" ;
     schema1:variableMeasured <urn:int-esseric:ae9c5764-7373-4a2d-a749-96e94166ac1b>,
         <urn:int-esseric:f05c5922-9dc2-4865-afaf-e4cb211ef3a3> .
 
-<urn:int-esseric:263bd85c-0263-4cb7-8451-8c66a414d580> a prov:Activity ;
+<urn:int-esseric:263bd85c-0263-4cb7-8451-8c66a414d580> a prov:Activity,
+        cdifact:Access ;
     dcterms:hasPart <urn:int-esseric:610f06b7-e0ca-4654-bd4c-d58a8be070fa>,
         <urn:int-esseric:d3a8ba05-68a4-4c2d-b07a-3558aa975086> ;
     schema1:description "Download historical and future climate projections from the Copernicus Climate Data Store (CDS) using the EU-CORDEX regional climate model. Data are retrieved for the selected area of interest and cropped to the study area before storage." ;
@@ -293,7 +305,8 @@ Converting into a table with a variable per column""" ;
     schema1:name "Climate Profile TXT" ;
     prov:wasGeneratedBy <urn:int-esseric:1d12ef34-74f2-4566-8e2b-dc430e019e16> .
 
-<urn:int-esseric:837b63f7-de5c-4b15-b2f7-33ee051a416d> a prov:Activity ;
+<urn:int-esseric:837b63f7-de5c-4b15-b2f7-33ee051a416d> a prov:Activity,
+        cdifact:DataIntegration ;
     dcterms:hasPart <urn:int-esseric:a7fb8c52-9898-408f-809b-393d31053ccd> ;
     schema1:description "Combine historical climate indicators with future climate scenario indicators to produce continuous climate projection datasets covering the full analysis horizon." ;
     schema1:name "Climate Scenario Integration" ;
@@ -306,7 +319,8 @@ Converting into a table with a variable per column""" ;
         prov:Entity ;
     schema1:name "Historical Annual Climate Dataset" .
 
-<urn:int-esseric:d79d4725-73c0-4db2-b538-d70adc69fa10> a prov:Activity ;
+<urn:int-esseric:d79d4725-73c0-4db2-b538-d70adc69fa10> a prov:Activity,
+        cdifact:VariableAndUnitDerivation ;
     dcterms:hasPart <urn:int-esseric:2000d200-c47e-4fee-901d-95a7411e0b79> ;
     schema1:description "Transform daily climate datasets into annual climate indicators through unit conversion and temporal aggregation." ;
     schema1:name "Climate Indicator Generation" ;
@@ -445,7 +459,8 @@ Converting into a table with a variable per column""" ;
     schema1:additionalType <https://www.wikidata.org/entity/Q7397> ;
     schema1:name "copernikus_down.ipynb" .
 
-<urn:int-esseric:1d12ef34-74f2-4566-8e2b-dc430e019e16> a prov:Activity ;
+<urn:int-esseric:1d12ef34-74f2-4566-8e2b-dc430e019e16> a prov:Activity,
+        cdifact:Derivation ;
     dcterms:hasPart <urn:int-esseric:1d6debee-fbab-405a-a6d5-17b63abf6b27>,
         <urn:int-esseric:a66a44c5-7515-4cf7-8aaf-ed1b0a37056f>,
         <urn:int-esseric:f6aaec6c-4545-4903-a575-6343b42bb4ec> ;
@@ -459,7 +474,8 @@ Converting into a table with a variable per column""" ;
     prov:used <urn:int-esseric:8d8c2426-1c8f-4150-80a9-9e30a22f414c>,
         <urn:int-esseric:a0d0b61d-7419-4abb-9897-358df8b85a75> .
 
-<urn:int-esseric:23011d98-d87a-493a-b06e-202d3a41242f> a prov:Activity ;
+<urn:int-esseric:23011d98-d87a-493a-b06e-202d3a41242f> a prov:Activity,
+        cdifact:Aggregation ;
     dcterms:hasPart <urn:int-esseric:611efbd7-69bb-4553-aa59-75e2b3799477> ;
     schema1:description "Combine cropped NetCDF files covering consecutive time periods into a single continuous climate dataset for the selected variable and scenario." ;
     schema1:name "Climate Data Preparation" ;

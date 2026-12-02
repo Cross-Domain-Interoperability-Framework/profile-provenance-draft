@@ -199,6 +199,9 @@
             ]
           }
         ],
+        "schema:additionalType": [
+          {"@id": "cdifact:Calibration"}
+        ],
         "schema:startTime": "2026-11-05T09:40:00Z",
         "schema:endTime": "2026-11-05T10:05:00Z",
         "schema:actionStatus": "http://schema.org/CompletedActionStatus",
@@ -235,6 +238,9 @@
           "schema:HowToStep"
         ],
         "schema:name": "Absorbance measurement, first attempt",
+        "schema:additionalType": [
+          {"@id": "cdifact:Measurement"}
+        ],
         "schema:startTime": "2026-11-05T10:12:00Z",
         "schema:endTime": "2026-11-05T10:13:00Z",
         "schema:actionStatus": "http://schema.org/FailedActionStatus",
@@ -278,6 +284,9 @@
               {"@id": "https://www.wikidata.org/entity/Q2356542"}
             ]
           }
+        ],
+        "schema:additionalType": [
+          {"@id": "cdifact:Measurement"}
         ],
         "schema:startTime": "2026-11-05T10:18:00Z",
         "schema:endTime": "2026-11-05T10:19:00Z",
@@ -417,6 +426,9 @@
             "schema:softwareVersion": "2.4.1"
           }
         ],
+        "schema:additionalType": [
+          {"@id": "cdifact:DataAdjustmentAndNormalization"}
+        ],
         "schema:startTime": "2026-11-05T10:21:00Z",
         "schema:endTime": "2026-11-05T10:21:04Z",
         "schema:actionStatus": "http://schema.org/CompletedActionStatus",
@@ -465,6 +477,9 @@
         "schema:description": "Concentration computed from corrected absorbance with the calibration curve.",
         "schema:instrument": [
           {"@id": "ex:analysisSoftware"}
+        ],
+        "schema:additionalType": [
+          {"@id": "cdifact:VariableAndUnitDerivation"}
         ],
         "schema:startTime": "2026-11-05T10:23:14Z",
         "schema:endTime": "2026-11-05T10:23:18Z",
@@ -556,6 +571,9 @@
         "schema:instrument": [
           {"@id": "ex:analysisSoftware"}
         ],
+        "schema:additionalType": [
+          {"@id": "cdifact:Analysis"}
+        ],
         "schema:actionStatus": "http://schema.org/CompletedActionStatus",
         "schema:agent": {
           "@type": [
@@ -612,6 +630,9 @@
         "schema:description": "Concentration and its uncertainty checked against the acceptance criterion for the method.",
         "schema:instrument": [
           {"@id": "ex:analysisSoftware"}
+        ],
+        "schema:additionalType": [
+          {"@id": "cdifact:DataValidation"}
         ],
         "schema:actionStatus": "http://schema.org/CompletedActionStatus",
         "schema:agent": {

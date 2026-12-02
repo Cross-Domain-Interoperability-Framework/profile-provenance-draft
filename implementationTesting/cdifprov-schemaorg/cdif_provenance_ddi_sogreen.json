@@ -4,7 +4,8 @@
     "prov": "http://www.w3.org/ns/prov#",
     "dcterms": "http://purl.org/dc/terms/",
     "dcat": "http://www.w3.org/ns/dcat#",
-    "bios": "https://bioschemas.org/"
+    "bios": "https://bioschemas.org/",
+    "cdifact": "https://w3id.org/cdif/concepts/provenance/activity/"
   },
   "@id": "https://example.org/cdif-prov/sogreenRawDailyWeatherMetadata",
   "@type": [
@@ -65,6 +66,9 @@
         "schema:Action"
       ],
       "schema:additionalType": [
+        {
+          "@id": "cdifact:VariableAndUnitDerivation"
+        },
         {
           "@id": "http://unece.org/5.5-DeriveNewVariablesAndUnits"
         }
@@ -153,6 +157,9 @@
         "schema:Action"
       ],
       "schema:additionalType": [
+        {
+          "@id": "cdifact:Access"
+        },
         {
           "@id": "http://unece.org/4.3-RunCollection"
         }

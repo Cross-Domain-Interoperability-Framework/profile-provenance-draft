@@ -58,27 +58,26 @@
           "@type": [
             "schema:PropertyValue"
           ],
-          "schema:name": "Beam current",
-          "schema:propertyID": "beam current",
-          "schema:unitText": "nA",
-          "schema:value": 20
-        },
-        {
-          "@type": [
-            "schema:PropertyValue"
-          ],
-          "schema:name": "Accelerating voltage",
-          "schema:propertyID": "accelerating voltage",
-          "schema:unitText": "kV",
-          "schema:value": 15
-        },
-        {
-          "@type": [
-            "schema:PropertyValue"
-          ],
           "schema:name": "Beam diameter",
           "schema:propertyID": "beam diameter",
           "schema:value": "focused (~1 µm)"
+        },
+        {
+          "@type": [
+            "schema:PropertyValue"
+          ],
+          "schema:name": "Beam current",
+          "schema:propertyID": "beam current",
+          "schema:value": 20,
+          "schema:unitText": "nA"
+        },
+        {
+          "@type": [
+            "schema:PropertyValue"
+          ],
+          "schema:name": "Matrix correction model",
+          "schema:propertyID": "matrix correction model",
+          "schema:value": "ZAF (LINEMU MACs)"
         },
         {
           "@type": [
@@ -92,9 +91,10 @@
           "@type": [
             "schema:PropertyValue"
           ],
-          "schema:name": "Matrix correction model",
-          "schema:propertyID": "matrix correction model",
-          "schema:value": "ZAF (LINEMU MACs)"
+          "schema:name": "Accelerating voltage",
+          "schema:propertyID": "accelerating voltage",
+          "schema:value": 15,
+          "schema:unitText": "kV"
         }
       ],
       "schema:name": "EPMA major element analysis of olivine",
@@ -182,7 +182,8 @@
               "@id": "ex:EPMASamplePreparation",
               "@type": [
                 "prov:Activity",
-                "bios:LabProcess"
+                "bios:LabProcess",
+                "cdifact:Configuration"
               ],
               "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
               "schema:name": "Sample preparation for EPMA",
@@ -190,18 +191,6 @@
               "prov:endedAtTime": "2024-06-03T00:00:00",
               "prov:wasAssociatedWith": {"@id": "ex:chenWei"},
               "prov:used": [
-                {
-                  "@id": "ex:dentonDV502A",
-                  "@type": [
-                    "schema:Product",
-                    "prov:Entity"
-                  ],
-                  "schema:name": "Denton DV-502A vacuum evaporator",
-                  "schema:description": "Used to coat the polished mounts with carbon.",
-                  "schema:additionalType": [
-                    {"@id": "https://www.wikidata.org/entity/Q3099911"}
-                  ]
-                },
                 {
                   "@id": "ex:KI81-1",
                   "@type": [
@@ -260,6 +249,18 @@
                       ],
                       "prov:generated": {"@id": "ex:KI81-1"}
                     }
+                  ]
+                },
+                {
+                  "@id": "ex:dentonDV502A",
+                  "@type": [
+                    "schema:Product",
+                    "prov:Entity"
+                  ],
+                  "schema:name": "Denton DV-502A vacuum evaporator",
+                  "schema:description": "Used to coat the polished mounts with carbon.",
+                  "schema:additionalType": [
+                    {"@id": "https://www.wikidata.org/entity/Q3099911"}
                   ]
                 }
               ],

@@ -1,5 +1,6 @@
 {
   "@context": {
+    "cdifact": "https://w3id.org/cdif/concepts/provenance/activity/",
     "dcat": "http://www.w3.org/ns/dcat#",
     "dcterms": "http://purl.org/dc/terms/",
     "ex": "https://example.org/cdif-prov/",
@@ -414,14 +415,16 @@
     {
       "@id": "ex:climateProfileWorkflow",
       "@type": [
-        "prov:Activity"
+        "prov:Activity",
+        "cdifact:Derivation"
       ],
       "schema:name": "Climate Profile workflow",
       "dcterms:hasPart": [
         {
           "@id": "urn:int-esseric:263bd85c-0263-4cb7-8451-8c66a414d580",
           "@type": [
-            "prov:Activity"
+            "prov:Activity",
+            "cdifact:Access"
           ],
           "schema:description": "Download historical and future climate projections from the Copernicus Climate Data Store (CDS) using the EU-CORDEX regional climate model. Data are retrieved for the selected area of interest and cropped to the study area before storage.",
           "schema:name": "Raw Data Collection",
@@ -429,12 +432,25 @@
             {
               "@id": "urn:int-esseric:610f06b7-e0ca-4654-bd4c-d58a8be070fa",
               "@type": [
-                "prov:Activity"
+                "prov:Activity",
+                "cdifact:Configuration"
               ],
               "schema:description": "Configure the climate model, emission scenario, temporal period, variables, and area of interest. The workflow iterates through the selected climate scenarios and variables.",
               "schema:name": "S1: Configure climate data request",
               "schema:position": 1,
               "prov:used": [
+                {
+                  "@id": "https://github.com/CA4EOSC/climate-profile-service/blob/main/copernikus_down.ipynb",
+                  "@type": [
+                    "prov:Entity",
+                    "schema:SoftwareApplication",
+                    "schema:SoftwareSourceCode"
+                  ],
+                  "schema:name": "copernikus_down.ipynb",
+                  "schema:additionalType": [
+                    {"@id": "https://www.wikidata.org/entity/Q7397"}
+                  ]
+                },
                 {
                   "@id": "urn:int-esseric:3db57574-77fd-4e6e-a7bf-f835236c1dae",
                   "@type": [
@@ -521,25 +537,15 @@
                       "schema:name": "variable_name"
                     }
                   ]
-                },
-                {
-                  "@id": "https://github.com/CA4EOSC/climate-profile-service/blob/main/copernikus_down.ipynb",
-                  "@type": [
-                    "prov:Entity",
-                    "schema:SoftwareApplication",
-                    "schema:SoftwareSourceCode"
-                  ],
-                  "schema:name": "copernikus_down.ipynb",
-                  "schema:additionalType": [
-                    {"@id": "https://www.wikidata.org/entity/Q7397"}
-                  ]
                 }
               ]
             },
             {
               "@id": "urn:int-esseric:d3a8ba05-68a4-4c2d-b07a-3558aa975086",
               "@type": [
-                "prov:Activity"
+                "prov:Activity",
+                "cdifact:DataExtraction",
+                "cdifact:Access"
               ],
               "schema:description": "For each selected scenario and climate variable, retrieve EU-CORDEX NetCDF files from CDS and crop them to the study area. Store the resulting datasets as NetCDF files. Output put in OUT_DIR",
               "schema:name": "S2: Download and crop climate datasets",
@@ -574,14 +580,16 @@
         {
           "@id": "urn:int-esseric:23011d98-d87a-493a-b06e-202d3a41242f",
           "@type": [
-            "prov:Activity"
+            "prov:Activity",
+            "cdifact:Aggregation"
           ],
           "schema:description": "Combine cropped NetCDF files covering consecutive time periods into a single continuous climate dataset for the selected variable and scenario.",
           "schema:name": "Climate Data Preparation",
           "dcterms:hasPart": {
             "@id": "urn:int-esseric:611efbd7-69bb-4553-aa59-75e2b3799477",
             "@type": [
-              "prov:Activity"
+              "prov:Activity",
+              "cdifact:Aggregation"
             ],
             "schema:description": "Identify all cropped NetCDF files corresponding to the selected climate variable and scenario, merge them into a single chronological dataset, remove duplicate timestamps, subset to the requested analysis period, and generate a final continuous NetCDF file.",
             "schema:name": "S3: Merge Cropped Climate Datasets",
@@ -609,20 +617,21 @@
         {
           "@id": "urn:int-esseric:d79d4725-73c0-4db2-b538-d70adc69fa10",
           "@type": [
-            "prov:Activity"
+            "prov:Activity",
+            "cdifact:VariableAndUnitDerivation"
           ],
           "schema:description": "Transform daily climate datasets into annual climate indicators through unit conversion and temporal aggregation.",
           "schema:name": "Climate Indicator Generation",
           "dcterms:hasPart": {
             "@id": "urn:int-esseric:2000d200-c47e-4fee-901d-95a7411e0b79",
             "@type": [
-              "prov:Activity"
+              "prov:Activity",
+              "cdifact:VariableAndUnitDerivation"
             ],
             "schema:description": "Convert climate variables to analysis units and aggregate daily observations into annual climate indicators. Temperature variables are converted from Kelvin to Celsius and averaged annually. Precipitation flux is converted to annual precipitation totals. The resulting datasets contain annual climate indicators for each grid point.",
             "schema:name": "S4: Generate annual climate indicators",
             "schema:position": 1,
             "prov:used": [
-              {"@id": "urn:int-esseric:3db57574-77fd-4e6e-a7bf-f835236c1dae"},
               {
                 "@id": "urn:int-esseric:1f0408b2-4734-44a5-8160-902d07e4a5a6",
                 "@type": [
@@ -648,18 +657,19 @@
                 ]
               },
               {"@id": "https://github.com/CA4EOSC/climate-profile-service/blob/main/copernikus_down.ipynb"},
-              {"@id": "urn:int-esseric:e9dcba37-9694-4cb4-b45c-b17bf1052bc9"}
+              {"@id": "urn:int-esseric:e9dcba37-9694-4cb4-b45c-b17bf1052bc9"},
+              {"@id": "urn:int-esseric:3db57574-77fd-4e6e-a7bf-f835236c1dae"}
             ]
           },
           "schema:position": 3,
           "prov:used": [
-            {"@id": "urn:int-esseric:b608d6a2-505c-4fea-8f81-0d4139cf13ac"},
-            {"@id": "urn:int-esseric:212346bc-26fc-4bfc-9cca-cf05a11b7645"},
-            {"@id": "urn:int-esseric:e9dcba37-9694-4cb4-b45c-b17bf1052bc9"},
             {"@id": "urn:int-esseric:f4cccd74-9d10-4411-9698-8196e8b3c83f"},
-            {"@id": "urn:int-esseric:999a6f60-abef-4bf0-9c28-a2d0d2ee199b"},
+            {"@id": "urn:int-esseric:212346bc-26fc-4bfc-9cca-cf05a11b7645"},
             {"@id": "urn:int-esseric:8c2bffef-5b2d-4cc6-8074-2f7a7ef7dea8"},
-            {"@id": "urn:int-esseric:5292d260-7edb-4fce-be40-a266b37706b9"}
+            {"@id": "urn:int-esseric:e9dcba37-9694-4cb4-b45c-b17bf1052bc9"},
+            {"@id": "urn:int-esseric:b608d6a2-505c-4fea-8f81-0d4139cf13ac"},
+            {"@id": "urn:int-esseric:5292d260-7edb-4fce-be40-a266b37706b9"},
+            {"@id": "urn:int-esseric:999a6f60-abef-4bf0-9c28-a2d0d2ee199b"}
           ],
           "prov:generated": {
             "@id": "urn:int-esseric:0a33c44b-8935-43b6-b27b-80f03f79c5ef",
@@ -676,20 +686,23 @@
         {
           "@id": "urn:int-esseric:837b63f7-de5c-4b15-b2f7-33ee051a416d",
           "@type": [
-            "prov:Activity"
+            "prov:Activity",
+            "cdifact:DataIntegration"
           ],
           "schema:description": "Combine historical climate indicators with future climate scenario indicators to produce continuous climate projection datasets covering the full analysis horizon.",
           "schema:name": "Climate Scenario Integration",
           "dcterms:hasPart": {
             "@id": "urn:int-esseric:a7fb8c52-9898-408f-809b-393d31053ccd",
             "@type": [
-              "prov:Activity"
+              "prov:Activity",
+              "cdifact:DataIntegration"
             ],
             "schema:description": "Merge annual climate indicator datasets from the historical period and future climate scenarios (RCP4.5 and RCP8.5), remove duplicate years, preserve metadata, and generate continuous climate projection datasets covering the full time horizon.",
             "schema:name": "S5: Merge Historical and Scenario Climate Indicators",
             "schema:position": 1,
             "prov:used": [
               {"@id": "https://github.com/CA4EOSC/climate-profile-service/blob/main/copernikus_down.ipynb"},
+              {"@id": "urn:int-esseric:1f0408b2-4734-44a5-8160-902d07e4a5a6"},
               {
                 "@id": "urn:int-esseric:b44de2bc-d250-4150-9e35-6343f75c4398",
                 "@type": [
@@ -699,14 +712,13 @@
                 "schema:name": "Historical Annual Climate Dataset"
               },
               {"@id": "urn:int-esseric:3db57574-77fd-4e6e-a7bf-f835236c1dae"},
-              {"@id": "urn:int-esseric:1f0408b2-4734-44a5-8160-902d07e4a5a6"},
               {"@id": "urn:int-esseric:0a33c44b-8935-43b6-b27b-80f03f79c5ef"}
             ]
           },
           "schema:position": 4,
           "prov:used": [
-            {"@id": "urn:int-esseric:b44de2bc-d250-4150-9e35-6343f75c4398"},
-            {"@id": "urn:int-esseric:0a33c44b-8935-43b6-b27b-80f03f79c5ef"}
+            {"@id": "urn:int-esseric:0a33c44b-8935-43b6-b27b-80f03f79c5ef"},
+            {"@id": "urn:int-esseric:b44de2bc-d250-4150-9e35-6343f75c4398"}
           ],
           "prov:generated": {
             "@id": "urn:int-esseric:a0d0b61d-7419-4abb-9897-358df8b85a75",
@@ -723,14 +735,16 @@
         {
           "@id": "urn:int-esseric:1d12ef34-74f2-4566-8e2b-dc430e019e16",
           "@type": [
-            "prov:Activity"
+            "prov:Activity",
+            "cdifact:Derivation"
           ],
           "schema:name": "Climate Profile Generation",
           "dcterms:hasPart": [
             {
               "@id": "urn:int-esseric:a66a44c5-7515-4cf7-8aaf-ed1b0a37056f",
               "@type": [
-                "prov:Activity"
+                "prov:Activity",
+                "cdifact:DataExtraction"
               ],
               "schema:description": "Read annual climate indicator datasets for the selected scenario and identify climate variables available for analysis.",
               "schema:name": "S6.1: Extract Climate Indicator Time Series",
@@ -742,12 +756,14 @@
             {
               "@id": "urn:int-esseric:f6aaec6c-4545-4903-a575-6343b42bb4ec",
               "@type": [
-                "prov:Activity"
+                "prov:Activity",
+                "cdifact:VariableAndUnitDerivation"
               ],
               "schema:description": "Calculate annual spatial averages for each climate indicator by averaging across all spatial dimensions while preserving the annual dimension.",
               "schema:name": "S6.2: Compute Spatial Mean Time Series",
               "schema:position": 2,
               "prov:used": [
+                {"@id": "https://github.com/CA4EOSC/climate-profile-service/blob/main/copernikus_down.ipynb"},
                 {
                   "@id": "urn:int-esseric:8d8c2426-1c8f-4150-80a9-9e30a22f414c",
                   "@type": [
@@ -758,14 +774,14 @@
                   "prov:wasGeneratedBy": [
                     {"@id": "urn:int-esseric:1d12ef34-74f2-4566-8e2b-dc430e019e16"}
                   ]
-                },
-                {"@id": "https://github.com/CA4EOSC/climate-profile-service/blob/main/copernikus_down.ipynb"}
+                }
               ]
             },
             {
               "@id": "urn:int-esseric:1d6debee-fbab-405a-a6d5-17b63abf6b27",
               "@type": [
-                "prov:Activity"
+                "prov:Activity",
+                "cdifact:FormatStandardization"
               ],
               "schema:description": "Combine spacial average for annual scenario for each variable \n1.\tAnnual timeseries of RR (total): Sum of daily precipitation values for each year\n2.\tAnnual timeseries of TX (average): Average of daily values for each year\n3.\tAnnual timeseries of TG (average): Average of daily values for each year\n4.\tAnnual timeseries of TM (average): Average of daily values for each year\n5.\tAnnual timeseries of WS (average): Average of daily values for each year\n6.\tAnnual timeseries of RH (average): Average of daily values for each year\n\nConverting into a table with a variable per column",
               "schema:name": "S6.3: Export Climate Profile Outputs",
@@ -777,8 +793,8 @@
           ],
           "schema:position": 5,
           "prov:used": [
-            {"@id": "urn:int-esseric:8d8c2426-1c8f-4150-80a9-9e30a22f414c"},
-            {"@id": "urn:int-esseric:a0d0b61d-7419-4abb-9897-358df8b85a75"}
+            {"@id": "urn:int-esseric:a0d0b61d-7419-4abb-9897-358df8b85a75"},
+            {"@id": "urn:int-esseric:8d8c2426-1c8f-4150-80a9-9e30a22f414c"}
           ],
           "prov:generated": [
             {"@id": "urn:int-esseric:1c7ba25f-61b5-4be4-96ff-633a38b9d507"},

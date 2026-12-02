@@ -27,8 +27,8 @@
       "@id": "ex:bennuPyGCMSRun",
       "@type": [
         "prov:Activity",
-        "bios:LabProcess",
-        "cdifact:Measurement"
+        "cdifact:Measurement",
+        "bios:LabProcess"
       ],
       "schema:description": "The py-GC-MS/MS analysis session for Bennu asteroid sample OREX-803003-0, session 20231121_GCMS_GSFC_OREX-803003-0_1.",
       "schema:name": "Py-GC-MS/MS analysis of OREX-803003-0",
@@ -99,7 +99,8 @@
         {
           "@id": "ex:bennuSamplePrep",
           "@type": [
-            "prov:Activity"
+            "prov:Activity",
+            "cdifact:SampleExtraction"
           ],
           "schema:description": "About 1 mg of bulk aggregate from the TAGSAM collection device was loaded and weighed inside a quartz tube, and the tube was placed into the pyrolysis oven interfaced with the GC-MS.",
           "schema:name": "Load the sample into a quartz tube",
@@ -111,8 +112,8 @@
               ],
               "schema:name": "Sample mass",
               "schema:propertyID": {"@id": "ex:param_sampleMass"},
-              "schema:unitText": "mg",
-              "schema:value": 1
+              "schema:value": 1,
+              "schema:unitText": "mg"
             }
           ],
           "schema:position": 1,
@@ -201,7 +202,8 @@
         {
           "@id": "ex:bennuPyrolysis",
           "@type": [
-            "prov:Activity"
+            "prov:Activity",
+            "cdifact:Configuration"
           ],
           "schema:description": "Flash-heated at 10 °C/ms to about 600 °C. The volatiles were carried in helium through the heated transfer line (300 °C) to the GC inlet. Bulk samples may contain soluble organic matter, which produces thermal degradation products and rearrangements.",
           "schema:name": "Flash pyrolysis at about 600 °C",
@@ -213,17 +215,8 @@
               ],
               "schema:name": "Heating rate",
               "schema:propertyID": {"@id": "ex:param_pyrolysisRate"},
-              "schema:unitText": "°C/ms",
-              "schema:value": 10
-            },
-            {
-              "@type": [
-                "schema:PropertyValue"
-              ],
-              "schema:name": "Transfer line temperature",
-              "schema:propertyID": {"@id": "ex:param_transferLineTemp"},
-              "schema:unitText": "°C",
-              "schema:value": 300
+              "schema:value": 10,
+              "schema:unitText": "°C/ms"
             },
             {
               "@type": [
@@ -231,8 +224,17 @@
               ],
               "schema:name": "Target temperature",
               "schema:propertyID": {"@id": "ex:param_pyrolysisTemp"},
-              "schema:unitText": "°C",
-              "schema:value": 600
+              "schema:value": 600,
+              "schema:unitText": "°C"
+            },
+            {
+              "@type": [
+                "schema:PropertyValue"
+              ],
+              "schema:name": "Transfer line temperature",
+              "schema:propertyID": {"@id": "ex:param_transferLineTemp"},
+              "schema:value": 300,
+              "schema:unitText": "°C"
             }
           ],
           "schema:position": 2,
@@ -250,20 +252,6 @@
             }
           },
           "prov:qualifiedUsage": [
-            {
-              "@type": [
-                "prov:Usage"
-              ],
-              "prov:entity": {"@id": "ex:pyrolysisOven"},
-              "prov:hadRole": {"@id": "ex:Instrument"}
-            },
-            {
-              "@type": [
-                "prov:Usage"
-              ],
-              "prov:entity": {"@id": "ex:bennuPreparedSample"},
-              "prov:hadRole": {"@id": "ex:InputData"}
-            },
             {
               "@type": [
                 "prov:Usage"
@@ -286,6 +274,20 @@
                   "prov:Role"
                 ]
               }
+            },
+            {
+              "@type": [
+                "prov:Usage"
+              ],
+              "prov:entity": {"@id": "ex:bennuPreparedSample"},
+              "prov:hadRole": {"@id": "ex:InputData"}
+            },
+            {
+              "@type": [
+                "prov:Usage"
+              ],
+              "prov:entity": {"@id": "ex:pyrolysisOven"},
+              "prov:hadRole": {"@id": "ex:Instrument"}
             }
           ],
           "prov:generated": {
@@ -310,12 +312,30 @@
         {
           "@id": "ex:bennuGCSeparation",
           "@type": [
-            "prov:Activity"
+            "prov:Activity",
+            "cdifact:Measurement"
           ],
           "schema:description": "Chromatographic separation on an Rtx-5ms column (30 m × 0.250 mm × 0.50 µm, 5 m guard), with split injection 10:1 at 300 °C and helium carrier at 1.500 mL/min. Run time 87.79 min.",
           "schema:name": "GC separation on an Rtx-5ms column",
           "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
           "schema:additionalProperty": [
+            {
+              "@type": [
+                "schema:PropertyValue"
+              ],
+              "schema:name": "Split ratio",
+              "schema:propertyID": {"@id": "ex:param_splitRatio"},
+              "schema:value": "10:1"
+            },
+            {
+              "@type": [
+                "schema:PropertyValue"
+              ],
+              "schema:name": "Inlet temperature",
+              "schema:propertyID": {"@id": "ex:param_inletTemp"},
+              "schema:value": 300,
+              "schema:unitText": "°C"
+            },
             {
               "@type": [
                 "schema:PropertyValue"
@@ -328,27 +348,10 @@
               "@type": [
                 "schema:PropertyValue"
               ],
-              "schema:name": "Inlet temperature",
-              "schema:propertyID": {"@id": "ex:param_inletTemp"},
-              "schema:unitText": "°C",
-              "schema:value": 300
-            },
-            {
-              "@type": [
-                "schema:PropertyValue"
-              ],
               "schema:name": "Carrier gas flow",
               "schema:propertyID": {"@id": "ex:param_carrierGasFlow"},
-              "schema:unitText": "mL/min",
-              "schema:value": 1.5
-            },
-            {
-              "@type": [
-                "schema:PropertyValue"
-              ],
-              "schema:name": "Split ratio",
-              "schema:propertyID": {"@id": "ex:param_splitRatio"},
-              "schema:value": "10:1"
+              "schema:value": 1.5,
+              "schema:unitText": "mL/min"
             }
           ],
           "schema:position": 3,
@@ -421,7 +424,8 @@
         {
           "@id": "ex:bennuMSDetection",
           "@type": [
-            "prov:Activity"
+            "prov:Activity",
+            "cdifact:Measurement"
           ],
           "schema:description": "Simultaneous full scan (m/z 50–500, EI positive, 0.100 s scan time) and timed SRM/MRM (38 compounds, 2–3 transitions each). Ion source and transfer line at 300 °C; detector gain 100,000.",
           "schema:name": "Dual-mode MS detection (full scan and MRM)",
@@ -431,10 +435,9 @@
               "@type": [
                 "schema:PropertyValue"
               ],
-              "schema:name": "Ion source temperature",
-              "schema:propertyID": "ion source temperature",
-              "schema:unitText": "°C",
-              "schema:value": 300
+              "schema:name": "Full scan range",
+              "schema:propertyID": {"@id": "ex:param_scanRange"},
+              "schema:value": "m/z 50–500"
             },
             {
               "@type": [
@@ -442,16 +445,17 @@
               ],
               "schema:name": "Full scan time",
               "schema:propertyID": "full scan time",
-              "schema:unitText": "s",
-              "schema:value": 0.1
+              "schema:value": 0.1,
+              "schema:unitText": "s"
             },
             {
               "@type": [
                 "schema:PropertyValue"
               ],
-              "schema:name": "MRM target compounds",
-              "schema:propertyID": {"@id": "ex:param_mrmCompoundCount"},
-              "schema:value": 38
+              "schema:name": "Ion source temperature",
+              "schema:propertyID": "ion source temperature",
+              "schema:value": 300,
+              "schema:unitText": "°C"
             },
             {
               "@type": [
@@ -465,9 +469,9 @@
               "@type": [
                 "schema:PropertyValue"
               ],
-              "schema:name": "Full scan range",
-              "schema:propertyID": {"@id": "ex:param_scanRange"},
-              "schema:value": "m/z 50–500"
+              "schema:name": "MRM target compounds",
+              "schema:propertyID": {"@id": "ex:param_mrmCompoundCount"},
+              "schema:value": 38
             }
           ],
           "schema:position": 4,

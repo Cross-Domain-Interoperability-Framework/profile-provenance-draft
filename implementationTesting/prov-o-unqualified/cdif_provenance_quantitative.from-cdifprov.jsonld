@@ -169,7 +169,8 @@
         {
           "@id": "ex:instrumentCalibration01",
           "@type": [
-            "prov:Activity"
+            "prov:Activity",
+            "cdifact:Calibration"
           ],
           "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
           "schema:name": "Instrument calibration",
@@ -213,18 +214,18 @@
                   "@type": [
                     "schema:PropertyValue"
                   ],
-                  "schema:name": "Measurement wavelength",
-                  "schema:propertyID": "measurement wavelength",
-                  "schema:value": 540,
+                  "schema:name": "Spectral bandwidth",
+                  "schema:propertyID": "spectral bandwidth",
+                  "schema:value": 2,
                   "schema:unitText": "nm"
                 },
                 {
                   "@type": [
                     "schema:PropertyValue"
                   ],
-                  "schema:name": "Spectral bandwidth",
-                  "schema:propertyID": "spectral bandwidth",
-                  "schema:value": 2,
+                  "schema:name": "Measurement wavelength",
+                  "schema:propertyID": "measurement wavelength",
+                  "schema:value": 540,
                   "schema:unitText": "nm"
                 }
               ],
@@ -241,13 +242,13 @@
                   "@type": [
                     "schema:Thing"
                   ],
-                  "schema:name": "Silicon photodiode detector"
+                  "schema:name": "Grating monochromator"
                 },
                 {
                   "@type": [
                     "schema:Thing"
                   ],
-                  "schema:name": "Grating monochromator"
+                  "schema:name": "Silicon photodiode detector"
                 },
                 {
                   "@type": [
@@ -292,7 +293,8 @@
         {
           "@id": "ex:absorbanceMeasurementAttempt01",
           "@type": [
-            "prov:Activity"
+            "prov:Activity",
+            "cdifact:Measurement"
           ],
           "schema:actionStatus": {"@id": "schema:FailedActionStatus"},
           "schema:error": "Air bubble in the cuvette gave an unstable reading; the reading was rejected and the measurement repeated.",
@@ -308,7 +310,8 @@
         {
           "@id": "ex:absorbanceMeasurement",
           "@type": [
-            "prov:Activity"
+            "prov:Activity",
+            "cdifact:Measurement"
           ],
           "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
           "schema:name": "Absorbance measurement",
@@ -319,7 +322,6 @@
             {"@id": "ex:laboratory01"}
           ],
           "prov:used": [
-            {"@id": "ex:spectrophotometer01"},
             {
               "@id": "ex:colourReagent01",
               "@type": [
@@ -332,6 +334,8 @@
                 {"@id": "https://www.wikidata.org/entity/Q2356542"}
               ]
             },
+            {"@id": "ex:waterSample01"},
+            {"@id": "ex:spectrophotometer01"},
             {
               "@id": "ex:cuvette01",
               "@type": [
@@ -343,8 +347,7 @@
               "schema:additionalType": [
                 {"@id": "https://www.wikidata.org/entity/Q3099911"}
               ]
-            },
-            {"@id": "ex:waterSample01"}
+            }
           ],
           "prov:startedAtTime": "2026-11-05T10:18:00+00:00",
           "schema:description": "Colour reagent added to an aliquot of the sample; absorbance read at 540 nm against a reagent blank.",
@@ -407,7 +410,8 @@
         {
           "@id": "ex:blankCorrection",
           "@type": [
-            "prov:Activity"
+            "prov:Activity",
+            "cdifact:DataAdjustmentAndNormalization"
           ],
           "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
           "schema:name": "Blank correction",
@@ -451,7 +455,8 @@
         {
           "@id": "ex:calibrationDerivation",
           "@type": [
-            "prov:Activity"
+            "prov:Activity",
+            "cdifact:VariableAndUnitDerivation"
           ],
           "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
           "schema:name": "Calibration-based derivation",
@@ -459,9 +464,9 @@
           "prov:endedAtTime": "2026-11-05T10:23:18+00:00",
           "prov:wasAssociatedWith": {"@id": "ex:analyst01"},
           "prov:used": [
-            {"@id": "ex:calibrationCurve"},
+            {"@id": "ex:analysisSoftware"},
             {"@id": "ex:correctedAbsorbance"},
-            {"@id": "ex:analysisSoftware"}
+            {"@id": "ex:calibrationCurve"}
           ],
           "prov:startedAtTime": "2026-11-05T10:23:14+00:00",
           "schema:description": "Concentration computed from corrected absorbance with the calibration curve.",
@@ -481,15 +486,6 @@
             "schema:encodingFormat": "text/csv"
           },
           "schema:additionalProperty": [
-            {
-              "@type": [
-                "schema:PropertyValue"
-              ],
-              "schema:name": "Limit of detection",
-              "schema:propertyID": "limit of detection",
-              "schema:value": 0.02,
-              "schema:unitText": "mg/L"
-            },
             {
               "@type": [
                 "schema:PropertyValue"
@@ -514,21 +510,31 @@
               "schema:name": "Calibration intercept",
               "schema:propertyID": "calibration intercept",
               "schema:value": 0.003
+            },
+            {
+              "@type": [
+                "schema:PropertyValue"
+              ],
+              "schema:name": "Limit of detection",
+              "schema:propertyID": "limit of detection",
+              "schema:value": 0.02,
+              "schema:unitText": "mg/L"
             }
           ]
         },
         {
           "@id": "ex:uncertaintyAssessment",
           "@type": [
-            "prov:Activity"
+            "prov:Activity",
+            "cdifact:Analysis"
           ],
           "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
           "schema:name": "Uncertainty assessment",
           "schema:position": 6,
           "prov:wasAssociatedWith": {"@id": "ex:analyst01"},
           "prov:used": [
-            {"@id": "ex:concentration"},
-            {"@id": "ex:analysisSoftware"}
+            {"@id": "ex:analysisSoftware"},
+            {"@id": "ex:concentration"}
           ],
           "schema:description": "Combined standard uncertainty of the concentration from calibration, repeatability and volume contributions.",
           "prov:generated": {
@@ -558,14 +564,14 @@
         {
           "@id": "ex:validation",
           "@type": [
-            "prov:Activity"
+            "prov:Activity",
+            "cdifact:DataValidation"
           ],
           "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
           "schema:name": "Validation",
           "schema:position": 7,
           "prov:wasAssociatedWith": {"@id": "ex:analyst01"},
           "prov:used": [
-            {"@id": "ex:analysisSoftware"},
             {
               "@id": "ex:validationCriterion",
               "@type": [
@@ -575,8 +581,9 @@
               "schema:name": "Acceptance criterion: relative expanded uncertainty at most 10 %",
               "schema:url": "https://example.org/cdif-prov/methods/acceptance-criterion"
             },
+            {"@id": "ex:concentrationUncertainty"},
             {"@id": "ex:concentration"},
-            {"@id": "ex:concentrationUncertainty"}
+            {"@id": "ex:analysisSoftware"}
           ],
           "schema:description": "Concentration and its uncertainty checked against the acceptance criterion for the method."
         }

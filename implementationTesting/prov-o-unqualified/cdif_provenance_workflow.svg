@@ -268,7 +268,7 @@
 <title>n11</title>
 <polygon fill="#9fb1fc" stroke="none" points="921.88,-1097 921.88,-1207 1215.62,-1207 1215.62,-1097 921.88,-1097"/>
 <text xml:space="preserve" text-anchor="start" x="1039.5" y="-1194.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:fes2Step1</text>
-<text xml:space="preserve" text-anchor="start" x="1041.38" y="-1176.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Activity</text>
+<text xml:space="preserve" text-anchor="start" x="948.38" y="-1176.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">cdifact:DataAdjustmentAndNormalization, prov:Activity</text>
 <text xml:space="preserve" text-anchor="start" x="925.88" y="-1157.5" font-family="Helvetica,sans-Serif" font-size="10.00">prov:endedAtTime: 2024&#45;10&#45;23T14:10:04.994552</text>
 <text xml:space="preserve" text-anchor="start" x="925.88" y="-1139.5" font-family="Helvetica,sans-Serif" font-size="10.00">prov:startedAtTime: 2024&#45;10&#45;23T14:09:56.823447</text>
 <text xml:space="preserve" text-anchor="start" x="925.88" y="-1121.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: Normalize the absorption spectrum (Larch Athena)</text>
@@ -287,7 +287,7 @@
 <title>n12</title>
 <polygon fill="#9fb1fc" stroke="none" points="921.5,-723 921.5,-833 1216,-833 1216,-723 921.5,-723"/>
 <text xml:space="preserve" text-anchor="start" x="1039.5" y="-820.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:fes2Step2</text>
-<text xml:space="preserve" text-anchor="start" x="1041.38" y="-802.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Activity</text>
+<text xml:space="preserve" text-anchor="start" x="1000.12" y="-802.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">cdifact:Derivation, prov:Activity</text>
 <text xml:space="preserve" text-anchor="start" x="925.5" y="-783.5" font-family="Helvetica,sans-Serif" font-size="10.00">prov:endedAtTime: 2024&#45;10&#45;23T14:10:05.023876</text>
 <text xml:space="preserve" text-anchor="start" x="925.5" y="-765.5" font-family="Helvetica,sans-Serif" font-size="10.00">prov:startedAtTime: 2024&#45;10&#45;23T14:09:56.910615</text>
 <g id="a_node12_3"><a xlink:href="#" xlink:title="Compute scattering paths from the structure (Larch FEFF)">
@@ -309,7 +309,7 @@
 <title>n13</title>
 <polygon fill="#9fb1fc" stroke="none" points="939.5,-212 939.5,-322 1198,-322 1198,-212 939.5,-212"/>
 <text xml:space="preserve" text-anchor="start" x="1039.5" y="-309.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:fes2Step3</text>
-<text xml:space="preserve" text-anchor="start" x="1041.38" y="-291.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Activity</text>
+<text xml:space="preserve" text-anchor="start" x="989.62" y="-291.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">cdifact:DataExtraction, prov:Activity</text>
 <text xml:space="preserve" text-anchor="start" x="943.5" y="-272.5" font-family="Helvetica,sans-Serif" font-size="10.00">prov:endedAtTime: 2024&#45;10&#45;23T14:10:09.006182</text>
 <text xml:space="preserve" text-anchor="start" x="943.5" y="-254.5" font-family="Helvetica,sans-Serif" font-size="10.00">prov:startedAtTime: 2024&#45;10&#45;23T14:09:57.007640</text>
 <text xml:space="preserve" text-anchor="start" x="943.5" y="-236.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: Select the paths to fit (Larch select paths)</text>
@@ -328,7 +328,7 @@
 <title>n14</title>
 <polygon fill="#9fb1fc" stroke="none" points="933.5,-453 933.5,-563 1204,-563 1204,-453 933.5,-453"/>
 <text xml:space="preserve" text-anchor="start" x="1039.5" y="-550.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:fes2Step4</text>
-<text xml:space="preserve" text-anchor="start" x="1041.38" y="-532.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Activity</text>
+<text xml:space="preserve" text-anchor="start" x="1003.5" y="-532.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">cdifact:Analysis, prov:Activity</text>
 <text xml:space="preserve" text-anchor="start" x="937.5" y="-513.5" font-family="Helvetica,sans-Serif" font-size="10.00">prov:endedAtTime: 2024&#45;10&#45;23T14:10:18.969215</text>
 <text xml:space="preserve" text-anchor="start" x="937.5" y="-495.5" font-family="Helvetica,sans-Serif" font-size="10.00">prov:startedAtTime: 2024&#45;10&#45;23T14:09:57.141933</text>
 <text xml:space="preserve" text-anchor="start" x="937.5" y="-477.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: Fit the paths to the spectrum (Larch Artemis)</text>
