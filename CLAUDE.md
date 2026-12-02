@@ -44,11 +44,12 @@ Authored here:
 - `vocabularies/PROV_Classes.ttl`, the Dagstuhl provenance classes;
 - `vocabularies/CDIF_Activities.json`, the CDIF provenance activity vocabulary
   (`https://w3id.org/cdif/concepts/provenance/activity/`, plus seven GSBPM 5.2 concepts under
-  `https://w3id.org/cdif/concepts/GSBPM-5.2/activity/`). It is generated outside this repo
-  (`fix_cdif_activities.py`, from the CDIF_Activities draft), with `skos:notation` added here: keep
-  each concept's notation equal to its IRI's last segment, which the build checks and the w3id rules
-  map onto `vocabularies/concepts/<IRI path>.*`. It does NOT yet pass the concept-scheme profile's
-  JSON Schema (it uses term aliases such as `prefLabel`, not `skos:prefLabel`); SHACL passes;
+  `https://w3id.org/cdif/concepts/GSBPM-5.2/activity/`), all beneath one top concept, `…/activity/activity`.
+  It started from `fix_cdif_activities.py`'s output (from the Dagstuhl CDIF_Activities draft) and is
+  now edited here, as a nested scheme tree with `skos:` keys (the concept-scheme profile's form):
+  keep `skos:broader` on each concept as well as the nesting, and each concept's notation equal to
+  its IRI's last segment, which the build checks and the w3id rules map onto
+  `vocabularies/concepts/<IRI path>.*`;
 - `vocabularies/activityTypes.jsonld`, the DEPRECATED v0.1 activity types
   (`https://w3id.org/cdif/provenance/activityType/`), kept so its IRIs resolve. Every concept is
   `owl:deprecated` with `dcterms:isReplacedBy` its CDIF replacement, or the geochemistry concept

@@ -3,13 +3,13 @@
 Build the published files for a SKOS vocabulary from its JSON-LD source.
 
 The JSON-LD file is the only file anyone edits. Two source layouts are accepted:
-  - a nested tree (activityTypes.jsonld, the deprecated v0.1 vocabulary): the scheme
-    is the root object and concepts hang from skos:hasTopConcept / skos:narrower, with
-    CURIE @ids;
-  - a flat @graph (CDIF_Activities.json, the CDIF provenance activity vocabulary): one
-    node per concept or scheme, with full-IRI @ids, in more than one namespace
-    (https://w3id.org/cdif/concepts/provenance/activity/ and
-    https://w3id.org/cdif/concepts/GSBPM-5.2/activity/).
+  - a nested tree, the CDIF concept-scheme profile's form: the scheme is the root
+    object and concepts hang from skos:hasTopConcept / skos:narrower, with CURIE or
+    full-IRI @ids. activityTypes.jsonld (the deprecated v0.1 vocabulary) and
+    CDIF_Activities.json (the CDIF provenance activity vocabulary, whose concepts are
+    in two namespaces: https://w3id.org/cdif/concepts/provenance/activity/ and
+    https://w3id.org/cdif/concepts/GSBPM-5.2/activity/) are both in this form;
+  - a flat @graph: one node per concept or scheme, with full-IRI @ids.
 
 From it this writes:
   - <name>.ttl beside it: the whole scheme in Turtle. This is the input the
@@ -18,10 +18,11 @@ From it this writes:
   - one .jsonld and .ttl file per concept, holding that concept's own statements,
     with its broader/narrower concepts and its scheme as {"@id"} references. w3id
     serves these for a concept IRI, so each IRI dereferences to its own skos:Concept
-    rather than to the whole scheme. Nested tree: <folder>/<scheme's last
-    segment>/<localName>.*. Flat graph: <folder>/concepts/<IRI path after
-    https://w3id.org/cdif/concepts/>.*, e.g.
-    vocabularies/concepts/provenance/activity/Sampling.jsonld.
+    rather than to the whole scheme. A concept under https://w3id.org/cdif/concepts/
+    goes to <folder>/concepts/<IRI path after that root>.*, e.g.
+    vocabularies/concepts/provenance/activity/Sampling.jsonld; otherwise a nested
+    tree uses <folder>/<scheme's last segment>/<localName>.* and a flat graph needs
+    --concept-dir.
 
 The concept's local name (the part of its IRI after the scheme namespace) must
 equal its skos:notation; the build fails otherwise, because the w3id rules map
@@ -133,22 +134,33 @@ def build(source, concept_dir=None):
     ctx = doc['@context']
     scheme = doc['@id']
     folder, name = os.path.split(source)
-    concept_dir = scheme.rstrip('/').rsplit('/', 1)[1]
-    ns_prefix = next(p for p, ns in ctx.items() if ns == scheme + '/')
+    # A scheme under CONCEPTS_ROOT (CDIF_Activities.json) mirrors each concept's IRI path
+    # below <folder>/concepts/; any other (activityTypes.jsonld) uses <folder>/<scheme's last segment>/.
+    mirror = scheme.startswith(CONCEPTS_ROOT)
+    root = os.path.join(folder, 'concepts' if mirror else scheme.rstrip('/').rsplit('/', 1)[1])
+
+    def expand(cid):
+        prefix, _, rest = cid.partition(':')
+        ns = ctx.get(prefix)
+        return ns + rest if isinstance(ns, str) and not rest.startswith('//') else cid
 
     out = {os.path.join(folder, os.path.splitext(name)[0] + '.ttl'): to_turtle(doc)}
     for c in concepts(doc['skos:hasTopConcept']):
-        local = c['@id'].split(':', 1)[1]
-        if not c['@id'].startswith(ns_prefix + ':') or local != c['skos:notation']:
-            sys.exit(f"{c['@id']}: local name must equal skos:notation ({c['skos:notation']!r})")
+        iri = expand(c['@id'])
+        local = iri.rstrip('/').rsplit('/', 1)[1]
+        inside = iri.startswith(CONCEPTS_ROOT) if mirror else iri == scheme + '/' + local
+        if not inside or local != c['skos:notation']:
+            sys.exit(f"{c['@id']}: local name must equal skos:notation ({c['skos:notation']!r}) "
+                     f"and the IRI must lie under {CONCEPTS_ROOT if mirror else scheme + '/'}")
         node = copy.deepcopy(c)
         if 'skos:narrower' in node:
             node['skos:narrower'] = [{'@id': n['@id']} for n in node['skos:narrower']]
         node = {'@context': ctx, **node}
-        base = os.path.join(folder, concept_dir, local)
+        base = (os.path.join(root, *iri[len(CONCEPTS_ROOT):].split('/')) if mirror
+                else os.path.join(root, local))
         out[base + '.jsonld'] = dump_jsonld(node) + '\n'
         out[base + '.ttl'] = to_turtle(node)
-    return out, os.path.join(folder, concept_dir)
+    return out, root
 
 
 def add_anchors(source, html_path):

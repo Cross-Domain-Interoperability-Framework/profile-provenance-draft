@@ -1,0 +1,42 @@
+@prefix cdifact: <https://w3id.org/cdif/concepts/provenance/activity/> .
+@prefix gsbpm: <https://w3id.org/cdif/concepts/GSBPM-5.2/activity/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+cdifact:activity a skos:Concept ;
+    skos:definition "Top concept for provenance activities."@en ;
+    skos:inScheme cdifact:conceptScheme ;
+    skos:narrower gsbpm:OverarchingActivities,
+        cdifact:Access,
+        cdifact:Aggregation,
+        cdifact:Analysis,
+        cdifact:Archiving,
+        cdifact:Calibration,
+        cdifact:Cataloguing,
+        cdifact:Configuration,
+        cdifact:Count,
+        cdifact:Creation,
+        cdifact:DataAdjustmentAndNormalization,
+        cdifact:DataAndMetadataMappings,
+        cdifact:DataClassificationAndCoding,
+        cdifact:DataExtraction,
+        cdifact:DataHarmonisation,
+        cdifact:DataIntegration,
+        cdifact:DataTransformation,
+        cdifact:DataValidation,
+        cdifact:Derivation,
+        cdifact:DigitalPreservation,
+        cdifact:DisclosureControl,
+        cdifact:ExperimentalDesign,
+        cdifact:FormatStandardization,
+        cdifact:Measurement,
+        cdifact:Observation,
+        cdifact:OutputInterpretationAndExplanation,
+        cdifact:QualityControl,
+        cdifact:SampleExtraction,
+        cdifact:Sampling,
+        cdifact:VariableAndUnitDerivation,
+        cdifact:Weighting ;
+    skos:notation "activity" ;
+    skos:prefLabel "Activity"@en ;
+    skos:topConceptOf cdifact:conceptScheme .
+
