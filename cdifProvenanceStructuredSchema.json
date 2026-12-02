@@ -55,6 +55,9 @@
       }
     },
     "schema:subjectOf": {
+      "required": [
+        "dcterms:conformsTo"
+      ],
       "properties": {
         "dcterms:conformsTo": {
           "type": "array",
@@ -928,6 +931,9 @@
       }
     }
   },
+  "required": [
+    "schema:subjectOf"
+  ],
   "$defs": {
     "ObjectReference": {
       "title": "Object Reference",
@@ -2283,9 +2289,9 @@
         "schema:additionalType": {
           "type": "array",
           "items": {
-            "type": "string"
+            "$ref": "#/$defs/cdifConceptOrTermOrString"
           },
-          "description": "Further classification of this step (e.g. bios:LabProcess for a wet-lab step, schema:CreateAction for a step that produces something)."
+          "description": "Further classification of this step: an @id reference to a concept (e.g. an activity in the CDIF provenance activity vocabulary, https://w3id.org/cdif/concepts/provenance/activity/), a schema:DefinedTerm, or a string label (e.g. bios:LabProcess for a wet-lab step, schema:CreateAction for a step that produces something)."
         },
         "schema:agent": {
           "description": "Agent responsible for carrying out this step",

@@ -149,6 +149,11 @@
               "schema:Action"
             ],
             "schema:name": "Normalize the absorption spectrum (Larch Athena)",
+            "schema:additionalType": [
+              {
+                "@id": "cdifact:DataAdjustmentAndNormalization"
+              }
+            ],
             "schema:position": 1,
             "schema:startTime": "2024-10-23T14:09:56.823447",
             "schema:endTime": "2024-10-23T14:10:04.994552",
@@ -264,6 +269,11 @@
               "schema:Action"
             ],
             "schema:name": "Compute scattering paths from the structure (Larch FEFF)",
+            "schema:additionalType": [
+              {
+                "@id": "cdifact:Derivation"
+              }
+            ],
             "schema:position": 2,
             "schema:startTime": "2024-10-23T14:09:56.910615",
             "schema:endTime": "2024-10-23T14:10:05.023876",
@@ -335,6 +345,11 @@
               "schema:Action"
             ],
             "schema:name": "Select the paths to fit (Larch select paths)",
+            "schema:additionalType": [
+              {
+                "@id": "cdifact:DataExtraction"
+              }
+            ],
             "schema:position": 3,
             "schema:startTime": "2024-10-23T14:09:57.007640",
             "schema:endTime": "2024-10-23T14:10:09.006182",
@@ -441,6 +456,11 @@
               "schema:Action"
             ],
             "schema:name": "Fit the paths to the spectrum (Larch Artemis)",
+            "schema:additionalType": [
+              {
+                "@id": "cdifact:Analysis"
+              }
+            ],
             "schema:position": 4,
             "schema:startTime": "2024-10-23T14:09:57.141933",
             "schema:endTime": "2024-10-23T14:10:18.969215",

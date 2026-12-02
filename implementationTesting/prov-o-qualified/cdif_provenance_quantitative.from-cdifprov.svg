@@ -56,7 +56,7 @@
 <title>n11</title>
 <polygon fill="#9fb1fc" stroke="none" points="1342.12,-2488.36 1342.12,-2634.36 1656.88,-2634.36 1656.88,-2488.36 1342.12,-2488.36"/>
 <text xml:space="preserve" text-anchor="start" x="1434.62" y="-2621.86" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:absorbanceMeasurement</text>
-<text xml:space="preserve" text-anchor="start" x="1472.12" y="-2603.86" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Activity</text>
+<text xml:space="preserve" text-anchor="start" x="1423.38" y="-2603.86" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">cdifact:Measurement, prov:Activity</text>
 <text xml:space="preserve" text-anchor="start" x="1346.12" y="-2584.86" font-family="Helvetica,sans-Serif" font-size="10.00">prov:endedAtTime: 2026&#45;11&#45;05T10:19:00+00:00</text>
 <text xml:space="preserve" text-anchor="start" x="1346.12" y="-2566.86" font-family="Helvetica,sans-Serif" font-size="10.00">prov:startedAtTime: 2026&#45;11&#45;05T10:18:00+00:00</text>
 <g id="a_node4_0"><a xlink:href="#" xlink:title="Colour reagent added to an aliquot of the sample; absorbance read at 540 nm against a reagent blank.">
@@ -228,7 +228,7 @@
 <title>n12</title>
 <polygon fill="#9fb1fc" stroke="none" points="1357.12,-1999.36 1357.12,-2127.36 1641.88,-2127.36 1641.88,-1999.36 1357.12,-1999.36"/>
 <text xml:space="preserve" text-anchor="start" x="1411" y="-2114.86" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:absorbanceMeasurementAttempt01</text>
-<text xml:space="preserve" text-anchor="start" x="1472.12" y="-2096.86" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Activity</text>
+<text xml:space="preserve" text-anchor="start" x="1423.38" y="-2096.86" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">cdifact:Measurement, prov:Activity</text>
 <text xml:space="preserve" text-anchor="start" x="1361.12" y="-2077.86" font-family="Helvetica,sans-Serif" font-size="10.00">prov:endedAtTime: 2026&#45;11&#45;05T10:13:00+00:00</text>
 <text xml:space="preserve" text-anchor="start" x="1361.12" y="-2059.86" font-family="Helvetica,sans-Serif" font-size="10.00">prov:startedAtTime: 2026&#45;11&#45;05T10:12:00+00:00</text>
 <g id="a_node5_3"><a xlink:href="#" xlink:title="Air bubble in the cuvette gave an unstable reading; the reading was rejected and the measurement repeated.">
@@ -420,7 +420,7 @@
 <title>n17</title>
 <polygon fill="#9fb1fc" stroke="none" points="1336.5,-1603.36 1336.5,-1731.36 1662.5,-1731.36 1662.5,-1603.36 1336.5,-1603.36"/>
 <text xml:space="preserve" text-anchor="start" x="1455.25" y="-1718.86" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:blankCorrection</text>
-<text xml:space="preserve" text-anchor="start" x="1472.12" y="-1700.86" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Activity</text>
+<text xml:space="preserve" text-anchor="start" x="1379.12" y="-1700.86" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">cdifact:DataAdjustmentAndNormalization, prov:Activity</text>
 <text xml:space="preserve" text-anchor="start" x="1340.5" y="-1681.86" font-family="Helvetica,sans-Serif" font-size="10.00">prov:endedAtTime: 2026&#45;11&#45;05T10:21:04+00:00</text>
 <text xml:space="preserve" text-anchor="start" x="1340.5" y="-1663.86" font-family="Helvetica,sans-Serif" font-size="10.00">prov:startedAtTime: 2026&#45;11&#45;05T10:21:00+00:00</text>
 <g id="a_node10_7"><a xlink:href="#" xlink:title="Reagent&#45;blank absorbance subtracted from the sample absorbance.">
@@ -569,7 +569,7 @@
 <title>n20</title>
 <polygon fill="#9fb1fc" stroke="none" points="1335,-1080.36 1335,-1208.36 1664,-1208.36 1664,-1080.36 1335,-1080.36"/>
 <text xml:space="preserve" text-anchor="start" x="1444" y="-1195.86" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:calibrationDerivation</text>
-<text xml:space="preserve" text-anchor="start" x="1472.12" y="-1177.86" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Activity</text>
+<text xml:space="preserve" text-anchor="start" x="1396" y="-1177.86" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">cdifact:VariableAndUnitDerivation, prov:Activity</text>
 <text xml:space="preserve" text-anchor="start" x="1339" y="-1158.86" font-family="Helvetica,sans-Serif" font-size="10.00">prov:endedAtTime: 2026&#45;11&#45;05T10:23:18+00:00</text>
 <text xml:space="preserve" text-anchor="start" x="1339" y="-1140.86" font-family="Helvetica,sans-Serif" font-size="10.00">prov:startedAtTime: 2026&#45;11&#45;05T10:23:14+00:00</text>
 <g id="a_node13_11"><a xlink:href="#" xlink:title="Concentration computed from corrected absorbance with the calibration curve.">
@@ -812,7 +812,7 @@
 <title>n30</title>
 <polygon fill="#9fb1fc" stroke="none" points="1340.25,-3436.36 1340.25,-3564.36 1658.75,-3564.36 1658.75,-3436.36 1340.25,-3436.36"/>
 <text xml:space="preserve" text-anchor="start" x="1436.5" y="-3551.86" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:instrumentCalibration01</text>
-<text xml:space="preserve" text-anchor="start" x="1472.12" y="-3533.86" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Activity</text>
+<text xml:space="preserve" text-anchor="start" x="1429.75" y="-3533.86" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">cdifact:Calibration, prov:Activity</text>
 <text xml:space="preserve" text-anchor="start" x="1344.25" y="-3514.86" font-family="Helvetica,sans-Serif" font-size="10.00">prov:endedAtTime: 2026&#45;11&#45;05T10:05:00+00:00</text>
 <text xml:space="preserve" text-anchor="start" x="1344.25" y="-3496.86" font-family="Helvetica,sans-Serif" font-size="10.00">prov:startedAtTime: 2026&#45;11&#45;05T09:40:00+00:00</text>
 <g id="a_node23_15"><a xlink:href="#" xlink:title="Absorbance of five certified standards measured to fit the response line used to convert sample absorbance to concentration.">
@@ -835,7 +835,7 @@
 <title>n34</title>
 <polygon fill="#9fb1fc" stroke="none" points="1339.12,-624.36 1339.12,-716.36 1659.88,-716.36 1659.88,-624.36 1339.12,-624.36"/>
 <text xml:space="preserve" text-anchor="start" x="1438.38" y="-703.86" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:uncertaintyAssessment</text>
-<text xml:space="preserve" text-anchor="start" x="1472.12" y="-685.86" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Activity</text>
+<text xml:space="preserve" text-anchor="start" x="1434.25" y="-685.86" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">cdifact:Analysis, prov:Activity</text>
 <g id="a_node27_16"><a xlink:href="#" xlink:title="Combined standard uncertainty of the concentration from calibration, repeatability and volume contributions.">
 <text xml:space="preserve" text-anchor="start" x="1343.12" y="-666.86" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: Combined standard uncertainty of the concentrat…</text>
 </a>
@@ -856,7 +856,7 @@
 <title>n36</title>
 <polygon fill="#9fb1fc" stroke="none" points="1340.25,-384.36 1340.25,-476.36 1658.75,-476.36 1658.75,-384.36 1340.25,-384.36"/>
 <text xml:space="preserve" text-anchor="start" x="1469.88" y="-463.86" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:validation</text>
-<text xml:space="preserve" text-anchor="start" x="1472.12" y="-445.86" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Activity</text>
+<text xml:space="preserve" text-anchor="start" x="1421.5" y="-445.86" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">cdifact:DataValidation, prov:Activity</text>
 <g id="a_node29_17"><a xlink:href="#" xlink:title="Concentration and its uncertainty checked against the acceptance criterion for the method.">
 <text xml:space="preserve" text-anchor="start" x="1344.25" y="-426.86" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: Concentration and its uncertainty checked again…</text>
 </a>

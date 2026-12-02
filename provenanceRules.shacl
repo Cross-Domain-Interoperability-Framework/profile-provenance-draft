@@ -75,13 +75,11 @@ cdifd:CDIFDefinedTermShape a sh:NodeShape ;
                         sh:minCount 1 ;
                         sh:path schema:termCode ] ] ) ;
     sh:property [ sh:message "inDefinedTermSet identifies the controlled vocabulary from which this term comes; should be a URI or string identifier" ;
-            sh:minCount 0 ;
             sh:or ( [ sh:nodeKind sh:IRI ] [ sh:datatype xsd:string ] ) ;
             sh:path schema:inDefinedTermSet ;
             sh:severity sh:Info ],
         [ sh:datatype xsd:string ;
             sh:message "schema:termCode (a short code or notation for the term within its vocabulary, analogous to skos:notation), if given, must be a string." ;
-            sh:minCount 0 ;
             sh:path schema:termCode ;
             sh:severity sh:Warning ],
         [ sh:datatype xsd:string ;
@@ -163,7 +161,7 @@ cdifd:CDIFIdentifierShape a sh:NodeShape ;
       }""" ] .
 
 cdifd:CDIFIdentifierTypeTermShape a sh:NodeShape ;
-    sh:message "identifier rules. A Term must have a name (label) or an identifier. It should have both!." ;
+    sh:message "A DefinedTerm used as a schema:propertyID should have a schema:identifier." ;
     sh:property [ sh:message "identifier rules. a defined term should have an identifier that is a resolvable URI" ;
             sh:minCount 1 ;
             sh:or ( [ sh:nodeKind sh:Literal ] [ sh:and ( [ sh:class schema:PropertyValue ] [ sh:or ( [ sh:property [ sh:datatype xsd:string ;
@@ -176,8 +174,6 @@ cdifd:CDIFIdentifierTypeTermShape a sh:NodeShape ;
                                                         sh:pattern "^https?:\\/\\/[^\\s]+$" ] ] ) ] ) ] ) ;
             sh:path schema:identifier ] ;
     sh:target [ a sh:SPARQLTarget ;
-            sh:prefixes ( [ sh:namespace "http://schema.org/" ;
-                        sh:prefix "schema" ] ) ;
             sh:select """
       PREFIX schema: <http://schema.org/>
       SELECT DISTINCT ?this
@@ -189,9 +185,27 @@ cdifd:CDIFIdentifierTypeTermShape a sh:NodeShape ;
         }""" ] .
 
 cdifd:CDIFLabeledLinkShape a sh:NodeShape ;
-    sh:property [ sh:datatype xsd:string ;
-            sh:message "A schema:CreativeWork should have a schema:url, an http(s), ftp(s), sftp, s3 or gs URL. Whether it resolves is not tested." ;
+    sh:property [ sh:message "A labeled link (a schema:CreativeWork given as a licence, terms of service, documentation, publishing principles, conditions of access, external definition or source) should have a schema:url." ;
             sh:minCount 1 ;
+            sh:path schema:url ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:select """
+            PREFIX schema: <http://schema.org/>
+            PREFIX spdx: <http://spdx.org/rdf/terms#>
+            PREFIX cdif: <https://w3id.org/cdif/>
+            PREFIX prov: <http://www.w3.org/ns/prov#>
+            SELECT DISTINCT ?this WHERE {
+                ?s (schema:license|schema:conditionsOfAccess|schema:publishingPrinciples
+                    |schema:documentation|schema:termsOfService|spdx:license
+                    |cdif:externalDefinition|prov:wasDerivedFrom|schema:url) ?this .
+                ?this a schema:CreativeWork .
+            }
+        """ ] .
+
+cdifd:CDIFLabeledLinkUrlValueShape a sh:NodeShape ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:message "A schema:CreativeWork's schema:url should be an http(s), ftp(s), sftp, s3 or gs URL. Whether it resolves is not tested." ;
             sh:path schema:url ;
             sh:pattern "^(https?|ftps?|sftp|s3|gs)://[^\\s]+$" ;
             sh:severity sh:Warning ] ;
@@ -216,7 +230,7 @@ cdifd:CDIFLinkRoleShape a sh:NodeShape ;
 
 cdifd:CDIFOrganizationShape a sh:NodeShape ;
     sh:message "Organization must have an @id IRI, a non-empty schema:name, or an identifier that is a string. A name that is present but empty does not satisfy this." ;
-    sh:or ( [ sh:nodeKind sh:IRI ] [ sh:property cdifd:organizationNameProperty ] [ sh:property [ sh:message "an organization should have an identifier that is a URI; use of ORCID is strongly encouraged" ;
+    sh:or ( [ sh:nodeKind sh:IRI ] [ sh:property cdifd:organizationNameProperty ] [ sh:property [ sh:message "an organization should have an identifier that is a URI; a ROR IRI (https://ror.org/...) is preferred" ;
                         sh:minCount 1 ;
                         sh:nodeKind sh:IRIOrLiteral ;
                         sh:path schema:identifier ] ] ) ;
@@ -319,7 +333,6 @@ cdifd:CDIFadditionalPropertyShape a sh:NodeShape ;
             sh:path schema:value ],
         [ sh:datatype xsd:string ;
             sh:message "a url for the additionalProperty is expected to be a resolvable HTTP URI, but we aren't testing to see if the URL resolves...." ;
-            sh:minCount 0 ;
             sh:path schema:url ;
             sh:pattern "^https?:\\/\\/[^\\s]+$" ;
             sh:severity sh:Info ],
@@ -601,7 +614,6 @@ cdifd:additionalPropertyNameProperty a sh:PropertyShape ;
 
 cdifd:affiliationProperty a sh:PropertyShape ;
     sh:message "Optional: an affiliation must have object schema:Organization" ;
-    sh:minCount 0 ;
     sh:or ( [ sh:class schema:Organization ] [ sh:nodeKind sh:IRI ] ) ;
     sh:path schema:affiliation ;
     sh:severity sh:Warning .

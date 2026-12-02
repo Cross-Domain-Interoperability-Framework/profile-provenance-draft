@@ -515,7 +515,7 @@
 <title>n6</title>
 <polygon fill="#9fb1fc" stroke="none" points="1062.5,-584 1062.5,-640 1244.5,-640 1244.5,-584 1062.5,-584"/>
 <text xml:space="preserve" text-anchor="start" x="1092.75" y="-627.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:climateProfileWorkflow</text>
-<text xml:space="preserve" text-anchor="start" x="1126.12" y="-609.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Activity</text>
+<text xml:space="preserve" text-anchor="start" x="1084.88" y="-609.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">cdifact:Derivation, prov:Activity</text>
 <text xml:space="preserve" text-anchor="start" x="1066.5" y="-590.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: Climate Profile workflow</text>
 <polygon fill="none" stroke="black" points="1062.5,-584 1062.5,-640 1244.5,-640 1244.5,-584 1062.5,-584"/>
 </g>
@@ -524,7 +524,7 @@
 <title>n17</title>
 <polygon fill="#9fb1fc" stroke="none" points="1471.5,-3139 1471.5,-3213 1739,-3213 1739,-3139 1471.5,-3139"/>
 <text xml:space="preserve" text-anchor="start" x="1475.5" y="-3200.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">&lt;urn:int&#45;esseric:1d12ef34&#45;74f2&#45;4566&#45;8e2b&#45;dc430e019e16&gt;</text>
-<text xml:space="preserve" text-anchor="start" x="1577.88" y="-3182.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Activity</text>
+<text xml:space="preserve" text-anchor="start" x="1536.62" y="-3182.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">cdifact:Derivation, prov:Activity</text>
 <text xml:space="preserve" text-anchor="start" x="1475.5" y="-3163.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: Climate Profile Generation</text>
 <text xml:space="preserve" text-anchor="start" x="1475.5" y="-3145.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:position: 5</text>
 <polygon fill="none" stroke="black" points="1471.5,-3139 1471.5,-3213 1739,-3213 1739,-3139 1471.5,-3139"/>
@@ -541,7 +541,7 @@
 <title>n23</title>
 <polygon fill="#9fb1fc" stroke="none" points="1440,-1823 1440,-1915 1770.5,-1915 1770.5,-1823 1440,-1823"/>
 <text xml:space="preserve" text-anchor="start" x="1474" y="-1902.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">&lt;urn:int&#45;esseric:23011d98&#45;d87a&#45;493a&#45;b06e&#45;202d3a41242f&gt;</text>
-<text xml:space="preserve" text-anchor="start" x="1577.88" y="-1884.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Activity</text>
+<text xml:space="preserve" text-anchor="start" x="1532.88" y="-1884.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">cdifact:Aggregation, prov:Activity</text>
 <g id="a_node22_26"><a xlink:href="#" xlink:title="Combine cropped NetCDF files covering consecutive time periods into a single continuous climate dataset for the selected variable and scenario.">
 <text xml:space="preserve" text-anchor="start" x="1444" y="-1865.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: Combine cropped NetCDF files covering consecuti…</text>
 </a>
@@ -562,7 +562,7 @@
 <title>n27</title>
 <polygon fill="#9fb1fc" stroke="none" points="1450.5,-731 1450.5,-823 1760,-823 1760,-731 1450.5,-731"/>
 <text xml:space="preserve" text-anchor="start" x="1472.88" y="-810.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">&lt;urn:int&#45;esseric:263bd85c&#45;0263&#45;4cb7&#45;8451&#45;8c66a414d580&gt;</text>
-<text xml:space="preserve" text-anchor="start" x="1577.88" y="-792.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Activity</text>
+<text xml:space="preserve" text-anchor="start" x="1542.25" y="-792.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">cdifact:Access, prov:Activity</text>
 <g id="a_node26_27"><a xlink:href="#" xlink:title="Download historical and future climate projections from the Copernicus Climate Data Store (CDS) using the EU&#45;CORDEX regional climate model. Data are retrieved for the selected area of interest and cropped to the study area before storage.">
 <text xml:space="preserve" text-anchor="start" x="1454.5" y="-773.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: Download historical and future climate projecti…</text>
 </a>
@@ -583,7 +583,7 @@
 <title>n44</title>
 <polygon fill="#9fb1fc" stroke="none" points="1450.5,-482 1450.5,-574 1760,-574 1760,-482 1450.5,-482"/>
 <text xml:space="preserve" text-anchor="start" x="1474.75" y="-561.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">&lt;urn:int&#45;esseric:837b63f7&#45;de5c&#45;4b15&#45;b2f7&#45;33ee051a416d&gt;</text>
-<text xml:space="preserve" text-anchor="start" x="1577.88" y="-543.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Activity</text>
+<text xml:space="preserve" text-anchor="start" x="1525.38" y="-543.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">cdifact:DataIntegration, prov:Activity</text>
 <g id="a_node43_28"><a xlink:href="#" xlink:title="Combine historical climate indicators with future climate scenario indicators to produce continuous climate projection datasets covering the full analysis horizon.">
 <text xml:space="preserve" text-anchor="start" x="1454.5" y="-524.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: Combine historical climate indicators with futu…</text>
 </a>
@@ -604,7 +604,7 @@
 <title>n63</title>
 <polygon fill="#9fb1fc" stroke="none" points="1449.75,-615 1449.75,-707 1760.75,-707 1760.75,-615 1449.75,-615"/>
 <text xml:space="preserve" text-anchor="start" x="1472.88" y="-694.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">&lt;urn:int&#45;esseric:d79d4725&#45;73c0&#45;4db2&#45;b538&#45;d70adc69fa10&gt;</text>
-<text xml:space="preserve" text-anchor="start" x="1577.88" y="-676.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Activity</text>
+<text xml:space="preserve" text-anchor="start" x="1501.75" y="-676.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">cdifact:VariableAndUnitDerivation, prov:Activity</text>
 <g id="a_node62_29"><a xlink:href="#" xlink:title="Transform daily climate datasets into annual climate indicators through unit conversion and temporal aggregation.">
 <text xml:space="preserve" text-anchor="start" x="1453.75" y="-657.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: Transform daily climate datasets into annual cl…</text>
 </a>
@@ -725,7 +725,7 @@
 <title>n18</title>
 <polygon fill="#9fb1fc" stroke="none" points="1897,-1489 1897,-1581 2215.5,-1581 2215.5,-1489 1897,-1489"/>
 <text xml:space="preserve" text-anchor="start" x="1924.25" y="-1568.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">&lt;urn:int&#45;esseric:1d6debee&#45;fbab&#45;405a&#45;a6d5&#45;17b63abf6b27&gt;</text>
-<text xml:space="preserve" text-anchor="start" x="2028.88" y="-1550.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Activity</text>
+<text xml:space="preserve" text-anchor="start" x="1960.62" y="-1550.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">cdifact:FormatStandardization, prov:Activity</text>
 <g id="a_node17_30"><a xlink:href="#" xlink:title="Combine spacial average for annual scenario for each variable &#160;1. Annual timeseries of RR (total): Sum of daily precipitation values for each year 2. Annual timeseries of TX (average): Average of daily values for each year 3. Annual timeseries of TG (average): Average of daily values for each year 4. Annual timeseries of TM (average): Average of daily values for each year 5. Annual timeseries of WS (average): Average of daily values for each year 6. Annual timeseries of RH (average): Average of daily values for each year &#160;Converting into a table with a variable per column">
 <text xml:space="preserve" text-anchor="start" x="1901" y="-1531.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: Combine spacial average for annual scenario for…</text>
 </a>
@@ -762,7 +762,7 @@
 <title>n51</title>
 <polygon fill="#9fb1fc" stroke="none" points="1900.38,-1603 1900.38,-1695 2212.12,-1695 2212.12,-1603 1900.38,-1603"/>
 <text xml:space="preserve" text-anchor="start" x="1928" y="-1682.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">&lt;urn:int&#45;esseric:a66a44c5&#45;7515&#45;4cf7&#45;8aaf&#45;ed1b0a37056f&gt;</text>
-<text xml:space="preserve" text-anchor="start" x="2028.88" y="-1664.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Activity</text>
+<text xml:space="preserve" text-anchor="start" x="1977.12" y="-1664.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">cdifact:DataExtraction, prov:Activity</text>
 <g id="a_node50_31"><a xlink:href="#" xlink:title="Read annual climate indicator datasets for the selected scenario and identify climate variables available for analysis.">
 <text xml:space="preserve" text-anchor="start" x="1904.38" y="-1645.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: Read annual climate indicator datasets for the …</text>
 </a>
@@ -783,7 +783,7 @@
 <title>n70</title>
 <polygon fill="#9fb1fc" stroke="none" points="1898.88,-2995 1898.88,-3087 2213.62,-3087 2213.62,-2995 1898.88,-2995"/>
 <text xml:space="preserve" text-anchor="start" x="1925.38" y="-3074.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">&lt;urn:int&#45;esseric:f6aaec6c&#45;4545&#45;4903&#45;a575&#45;6343b42bb4ec&gt;</text>
-<text xml:space="preserve" text-anchor="start" x="2028.88" y="-3056.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Activity</text>
+<text xml:space="preserve" text-anchor="start" x="1952.75" y="-3056.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">cdifact:VariableAndUnitDerivation, prov:Activity</text>
 <g id="a_node69_32"><a xlink:href="#" xlink:title="Calculate annual spatial averages for each climate indicator by averaging across all spatial dimensions while preserving the annual dimension.">
 <text xml:space="preserve" text-anchor="start" x="1902.88" y="-3037.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: Calculate annual spatial averages for each clim…</text>
 </a>
@@ -901,7 +901,7 @@
 <title>n20</title>
 <polygon fill="#9fb1fc" stroke="none" points="1900,-1047 1900,-1139 2212.5,-1139 2212.5,-1047 1900,-1047"/>
 <text xml:space="preserve" text-anchor="start" x="1925.38" y="-1126.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">&lt;urn:int&#45;esseric:2000d200&#45;c47e&#45;4fee&#45;901d&#45;95a7411e0b79&gt;</text>
-<text xml:space="preserve" text-anchor="start" x="2028.88" y="-1108.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Activity</text>
+<text xml:space="preserve" text-anchor="start" x="1952.75" y="-1108.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">cdifact:VariableAndUnitDerivation, prov:Activity</text>
 <g id="a_node19_33"><a xlink:href="#" xlink:title="Convert climate variables to analysis units and aggregate daily observations into annual climate indicators. Temperature variables are converted from Kelvin to Celsius and averaged annually. Precipitation flux is converted to annual precipitation totals. The resulting datasets contain annual climate indicators for each grid point.">
 <text xml:space="preserve" text-anchor="start" x="1904" y="-1089.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: Convert climate variables to analysis units and…</text>
 </a>
@@ -1026,7 +1026,7 @@
 <title>n39</title>
 <polygon fill="#9fb1fc" stroke="none" points="1898.5,-1375 1898.5,-1467 2214,-1467 2214,-1375 1898.5,-1375"/>
 <text xml:space="preserve" text-anchor="start" x="1924.62" y="-1454.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">&lt;urn:int&#45;esseric:611efbd7&#45;69bb&#45;4553&#45;aa59&#45;75e2b3799477&gt;</text>
-<text xml:space="preserve" text-anchor="start" x="2028.88" y="-1436.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Activity</text>
+<text xml:space="preserve" text-anchor="start" x="1983.88" y="-1436.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">cdifact:Aggregation, prov:Activity</text>
 <g id="a_node38_34"><a xlink:href="#" xlink:title="Identify all cropped NetCDF files corresponding to the selected climate variable and scenario, merge them into a single chronological dataset, remove duplicate timestamps, subset to the requested analysis period, and generate a final continuous NetCDF file.">
 <text xml:space="preserve" text-anchor="start" x="1902.5" y="-1417.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: Identify all cropped NetCDF files corresponding…</text>
 </a>
@@ -1079,7 +1079,7 @@
 <title>n38</title>
 <polygon fill="#9fb1fc" stroke="none" points="1897,-887 1897,-979 2215.5,-979 2215.5,-887 1897,-887"/>
 <text xml:space="preserve" text-anchor="start" x="1925.75" y="-966.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">&lt;urn:int&#45;esseric:610f06b7&#45;e0ca&#45;4654&#45;bd4c&#45;d58a8be070fa&gt;</text>
-<text xml:space="preserve" text-anchor="start" x="2028.88" y="-948.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Activity</text>
+<text xml:space="preserve" text-anchor="start" x="1980.88" y="-948.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">cdifact:Configuration, prov:Activity</text>
 <g id="a_node37_35"><a xlink:href="#" xlink:title="Configure the climate model, emission scenario, temporal period, variables, and area of interest. The workflow iterates through the selected climate scenarios and variables.">
 <text xml:space="preserve" text-anchor="start" x="1901" y="-929.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: Configure the climate model, emission scenario,…</text>
 </a>
@@ -1116,7 +1116,7 @@
 <title>n62</title>
 <polygon fill="#9fb1fc" stroke="none" points="1898.12,-727 1898.12,-819 2214.38,-819 2214.38,-727 1898.12,-727"/>
 <text xml:space="preserve" text-anchor="start" x="1923.88" y="-806.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">&lt;urn:int&#45;esseric:d3a8ba05&#45;68a4&#45;4c2d&#45;b07a&#45;3558aa975086&gt;</text>
-<text xml:space="preserve" text-anchor="start" x="2028.88" y="-788.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Activity</text>
+<text xml:space="preserve" text-anchor="start" x="1941.5" y="-788.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">cdifact:Access, cdifact:DataExtraction, prov:Activity</text>
 <g id="a_node61_36"><a xlink:href="#" xlink:title="For each selected scenario and climate variable, retrieve EU&#45;CORDEX NetCDF files from CDS and crop them to the study area. Store the resulting datasets as NetCDF files. Output put in OUT_DIR">
 <text xml:space="preserve" text-anchor="start" x="1902.12" y="-769.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: For each selected scenario and climate variable…</text>
 </a>
@@ -1658,7 +1658,7 @@
 <title>n52</title>
 <polygon fill="#9fb1fc" stroke="none" points="1898.5,-199 1898.5,-291 2214,-291 2214,-199 1898.5,-199"/>
 <text xml:space="preserve" text-anchor="start" x="1926.12" y="-278.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">&lt;urn:int&#45;esseric:a7fb8c52&#45;9898&#45;408f&#45;809b&#45;393d31053ccd&gt;</text>
-<text xml:space="preserve" text-anchor="start" x="2028.88" y="-260.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Activity</text>
+<text xml:space="preserve" text-anchor="start" x="1976.38" y="-260.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">cdifact:DataIntegration, prov:Activity</text>
 <g id="a_node51_38"><a xlink:href="#" xlink:title="Merge annual climate indicator datasets from the historical period and future climate scenarios (RCP4.5 and RCP8.5), remove duplicate years, preserve metadata, and generate continuous climate projection datasets covering the full time horizon.">
 <text xml:space="preserve" text-anchor="start" x="1902.5" y="-241.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: Merge annual climate indicator datasets from th…</text>
 </a>

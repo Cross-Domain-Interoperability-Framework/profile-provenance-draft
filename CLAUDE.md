@@ -105,10 +105,14 @@ violation counts unchanged).
 ## Traps that report PASS while wrong
 
 - **Framing picks the node matching the frame's root `@type` (`schema:Dataset`).**
-  `ODIS_provExampleJulesVerne.json` has an `Action` root, so its framed output describes a different
-  node — that is the one expected mismatch, and the frame must not be widened for it. Any other
-  example whose framed `@id` differs from its source root `@id` means the validator is reporting on
-  the wrong node. The selection (`pick_main_entity`) is fixed in the validation repo, never here.
+  An example whose framed `@id` differs from its source root `@id` means the validator is reporting
+  on the wrong node; one with no `schema:Dataset` frames to `{}`, which the JSON Schema passes. Since
+  2026-12-02 every example has a `schema:Dataset` root (ODIS and the four PROV-O examples were
+  restructured, with CDIF Core placeholder values; README, *Every example is framed on its root
+  dataset*), and none is an expected mismatch. Those five still fail the provenance schema (their
+  activities are not cdifProv activities; `cdif_provenance_core.jsonld` passes only because the
+  schema does not look inside `prov:qualifiedGeneration`): judge a sync by their results staying
+  where they were. The selection (`pick_main_entity`) is fixed in the validation repo, never here.
 - **An `@id` that is not a valid IRI silently drops the node and its incoming triple** during RDF
   expansion, after the JSON Schema gate has passed. Galaxy crates carry spaces and pipes in `@id`s;
   the converters percent-encode definitions and references together. When adding an example, parse

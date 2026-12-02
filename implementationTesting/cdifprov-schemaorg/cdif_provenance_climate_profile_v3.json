@@ -4,7 +4,8 @@
     "prov": "http://www.w3.org/ns/prov#",
     "dcterms": "http://purl.org/dc/terms/",
     "dcat": "http://www.w3.org/ns/dcat#",
-    "ex": "https://example.org/cdif-prov/"
+    "ex": "https://example.org/cdif-prov/",
+    "cdifact": "https://w3id.org/cdif/concepts/provenance/activity/"
   },
   "@id": "ex:climateProfileMetadata",
   "@type": [
@@ -483,6 +484,11 @@
         "schema:Action"
       ],
       "schema:name": "Climate Profile workflow",
+      "schema:additionalType": [
+        {
+          "@id": "cdifact:Derivation"
+        }
+      ],
       "schema:actionProcess": {
         "@id": "urn:int-esseric:6d3df903-9bd4-421e-be9e-3abb55e0c619",
         "@type": [
@@ -501,6 +507,9 @@
             "schema:name": "Raw Data Collection",
             "schema:description": "Download historical and future climate projections from the Copernicus Climate Data Store (CDS) using the EU-CORDEX regional climate model. Data are retrieved for the selected area of interest and cropped to the study area before storage.",
             "schema:additionalType": [
+              {
+                "@id": "cdifact:Access"
+              },
               "GSBPM Collect"
             ],
             "schema:object": [
@@ -533,6 +542,9 @@
                   "schema:name": "S1: Configure climate data request",
                   "schema:description": "Configure the climate model, emission scenario, temporal period, variables, and area of interest. The workflow iterates through the selected climate scenarios and variables.",
                   "schema:additionalType": [
+                    {
+                      "@id": "cdifact:Configuration"
+                    },
                     "GSBPM 2.3-DesignCollection"
                   ],
                   "schema:instrument": [
@@ -649,6 +661,12 @@
                   "schema:name": "S2: Download and crop climate datasets",
                   "schema:description": "For each selected scenario and climate variable, retrieve EU-CORDEX NetCDF files from CDS and crop them to the study area. Store the resulting datasets as NetCDF files. Output put in OUT_DIR",
                   "schema:additionalType": [
+                    {
+                      "@id": "cdifact:Access"
+                    },
+                    {
+                      "@id": "cdifact:DataExtraction"
+                    },
                     "GSBPM 4.3-RunCollection"
                   ],
                   "schema:instrument": [
@@ -680,6 +698,9 @@
             "schema:name": "Climate Data Preparation",
             "schema:description": "Combine cropped NetCDF files covering consecutive time periods into a single continuous climate dataset for the selected variable and scenario.",
             "schema:additionalType": [
+              {
+                "@id": "cdifact:Aggregation"
+              },
               "GSBPM Process"
             ],
             "schema:object": [
@@ -726,6 +747,9 @@
                   "schema:name": "S3: Merge Cropped Climate Datasets",
                   "schema:description": "Identify all cropped NetCDF files corresponding to the selected climate variable and scenario, merge them into a single chronological dataset, remove duplicate timestamps, subset to the requested analysis period, and generate a final continuous NetCDF file.",
                   "schema:additionalType": [
+                    {
+                      "@id": "cdifact:Aggregation"
+                    },
                     "GSBPM Process"
                   ],
                   "schema:instrument": [
@@ -760,6 +784,9 @@
             "schema:name": "Climate Indicator Generation",
             "schema:description": "Transform daily climate datasets into annual climate indicators through unit conversion and temporal aggregation.",
             "schema:additionalType": [
+              {
+                "@id": "cdifact:VariableAndUnitDerivation"
+              },
               "GSBPM 5.5-DeriveNewVariablesAndUnits"
             ],
             "schema:object": [
@@ -810,6 +837,9 @@
                   "schema:name": "S4: Generate annual climate indicators",
                   "schema:description": "Convert climate variables to analysis units and aggregate daily observations into annual climate indicators. Temperature variables are converted from Kelvin to Celsius and averaged annually. Precipitation flux is converted to annual precipitation totals. The resulting datasets contain annual climate indicators for each grid point.",
                   "schema:additionalType": [
+                    {
+                      "@id": "cdifact:VariableAndUnitDerivation"
+                    },
                     "GSBPM 5.7-CalculateAggregates"
                   ],
                   "schema:instrument": [
@@ -867,6 +897,9 @@
             "schema:name": "Climate Scenario Integration",
             "schema:description": "Combine historical climate indicators with future climate scenario indicators to produce continuous climate projection datasets covering the full analysis horizon.",
             "schema:additionalType": [
+              {
+                "@id": "cdifact:DataIntegration"
+              },
               "GSBPM 5.1-IntegrateData"
             ],
             "schema:object": [
@@ -906,6 +939,9 @@
                   "schema:name": "S5: Merge Historical and Scenario Climate Indicators",
                   "schema:description": "Merge annual climate indicator datasets from the historical period and future climate scenarios (RCP4.5 and RCP8.5), remove duplicate years, preserve metadata, and generate continuous climate projection datasets covering the full time horizon.",
                   "schema:additionalType": [
+                    {
+                      "@id": "cdifact:DataIntegration"
+                    },
                     "GSBPM 5.1-IntegrateData"
                   ],
                   "schema:instrument": [
@@ -945,6 +981,9 @@
             "schema:position": 5,
             "schema:name": "Climate Profile Generation",
             "schema:additionalType": [
+              {
+                "@id": "cdifact:Derivation"
+              },
               "GSBPM 6.1-PrepareDraftOutputs"
             ],
             "schema:object": [
@@ -992,6 +1031,9 @@
                   "schema:name": "S6.1: Extract Climate Indicator Time Series",
                   "schema:description": "Read annual climate indicator datasets for the selected scenario and identify climate variables available for analysis.",
                   "schema:additionalType": [
+                    {
+                      "@id": "cdifact:DataExtraction"
+                    },
                     "GSBPM 4.3-RunCollection"
                   ],
                   "schema:object": [
@@ -1015,6 +1057,9 @@
                   "schema:name": "S6.2: Compute Spatial Mean Time Series",
                   "schema:description": "Calculate annual spatial averages for each climate indicator by averaging across all spatial dimensions while preserving the annual dimension.",
                   "schema:additionalType": [
+                    {
+                      "@id": "cdifact:VariableAndUnitDerivation"
+                    },
                     "GSBPM 5.7-CalculateAggregates"
                   ],
                   "schema:instrument": [
@@ -1043,6 +1088,9 @@
                   "schema:name": "S6.3: Export Climate Profile Outputs",
                   "schema:description": "Combine spacial average for annual scenario for each variable \n1.\tAnnual timeseries of RR (total): Sum of daily precipitation values for each year\n2.\tAnnual timeseries of TX (average): Average of daily values for each year\n3.\tAnnual timeseries of TG (average): Average of daily values for each year\n4.\tAnnual timeseries of TM (average): Average of daily values for each year\n5.\tAnnual timeseries of WS (average): Average of daily values for each year\n6.\tAnnual timeseries of RH (average): Average of daily values for each year\n\nConverting into a table with a variable per column",
                   "schema:additionalType": [
+                    {
+                      "@id": "cdifact:FormatStandardization"
+                    },
                     "GSBPM 5.8-FinaliseDataFiles"
                   ],
                   "schema:object": [

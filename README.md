@@ -73,7 +73,7 @@ The [examples/](examples/) folder contains provenance instance documents in vari
 | File | Description |
 |---|---|
 | `exampleCdifProvenance.json`, `exampleEPMAProvenance.json` | The building block's examples, synced from metadataBuildingBlocks: processed seismic survey data, and olivine compositions from the Kilauea Iki lava lake |
-| `ODIS_provExampleJulesVerne.json` | ODIS/OIH provenance example (schema.org Action pattern) |
+| `ODIS_provExampleJulesVerne.json` | ODIS/OIH provenance example: the 3D-scan dataset as the root, generated (`prov:wasGeneratedBy`) by a schema.org Action. Until 2026-12-02 the Action was the root and the dataset its `schema:result`; the root now carries CDIF Core placeholder values (below) |
 | `Bennu-py-GC-MS*.json` | Bennu asteroid py-GC-MS/MS analytical workflow — standard WRROC and ARC profile versions, with source RO-Crates and cdifProv conversions |
 | `FeS2-Analysis.actions.cdifprov.json` | Galaxy FeS2 workflow |
 | `Paper_1_Pt3Sn.actions.cdifprov.json` | Galaxy Pt3Sn catalyst workflow |
@@ -82,7 +82,7 @@ The [examples/](examples/) folder contains provenance instance documents in vari
 | `Paper_3-Au-colloids.actions.cdifprov.json` | Galaxy Au colloids workflow |
 | `Paper_5-LaMnO3*.actions.cdifprov.json` | Galaxy LaMnO3 catalytic behaviour workflow |
 | `Paper_8-EXAFS-fitting.actions.cdifprov.json` | Galaxy EXAFS fitting workflow |
-| `cdif_provenance_*.jsonld` | PROV-O examples: core (a derived dataset; the `-noQaul` version qualifies only the association and the derivation), and qualitative and quantitative assessments |
+| `cdif_provenance_*.jsonld` | PROV-O examples: core (a derived dataset; the `-noQaul` version qualifies only the association and the derivation), and qualitative and quantitative assessments. Each root `prov:Entity` is also a `schema:Dataset`, the subject of `prov:wasGeneratedBy` or `prov:qualifiedGeneration`, with CDIF Core placeholder values (below) |
 | `ddi/` | Two DDI-CDI workflow descriptions (climate profile, sogreen weather data), with a review of the climate-profile model; their cdifProv records are in `implementationTesting/` |
 
 ### Implementation testing
@@ -91,13 +91,13 @@ The [examples/](examples/) folder contains provenance instance documents in vari
 
 Galaxy workflow RO-Crates originate from [Zenodo record 13842780](https://zenodo.org/records/13842780). Galaxy `.actions.cdifprov.json` files were generated using [tools/galaxyROCrateToCDIFActions.py](tools/galaxyROCrateToCDIFActions.py) (one action per step). The HowTo/step conversions of the same crates are in [archive/examples/](archive/examples/). Bennu ARC examples were generated using [tools/WRROCToCdifProv.py](tools/WRROCToCdifProv.py).
 
-#### One example reports on a different node, by design
+#### Every example is framed on its root dataset
 
-Framing selects the node matching the frame's root `@type`, which in `cdifProvenance-frame.jsonld` is `schema:Dataset`. **`ODIS_provExampleJulesVerne.json` has a root typed `Action`**, so framing does not match it and the framed output describes a different node — `…/Dataset-015481461` rather than the source's `…/Action-00252231.json`.
+Framing selects the node matching the frame's root `@type`, which in `cdifProvenance-frame.jsonld` is `schema:Dataset`, so every example's root is a `schema:Dataset`, and a useful sanity check is to frame each one and compare the framed `@id` with the source's root `@id`. A mismatch means the validator is reporting on something other than the document it was given, **and reporting PASS while doing so**. That selection lives in `pick_main_entity`, which is generated from the normative source in the [validation](https://github.com/Cross-Domain-Interoperability-Framework/validation) repo — fix it there, never in this copy, which carries a DO-NOT-EDIT banner and a drift hash that CI checks.
 
-That is expected: the example exists to exercise the schema.org Action pattern with an Action at the root, and **the frame should not be widened to accommodate it** — a frame's job is to match the shape this profile actually publishes.
+Until 2026-12-02 five examples did not meet this. `ODIS_provExampleJulesVerne.json` had an Action root, so the frame picked its result dataset instead; the four PROV-O examples had no `schema:Dataset` at all, so they framed to an empty document, which the JSON Schema passed with nothing to check. All five now have a `schema:Dataset` root. Where the source gives no value for a property CDIF Core requires, the root carries a placeholder: `schema:name` `"missing"` (the OGC nil term; the PROV-O examples only), a `schema:identifier` PropertyValue whose value, and the `schema:url`, is `http://www.opengis.net/def/nil/OGC/0/missing`, a `schema:conditionsOfAccess` saying none are stated, `schema:dateModified` the day of the generating activities, and a catalog record in `schema:subjectOf` declaring CDIF Core 2.0 and Provenance 2.0.
 
-Worth knowing because a useful sanity check — frame every example and compare the framed `@id` against the source `@id` — flags this one. It is the only expected mismatch here. Anything else appearing in that check is a real problem: the validator would be reporting on something other than the document it was given, **and reporting PASS while doing so**. That selection lives in `pick_main_entity`, which is generated from the normative source in the [validation](https://github.com/Cross-Domain-Interoperability-Framework/validation) repo — fix it there, never in this copy, which carries a DO-NOT-EDIT banner and a drift hash that CI checks.
+Being checked now shows what the frame used to hide: these five pass CDIF Core's schema (except `cdif_provenance_core-noQaul.jsonld`, whose role-qualified `prov:used` entry has no `@id`), but their activities are plain PROV-O (or, for ODIS, a string instrument and an unnamed person), not CDIF provenance activities. So the provenance schema fails `-noQaul`, `qualitative`, `quantitative` and ODIS, and `cdif_provenance_core.jsonld` passes only because the schema does not look inside `prov:qualifiedGeneration`. Conformance detection reports Provenance 2.0 as declared but not detected on all five.
 
 #### An `@id` that is not a valid IRI silently loses the triple
 

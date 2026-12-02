@@ -1,5 +1,6 @@
 {
   "@context": {
+    "cdifact": "https://w3id.org/cdif/concepts/provenance/activity/",
     "dcat": "http://www.w3.org/ns/dcat#",
     "dcterms": "http://purl.org/dc/terms/",
     "ex": "https://example.org/cdif-prov/",
@@ -56,7 +57,8 @@
       "@id": "urn:int-esseric:96032b1d-6add-4cb0-8f4c-6e6cb2a03173",
       "@type": [
         "prov:Activity",
-        "http://unece.org/4.3-RunCollection"
+        "http://unece.org/4.3-RunCollection",
+        "cdifact:Access"
       ],
       "schema:description": "Download the 8 daily weather variables of D7.3 Table 2 (ERA5-Seamless) at every location from 2024-01-01, optionally the 1991–2020 baseline (planned). One Parquet file per location plus a provenance JSON per run; resumable. Test run on the free tier with --sleep 2; the ~10k production run needs --apikey.",
       "schema:name": "Retrieve raw weather data – Open-Meteo Historical Weather API",
@@ -137,29 +139,6 @@
             "prov:Usage"
           ],
           "prov:entity": {
-            "@id": "https://archive-api.open-meteo.com/v1/archive",
-            "@type": [
-              "schema:SoftwareApplication",
-              "prov:Entity"
-            ],
-            "schema:additionalType": [
-              {"@id": "https://www.wikidata.org/entity/Q7397"}
-            ],
-            "schema:description": "Historical reanalysis weather API; model pinned to era5_seamless (ERA5-Land 0.1° + ERA5 0.25°), daily values, wind in m/s, timezone=auto.",
-            "schema:name": "Open-Meteo Historical Weather API"
-          },
-          "prov:hadRole": {
-            "@id": "ex:Software",
-            "@type": [
-              "prov:Role"
-            ]
-          }
-        },
-        {
-          "@type": [
-            "prov:Usage"
-          ],
-          "prov:entity": {
             "@id": "urn:int-esseric:e9d264d0-e979-43bb-856c-e4c89dde8d44",
             "@type": [
               "prov:Entity",
@@ -175,7 +154,8 @@
                 "@id": "urn:int-esseric:3dcb2a1d-6f90-4a6f-ac6d-40e3d9674330",
                 "@type": [
                   "http://unece.org/5.5-DeriveNewVariablesAndUnits",
-                  "prov:Activity"
+                  "prov:Activity",
+                  "cdifact:VariableAndUnitDerivation"
                 ],
                 "schema:description": "Build the id, coordinate and interview-date file the downloads run on. Test run: 100 cases sampled from the CRONOS3 file with synthetic coordinates. Production: geo-impute the postcodes of all 9,677 respondents into id,latitude,longitude,interview_date (D7.1).",
                 "schema:name": "Prepare the location file",
@@ -229,6 +209,29 @@
             }
           },
           "prov:hadRole": {"@id": "ex:InputData"}
+        },
+        {
+          "@type": [
+            "prov:Usage"
+          ],
+          "prov:entity": {
+            "@id": "https://archive-api.open-meteo.com/v1/archive",
+            "@type": [
+              "schema:SoftwareApplication",
+              "prov:Entity"
+            ],
+            "schema:additionalType": [
+              {"@id": "https://www.wikidata.org/entity/Q7397"}
+            ],
+            "schema:description": "Historical reanalysis weather API; model pinned to era5_seamless (ERA5-Land 0.1° + ERA5 0.25°), daily values, wind in m/s, timezone=auto.",
+            "schema:name": "Open-Meteo Historical Weather API"
+          },
+          "prov:hadRole": {
+            "@id": "ex:Software",
+            "@type": [
+              "prov:Role"
+            ]
+          }
         }
       ],
       "prov:startedAtTime": "2026-09-21T20:07:56+00:00"

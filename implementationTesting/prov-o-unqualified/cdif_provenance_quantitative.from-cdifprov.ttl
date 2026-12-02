@@ -21,7 +21,8 @@ ex:concentrationDeterminationPlan a prov:Entity,
 ex:uncertaintySpec a prov:Entity,
         prov:Plan .
 
-ex:absorbanceMeasurementAttempt01 a prov:Activity ;
+ex:absorbanceMeasurementAttempt01 a prov:Activity,
+        cdifact:Measurement ;
     schema1:actionStatus schema1:FailedActionStatus ;
     schema1:error "Air bubble in the cuvette gave an unstable reading; the reading was rejected and the measurement repeated." ;
     schema1:name "Absorbance measurement, first attempt" ;
@@ -53,7 +54,8 @@ ex:riverReach01 a schema1:Place,
         prov:Entity ;
     schema1:name "River reach the water was taken from" .
 
-ex:validation a prov:Activity ;
+ex:validation a prov:Activity,
+        cdifact:DataValidation ;
     schema1:actionStatus schema1:CompletedActionStatus ;
     schema1:description "Concentration and its uncertainty checked against the acceptance criterion for the method." ;
     schema1:name "Validation" ;
@@ -109,7 +111,8 @@ ex:waterSampling01 a prov:Activity,
     prov:used ex:riverReach01 ;
     prov:wasAssociatedWith ex:analyst01 .
 
-ex:absorbanceMeasurement a prov:Activity ;
+ex:absorbanceMeasurement a prov:Activity,
+        cdifact:Measurement ;
     schema1:actionStatus schema1:CompletedActionStatus ;
     schema1:additionalProperty [ a schema1:PropertyValue ;
             schema1:name "Colour development time" ;
@@ -153,7 +156,8 @@ ex:absorbanceSource a schema1:CreativeWork,
     prov:generatedAtTime "2026-11-05T10:19:00+00:00"^^xsd:dateTime ;
     prov:wasGeneratedBy ex:absorbanceMeasurement .
 
-ex:blankCorrection a prov:Activity ;
+ex:blankCorrection a prov:Activity,
+        cdifact:DataAdjustmentAndNormalization ;
     schema1:actionStatus schema1:CompletedActionStatus ;
     schema1:description "Reagent-blank absorbance subtracted from the sample absorbance." ;
     schema1:name "Blank correction" ;
@@ -174,26 +178,27 @@ ex:calibrationCurve a schema1:CreativeWork,
     prov:generatedAtTime "2026-11-05T10:05:00+00:00"^^xsd:dateTime ;
     prov:wasGeneratedBy ex:instrumentCalibration01 .
 
-ex:calibrationDerivation a prov:Activity ;
+ex:calibrationDerivation a prov:Activity,
+        cdifact:VariableAndUnitDerivation ;
     schema1:actionStatus schema1:CompletedActionStatus ;
     schema1:additionalProperty [ a schema1:PropertyValue ;
+            schema1:name "Treatment of values below the limit of detection" ;
+            schema1:propertyID "treatment of values below the limit of detection" ;
+            schema1:value "Reported as '<0.02'; no value substituted." ],
+        [ a schema1:PropertyValue ;
             schema1:name "Calibration slope" ;
             schema1:propertyID "calibration slope" ;
             schema1:unitText "L/mg" ;
             schema1:value 4.12e-01 ],
         [ a schema1:PropertyValue ;
-            schema1:name "Limit of detection" ;
-            schema1:propertyID "limit of detection" ;
-            schema1:unitText "mg/L" ;
-            schema1:value 2e-02 ],
-        [ a schema1:PropertyValue ;
             schema1:name "Calibration intercept" ;
             schema1:propertyID "calibration intercept" ;
             schema1:value 3e-03 ],
         [ a schema1:PropertyValue ;
-            schema1:name "Treatment of values below the limit of detection" ;
-            schema1:propertyID "treatment of values below the limit of detection" ;
-            schema1:value "Reported as '<0.02'; no value substituted." ] ;
+            schema1:name "Limit of detection" ;
+            schema1:propertyID "limit of detection" ;
+            schema1:unitText "mg/L" ;
+            schema1:value 2e-02 ] ;
     schema1:description "Concentration computed from corrected absorbance with the calibration curve." ;
     schema1:name "Calibration-based derivation" ;
     schema1:position 5 ;
@@ -240,7 +245,8 @@ ex:correctedAbsorbance a schema1:CreativeWork,
     prov:generatedAtTime "2026-11-05T10:21:04+00:00"^^xsd:dateTime ;
     prov:wasGeneratedBy ex:blankCorrection .
 
-ex:instrumentCalibration01 a prov:Activity ;
+ex:instrumentCalibration01 a prov:Activity,
+        cdifact:Calibration ;
     schema1:actionStatus schema1:CompletedActionStatus ;
     schema1:description "Absorbance of five certified standards measured to fit the response line used to convert sample absorbance to concentration." ;
     schema1:name "Instrument calibration" ;
@@ -256,15 +262,15 @@ ex:spectrophotometer01 a schema1:Product,
         schema1:Thing,
         prov:Entity ;
     schema1:additionalProperty [ a schema1:PropertyValue ;
-            schema1:name "Spectral bandwidth" ;
-            schema1:propertyID "spectral bandwidth" ;
-            schema1:unitText "nm" ;
-            schema1:value 2 ],
-        [ a schema1:PropertyValue ;
             schema1:name "Measurement wavelength" ;
             schema1:propertyID "measurement wavelength" ;
             schema1:unitText "nm" ;
-            schema1:value 540 ] ;
+            schema1:value 540 ],
+        [ a schema1:PropertyValue ;
+            schema1:name "Spectral bandwidth" ;
+            schema1:propertyID "spectral bandwidth" ;
+            schema1:unitText "nm" ;
+            schema1:value 2 ] ;
     schema1:additionalType <https://www.wikidata.org/entity/Q3099911> ;
     schema1:category [ a schema1:DefinedTerm ;
             schema1:name "UV-Vis spectrophotometer" ] ;
@@ -272,9 +278,9 @@ ex:spectrophotometer01 a schema1:Product,
     schema1:hasPart [ a schema1:Thing ;
             schema1:name "Grating monochromator" ],
         [ a schema1:Thing ;
-            schema1:name "Deuterium and tungsten lamps" ],
+            schema1:name "Silicon photodiode detector" ],
         [ a schema1:Thing ;
-            schema1:name "Silicon photodiode detector" ] ;
+            schema1:name "Deuterium and tungsten lamps" ] ;
     schema1:identifier [ a schema1:PropertyValue ;
             schema1:propertyID "manufacturer serial number" ;
             schema1:value "SN-000123" ] ;
@@ -285,7 +291,8 @@ ex:spectrophotometer01 a schema1:Product,
     schema1:name "UV-Vis spectrophotometer" ;
     schema1:owner ex:laboratory01 .
 
-ex:uncertaintyAssessment a prov:Activity ;
+ex:uncertaintyAssessment a prov:Activity,
+        cdifact:Analysis ;
     schema1:actionStatus schema1:CompletedActionStatus ;
     schema1:additionalProperty [ a schema1:PropertyValue ;
             schema1:name "Coverage factor" ;
