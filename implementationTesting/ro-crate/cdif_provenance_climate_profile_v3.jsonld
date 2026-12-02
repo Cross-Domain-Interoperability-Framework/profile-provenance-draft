@@ -383,6 +383,9 @@
             "schema:CreateAction"
           ],
           "schema:name": "Climate Profile workflow",
+          "schema:additionalType": [
+            {"@id": "https://w3id.org/cdif/concepts/provenance/activity/Derivation"}
+          ],
           "schema:result": {"@id": "ex:climateProfileDatasetCollection"},
           "schema:actionProcess": {
             "@id": "urn:int-esseric:6d3df903-9bd4-421e-be9e-3abb55e0c619",
@@ -402,7 +405,8 @@
                 "schema:name": "Raw Data Collection",
                 "schema:description": "Download historical and future climate projections from the Copernicus Climate Data Store (CDS) using the EU-CORDEX regional climate model. Data are retrieved for the selected area of interest and cropped to the study area before storage.",
                 "schema:additionalType": [
-                  "GSBPM Collect"
+                  "GSBPM Collect",
+                  {"@id": "https://w3id.org/cdif/concepts/provenance/activity/Access"}
                 ],
                 "schema:object": {
                   "@id": "https://cds.climate.copernicus.eu/datasets/projections-cordex-domains-single-levels",
@@ -434,7 +438,8 @@
                       "schema:name": "S1: Configure climate data request",
                       "schema:description": "Configure the climate model, emission scenario, temporal period, variables, and area of interest. The workflow iterates through the selected climate scenarios and variables.",
                       "schema:additionalType": [
-                        "GSBPM 2.3-DesignCollection"
+                        "GSBPM 2.3-DesignCollection",
+                        {"@id": "https://w3id.org/cdif/concepts/provenance/activity/Configuration"}
                       ],
                       "schema:instrument": [
                         {
@@ -543,7 +548,9 @@
                       "schema:name": "S2: Download and crop climate datasets",
                       "schema:description": "For each selected scenario and climate variable, retrieve EU-CORDEX NetCDF files from CDS and crop them to the study area. Store the resulting datasets as NetCDF files. Output put in OUT_DIR",
                       "schema:additionalType": [
-                        "GSBPM 4.3-RunCollection"
+                        "GSBPM 4.3-RunCollection",
+                        {"@id": "https://w3id.org/cdif/concepts/provenance/activity/Access"},
+                        {"@id": "https://w3id.org/cdif/concepts/provenance/activity/DataExtraction"}
                       ],
                       "schema:instrument": [
                         {"@id": "https://github.com/CA4EOSC/climate-profile-service/blob/main/copernikus_down.ipynb"}
@@ -564,7 +571,8 @@
                 "schema:name": "Climate Data Preparation",
                 "schema:description": "Combine cropped NetCDF files covering consecutive time periods into a single continuous climate dataset for the selected variable and scenario.",
                 "schema:additionalType": [
-                  "GSBPM Process"
+                  "GSBPM Process",
+                  {"@id": "https://w3id.org/cdif/concepts/provenance/activity/Aggregation"}
                 ],
                 "schema:object": {"@id": "urn:int-esseric:7f1974c3-e0cd-4059-9f9e-c728aea4e649"},
                 "schema:result": [
@@ -593,7 +601,8 @@
                       "schema:name": "S3: Merge Cropped Climate Datasets",
                       "schema:description": "Identify all cropped NetCDF files corresponding to the selected climate variable and scenario, merge them into a single chronological dataset, remove duplicate timestamps, subset to the requested analysis period, and generate a final continuous NetCDF file.",
                       "schema:additionalType": [
-                        "GSBPM Process"
+                        "GSBPM Process",
+                        {"@id": "https://w3id.org/cdif/concepts/provenance/activity/Aggregation"}
                       ],
                       "schema:instrument": [
                         {"@id": "https://github.com/CA4EOSC/climate-profile-service/blob/main/copernikus_down.ipynb"}
@@ -617,7 +626,8 @@
                 "schema:name": "Climate Indicator Generation",
                 "schema:description": "Transform daily climate datasets into annual climate indicators through unit conversion and temporal aggregation.",
                 "schema:additionalType": [
-                  "GSBPM 5.5-DeriveNewVariablesAndUnits"
+                  "GSBPM 5.5-DeriveNewVariablesAndUnits",
+                  {"@id": "https://w3id.org/cdif/concepts/provenance/activity/VariableAndUnitDerivation"}
                 ],
                 "schema:object": [
                   {"@id": "urn:int-esseric:e9dcba37-9694-4cb4-b45c-b17bf1052bc9"},
@@ -652,7 +662,8 @@
                       "schema:name": "S4: Generate annual climate indicators",
                       "schema:description": "Convert climate variables to analysis units and aggregate daily observations into annual climate indicators. Temperature variables are converted from Kelvin to Celsius and averaged annually. Precipitation flux is converted to annual precipitation totals. The resulting datasets contain annual climate indicators for each grid point.",
                       "schema:additionalType": [
-                        "GSBPM 5.7-CalculateAggregates"
+                        "GSBPM 5.7-CalculateAggregates",
+                        {"@id": "https://w3id.org/cdif/concepts/provenance/activity/VariableAndUnitDerivation"}
                       ],
                       "schema:instrument": [
                         {"@id": "https://github.com/CA4EOSC/climate-profile-service/blob/main/copernikus_down.ipynb"}
@@ -699,7 +710,8 @@
                 "schema:name": "Climate Scenario Integration",
                 "schema:description": "Combine historical climate indicators with future climate scenario indicators to produce continuous climate projection datasets covering the full analysis horizon.",
                 "schema:additionalType": [
-                  "GSBPM 5.1-IntegrateData"
+                  "GSBPM 5.1-IntegrateData",
+                  {"@id": "https://w3id.org/cdif/concepts/provenance/activity/DataIntegration"}
                 ],
                 "schema:object": [
                   {"@id": "urn:int-esseric:0a33c44b-8935-43b6-b27b-80f03f79c5ef"},
@@ -735,7 +747,8 @@
                       "schema:name": "S5: Merge Historical and Scenario Climate Indicators",
                       "schema:description": "Merge annual climate indicator datasets from the historical period and future climate scenarios (RCP4.5 and RCP8.5), remove duplicate years, preserve metadata, and generate continuous climate projection datasets covering the full time horizon.",
                       "schema:additionalType": [
-                        "GSBPM 5.1-IntegrateData"
+                        "GSBPM 5.1-IntegrateData",
+                        {"@id": "https://w3id.org/cdif/concepts/provenance/activity/DataIntegration"}
                       ],
                       "schema:instrument": [
                         {"@id": "https://github.com/CA4EOSC/climate-profile-service/blob/main/copernikus_down.ipynb"}
@@ -760,7 +773,8 @@
                 "schema:position": 5,
                 "schema:name": "Climate Profile Generation",
                 "schema:additionalType": [
-                  "GSBPM 6.1-PrepareDraftOutputs"
+                  "GSBPM 6.1-PrepareDraftOutputs",
+                  {"@id": "https://w3id.org/cdif/concepts/provenance/activity/Derivation"}
                 ],
                 "schema:object": [
                   {"@id": "urn:int-esseric:a0d0b61d-7419-4abb-9897-358df8b85a75"},
@@ -796,7 +810,8 @@
                       "schema:name": "S6.1: Extract Climate Indicator Time Series",
                       "schema:description": "Read annual climate indicator datasets for the selected scenario and identify climate variables available for analysis.",
                       "schema:additionalType": [
-                        "GSBPM 4.3-RunCollection"
+                        "GSBPM 4.3-RunCollection",
+                        {"@id": "https://w3id.org/cdif/concepts/provenance/activity/DataExtraction"}
                       ],
                       "schema:object": {"@id": "urn:int-esseric:a0d0b61d-7419-4abb-9897-358df8b85a75"},
                       "schema:result": {"@id": "urn:int-esseric:8d8c2426-1c8f-4150-80a9-9e30a22f414c"}
@@ -811,7 +826,8 @@
                       "schema:name": "S6.2: Compute Spatial Mean Time Series",
                       "schema:description": "Calculate annual spatial averages for each climate indicator by averaging across all spatial dimensions while preserving the annual dimension.",
                       "schema:additionalType": [
-                        "GSBPM 5.7-CalculateAggregates"
+                        "GSBPM 5.7-CalculateAggregates",
+                        {"@id": "https://w3id.org/cdif/concepts/provenance/activity/VariableAndUnitDerivation"}
                       ],
                       "schema:instrument": [
                         {"@id": "https://github.com/CA4EOSC/climate-profile-service/blob/main/copernikus_down.ipynb"}
@@ -829,7 +845,8 @@
                       "schema:name": "S6.3: Export Climate Profile Outputs",
                       "schema:description": "Combine spacial average for annual scenario for each variable \n1.\tAnnual timeseries of RR (total): Sum of daily precipitation values for each year\n2.\tAnnual timeseries of TX (average): Average of daily values for each year\n3.\tAnnual timeseries of TG (average): Average of daily values for each year\n4.\tAnnual timeseries of TM (average): Average of daily values for each year\n5.\tAnnual timeseries of WS (average): Average of daily values for each year\n6.\tAnnual timeseries of RH (average): Average of daily values for each year\n\nConverting into a table with a variable per column",
                       "schema:additionalType": [
-                        "GSBPM 5.8-FinaliseDataFiles"
+                        "GSBPM 5.8-FinaliseDataFiles",
+                        {"@id": "https://w3id.org/cdif/concepts/provenance/activity/FormatStandardization"}
                       ],
                       "schema:object": {"@id": "urn:int-esseric:a0d0b61d-7419-4abb-9897-358df8b85a75"},
                       "schema:result": [

@@ -113,6 +113,9 @@
             "schema:position": "1",
             "schema:name": "Load the sample into a quartz tube",
             "schema:description": "About 1 mg of bulk aggregate from the TAGSAM collection device was loaded and weighed inside a quartz tube, and the tube was placed into the pyrolysis oven interfaced with the GC-MS.",
+            "schema:additionalType": [
+              {"@id": "https://w3id.org/cdif/concepts/provenance/activity/SampleExtraction"}
+            ],
             "schema:actionStatus": "http://schema.org/CompletedActionStatus",
             "schema:agent": {"@id": "ex:NASA_GSFC"},
             "schema:instrument": [
@@ -207,6 +210,9 @@
             "schema:position": "2",
             "schema:name": "Flash pyrolysis at about 600 °C",
             "schema:description": "Flash-heated at 10 °C/ms to about 600 °C. The volatiles were carried in helium through the heated transfer line (300 °C) to the GC inlet. Bulk samples may contain soluble organic matter, which produces thermal degradation products and rearrangements.",
+            "schema:additionalType": [
+              {"@id": "https://w3id.org/cdif/concepts/provenance/activity/Configuration"}
+            ],
             "schema:actionStatus": "http://schema.org/CompletedActionStatus",
             "schema:agent": {"@id": "ex:NASA_GSFC"},
             "schema:instrument": [
@@ -288,6 +294,9 @@
             "schema:position": "3",
             "schema:name": "GC separation on an Rtx-5ms column",
             "schema:description": "Chromatographic separation on an Rtx-5ms column (30 m × 0.250 mm × 0.50 µm, 5 m guard), with split injection 10:1 at 300 °C and helium carrier at 1.500 mL/min. Run time 87.79 min.",
+            "schema:additionalType": [
+              {"@id": "https://w3id.org/cdif/concepts/provenance/activity/Measurement"}
+            ],
             "schema:actionStatus": "http://schema.org/CompletedActionStatus",
             "schema:agent": {"@id": "ex:NASA_GSFC"},
             "schema:instrument": [
@@ -403,6 +412,9 @@
             "schema:position": "4",
             "schema:name": "Dual-mode MS detection (full scan and MRM)",
             "schema:description": "Simultaneous full scan (m/z 50–500, EI positive, 0.100 s scan time) and timed SRM/MRM (38 compounds, 2–3 transitions each). Ion source and transfer line at 300 °C; detector gain 100,000.",
+            "schema:additionalType": [
+              {"@id": "https://w3id.org/cdif/concepts/provenance/activity/Measurement"}
+            ],
             "schema:actionStatus": "http://schema.org/CompletedActionStatus",
             "schema:agent": {"@id": "ex:NASA_GSFC"},
             "schema:instrument": [

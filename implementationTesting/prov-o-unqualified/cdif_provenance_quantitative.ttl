@@ -1,3 +1,4 @@
+@prefix cdifact: <https://w3id.org/cdif/concepts/provenance/activity/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix ex: <https://example.org/cdif-prov/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
@@ -17,7 +18,8 @@ ex:concentrationDeterminationPlan a prov:Entity,
         prov:Plan ;
     rdfs:label "Determine analyte concentration from absorbance, with uncertainty and validation" .
 
-ex:concentrationRun a prov:Activity ;
+ex:concentrationRun a prov:Activity,
+        cdifact:Analysis ;
     dcterms:hasPart ex:absorbanceMeasurement,
         ex:blankCorrection,
         ex:calibrationDerivation,
@@ -63,7 +65,8 @@ ex:uncertaintySpec a prov:Entity,
 ex:validationCriterion a prov:Entity,
         ex:ValidationCriterion .
 
-ex:waterSampling01 a prov:Activity ;
+ex:waterSampling01 a prov:Activity,
+        cdifact:Sampling ;
     prov:endedAtTime "2026-11-04T08:15:00+00:00"^^xsd:dateTime ;
     prov:startedAtTime "2026-11-04T08:10:00+00:00"^^xsd:dateTime ;
     prov:used ex:riverReach01 ;
@@ -78,7 +81,8 @@ ex:absorbanceSource a prov:Entity,
 
 ex:blankCorrection a prov:Activity,
         ex:Correction,
-        ex:Processing ;
+        ex:Processing,
+        cdifact:DataAdjustmentAndNormalization ;
     prov:endedAtTime "2026-11-05T10:21:04+00:00"^^xsd:dateTime ;
     prov:startedAtTime "2026-11-05T10:21:00+00:00"^^xsd:dateTime ;
     prov:used ex:absorbanceSource,
@@ -87,7 +91,8 @@ ex:blankCorrection a prov:Activity,
 
 ex:calibrationDerivation a prov:Activity,
         ex:CalibrationBasedDerivation,
-        ex:Derivation ;
+        ex:Derivation,
+        cdifact:VariableAndUnitDerivation ;
     prov:endedAtTime "2026-11-05T10:23:18+00:00"^^xsd:dateTime ;
     prov:startedAtTime "2026-11-05T10:23:14+00:00"^^xsd:dateTime ;
     prov:used ex:calibrationRelationship,
@@ -109,20 +114,23 @@ ex:riverReach01 a prov:Entity ;
 
 ex:uncertaintyAssessment a prov:Activity,
         ex:Assessment,
-        ex:UncertaintyAssessment ;
+        ex:UncertaintyAssessment,
+        cdifact:Analysis ;
     prov:used ex:concentration,
         ex:uncertaintySpec ;
     prov:wasAssociatedWith ex:analysisSoftware .
 
 ex:validation a prov:Activity,
         ex:Assessment,
-        ex:Validation ;
+        ex:Validation,
+        cdifact:DataValidation ;
     prov:used ex:concentration,
         ex:concentrationUncertainty,
         ex:validationCriterion ;
     prov:wasAssociatedWith ex:analysisSoftware .
 
-ex:absorbanceMeasurement a prov:Activity ;
+ex:absorbanceMeasurement a prov:Activity,
+        cdifact:Measurement ;
     schema1:actionStatus schema1:CompletedActionStatus ;
     prov:atLocation ex:laboratory01 ;
     prov:endedAtTime "2026-11-05T10:19:00+00:00"^^xsd:dateTime ;

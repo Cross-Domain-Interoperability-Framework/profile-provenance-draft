@@ -6,13 +6,15 @@
     "schema": "http://schema.org/",
     "dcterms": "http://purl.org/dc/terms/",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "cdifact": "https://w3id.org/cdif/concepts/provenance/activity/",
     "prov:atTime": {"@type": "xsd:dateTime"},
     "prov:endedAtTime": {"@type": "xsd:dateTime"},
     "prov:startedAtTime": {"@type": "xsd:dateTime"}
   },
   "@id": "ex:concentrationRun",
   "@type": [
-    "prov:Activity"
+    "prov:Activity",
+    "cdifact:Analysis"
   ],
   "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
   "prov:startedAtTime": "2026-11-05T10:18:00Z",
@@ -56,7 +58,8 @@
     {
       "@id": "ex:absorbanceMeasurement",
       "@type": [
-        "prov:Activity"
+        "prov:Activity",
+        "cdifact:Measurement"
       ],
       "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
       "prov:startedAtTime": "2026-11-05T10:18:00Z",
@@ -85,7 +88,8 @@
               "prov:activity": {
                 "@id": "ex:waterSampling01",
                 "@type": [
-                  "prov:Activity"
+                  "prov:Activity",
+                  "cdifact:Sampling"
                 ],
                 "prov:startedAtTime": "2026-11-04T08:10:00Z",
                 "prov:endedAtTime": "2026-11-04T08:15:00Z",
@@ -224,7 +228,8 @@
       "@type": [
         "prov:Activity",
         "ex:Processing",
-        "ex:Correction"
+        "ex:Correction",
+        "cdifact:DataAdjustmentAndNormalization"
       ],
       "prov:startedAtTime": "2026-11-05T10:21:00Z",
       "prov:endedAtTime": "2026-11-05T10:21:04Z",
@@ -300,7 +305,8 @@
       "@type": [
         "prov:Activity",
         "ex:Derivation",
-        "ex:CalibrationBasedDerivation"
+        "ex:CalibrationBasedDerivation",
+        "cdifact:VariableAndUnitDerivation"
       ],
       "prov:startedAtTime": "2026-11-05T10:23:14Z",
       "prov:endedAtTime": "2026-11-05T10:23:18Z",
@@ -371,7 +377,8 @@
       "@type": [
         "prov:Activity",
         "ex:Assessment",
-        "ex:UncertaintyAssessment"
+        "ex:UncertaintyAssessment",
+        "cdifact:Analysis"
       ],
       "prov:used": [
         {
@@ -425,7 +432,8 @@
       "@type": [
         "prov:Activity",
         "ex:Assessment",
-        "ex:Validation"
+        "ex:Validation",
+        "cdifact:DataValidation"
       ],
       "prov:used": [
         {

@@ -166,6 +166,9 @@
             "schema:position": "1",
             "schema:name": "Instrument calibration",
             "schema:description": "Absorbance of five certified standards measured to fit the response line used to convert sample absorbance to concentration.",
+            "schema:additionalType": [
+              {"@id": "https://w3id.org/cdif/concepts/provenance/activity/Calibration"}
+            ],
             "schema:startTime": "2026-11-05T09:40:00+00:00",
             "schema:endTime": "2026-11-05T10:05:00+00:00",
             "schema:actionStatus": "http://schema.org/CompletedActionStatus",
@@ -284,6 +287,9 @@
             ],
             "schema:position": "2",
             "schema:name": "Absorbance measurement, first attempt",
+            "schema:additionalType": [
+              {"@id": "https://w3id.org/cdif/concepts/provenance/activity/Measurement"}
+            ],
             "schema:startTime": "2026-11-05T10:12:00+00:00",
             "schema:endTime": "2026-11-05T10:13:00+00:00",
             "schema:actionStatus": "http://schema.org/FailedActionStatus",
@@ -300,6 +306,9 @@
             "schema:position": "3",
             "schema:name": "Absorbance measurement",
             "schema:description": "Colour reagent added to an aliquot of the sample; absorbance read at 540 nm against a reagent blank.",
+            "schema:additionalType": [
+              {"@id": "https://w3id.org/cdif/concepts/provenance/activity/Measurement"}
+            ],
             "schema:identifier": "MEAS-2026-11-05-002",
             "schema:startTime": "2026-11-05T10:18:00+00:00",
             "schema:endTime": "2026-11-05T10:19:00+00:00",
@@ -437,6 +446,9 @@
             "schema:position": "4",
             "schema:name": "Blank correction",
             "schema:description": "Reagent-blank absorbance subtracted from the sample absorbance.",
+            "schema:additionalType": [
+              {"@id": "https://w3id.org/cdif/concepts/provenance/activity/DataAdjustmentAndNormalization"}
+            ],
             "schema:startTime": "2026-11-05T10:21:00+00:00",
             "schema:endTime": "2026-11-05T10:21:04+00:00",
             "schema:actionStatus": "http://schema.org/CompletedActionStatus",
@@ -487,6 +499,9 @@
             "schema:position": "5",
             "schema:name": "Calibration-based derivation",
             "schema:description": "Concentration computed from corrected absorbance with the calibration curve.",
+            "schema:additionalType": [
+              {"@id": "https://w3id.org/cdif/concepts/provenance/activity/VariableAndUnitDerivation"}
+            ],
             "schema:startTime": "2026-11-05T10:23:14+00:00",
             "schema:endTime": "2026-11-05T10:23:18+00:00",
             "schema:actionStatus": "http://schema.org/CompletedActionStatus",
@@ -573,6 +588,9 @@
             "schema:position": "6",
             "schema:name": "Uncertainty assessment",
             "schema:description": "Combined standard uncertainty of the concentration from calibration, repeatability and volume contributions.",
+            "schema:additionalType": [
+              {"@id": "https://w3id.org/cdif/concepts/provenance/activity/Analysis"}
+            ],
             "schema:actionStatus": "http://schema.org/CompletedActionStatus",
             "schema:agent": {"@id": "ex:analyst01"},
             "schema:actionProcess": {
@@ -623,6 +641,9 @@
             "schema:position": "7",
             "schema:name": "Validation",
             "schema:description": "Concentration and its uncertainty checked against the acceptance criterion for the method.",
+            "schema:additionalType": [
+              {"@id": "https://w3id.org/cdif/concepts/provenance/activity/DataValidation"}
+            ],
             "schema:actionStatus": "http://schema.org/CompletedActionStatus",
             "schema:agent": {"@id": "ex:analyst01"},
             "schema:object": [

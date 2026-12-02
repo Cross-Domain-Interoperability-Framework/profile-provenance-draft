@@ -5,832 +5,689 @@
  -->
 <!-- Title: G Pages: 1 -->
 <svg
- viewBox="0.00 0.00 2471.00 1302.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 1298)">
+ viewBox="0.00 0.00 2100.00 1206.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 1202)">
 <title>G</title>
-<polygon fill="white" stroke="none" points="-4,4 -4,-1298 2466.5,-1298 2466.5,4 -4,4"/>
-<text xml:space="preserve" text-anchor="start" x="15" y="-1274.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">Not shown, to simplify the diagram: schema:additionalProperty values (parameters and settings). They are in the record.</text>
-<polygon fill="#fffc87" stroke="none" points="12,-1244 12,-1264 128.42,-1264 128.42,-1244 12,-1244"/>
-<polygon fill="none" stroke="black" points="12,-1244 12,-1264 128.42,-1264 128.42,-1244 12,-1244"/>
-<text xml:space="preserve" text-anchor="start" x="58.21" y="-1250.5" font-family="Helvetica,sans-Serif" font-size="10.00">entity</text>
-<polygon fill="#9fb1fc" stroke="none" points="132.42,-1244 132.42,-1264 256.33,-1264 256.33,-1244 132.42,-1244"/>
-<polygon fill="none" stroke="black" points="132.42,-1244 132.42,-1264 256.33,-1264 256.33,-1244 132.42,-1244"/>
-<text xml:space="preserve" text-anchor="start" x="178.62" y="-1250.5" font-family="Helvetica,sans-Serif" font-size="10.00">activity</text>
-<polygon fill="#fed37f" stroke="none" points="260.33,-1244 260.33,-1264 376.75,-1264 376.75,-1244 260.33,-1244"/>
-<polygon fill="none" stroke="black" points="260.33,-1244 260.33,-1264 376.75,-1264 376.75,-1244 260.33,-1244"/>
-<text xml:space="preserve" text-anchor="start" x="306.54" y="-1250.5" font-family="Helvetica,sans-Serif" font-size="10.00">agent</text>
-<polygon fill="#e8e8e8" stroke="none" points="380.75,-1244 380.75,-1264 543.67,-1264 543.67,-1244 380.75,-1244"/>
-<polygon fill="none" stroke="black" points="380.75,-1244 380.75,-1264 543.67,-1264 543.67,-1244 380.75,-1244"/>
-<text xml:space="preserve" text-anchor="start" x="426.96" y="-1250.5" font-family="Helvetica,sans-Serif" font-size="10.00">qualified relation</text>
-<polygon fill="#ffffff" stroke="none" points="547.67,-1244 547.67,-1264 661.83,-1264 661.83,-1244 547.67,-1244"/>
-<polygon fill="none" stroke="black" points="547.67,-1244 547.67,-1264 661.83,-1264 661.83,-1244 547.67,-1244"/>
-<text xml:space="preserve" text-anchor="start" x="593.88" y="-1250.5" font-family="Helvetica,sans-Serif" font-size="10.00">other</text>
-<polygon fill="#ffffff" stroke="none" points="665.83,-1244 665.83,-1264 917.25,-1264 917.25,-1244 665.83,-1244"/>
-<polygon fill="none" stroke="black" stroke-dasharray="5,2" points="665.83,-1244 665.83,-1264 917.25,-1264 917.25,-1244 665.83,-1244"/>
-<text xml:space="preserve" text-anchor="start" x="712.04" y="-1250.5" font-family="Helvetica,sans-Serif" font-size="10.00">shared leaf, drawn at each reference</text>
-<text xml:space="preserve" text-anchor="start" x="15" y="-1227.5" font-family="Helvetica,sans-Serif" font-size="10.00">entity: prov:Entity, prov:Plan; activity: prov:Activity or a schema.org Action; agent: a prov:Agent, schema:Person or schema:Organization; qualified relation: prov:Usage, prov:Generation, prov:Association, ...</text>
+<polygon fill="white" stroke="none" points="-4,4 -4,-1202 2095.75,-1202 2095.75,4 -4,4"/>
+<text xml:space="preserve" text-anchor="start" x="15" y="-1178.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">Not shown, to simplify the diagram: schema:additionalProperty values (parameters and settings). They are in the record.</text>
+<polygon fill="#fffc87" stroke="none" points="12,-1148 12,-1168 128.42,-1168 128.42,-1148 12,-1148"/>
+<polygon fill="none" stroke="black" points="12,-1148 12,-1168 128.42,-1168 128.42,-1148 12,-1148"/>
+<text xml:space="preserve" text-anchor="start" x="58.21" y="-1154.5" font-family="Helvetica,sans-Serif" font-size="10.00">entity</text>
+<polygon fill="#9fb1fc" stroke="none" points="132.42,-1148 132.42,-1168 256.33,-1168 256.33,-1148 132.42,-1148"/>
+<polygon fill="none" stroke="black" points="132.42,-1148 132.42,-1168 256.33,-1168 256.33,-1148 132.42,-1148"/>
+<text xml:space="preserve" text-anchor="start" x="178.62" y="-1154.5" font-family="Helvetica,sans-Serif" font-size="10.00">activity</text>
+<polygon fill="#fed37f" stroke="none" points="260.33,-1148 260.33,-1168 376.75,-1168 376.75,-1148 260.33,-1148"/>
+<polygon fill="none" stroke="black" points="260.33,-1148 260.33,-1168 376.75,-1168 376.75,-1148 260.33,-1148"/>
+<text xml:space="preserve" text-anchor="start" x="306.54" y="-1154.5" font-family="Helvetica,sans-Serif" font-size="10.00">agent</text>
+<polygon fill="#e8e8e8" stroke="none" points="380.75,-1148 380.75,-1168 543.67,-1168 543.67,-1148 380.75,-1148"/>
+<polygon fill="none" stroke="black" points="380.75,-1148 380.75,-1168 543.67,-1168 543.67,-1148 380.75,-1148"/>
+<text xml:space="preserve" text-anchor="start" x="426.96" y="-1154.5" font-family="Helvetica,sans-Serif" font-size="10.00">qualified relation</text>
+<polygon fill="#ffffff" stroke="none" points="547.67,-1148 547.67,-1168 661.83,-1168 661.83,-1148 547.67,-1148"/>
+<polygon fill="none" stroke="black" points="547.67,-1148 547.67,-1168 661.83,-1168 661.83,-1148 547.67,-1148"/>
+<text xml:space="preserve" text-anchor="start" x="593.88" y="-1154.5" font-family="Helvetica,sans-Serif" font-size="10.00">other</text>
+<polygon fill="#ffffff" stroke="none" points="665.83,-1148 665.83,-1168 917.25,-1168 917.25,-1148 665.83,-1148"/>
+<polygon fill="none" stroke="black" stroke-dasharray="5,2" points="665.83,-1148 665.83,-1168 917.25,-1168 917.25,-1148 665.83,-1148"/>
+<text xml:space="preserve" text-anchor="start" x="712.04" y="-1154.5" font-family="Helvetica,sans-Serif" font-size="10.00">shared leaf, drawn at each reference</text>
+<text xml:space="preserve" text-anchor="start" x="15" y="-1131.5" font-family="Helvetica,sans-Serif" font-size="10.00">entity: prov:Entity, prov:Plan; activity: prov:Activity or a schema.org Action; agent: a prov:Agent, schema:Person or schema:Organization; qualified relation: prov:Usage, prov:Generation, prov:Association, ...</text>
 <!-- n0 -->
 <g id="node1" class="node">
 <title>n0</title>
-<polygon fill="#ffffff" stroke="none" points="1025.38,-1140 1025.38,-1160 1125.62,-1160 1125.62,-1140 1025.38,-1140"/>
-<text xml:space="preserve" text-anchor="start" x="1029.38" y="-1147.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">dcat:CatalogRecord</text>
-<polygon fill="none" stroke="black" points="1025.38,-1140 1025.38,-1160 1125.62,-1160 1125.62,-1140 1025.38,-1140"/>
-</g>
-<!-- n1 -->
-<g id="node2" class="node">
-<title>n1</title>
-<polygon fill="#ffffff" stroke="none" points="919.62,-636 919.62,-728 1231.38,-728 1231.38,-636 919.62,-636"/>
-<text xml:space="preserve" text-anchor="start" x="1043.25" y="-715.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:1564889.cif</text>
-<text xml:space="preserve" text-anchor="start" x="1029.38" y="-697.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:MediaObject</text>
-<g id="a_node2_0"><a xlink:href="#" xlink:title="Crystal structure of FeS2 (pyrite), used to compute the scattering paths.">
-<text xml:space="preserve" text-anchor="start" x="923.62" y="-678.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: Crystal structure of FeS2 (pyrite), used to com…</text>
+<polygon fill="#ffffff" stroke="none" points="916.62,-588 916.62,-680 1228.38,-680 1228.38,-588 916.62,-588"/>
+<text xml:space="preserve" text-anchor="start" x="1040.25" y="-667.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:1564889.cif</text>
+<text xml:space="preserve" text-anchor="start" x="1026.38" y="-649.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:MediaObject</text>
+<g id="a_node1_0"><a xlink:href="#" xlink:title="Crystal structure of FeS2 (pyrite), used to compute the scattering paths.">
+<text xml:space="preserve" text-anchor="start" x="920.62" y="-630.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: Crystal structure of FeS2 (pyrite), used to com…</text>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="start" x="923.62" y="-660.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:encodingFormat: chemical/x&#45;cif</text>
-<text xml:space="preserve" text-anchor="start" x="923.62" y="-642.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: 1564889.cif</text>
-<polygon fill="none" stroke="black" points="919.62,-636 919.62,-728 1231.38,-728 1231.38,-636 919.62,-636"/>
-</g>
-<!-- n12 -->
-<g id="node13" class="node">
-<title>n12</title>
-<polygon fill="#9fb1fc" stroke="none" points="1377,-600 1377,-728 1671.5,-728 1671.5,-600 1377,-600"/>
-<text xml:space="preserve" text-anchor="start" x="1495" y="-715.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:fes2Step2</text>
-<text xml:space="preserve" text-anchor="start" x="1444.38" y="-697.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:Action, schema:HowToStep</text>
-<text xml:space="preserve" text-anchor="start" x="1381" y="-678.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:actionStatus: http://schema.org/CompletedActionStatus</text>
-<text xml:space="preserve" text-anchor="start" x="1381" y="-660.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:endTime: 2024&#45;10&#45;23T14:10:05.023876</text>
-<g id="a_node13_1"><a xlink:href="#" xlink:title="Compute scattering paths from the structure (Larch FEFF)">
-<text xml:space="preserve" text-anchor="start" x="1381" y="-642.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: Compute scattering paths from the structure (La…</text>
-</a>
-</g>
-<text xml:space="preserve" text-anchor="start" x="1381" y="-624.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:position: 2</text>
-<text xml:space="preserve" text-anchor="start" x="1381" y="-606.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:startTime: 2024&#45;10&#45;23T14:09:56.910615</text>
-<polygon fill="none" stroke="black" points="1377,-600 1377,-728 1671.5,-728 1671.5,-600 1377,-600"/>
-</g>
-<!-- n1&#45;&gt;n12 -->
-<g id="edge32" class="edge">
-<title>n1&#45;&gt;n12</title>
-<path fill="none" stroke="#555555" d="M1242.65,-675.31C1286.87,-673.52 1334.3,-671.61 1377.34,-669.88"/>
-<polygon fill="#555555" stroke="#555555" points="1242.55,-671.81 1232.7,-675.71 1242.83,-678.8 1242.55,-671.81"/>
-<text xml:space="preserve" text-anchor="middle" x="1307.38" y="-676.56" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:object</text>
-</g>
-<!-- n2 -->
-<g id="node3" class="node">
-<title>n2</title>
-<polygon fill="#ffffff" stroke="none" points="1822,-810 1822,-902 2117.25,-902 2117.25,-810 1822,-810"/>
-<text xml:space="preserve" text-anchor="start" x="1925.38" y="-889.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:FeS2_athena.prj</text>
-<text xml:space="preserve" text-anchor="start" x="1923.5" y="-871.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:MediaObject</text>
-<text xml:space="preserve" text-anchor="start" x="1826" y="-852.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: Athena project with the normalized spectrum.</text>
-<text xml:space="preserve" text-anchor="start" x="1826" y="-834.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:encodingFormat: application/octet&#45;stream</text>
-<text xml:space="preserve" text-anchor="start" x="1826" y="-816.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: FeS2_athena</text>
-<polygon fill="none" stroke="black" points="1822,-810 1822,-902 2117.25,-902 2117.25,-810 1822,-810"/>
-</g>
-<!-- n3 -->
-<g id="node4" class="node">
-<title>n3</title>
-<polygon fill="#ffffff" stroke="none" points="1849.38,-924 1849.38,-1016 2089.88,-1016 2089.88,-924 1849.38,-924"/>
-<text xml:space="preserve" text-anchor="start" x="1929.12" y="-1003.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:FeS2_plot.png</text>
-<text xml:space="preserve" text-anchor="start" x="1923.5" y="-985.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:MediaObject</text>
-<text xml:space="preserve" text-anchor="start" x="1853.38" y="-966.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: Plot of the normalized spectrum.</text>
-<text xml:space="preserve" text-anchor="start" x="1853.38" y="-948.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:encodingFormat: image/png</text>
-<text xml:space="preserve" text-anchor="start" x="1853.38" y="-930.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: FeS2_plot</text>
-<polygon fill="none" stroke="black" points="1849.38,-924 1849.38,-1016 2089.88,-1016 2089.88,-924 1849.38,-924"/>
-</g>
-<!-- n4 -->
-<g id="node5" class="node">
-<title>n4</title>
-<polygon fill="#fed37f" stroke="none" points="1011.88,-1020 1011.88,-1076 1139.12,-1076 1139.12,-1020 1011.88,-1020"/>
-<text xml:space="preserve" text-anchor="start" x="1047" y="-1063.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:analyst02</text>
-<text xml:space="preserve" text-anchor="start" x="1041.38" y="-1045.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:Person</text>
-<text xml:space="preserve" text-anchor="start" x="1015.88" y="-1026.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: Sam Rivera</text>
-<polygon fill="none" stroke="black" points="1011.88,-1020 1011.88,-1076 1139.12,-1076 1139.12,-1020 1011.88,-1020"/>
-</g>
-<!-- n35 -->
-<g id="node34" class="node">
-<title>n35</title>
-<polygon fill="#ffffff" stroke="none" points="1411.12,-1098 1411.12,-1154 1637.38,-1154 1637.38,-1098 1411.12,-1098"/>
-<text xml:space="preserve" text-anchor="start" x="1475.12" y="-1141.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:PropertyValue</text>
-<text xml:space="preserve" text-anchor="start" x="1415.12" y="-1122.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:url: https://orcid.org/0000&#45;0000&#45;0000&#45;0002</text>
-<text xml:space="preserve" text-anchor="start" x="1415.12" y="-1104.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:value: 0000&#45;0000&#45;0000&#45;0002</text>
-<polygon fill="none" stroke="black" points="1411.12,-1098 1411.12,-1154 1637.38,-1154 1637.38,-1098 1411.12,-1098"/>
-</g>
-<!-- n4&#45;&gt;n35 -->
-<g id="edge3" class="edge">
-<title>n4&#45;&gt;n35</title>
-<path fill="none" stroke="#555555" d="M1139.09,-1058.93C1206.43,-1070.68 1315.23,-1089.68 1399.89,-1104.46"/>
-<polygon fill="#555555" stroke="#555555" points="1399.2,-1107.89 1409.65,-1106.17 1400.4,-1101 1399.2,-1107.89"/>
-<text xml:space="preserve" text-anchor="middle" x="1307.38" y="-1098.23" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:identifier</text>
-</g>
-<!-- n5 -->
-<g id="node6" class="node">
-<title>n5</title>
-<polygon fill="#ffffff" stroke="none" points="980.38,-426 980.38,-518 1170.62,-518 1170.62,-426 980.38,-426"/>
-<text xml:space="preserve" text-anchor="start" x="1032.38" y="-505.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:chikr_FeS2.png</text>
-<text xml:space="preserve" text-anchor="start" x="1029.38" y="-487.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:MediaObject</text>
-<text xml:space="preserve" text-anchor="start" x="984.38" y="-468.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: Fit in k and R space.</text>
-<text xml:space="preserve" text-anchor="start" x="984.38" y="-450.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:encodingFormat: image/png</text>
-<text xml:space="preserve" text-anchor="start" x="984.38" y="-432.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: chikr_FeS2</text>
-<polygon fill="none" stroke="black" points="980.38,-426 980.38,-518 1170.62,-518 1170.62,-426 980.38,-426"/>
-</g>
-<!-- n14 -->
-<g id="node15" class="node">
-<title>n14</title>
-<polygon fill="#9fb1fc" stroke="none" points="1379.62,-228 1379.62,-356 1668.88,-356 1668.88,-228 1379.62,-228"/>
-<text xml:space="preserve" text-anchor="start" x="1495" y="-343.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:fes2Step4</text>
-<text xml:space="preserve" text-anchor="start" x="1444.38" y="-325.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:Action, schema:HowToStep</text>
-<text xml:space="preserve" text-anchor="start" x="1383.62" y="-306.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:actionStatus: http://schema.org/CompletedActionStatus</text>
-<text xml:space="preserve" text-anchor="start" x="1383.62" y="-288.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:endTime: 2024&#45;10&#45;23T14:10:18.969215</text>
-<text xml:space="preserve" text-anchor="start" x="1383.62" y="-270.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: Fit the paths to the spectrum (Larch Artemis)</text>
-<text xml:space="preserve" text-anchor="start" x="1383.62" y="-252.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:position: 4</text>
-<text xml:space="preserve" text-anchor="start" x="1383.62" y="-234.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:startTime: 2024&#45;10&#45;23T14:09:57.141933</text>
-<polygon fill="none" stroke="black" points="1379.62,-228 1379.62,-356 1668.88,-356 1668.88,-228 1379.62,-228"/>
-</g>
-<!-- n5&#45;&gt;n14 -->
-<g id="edge45" class="edge">
-<title>n5&#45;&gt;n14</title>
-<path fill="none" stroke="#555555" d="M1181.03,-436.2C1199.99,-429.38 1219.52,-422.14 1237.75,-415 1284.36,-396.75 1334.67,-375.57 1379.89,-355.99"/>
-<polygon fill="#555555" stroke="#555555" points="1179.92,-432.88 1171.69,-439.54 1182.28,-439.47 1179.92,-432.88"/>
-<text xml:space="preserve" text-anchor="middle" x="1307.38" y="-407.66" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:result</text>
-</g>
-<!-- n6 -->
-<g id="node7" class="node">
-<title>n6</title>
-<polygon fill="#ffffff" stroke="none" points="1815.25,-540 1815.25,-632 2124,-632 2124,-540 1815.25,-540"/>
-<text xml:space="preserve" text-anchor="start" x="1931.75" y="-619.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:fes2FeffPaths</text>
-<text xml:space="preserve" text-anchor="start" x="1923.5" y="-601.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:MediaObject</text>
-<text xml:space="preserve" text-anchor="start" x="1819.25" y="-582.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: FEFF scattering&#45;path calculation for Fe in FeS2.</text>
-<text xml:space="preserve" text-anchor="start" x="1819.25" y="-564.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:encodingFormat: application/zip</text>
-<text xml:space="preserve" text-anchor="start" x="1819.25" y="-546.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: FEFF output</text>
-<polygon fill="none" stroke="black" points="1815.25,-540 1815.25,-632 2124,-632 2124,-540 1815.25,-540"/>
-</g>
-<!-- n7 -->
-<g id="node8" class="node">
-<title>n7</title>
-<polygon fill="#ffffff" stroke="none" points="0,-710 0,-838 314,-838 314,-710 0,-710"/>
-<text xml:space="preserve" text-anchor="start" x="117.25" y="-825.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:fes2FitResults</text>
-<text xml:space="preserve" text-anchor="start" x="121" y="-807.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:Dataset</text>
-<text xml:space="preserve" text-anchor="start" x="4" y="-788.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:dateModified: 2024&#45;10&#45;23</text>
-<g id="a_node8_2"><a xlink:href="#" xlink:title="Results of fitting the room&#45;temperature Fe K&#45;edge EXAFS of FeS2 with Larch in Galaxy: the fit report and the fit plots. The computational&#45;workflow scenario of the provenance&#45;approach comparison (implementationTesting/APPROACHES.md), based on the Galaxy run in examples/FeS2&#45;Analysis.actions.cdifprov.json.">
-<text xml:space="preserve" text-anchor="start" x="4" y="-770.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: Results of fitting the room&#45;temperature Fe K&#45;ed…</text>
-</a>
-</g>
-<text xml:space="preserve" text-anchor="start" x="4" y="-752.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:license: https://creativecommons.org/licenses/by/4.0/</text>
-<text xml:space="preserve" text-anchor="start" x="4" y="-734.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: EXAFS fit of FeS2 (pyrite) at room temperature</text>
-<text xml:space="preserve" text-anchor="start" x="4" y="-716.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:url: https://doi.org/10.0000/example&#45;fes2&#45;exafs</text>
-<polygon fill="none" stroke="black" points="0,-710 0,-838 314,-838 314,-710 0,-710"/>
-</g>
-<!-- n8 -->
-<g id="node9" class="node">
-<title>n8</title>
-<polygon fill="#ffffff" stroke="none" points="551.12,-1089 551.12,-1127 671.62,-1127 671.62,-1089 551.12,-1089"/>
-<text xml:space="preserve" text-anchor="start" x="555.12" y="-1114.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:fes2FitResults&#45;record</text>
-<text xml:space="preserve" text-anchor="start" x="575.38" y="-1096.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:Dataset</text>
-<polygon fill="none" stroke="black" points="551.12,-1089 551.12,-1127 671.62,-1127 671.62,-1089 551.12,-1089"/>
-</g>
-<!-- n7&#45;&gt;n8 -->
-<g id="edge5" class="edge">
-<title>n7&#45;&gt;n8</title>
-<path fill="none" stroke="#555555" d="M217.45,-837.83C250.64,-871.69 293.72,-912.81 336,-945 410.5,-1001.71 506.19,-1054.58 562.64,-1083.96"/>
-<polygon fill="#555555" stroke="#555555" points="560.88,-1086.99 571.37,-1088.48 564.1,-1080.77 560.88,-1086.99"/>
-<text xml:space="preserve" text-anchor="middle" x="381.38" y="-1006.34" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:subjectOf</text>
-</g>
-<!-- n7&#45;&gt;n8 -->
-<g id="edge9" class="edge">
-<title>n7&#45;&gt;n8</title>
-<path fill="none" stroke="#555555" d="M293.06,-843.53C337.16,-868.46 385.39,-898.2 426.75,-929.5 494.46,-980.75 563.35,-1054.89 593.97,-1089.23"/>
-<polygon fill="#555555" stroke="#555555" points="294.88,-840.54 284.44,-838.7 291.45,-846.64 294.88,-840.54"/>
-<text xml:space="preserve" text-anchor="middle" x="381.38" y="-931.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:about</text>
-</g>
-<!-- n10 -->
-<g id="node11" class="node">
-<title>n10</title>
-<polygon fill="#9fb1fc" stroke="none" points="448.75,-657 448.75,-785 774,-785 774,-657 448.75,-657"/>
-<text xml:space="preserve" text-anchor="start" x="585.5" y="-772.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:fes2Run</text>
-<text xml:space="preserve" text-anchor="start" x="548.75" y="-754.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Activity, schema:Action</text>
-<text xml:space="preserve" text-anchor="start" x="452.75" y="-735.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:actionStatus: http://schema.org/CompletedActionStatus</text>
-<g id="a_node11_3"><a xlink:href="#" xlink:title="One invocation of the Galaxy workflow FeS2 Analysis: normalize the measured spectrum, compute and select scattering paths from the crystal structure, and fit them to the spectrum.">
-<text xml:space="preserve" text-anchor="start" x="452.75" y="-717.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: One invocation of the Galaxy workflow FeS2 Anal…</text>
-</a>
-</g>
-<text xml:space="preserve" text-anchor="start" x="452.75" y="-699.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:endTime: 2024&#45;10&#45;23T14:10:18.969215</text>
-<text xml:space="preserve" text-anchor="start" x="452.75" y="-681.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: FeS2 Analysis</text>
-<text xml:space="preserve" text-anchor="start" x="452.75" y="-663.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:startTime: 2024&#45;10&#45;23T14:09:38.754317</text>
-<polygon fill="none" stroke="black" points="448.75,-657 448.75,-785 774,-785 774,-657 448.75,-657"/>
-</g>
-<!-- n7&#45;&gt;n10 -->
-<g id="edge6" class="edge">
-<title>n7&#45;&gt;n10</title>
-<path fill="none" stroke="#555555" d="M314,-755.72C353.81,-751.06 396.85,-746.02 437.46,-741.26"/>
-<polygon fill="#555555" stroke="#555555" points="437.82,-744.74 447.34,-740.1 437,-737.79 437.82,-744.74"/>
-<text xml:space="preserve" text-anchor="middle" x="381.38" y="-754.2" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">prov:wasGeneratedBy</text>
-</g>
-<!-- n36 -->
-<g id="node35" class="node">
-<title>n36</title>
-<polygon fill="#ffffff" stroke="none" points="487.38,-339 487.38,-395 735.38,-395 735.38,-339 487.38,-339"/>
-<text xml:space="preserve" text-anchor="start" x="562.25" y="-382.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:PropertyValue</text>
-<text xml:space="preserve" text-anchor="start" x="491.38" y="-363.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:url: https://doi.org/10.0000/example&#45;fes2&#45;exafs</text>
-<text xml:space="preserve" text-anchor="start" x="491.38" y="-345.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:value: doi:10.0000/example&#45;fes2&#45;exafs</text>
-<polygon fill="none" stroke="black" points="487.38,-339 487.38,-395 735.38,-395 735.38,-339 487.38,-339"/>
-</g>
-<!-- n7&#45;&gt;n36 -->
-<g id="edge4" class="edge">
-<title>n7&#45;&gt;n36</title>
-<path fill="none" stroke="#555555" d="M228.68,-710.41C325.11,-623.65 494.62,-471.14 571.05,-402.38"/>
-<polygon fill="#555555" stroke="#555555" points="573.24,-405.12 578.33,-395.83 568.56,-399.91 573.24,-405.12"/>
-<text xml:space="preserve" text-anchor="middle" x="381.38" y="-608.9" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:identifier</text>
-</g>
-<!-- n8&#45;&gt;n0 -->
-<g id="edge10" class="edge">
-<title>n8&#45;&gt;n0</title>
-<path fill="none" stroke="#555555" d="M671.37,-1113.36C759.72,-1121.39 925.5,-1136.46 1014.45,-1144.54"/>
-<polygon fill="#555555" stroke="#555555" points="1013.91,-1148.01 1024.19,-1145.43 1014.54,-1141.04 1013.91,-1148.01"/>
-<text xml:space="preserve" text-anchor="middle" x="843.62" y="-1134.71" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:additionalType</text>
-</g>
-<!-- n32 -->
-<g id="node32" class="node">
-<title>n32</title>
-<polygon fill="#ffffff" stroke="none" points="999.12,-1098 999.12,-1118 1151.88,-1118 1151.88,-1098 999.12,-1098"/>
-<text xml:space="preserve" text-anchor="start" x="1003.12" y="-1105.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">&lt;https://w3id.org/cdif/core/2.0&gt;</text>
-<polygon fill="none" stroke="black" points="999.12,-1098 999.12,-1118 1151.88,-1118 1151.88,-1098 999.12,-1098"/>
-</g>
-<!-- n8&#45;&gt;n32 -->
-<g id="edge7" class="edge">
-<title>n8&#45;&gt;n32</title>
-<path fill="none" stroke="#555555" d="M671.37,-1108C751.61,-1108 895.71,-1108 988.12,-1108"/>
-<polygon fill="#555555" stroke="#555555" points="987.9,-1111.5 997.9,-1108 987.9,-1104.5 987.9,-1111.5"/>
-<text xml:space="preserve" text-anchor="middle" x="843.62" y="-1109.95" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">dcterms:conformsTo</text>
-</g>
-<!-- n33 -->
-<g id="node33" class="node">
-<title>n33</title>
-<polygon fill="#ffffff" stroke="none" points="982.25,-1182 982.25,-1202 1168.75,-1202 1168.75,-1182 982.25,-1182"/>
-<text xml:space="preserve" text-anchor="start" x="986.25" y="-1189.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">&lt;https://w3id.org/cdif/provenance/2.0&gt;</text>
-<polygon fill="none" stroke="black" points="982.25,-1182 982.25,-1202 1168.75,-1202 1168.75,-1182 982.25,-1182"/>
-</g>
-<!-- n8&#45;&gt;n33 -->
-<g id="edge8" class="edge">
-<title>n8&#45;&gt;n33</title>
-<path fill="none" stroke="#555555" d="M671.45,-1122.01C731.91,-1135.95 828.71,-1157.22 913.25,-1171 934.37,-1174.44 957.11,-1177.69 978.67,-1180.55"/>
-<polygon fill="#555555" stroke="#555555" points="977.96,-1183.99 988.33,-1181.81 978.86,-1177.04 977.96,-1183.99"/>
-<text xml:space="preserve" text-anchor="middle" x="843.62" y="-1168.8" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">dcterms:conformsTo</text>
-</g>
-<!-- n9 -->
-<g id="node10" class="node">
-<title>n9</title>
-<polygon fill="#ffffff" stroke="none" points="921.5,-540 921.5,-614 1229.5,-614 1229.5,-540 921.5,-540"/>
-<text xml:space="preserve" text-anchor="start" x="1035.38" y="-601.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:fes2Procedure</text>
-<text xml:space="preserve" text-anchor="start" x="1041.38" y="-583.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:HowTo</text>
-<g id="a_node10_4"><a xlink:href="#" xlink:title="The workflow&#39;s four tool steps as this invocation ran them. Steps 1 and 2 are independent; step 3 needs step 2, and step 4 needs steps 1 to 3.">
-<text xml:space="preserve" text-anchor="start" x="925.5" y="-564.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: The workflow&#39;s four tool steps as this invocati…</text>
-</a>
-</g>
-<text xml:space="preserve" text-anchor="start" x="925.5" y="-546.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: FeS2 Analysis, as run</text>
-<polygon fill="none" stroke="black" points="921.5,-540 921.5,-614 1229.5,-614 1229.5,-540 921.5,-540"/>
+<text xml:space="preserve" text-anchor="start" x="920.62" y="-612.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:encodingFormat: chemical/x&#45;cif</text>
+<text xml:space="preserve" text-anchor="start" x="920.62" y="-594.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: 1564889.cif</text>
+<polygon fill="none" stroke="black" points="916.62,-588 916.62,-680 1228.38,-680 1228.38,-588 916.62,-588"/>
 </g>
 <!-- n11 -->
 <g id="node12" class="node">
 <title>n11</title>
-<polygon fill="#9fb1fc" stroke="none" points="1377.38,-792 1377.38,-920 1671.12,-920 1671.12,-792 1377.38,-792"/>
-<text xml:space="preserve" text-anchor="start" x="1495" y="-907.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:fes2Step1</text>
-<text xml:space="preserve" text-anchor="start" x="1444.38" y="-889.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:Action, schema:HowToStep</text>
-<text xml:space="preserve" text-anchor="start" x="1381.38" y="-870.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:actionStatus: http://schema.org/CompletedActionStatus</text>
-<text xml:space="preserve" text-anchor="start" x="1381.38" y="-852.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:endTime: 2024&#45;10&#45;23T14:10:04.994552</text>
-<text xml:space="preserve" text-anchor="start" x="1381.38" y="-834.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: Normalize the absorption spectrum (Larch Athena)</text>
-<text xml:space="preserve" text-anchor="start" x="1381.38" y="-816.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:position: 1</text>
-<text xml:space="preserve" text-anchor="start" x="1381.38" y="-798.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:startTime: 2024&#45;10&#45;23T14:09:56.823447</text>
-<polygon fill="none" stroke="black" points="1377.38,-792 1377.38,-920 1671.12,-920 1671.12,-792 1377.38,-792"/>
+<polygon fill="#9fb1fc" stroke="none" points="1358.25,-588 1358.25,-734 1652.75,-734 1652.75,-588 1358.25,-588"/>
+<text xml:space="preserve" text-anchor="start" x="1476.25" y="-721.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:fes2Step2</text>
+<text xml:space="preserve" text-anchor="start" x="1425.62" y="-703.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:Action, schema:HowToStep</text>
+<text xml:space="preserve" text-anchor="start" x="1362.25" y="-684.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:actionStatus: http://schema.org/CompletedActionStatus</text>
+<text xml:space="preserve" text-anchor="start" x="1362.25" y="-666.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:additionalType: cdifact:Derivation</text>
+<text xml:space="preserve" text-anchor="start" x="1362.25" y="-648.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:endTime: 2024&#45;10&#45;23T14:10:05.023876</text>
+<g id="a_node12_1"><a xlink:href="#" xlink:title="Compute scattering paths from the structure (Larch FEFF)">
+<text xml:space="preserve" text-anchor="start" x="1362.25" y="-630.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: Compute scattering paths from the structure (La…</text>
+</a>
 </g>
-<!-- n9&#45;&gt;n11 -->
-<g id="edge12" class="edge">
-<title>n9&#45;&gt;n11</title>
-<path fill="none" stroke="#555555" d="M1229.24,-613.24C1288.64,-628.61 1344.96,-645.29 1355,-655.5 1381.9,-682.87 1356.07,-706.83 1377,-739 1387.85,-755.67 1401.86,-771.06 1416.91,-784.82"/>
-<polygon fill="#555555" stroke="#555555" points="1414.42,-787.29 1424.23,-791.29 1419.06,-782.04 1414.42,-787.29"/>
-<text xml:space="preserve" text-anchor="middle" x="1307.38" y="-657.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:step</text>
+<text xml:space="preserve" text-anchor="start" x="1362.25" y="-612.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:position: 2</text>
+<text xml:space="preserve" text-anchor="start" x="1362.25" y="-594.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:startTime: 2024&#45;10&#45;23T14:09:56.910615</text>
+<polygon fill="none" stroke="black" points="1358.25,-588 1358.25,-734 1652.75,-734 1652.75,-588 1358.25,-588"/>
 </g>
-<!-- n9&#45;&gt;n12 -->
-<g id="edge13" class="edge">
-<title>n9&#45;&gt;n12</title>
-<path fill="none" stroke="#555555" d="M1229.26,-586.97C1270.39,-591.34 1314.64,-597.59 1355,-606.5 1358.81,-607.34 1362.65,-608.24 1366.51,-609.19"/>
-<polygon fill="#555555" stroke="#555555" points="1365.42,-612.52 1375.98,-611.61 1367.16,-605.74 1365.42,-612.52"/>
-<text xml:space="preserve" text-anchor="middle" x="1307.38" y="-608.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:step</text>
+<!-- n0&#45;&gt;n11 -->
+<g id="edge28" class="edge">
+<title>n0&#45;&gt;n11</title>
+<path fill="none" stroke="#555555" d="M1239.47,-644.4C1278.72,-646.86 1320.3,-649.46 1358.59,-651.86"/>
+<polygon fill="#555555" stroke="#555555" points="1239.9,-640.92 1229.7,-643.79 1239.46,-647.9 1239.9,-640.92"/>
+<text xml:space="preserve" text-anchor="middle" x="1296.5" y="-651.87" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:object</text>
+</g>
+<!-- n1 -->
+<g id="node2" class="node">
+<title>n1</title>
+<polygon fill="#ffffff" stroke="none" points="1785.25,-738 1785.25,-830 2080.5,-830 2080.5,-738 1785.25,-738"/>
+<text xml:space="preserve" text-anchor="start" x="1888.62" y="-817.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:FeS2_athena.prj</text>
+<text xml:space="preserve" text-anchor="start" x="1886.75" y="-799.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:MediaObject</text>
+<text xml:space="preserve" text-anchor="start" x="1789.25" y="-780.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: Athena project with the normalized spectrum.</text>
+<text xml:space="preserve" text-anchor="start" x="1789.25" y="-762.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:encodingFormat: application/octet&#45;stream</text>
+<text xml:space="preserve" text-anchor="start" x="1789.25" y="-744.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: FeS2_athena</text>
+<polygon fill="none" stroke="black" points="1785.25,-738 1785.25,-830 2080.5,-830 2080.5,-738 1785.25,-738"/>
+</g>
+<!-- n2 -->
+<g id="node3" class="node">
+<title>n2</title>
+<polygon fill="#ffffff" stroke="none" points="1812.62,-984 1812.62,-1076 2053.12,-1076 2053.12,-984 1812.62,-984"/>
+<text xml:space="preserve" text-anchor="start" x="1892.38" y="-1063.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:FeS2_plot.png</text>
+<text xml:space="preserve" text-anchor="start" x="1886.75" y="-1045.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:MediaObject</text>
+<text xml:space="preserve" text-anchor="start" x="1816.62" y="-1026.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: Plot of the normalized spectrum.</text>
+<text xml:space="preserve" text-anchor="start" x="1816.62" y="-1008.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:encodingFormat: image/png</text>
+<text xml:space="preserve" text-anchor="start" x="1816.62" y="-990.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: FeS2_plot</text>
+<polygon fill="none" stroke="black" points="1812.62,-984 1812.62,-1076 2053.12,-1076 2053.12,-984 1812.62,-984"/>
+</g>
+<!-- n3 -->
+<g id="node4" class="node">
+<title>n3</title>
+<polygon fill="#fed37f" stroke="none" points="1008.88,-981 1008.88,-1037 1136.12,-1037 1136.12,-981 1008.88,-981"/>
+<text xml:space="preserve" text-anchor="start" x="1044" y="-1024.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:analyst02</text>
+<text xml:space="preserve" text-anchor="start" x="1038.38" y="-1006.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:Person</text>
+<text xml:space="preserve" text-anchor="start" x="1012.88" y="-987.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: Sam Rivera</text>
+<polygon fill="none" stroke="black" points="1008.88,-981 1008.88,-1037 1136.12,-1037 1136.12,-981 1008.88,-981"/>
+</g>
+<!-- n29 -->
+<g id="node30" class="node">
+<title>n29</title>
+<polygon fill="#ffffff" stroke="none" points="1392.38,-1014 1392.38,-1070 1618.62,-1070 1618.62,-1014 1392.38,-1014"/>
+<text xml:space="preserve" text-anchor="start" x="1456.38" y="-1057.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:PropertyValue</text>
+<text xml:space="preserve" text-anchor="start" x="1396.38" y="-1038.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:url: https://orcid.org/0000&#45;0000&#45;0000&#45;0002</text>
+<text xml:space="preserve" text-anchor="start" x="1396.38" y="-1020.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:value: 0000&#45;0000&#45;0000&#45;0002</text>
+<polygon fill="none" stroke="black" points="1392.38,-1014 1392.38,-1070 1618.62,-1070 1618.62,-1014 1392.38,-1014"/>
+</g>
+<!-- n3&#45;&gt;n29 -->
+<g id="edge3" class="edge">
+<title>n3&#45;&gt;n29</title>
+<path fill="none" stroke="#555555" d="M1135.71,-1013.76C1199.72,-1018.66 1301.14,-1026.43 1381.44,-1032.58"/>
+<polygon fill="#555555" stroke="#555555" points="1380.88,-1036.04 1391.12,-1033.32 1381.41,-1029.07 1380.88,-1036.04"/>
+<text xml:space="preserve" text-anchor="middle" x="1296.5" y="-1030.41" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:identifier</text>
+</g>
+<!-- n4 -->
+<g id="node5" class="node">
+<title>n4</title>
+<polygon fill="#ffffff" stroke="none" points="977.38,-378 977.38,-470 1167.62,-470 1167.62,-378 977.38,-378"/>
+<text xml:space="preserve" text-anchor="start" x="1029.38" y="-457.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:chikr_FeS2.png</text>
+<text xml:space="preserve" text-anchor="start" x="1026.38" y="-439.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:MediaObject</text>
+<text xml:space="preserve" text-anchor="start" x="981.38" y="-420.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: Fit in k and R space.</text>
+<text xml:space="preserve" text-anchor="start" x="981.38" y="-402.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:encodingFormat: image/png</text>
+<text xml:space="preserve" text-anchor="start" x="981.38" y="-384.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: chikr_FeS2</text>
+<polygon fill="none" stroke="black" points="977.38,-378 977.38,-470 1167.62,-470 1167.62,-378 977.38,-378"/>
 </g>
 <!-- n13 -->
 <g id="node14" class="node">
 <title>n13</title>
-<polygon fill="#9fb1fc" stroke="none" points="1379.62,-388 1379.62,-516 1668.88,-516 1668.88,-388 1379.62,-388"/>
-<text xml:space="preserve" text-anchor="start" x="1495" y="-503.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:fes2Step3</text>
-<text xml:space="preserve" text-anchor="start" x="1444.38" y="-485.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:Action, schema:HowToStep</text>
-<text xml:space="preserve" text-anchor="start" x="1383.62" y="-466.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:actionStatus: http://schema.org/CompletedActionStatus</text>
-<text xml:space="preserve" text-anchor="start" x="1383.62" y="-448.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:endTime: 2024&#45;10&#45;23T14:10:09.006182</text>
-<text xml:space="preserve" text-anchor="start" x="1383.62" y="-430.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: Select the paths to fit (Larch select paths)</text>
-<text xml:space="preserve" text-anchor="start" x="1383.62" y="-412.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:position: 3</text>
-<text xml:space="preserve" text-anchor="start" x="1383.62" y="-394.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:startTime: 2024&#45;10&#45;23T14:09:57.007640</text>
-<polygon fill="none" stroke="black" points="1379.62,-388 1379.62,-516 1668.88,-516 1668.88,-388 1379.62,-388"/>
+<polygon fill="#9fb1fc" stroke="none" points="1360.88,-210 1360.88,-356 1650.12,-356 1650.12,-210 1360.88,-210"/>
+<text xml:space="preserve" text-anchor="start" x="1476.25" y="-343.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:fes2Step4</text>
+<text xml:space="preserve" text-anchor="start" x="1425.62" y="-325.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:Action, schema:HowToStep</text>
+<text xml:space="preserve" text-anchor="start" x="1364.88" y="-306.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:actionStatus: http://schema.org/CompletedActionStatus</text>
+<text xml:space="preserve" text-anchor="start" x="1364.88" y="-288.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:additionalType: cdifact:Analysis</text>
+<text xml:space="preserve" text-anchor="start" x="1364.88" y="-270.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:endTime: 2024&#45;10&#45;23T14:10:18.969215</text>
+<text xml:space="preserve" text-anchor="start" x="1364.88" y="-252.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: Fit the paths to the spectrum (Larch Artemis)</text>
+<text xml:space="preserve" text-anchor="start" x="1364.88" y="-234.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:position: 4</text>
+<text xml:space="preserve" text-anchor="start" x="1364.88" y="-216.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:startTime: 2024&#45;10&#45;23T14:09:57.141933</text>
+<polygon fill="none" stroke="black" points="1360.88,-210 1360.88,-356 1650.12,-356 1650.12,-210 1360.88,-210"/>
 </g>
-<!-- n9&#45;&gt;n13 -->
-<g id="edge14" class="edge">
-<title>n9&#45;&gt;n13</title>
-<path fill="none" stroke="#555555" d="M1208.73,-540C1258.93,-525.96 1316.55,-509.83 1368.64,-495.26"/>
-<polygon fill="#555555" stroke="#555555" points="1369.52,-498.65 1378.21,-492.58 1367.64,-491.91 1369.52,-498.65"/>
-<text xml:space="preserve" text-anchor="middle" x="1307.38" y="-527.65" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:step</text>
+<!-- n4&#45;&gt;n13 -->
+<g id="edge39" class="edge">
+<title>n4&#45;&gt;n13</title>
+<path fill="none" stroke="#555555" d="M1177.94,-400.5C1198.42,-392.37 1218.55,-381.5 1234.75,-367 1251.49,-352.02 1238.7,-334.87 1256.75,-321.5 1274.37,-308.45 1316.5,-299.71 1361.11,-293.91"/>
+<polygon fill="#555555" stroke="#555555" points="1176.77,-397.2 1168.63,-403.98 1179.22,-403.76 1176.77,-397.2"/>
+<text xml:space="preserve" text-anchor="middle" x="1296.5" y="-323.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:result</text>
 </g>
-<!-- n9&#45;&gt;n14 -->
-<g id="edge15" class="edge">
-<title>n9&#45;&gt;n14</title>
-<path fill="none" stroke="#555555" d="M1222.44,-540.15C1227.82,-536.75 1232.95,-533.05 1237.75,-529 1254.62,-514.78 1245.19,-501.07 1259.75,-484.5 1293.34,-446.28 1321.33,-459.14 1355,-421 1369.47,-404.61 1362.03,-392.94 1377,-377 1381.51,-372.2 1386.35,-367.59 1391.43,-363.17"/>
-<polygon fill="#555555" stroke="#555555" points="1393.55,-365.96 1399.02,-356.88 1389.09,-360.56 1393.55,-365.96"/>
-<text xml:space="preserve" text-anchor="middle" x="1307.38" y="-486.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:step</text>
+<!-- n5 -->
+<g id="node6" class="node">
+<title>n5</title>
+<polygon fill="#ffffff" stroke="none" points="1778.5,-360 1778.5,-452 2087.25,-452 2087.25,-360 1778.5,-360"/>
+<text xml:space="preserve" text-anchor="start" x="1895" y="-439.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:fes2FeffPaths</text>
+<text xml:space="preserve" text-anchor="start" x="1886.75" y="-421.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:MediaObject</text>
+<text xml:space="preserve" text-anchor="start" x="1782.5" y="-402.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: FEFF scattering&#45;path calculation for Fe in FeS2.</text>
+<text xml:space="preserve" text-anchor="start" x="1782.5" y="-384.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:encodingFormat: application/zip</text>
+<text xml:space="preserve" text-anchor="start" x="1782.5" y="-366.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: FEFF output</text>
+<polygon fill="none" stroke="black" points="1778.5,-360 1778.5,-452 2087.25,-452 2087.25,-360 1778.5,-360"/>
 </g>
-<!-- n15 -->
-<g id="node16" class="node">
-<title>n15</title>
-<polygon fill="#ffffff" stroke="none" points="1482.38,-558 1482.38,-578 1566.12,-578 1566.12,-558 1482.38,-558"/>
-<text xml:space="preserve" text-anchor="start" x="1486.38" y="-565.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:fes2Workflow</text>
-<polygon fill="none" stroke="black" points="1482.38,-558 1482.38,-578 1566.12,-578 1566.12,-558 1482.38,-558"/>
-</g>
-<!-- n9&#45;&gt;n15 -->
-<g id="edge11" class="edge">
-<title>n9&#45;&gt;n15</title>
-<path fill="none" stroke="#555555" d="M1229.47,-569.4C1239.71,-569.04 1249.88,-568.74 1259.75,-568.5 1333.09,-566.73 1417.95,-566.98 1471.12,-567.42"/>
-<polygon fill="#555555" stroke="#555555" points="1471.07,-570.92 1481.1,-567.5 1471.13,-563.92 1471.07,-570.92"/>
-<text xml:space="preserve" text-anchor="middle" x="1307.38" y="-570.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:isBasedOn</text>
-</g>
-<!-- n10&#45;&gt;n1 -->
-<g id="edge20" class="edge">
-<title>n10&#45;&gt;n1</title>
-<path fill="none" stroke="#555555" d="M773.68,-707.39C817.27,-703.71 864.53,-699.72 908.38,-696.02"/>
-<polygon fill="#555555" stroke="#555555" points="908.57,-699.52 918.24,-695.19 907.98,-692.54 908.57,-699.52"/>
-<text xml:space="preserve" text-anchor="middle" x="843.62" y="-706.94" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:object</text>
-</g>
-<!-- n10&#45;&gt;n4 -->
-<g id="edge18" class="edge">
-<title>n10&#45;&gt;n4</title>
-<path fill="none" stroke="#555555" d="M661.39,-784.83C715.74,-851.05 809.52,-952.65 913.25,-1009 940.06,-1023.57 972.3,-1032.75 1000.87,-1038.52"/>
-<polygon fill="#555555" stroke="#555555" points="1000.08,-1041.93 1010.55,-1040.36 1001.38,-1035.06 1000.08,-1041.93"/>
-<text xml:space="preserve" text-anchor="middle" x="843.62" y="-993.91" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:agent</text>
-</g>
-<!-- n10&#45;&gt;n5 -->
-<g id="edge22" class="edge">
-<title>n10&#45;&gt;n5</title>
-<path fill="none" stroke="#555555" d="M700.75,-657C759.1,-616.69 838.35,-565.54 913.25,-529 931.15,-520.27 950.74,-512.2 969.91,-505.04"/>
-<polygon fill="#555555" stroke="#555555" points="970.89,-508.41 979.08,-501.68 968.48,-501.84 970.89,-508.41"/>
-<text xml:space="preserve" text-anchor="middle" x="843.62" y="-592.85" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:result</text>
-</g>
-<!-- n10&#45;&gt;n9 -->
-<g id="edge16" class="edge">
-<title>n10&#45;&gt;n9</title>
-<path fill="none" stroke="#555555" d="M773.8,-668.85C818.88,-654.47 867.93,-638.97 913.25,-625 921.49,-622.46 929.98,-619.86 938.54,-617.26"/>
-<polygon fill="#555555" stroke="#555555" points="939.42,-620.66 947.97,-614.41 937.39,-613.96 939.42,-620.66"/>
-<text xml:space="preserve" text-anchor="middle" x="843.62" y="-663.32" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:actionProcess</text>
-</g>
-<!-- n17 -->
-<g id="node18" class="node">
-<title>n17</title>
-<polygon fill="#ffffff" stroke="none" points="913.25,-792 913.25,-884 1237.75,-884 1237.75,-792 913.25,-792"/>
-<text xml:space="preserve" text-anchor="start" x="1019.62" y="-871.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:fes2_rt01_mar02.xmu</text>
-<text xml:space="preserve" text-anchor="start" x="1029.38" y="-853.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:MediaObject</text>
-<g id="a_node18_5"><a xlink:href="#" xlink:title="Fe K&#45;edge absorption spectrum of FeS2 at room temperature: energy and mu(E) columns.">
-<text xml:space="preserve" text-anchor="start" x="917.25" y="-834.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: Fe K&#45;edge absorption spectrum of FeS2 at room t…</text>
+<!-- n6 -->
+<g id="node7" class="node">
+<title>n6</title>
+<polygon fill="#ffffff" stroke="none" points="0,-53 0,-181 314,-181 314,-53 0,-53"/>
+<text xml:space="preserve" text-anchor="start" x="117.25" y="-168.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:fes2FitResults</text>
+<text xml:space="preserve" text-anchor="start" x="121" y="-150.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:Dataset</text>
+<text xml:space="preserve" text-anchor="start" x="4" y="-131.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:dateModified: 2024&#45;10&#45;23</text>
+<g id="a_node7_2"><a xlink:href="#" xlink:title="Results of fitting the room&#45;temperature Fe K&#45;edge EXAFS of FeS2 with Larch in Galaxy: the fit report and the fit plots. The computational&#45;workflow scenario of the provenance&#45;approach comparison (implementationTesting/APPROACHES.md), based on the Galaxy run in examples/FeS2&#45;Analysis.actions.cdifprov.json.">
+<text xml:space="preserve" text-anchor="start" x="4" y="-113.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: Results of fitting the room&#45;temperature Fe K&#45;ed…</text>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="start" x="917.25" y="-816.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:encodingFormat: text/plain</text>
-<text xml:space="preserve" text-anchor="start" x="917.25" y="-798.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: fes2_rt01_mar02.xmu</text>
-<polygon fill="none" stroke="black" points="913.25,-792 913.25,-884 1237.75,-884 1237.75,-792 913.25,-792"/>
+<text xml:space="preserve" text-anchor="start" x="4" y="-95.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:license: https://creativecommons.org/licenses/by/4.0/</text>
+<text xml:space="preserve" text-anchor="start" x="4" y="-77.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: EXAFS fit of FeS2 (pyrite) at room temperature</text>
+<text xml:space="preserve" text-anchor="start" x="4" y="-59.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:url: https://doi.org/10.0000/example&#45;fes2&#45;exafs</text>
+<polygon fill="none" stroke="black" points="0,-53 0,-181 314,-181 314,-53 0,-53"/>
 </g>
-<!-- n10&#45;&gt;n17 -->
-<g id="edge21" class="edge">
-<title>n10&#45;&gt;n17</title>
-<path fill="none" stroke="#555555" d="M773.68,-761.84C815.36,-772.39 860.38,-783.79 902.58,-794.47"/>
-<polygon fill="#555555" stroke="#555555" points="901.51,-797.81 912.06,-796.87 903.23,-791.03 901.51,-797.81"/>
-<text xml:space="preserve" text-anchor="middle" x="843.62" y="-791.93" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:object</text>
+<!-- n7 -->
+<g id="node8" class="node">
+<title>n7</title>
+<polygon fill="#ffffff" stroke="none" points="511,-89 511,-145 711.75,-145 711.75,-89 511,-89"/>
+<text xml:space="preserve" text-anchor="start" x="555.12" y="-132.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:fes2FitResults&#45;record</text>
+<text xml:space="preserve" text-anchor="start" x="575.38" y="-114.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:Dataset</text>
+<text xml:space="preserve" text-anchor="start" x="515" y="-95.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:additionalType: dcat:CatalogRecord</text>
+<polygon fill="none" stroke="black" points="511,-89 511,-145 711.75,-145 711.75,-89 511,-89"/>
 </g>
-<!-- n19 -->
-<g id="node20" class="node">
-<title>n19</title>
-<polygon fill="#ffffff" stroke="none" points="924.5,-312 924.5,-404 1226.5,-404 1226.5,-312 924.5,-312"/>
-<text xml:space="preserve" text-anchor="start" x="1021.88" y="-391.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:fit_report_FeS2.feffit</text>
-<text xml:space="preserve" text-anchor="start" x="1029.38" y="-373.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:MediaObject</text>
-<g id="a_node20_6"><a xlink:href="#" xlink:title="Fit report: fitted parameters, uncertainties and statistics.">
-<text xml:space="preserve" text-anchor="start" x="928.5" y="-354.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: Fit report: fitted parameters, uncertainties an…</text>
+<!-- n6&#45;&gt;n7 -->
+<g id="edge5" class="edge">
+<title>n6&#45;&gt;n7</title>
+<path fill="none" stroke="#555555" d="M314,-117C375.19,-117 443.98,-117 499.88,-117"/>
+<polygon fill="#555555" stroke="#555555" points="499.73,-120.5 509.73,-117 499.73,-113.5 499.73,-120.5"/>
+<text xml:space="preserve" text-anchor="middle" x="381.38" y="-118.95" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:subjectOf</text>
+</g>
+<!-- n6&#45;&gt;n7 -->
+<g id="edge9" class="edge">
+<title>n6&#45;&gt;n7</title>
+<path fill="none" stroke="#555555" d="M324.97,-102.03C328.68,-101.83 332.36,-101.66 336,-101.5 376.3,-99.75 386.45,-99.8 426.75,-101.5 454.24,-102.66 483.98,-104.79 511.36,-107.1"/>
+<polygon fill="#555555" stroke="#555555" points="325.06,-98.52 315.27,-102.57 325.44,-105.51 325.06,-98.52"/>
+<text xml:space="preserve" text-anchor="middle" x="381.38" y="-103.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:about</text>
+</g>
+<!-- n9 -->
+<g id="node10" class="node">
+<title>n9</title>
+<polygon fill="#9fb1fc" stroke="none" points="448.75,-456 448.75,-602 774,-602 774,-456 448.75,-456"/>
+<text xml:space="preserve" text-anchor="start" x="585.5" y="-589.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:fes2Run</text>
+<text xml:space="preserve" text-anchor="start" x="548.75" y="-571.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">prov:Activity, schema:Action</text>
+<text xml:space="preserve" text-anchor="start" x="452.75" y="-552.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:actionStatus: http://schema.org/CompletedActionStatus</text>
+<text xml:space="preserve" text-anchor="start" x="452.75" y="-534.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:additionalType: cdifact:Analysis</text>
+<g id="a_node10_3"><a xlink:href="#" xlink:title="One invocation of the Galaxy workflow FeS2 Analysis: normalize the measured spectrum, compute and select scattering paths from the crystal structure, and fit them to the spectrum.">
+<text xml:space="preserve" text-anchor="start" x="452.75" y="-516.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: One invocation of the Galaxy workflow FeS2 Anal…</text>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="start" x="928.5" y="-336.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:encodingFormat: text/plain</text>
-<text xml:space="preserve" text-anchor="start" x="928.5" y="-318.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: fit_report_FeS2</text>
-<polygon fill="none" stroke="black" points="924.5,-312 924.5,-404 1226.5,-404 1226.5,-312 924.5,-312"/>
+<text xml:space="preserve" text-anchor="start" x="452.75" y="-498.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:endTime: 2024&#45;10&#45;23T14:10:18.969215</text>
+<text xml:space="preserve" text-anchor="start" x="452.75" y="-480.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: FeS2 Analysis</text>
+<text xml:space="preserve" text-anchor="start" x="452.75" y="-462.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:startTime: 2024&#45;10&#45;23T14:09:38.754317</text>
+<polygon fill="none" stroke="black" points="448.75,-456 448.75,-602 774,-602 774,-456 448.75,-456"/>
 </g>
-<!-- n10&#45;&gt;n19 -->
-<g id="edge23" class="edge">
-<title>n10&#45;&gt;n19</title>
-<path fill="none" stroke="#555555" d="M659.43,-657.16C713.47,-588.13 808.29,-479.35 913.25,-415 916.41,-413.06 919.65,-411.17 922.95,-409.34"/>
-<polygon fill="#555555" stroke="#555555" points="924.49,-412.49 931.68,-404.71 921.21,-406.3 924.49,-412.49"/>
-<text xml:space="preserve" text-anchor="middle" x="843.62" y="-502.83" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:result</text>
-</g>
-<!-- n20 -->
-<g id="node21" class="node">
-<title>n20</title>
-<polygon fill="#ffffff" stroke="none" points="985.62,-906 985.62,-998 1165.38,-998 1165.38,-906 985.62,-906"/>
-<text xml:space="preserve" text-anchor="start" x="1037.25" y="-985.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:galaxyEngine</text>
-<text xml:space="preserve" text-anchor="start" x="1013.25" y="-967.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:SoftwareApplication</text>
-<text xml:space="preserve" text-anchor="start" x="989.62" y="-948.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: Galaxy workflow engine</text>
-<text xml:space="preserve" text-anchor="start" x="989.62" y="-930.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:url: https://galaxyproject.org/</text>
-<text xml:space="preserve" text-anchor="start" x="989.62" y="-912.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:version: 24.1</text>
-<polygon fill="none" stroke="black" points="985.62,-906 985.62,-998 1165.38,-998 1165.38,-906 985.62,-906"/>
-</g>
-<!-- n10&#45;&gt;n20 -->
-<g id="edge19" class="edge">
-<title>n10&#45;&gt;n20</title>
-<path fill="none" stroke="#555555" d="M712.24,-784.99C769.65,-820.18 843.93,-863.04 913.25,-895 932.88,-904.05 954.39,-912.57 975.12,-920.12"/>
-<polygon fill="#555555" stroke="#555555" points="973.86,-923.38 984.45,-923.46 976.22,-916.79 973.86,-923.38"/>
-<text xml:space="preserve" text-anchor="middle" x="843.62" y="-884.86" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:instrument</text>
-</g>
-<!-- n25 -->
-<g id="node26" class="node">
-<title>n25</title>
-<polygon fill="#ffffff" stroke="none" points="992.38,-198 992.38,-290 1158.62,-290 1158.62,-198 992.38,-198"/>
-<text xml:space="preserve" text-anchor="start" x="1035.75" y="-277.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:rmr_FeS2.png</text>
-<text xml:space="preserve" text-anchor="start" x="1029.38" y="-259.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:MediaObject</text>
-<text xml:space="preserve" text-anchor="start" x="996.38" y="-240.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: Fit in R space.</text>
-<text xml:space="preserve" text-anchor="start" x="996.38" y="-222.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:encodingFormat: image/png</text>
-<text xml:space="preserve" text-anchor="start" x="996.38" y="-204.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: rmr_FeS2</text>
-<polygon fill="none" stroke="black" points="992.38,-198 992.38,-290 1158.62,-290 1158.62,-198 992.38,-198"/>
-</g>
-<!-- n10&#45;&gt;n25 -->
-<g id="edge24" class="edge">
-<title>n10&#45;&gt;n25</title>
-<path fill="none" stroke="#555555" d="M639.01,-657.07C681.89,-562.7 775.59,-387.91 913.25,-301 934.15,-287.8 958.51,-277.16 981.87,-268.81"/>
-<polygon fill="#555555" stroke="#555555" points="982.78,-272.2 991.09,-265.63 980.49,-265.58 982.78,-272.2"/>
-<text xml:space="preserve" text-anchor="middle" x="843.62" y="-404.21" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:result</text>
-</g>
-<!-- n28_16 -->
-<g id="node36" class="node">
-<title>n28_16</title>
-<polygon fill="#ffffff" stroke="none" points="1034.38,-750 1034.38,-770 1116.62,-770 1116.62,-750 1034.38,-750"/>
-<text xml:space="preserve" text-anchor="start" x="1038.38" y="-757.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">cdifact:Analysis</text>
-<polygon fill="none" stroke="black" stroke-dasharray="5,2" points="1034.38,-750 1034.38,-770 1116.62,-770 1116.62,-750 1034.38,-750"/>
-</g>
-<!-- n10&#45;&gt;n28_16 -->
-<g id="edge17" class="edge">
-<title>n10&#45;&gt;n28_16</title>
-<path fill="none" stroke="#555555" d="M773.68,-734.61C861.07,-741.99 963.15,-750.6 1023.11,-755.66"/>
-<polygon fill="#555555" stroke="#555555" points="1022.76,-759.15 1033.02,-756.5 1023.35,-752.17 1022.76,-759.15"/>
-<text xml:space="preserve" text-anchor="middle" x="843.62" y="-745.94" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:additionalType</text>
-</g>
-<!-- n11&#45;&gt;n2 -->
-<g id="edge28" class="edge">
-<title>n11&#45;&gt;n2</title>
-<path fill="none" stroke="#555555" d="M1671.04,-856C1715.83,-856 1765.32,-856 1810.88,-856"/>
-<polygon fill="#555555" stroke="#555555" points="1810.85,-859.5 1820.85,-856 1810.85,-852.5 1810.85,-859.5"/>
-<text xml:space="preserve" text-anchor="middle" x="1741.12" y="-857.95" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:result</text>
-</g>
-<!-- n11&#45;&gt;n3 -->
-<g id="edge29" class="edge">
-<title>n11&#45;&gt;n3</title>
-<path fill="none" stroke="#555555" d="M1671.04,-893.49C1725.12,-907.39 1786.05,-923.06 1838.63,-936.58"/>
-<polygon fill="#555555" stroke="#555555" points="1837.69,-939.95 1848.25,-939.05 1839.44,-933.17 1837.69,-939.95"/>
-<text xml:space="preserve" text-anchor="middle" x="1741.12" y="-925.16" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:result</text>
-</g>
-<!-- n22 -->
-<g id="node23" class="node">
-<title>n22</title>
-<polygon fill="#ffffff" stroke="none" points="1810.75,-1080 1810.75,-1172 2128.5,-1172 2128.5,-1080 1810.75,-1080"/>
-<text xml:space="preserve" text-anchor="start" x="1934.75" y="-1159.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:larchAthena</text>
-<text xml:space="preserve" text-anchor="start" x="1907.38" y="-1141.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:SoftwareApplication</text>
-<g id="a_node23_7"><a xlink:href="#" xlink:title="toolshed.g2.bx.psu.edu/repos/muon&#45;spectroscopy&#45;computational&#45;project/larch_athena/larch_athena/0.9.75+galaxy0">
-<text xml:space="preserve" text-anchor="start" x="1814.75" y="-1122.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:identifier: toolshed.g2.bx.psu.edu/repos/muon&#45;spectroscopy&#45;…</text>
-</a>
-</g>
-<text xml:space="preserve" text-anchor="start" x="1814.75" y="-1104.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: larch_athena</text>
-<text xml:space="preserve" text-anchor="start" x="1814.75" y="-1086.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:version: 0.9.75+galaxy0</text>
-<polygon fill="none" stroke="black" points="1810.75,-1080 1810.75,-1172 2128.5,-1172 2128.5,-1080 1810.75,-1080"/>
-</g>
-<!-- n11&#45;&gt;n22 -->
-<g id="edge26" class="edge">
-<title>n11&#45;&gt;n22</title>
-<path fill="none" stroke="#555555" d="M1661.93,-919.99C1665.34,-923.48 1668.55,-927.15 1671.5,-931 1699.74,-967.79 1662.62,-998.4 1693.5,-1033 1721.41,-1064.27 1760.2,-1085.04 1799.87,-1098.83"/>
-<polygon fill="#555555" stroke="#555555" points="1798.76,-1102.15 1809.36,-1101.97 1800.96,-1095.51 1798.76,-1102.15"/>
-<text xml:space="preserve" text-anchor="middle" x="1741.12" y="-1094.68" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:instrument</text>
-</g>
-<!-- n29 -->
-<g id="node29" class="node">
-<title>n29</title>
-<polygon fill="#ffffff" stroke="none" points="1868.5,-1038 1868.5,-1058 2070.75,-1058 2070.75,-1038 1868.5,-1038"/>
-<text xml:space="preserve" text-anchor="start" x="1872.5" y="-1045.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">cdifact:DataAdjustmentAndNormalization</text>
-<polygon fill="none" stroke="black" points="1868.5,-1038 1868.5,-1058 2070.75,-1058 2070.75,-1038 1868.5,-1038"/>
-</g>
-<!-- n11&#45;&gt;n29 -->
-<g id="edge25" class="edge">
-<title>n11&#45;&gt;n29</title>
-<path fill="none" stroke="#555555" d="M1652.25,-919.84C1658.8,-923.53 1665.25,-927.27 1671.5,-931 1736.02,-969.57 1740.61,-999.96 1810.75,-1027 1825.53,-1032.7 1841.6,-1036.9 1857.64,-1039.98"/>
-<polygon fill="#555555" stroke="#555555" points="1856.78,-1043.38 1867.24,-1041.68 1858,-1036.49 1856.78,-1043.38"/>
-<text xml:space="preserve" text-anchor="middle" x="1741.12" y="-1019.06" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:additionalType</text>
-</g>
-<!-- n12&#45;&gt;n6 -->
-<g id="edge33" class="edge">
-<title>n12&#45;&gt;n6</title>
-<path fill="none" stroke="#555555" d="M1671.35,-638.3C1713.83,-630.83 1760.51,-622.61 1804.04,-614.95"/>
-<polygon fill="#555555" stroke="#555555" points="1804.6,-618.41 1813.84,-613.23 1803.38,-611.52 1804.6,-618.41"/>
-<text xml:space="preserve" text-anchor="middle" x="1741.12" y="-636.23" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:result</text>
-</g>
-<!-- n23 -->
-<g id="node24" class="node">
-<title>n23</title>
-<polygon fill="#ffffff" stroke="none" points="1810.75,-696 1810.75,-788 2128.5,-788 2128.5,-696 1810.75,-696"/>
-<text xml:space="preserve" text-anchor="start" x="1942.62" y="-775.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:larchFeff</text>
-<text xml:space="preserve" text-anchor="start" x="1907.38" y="-757.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:SoftwareApplication</text>
-<g id="a_node24_8"><a xlink:href="#" xlink:title="toolshed.g2.bx.psu.edu/repos/muon&#45;spectroscopy&#45;computational&#45;project/larch_feff/larch_feff/0.9.75+galaxy0">
-<text xml:space="preserve" text-anchor="start" x="1814.75" y="-738.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:identifier: toolshed.g2.bx.psu.edu/repos/muon&#45;spectroscopy&#45;…</text>
-</a>
-</g>
-<text xml:space="preserve" text-anchor="start" x="1814.75" y="-720.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: larch_feff</text>
-<text xml:space="preserve" text-anchor="start" x="1814.75" y="-702.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:version: 0.9.75+galaxy0</text>
-<polygon fill="none" stroke="black" points="1810.75,-696 1810.75,-788 2128.5,-788 2128.5,-696 1810.75,-696"/>
-</g>
-<!-- n12&#45;&gt;n23 -->
-<g id="edge31" class="edge">
-<title>n12&#45;&gt;n23</title>
-<path fill="none" stroke="#555555" d="M1671.35,-689.7C1712.46,-696.93 1757.51,-704.86 1799.83,-712.31"/>
-<polygon fill="#555555" stroke="#555555" points="1799.16,-715.74 1809.62,-714.03 1800.38,-708.85 1799.16,-715.74"/>
-<text xml:space="preserve" text-anchor="middle" x="1741.12" y="-711.94" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:instrument</text>
-</g>
-<!-- n31 -->
-<g id="node31" class="node">
-<title>n31</title>
-<polygon fill="#ffffff" stroke="none" points="1924.75,-654 1924.75,-674 2014.5,-674 2014.5,-654 1924.75,-654"/>
-<text xml:space="preserve" text-anchor="start" x="1928.75" y="-661.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">cdifact:Derivation</text>
-<polygon fill="none" stroke="black" points="1924.75,-654 1924.75,-674 2014.5,-674 2014.5,-654 1924.75,-654"/>
-</g>
-<!-- n12&#45;&gt;n31 -->
-<g id="edge30" class="edge">
-<title>n12&#45;&gt;n31</title>
-<path fill="none" stroke="#555555" d="M1671.35,-664C1754.43,-664 1853.6,-664 1913.81,-664"/>
-<polygon fill="#555555" stroke="#555555" points="1913.44,-667.5 1923.43,-664 1913.43,-660.5 1913.44,-667.5"/>
-<text xml:space="preserve" text-anchor="middle" x="1741.12" y="-665.95" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:additionalType</text>
-</g>
-<!-- n13&#45;&gt;n6 -->
-<g id="edge36" class="edge">
-<title>n13&#45;&gt;n6</title>
-<path fill="none" stroke="#555555" d="M1668.58,-494.42C1707.58,-506.04 1749.81,-518.69 1788.75,-530.5 1795.42,-532.52 1802.23,-534.59 1809.1,-536.69"/>
-<polygon fill="#555555" stroke="#555555" points="1807.92,-539.99 1818.51,-539.56 1809.96,-533.29 1807.92,-539.99"/>
-<text xml:space="preserve" text-anchor="middle" x="1741.12" y="-532.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:object</text>
-</g>
-<!-- n16 -->
-<g id="node17" class="node">
-<title>n16</title>
-<polygon fill="#ffffff" stroke="none" points="1819,-156 1819,-248 2120.25,-248 2120.25,-156 1819,-156"/>
-<text xml:space="preserve" text-anchor="start" x="1932.12" y="-235.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:fes2_gds.gds</text>
-<text xml:space="preserve" text-anchor="start" x="1923.5" y="-217.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:MediaObject</text>
-<g id="a_node17_9"><a xlink:href="#" xlink:title="Fit variables (guess, def, set) for the selected paths.">
-<text xml:space="preserve" text-anchor="start" x="1823" y="-198.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: Fit variables (guess, def, set) for the selecte…</text>
-</a>
-</g>
-<text xml:space="preserve" text-anchor="start" x="1823" y="-180.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:encodingFormat: text/csv</text>
-<text xml:space="preserve" text-anchor="start" x="1823" y="-162.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: fes2_gds</text>
-<polygon fill="none" stroke="black" points="1819,-156 1819,-248 2120.25,-248 2120.25,-156 1819,-156"/>
-</g>
-<!-- n13&#45;&gt;n16 -->
-<g id="edge37" class="edge">
-<title>n13&#45;&gt;n16</title>
-<path fill="none" stroke="#555555" d="M1646.37,-388.06C1655.26,-381.46 1663.77,-374.42 1671.5,-367 1684.62,-354.41 1679.52,-344.13 1693.5,-332.5 1728.61,-303.31 1753.74,-323.31 1788.75,-294 1802.84,-282.21 1796.44,-270.53 1810.75,-259 1812.73,-257.4 1814.76,-255.85 1816.84,-254.34"/>
-<polygon fill="#555555" stroke="#555555" points="1818.64,-257.34 1824.94,-248.82 1814.7,-251.56 1818.64,-257.34"/>
-<text xml:space="preserve" text-anchor="middle" x="1741.12" y="-334.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:result</text>
-</g>
-<!-- n18 -->
-<g id="node19" class="node">
-<title>n18</title>
-<polygon fill="#ffffff" stroke="none" points="1816,-270 1816,-362 2123.25,-362 2123.25,-270 1816,-270"/>
-<text xml:space="preserve" text-anchor="start" x="1938.12" y="-349.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:fes2_sp.sp</text>
-<text xml:space="preserve" text-anchor="start" x="1923.5" y="-331.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:MediaObject</text>
-<g id="a_node19_10"><a xlink:href="#" xlink:title="The selected scattering paths and their starting parameters.">
-<text xml:space="preserve" text-anchor="start" x="1820" y="-312.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: The selected scattering paths and their startin…</text>
-</a>
-</g>
-<text xml:space="preserve" text-anchor="start" x="1820" y="-294.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:encodingFormat: text/csv</text>
-<text xml:space="preserve" text-anchor="start" x="1820" y="-276.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: fes2_sp</text>
-<polygon fill="none" stroke="black" points="1816,-270 1816,-362 2123.25,-362 2123.25,-270 1816,-270"/>
-</g>
-<!-- n13&#45;&gt;n18 -->
-<g id="edge38" class="edge">
-<title>n13&#45;&gt;n18</title>
-<path fill="none" stroke="#555555" d="M1652.09,-388.19C1665.88,-382.42 1679.86,-377.05 1693.5,-372.5 1729.07,-360.63 1768.11,-350.8 1805.3,-342.84"/>
-<polygon fill="#555555" stroke="#555555" points="1805.71,-346.33 1814.78,-340.85 1804.28,-339.48 1805.71,-346.33"/>
-<text xml:space="preserve" text-anchor="middle" x="1741.12" y="-374.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:result</text>
-</g>
-<!-- n24 -->
-<g id="node25" class="node">
-<title>n24</title>
-<polygon fill="#ffffff" stroke="none" points="1810.75,-426 1810.75,-518 2128.5,-518 2128.5,-426 1810.75,-426"/>
-<text xml:space="preserve" text-anchor="start" x="1923.88" y="-505.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:larchSelectPaths</text>
-<text xml:space="preserve" text-anchor="start" x="1907.38" y="-487.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:SoftwareApplication</text>
-<g id="a_node25_11"><a xlink:href="#" xlink:title="toolshed.g2.bx.psu.edu/repos/muon&#45;spectroscopy&#45;computational&#45;project/larch_select_paths/larch_select_paths/0.9.75+galaxy0">
-<text xml:space="preserve" text-anchor="start" x="1814.75" y="-468.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:identifier: toolshed.g2.bx.psu.edu/repos/muon&#45;spectroscopy&#45;…</text>
-</a>
-</g>
-<text xml:space="preserve" text-anchor="start" x="1814.75" y="-450.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: larch_select_paths</text>
-<text xml:space="preserve" text-anchor="start" x="1814.75" y="-432.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:version: 0.9.75+galaxy0</text>
-<polygon fill="none" stroke="black" points="1810.75,-426 1810.75,-518 2128.5,-518 2128.5,-426 1810.75,-426"/>
-</g>
-<!-- n13&#45;&gt;n24 -->
-<g id="edge35" class="edge">
-<title>n13&#45;&gt;n24</title>
-<path fill="none" stroke="#555555" d="M1668.59,-458.47C1710.28,-460.35 1756.21,-462.42 1799.33,-464.36"/>
-<polygon fill="#555555" stroke="#555555" points="1799.16,-467.86 1809.31,-464.81 1799.48,-460.87 1799.16,-467.86"/>
-<text xml:space="preserve" text-anchor="middle" x="1741.12" y="-465.74" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:instrument</text>
+<!-- n6&#45;&gt;n9 -->
+<g id="edge6" class="edge">
+<title>n6&#45;&gt;n9</title>
+<path fill="none" stroke="#555555" d="M228.19,-180.92C307.32,-253 436.14,-370.31 522.05,-448.56"/>
+<polygon fill="#555555" stroke="#555555" points="519.62,-451.08 529.37,-455.22 524.33,-445.9 519.62,-451.08"/>
+<text xml:space="preserve" text-anchor="middle" x="381.38" y="-361.85" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">prov:wasGeneratedBy</text>
 </g>
 <!-- n30 -->
-<g id="node30" class="node">
+<g id="node31" class="node">
 <title>n30</title>
-<polygon fill="#ffffff" stroke="none" points="1914.62,-384 1914.62,-404 2024.62,-404 2024.62,-384 1914.62,-384"/>
-<text xml:space="preserve" text-anchor="start" x="1918.62" y="-391.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">cdifact:DataExtraction</text>
-<polygon fill="none" stroke="black" points="1914.62,-384 1914.62,-404 2024.62,-404 2024.62,-384 1914.62,-384"/>
+<polygon fill="#ffffff" stroke="none" points="487.38,-8 487.38,-64 735.38,-64 735.38,-8 487.38,-8"/>
+<text xml:space="preserve" text-anchor="start" x="562.25" y="-51.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:PropertyValue</text>
+<text xml:space="preserve" text-anchor="start" x="491.38" y="-32.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:url: https://doi.org/10.0000/example&#45;fes2&#45;exafs</text>
+<text xml:space="preserve" text-anchor="start" x="491.38" y="-14.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:value: doi:10.0000/example&#45;fes2&#45;exafs</text>
+<polygon fill="none" stroke="black" points="487.38,-8 487.38,-64 735.38,-64 735.38,-8 487.38,-8"/>
 </g>
-<!-- n13&#45;&gt;n30 -->
-<g id="edge34" class="edge">
-<title>n13&#45;&gt;n30</title>
-<path fill="none" stroke="#555555" d="M1668.61,-401.47C1676.97,-399.54 1685.31,-397.85 1693.5,-396.5 1764.59,-384.75 1847.44,-385.98 1903.5,-388.97"/>
-<polygon fill="#555555" stroke="#555555" points="1902.99,-392.45 1913.18,-389.52 1903.39,-385.46 1902.99,-392.45"/>
-<text xml:space="preserve" text-anchor="middle" x="1741.12" y="-398.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:additionalType</text>
-</g>
-<!-- n14&#45;&gt;n2 -->
-<g id="edge41" class="edge">
-<title>n14&#45;&gt;n2</title>
-<path fill="none" stroke="#555555" d="M1653.56,-355.7C1660.28,-362.22 1666.37,-369.31 1671.5,-377 1712.56,-438.54 1653.66,-479.66 1693.5,-542 1720.51,-584.26 1762.19,-559.96 1788.75,-602.5 1835.3,-677.04 1756.32,-730 1810.75,-799 1811.82,-800.36 1812.93,-801.68 1814.07,-802.98"/>
-<polygon fill="#555555" stroke="#555555" points="1811.47,-805.33 1820.98,-809.99 1816.46,-800.42 1811.47,-805.33"/>
-<text xml:space="preserve" text-anchor="middle" x="1741.12" y="-604.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:object</text>
-</g>
-<!-- n14&#45;&gt;n6 -->
-<g id="edge42" class="edge">
-<title>n14&#45;&gt;n6</title>
-<path fill="none" stroke="#555555" d="M1645.23,-355.83C1654.48,-362.5 1663.37,-369.57 1671.5,-377 1683.98,-388.39 1680.15,-397.64 1693.5,-408 1729.32,-435.79 1758.52,-410.71 1788.75,-444.5 1814.62,-473.42 1784.6,-500.33 1810.75,-529 1811.89,-530.24 1813.05,-531.46 1814.24,-532.65"/>
-<polygon fill="#555555" stroke="#555555" points="1811.61,-534.99 1821.36,-539.12 1816.31,-529.8 1811.61,-534.99"/>
-<text xml:space="preserve" text-anchor="middle" x="1741.12" y="-446.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:object</text>
-</g>
-<!-- n14&#45;&gt;n16 -->
-<g id="edge43" class="edge">
-<title>n14&#45;&gt;n16</title>
-<path fill="none" stroke="#555555" d="M1668.59,-262.9C1713.11,-253.87 1762.48,-243.84 1808.1,-234.59"/>
-<polygon fill="#555555" stroke="#555555" points="1808.71,-238.03 1817.82,-232.61 1807.32,-231.17 1808.71,-238.03"/>
-<text xml:space="preserve" text-anchor="middle" x="1741.12" y="-259.66" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:object</text>
-</g>
-<!-- n14&#45;&gt;n18 -->
-<g id="edge44" class="edge">
-<title>n14&#45;&gt;n18</title>
-<path fill="none" stroke="#555555" d="M1668.87,-283.35C1677.2,-283.01 1685.46,-282.73 1693.5,-282.5 1735.82,-281.31 1746.6,-278.61 1788.75,-282.5 1794.1,-282.99 1799.53,-283.57 1805.01,-284.21"/>
-<polygon fill="#555555" stroke="#555555" points="1804.44,-287.67 1814.8,-285.44 1805.31,-280.72 1804.44,-287.67"/>
-<text xml:space="preserve" text-anchor="middle" x="1741.12" y="-284.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:object</text>
-</g>
-<!-- n21 -->
-<g id="node22" class="node">
-<title>n21</title>
-<polygon fill="#ffffff" stroke="none" points="1810.75,-42 1810.75,-134 2128.5,-134 2128.5,-42 1810.75,-42"/>
-<text xml:space="preserve" text-anchor="start" x="1932.88" y="-121.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:larchArtemis</text>
-<text xml:space="preserve" text-anchor="start" x="1907.38" y="-103.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:SoftwareApplication</text>
-<g id="a_node22_12"><a xlink:href="#" xlink:title="toolshed.g2.bx.psu.edu/repos/muon&#45;spectroscopy&#45;computational&#45;project/larch_artemis/larch_artemis/0.9.75+galaxy0">
-<text xml:space="preserve" text-anchor="start" x="1814.75" y="-84.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:identifier: toolshed.g2.bx.psu.edu/repos/muon&#45;spectroscopy&#45;…</text>
-</a>
-</g>
-<text xml:space="preserve" text-anchor="start" x="1814.75" y="-66.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: larch_artemis</text>
-<text xml:space="preserve" text-anchor="start" x="1814.75" y="-48.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:version: 0.9.75+galaxy0</text>
-<polygon fill="none" stroke="black" points="1810.75,-42 1810.75,-134 2128.5,-134 2128.5,-42 1810.75,-42"/>
-</g>
-<!-- n14&#45;&gt;n21 -->
-<g id="edge40" class="edge">
-<title>n14&#45;&gt;n21</title>
-<path fill="none" stroke="#555555" d="M1640.98,-228.1C1692.26,-200.92 1753.76,-169.83 1810.75,-145 1815.96,-142.73 1821.29,-140.47 1826.7,-138.25"/>
-<polygon fill="#555555" stroke="#555555" points="1827.82,-141.57 1835.77,-134.56 1825.18,-135.08 1827.82,-141.57"/>
-<text xml:space="preserve" text-anchor="middle" x="1741.12" y="-199.9" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:instrument</text>
-</g>
-<!-- n28_38 -->
-<g id="node37" class="node">
-<title>n28_38</title>
-<polygon fill="#ffffff" stroke="none" points="1928.5,0 1928.5,-20 2010.75,-20 2010.75,0 1928.5,0"/>
-<text xml:space="preserve" text-anchor="start" x="1932.5" y="-7.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">cdifact:Analysis</text>
-<polygon fill="none" stroke="black" stroke-dasharray="5,2" points="1928.5,0 1928.5,-20 2010.75,-20 2010.75,0 1928.5,0"/>
-</g>
-<!-- n14&#45;&gt;n28_38 -->
-<g id="edge39" class="edge">
-<title>n14&#45;&gt;n28_38</title>
-<path fill="none" stroke="#555555" d="M1574.99,-228C1626.74,-166.45 1713.67,-76.28 1810.75,-31 1844,-15.49 1885.2,-10.42 1917.18,-9.13"/>
-<polygon fill="#555555" stroke="#555555" points="1917.1,-12.63 1926.99,-8.85 1916.9,-5.63 1917.1,-12.63"/>
-<text xml:space="preserve" text-anchor="middle" x="1741.12" y="-107.75" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:additionalType</text>
-</g>
-<!-- n17&#45;&gt;n11 -->
-<g id="edge27" class="edge">
-<title>n17&#45;&gt;n11</title>
-<path fill="none" stroke="#555555" d="M1248.8,-844.94C1291.33,-846.66 1336.46,-848.47 1377.58,-850.13"/>
-<polygon fill="#555555" stroke="#555555" points="1249.12,-841.45 1238.98,-844.55 1248.83,-848.45 1249.12,-841.45"/>
-<text xml:space="preserve" text-anchor="middle" x="1307.38" y="-851.09" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:object</text>
-</g>
-<!-- n19&#45;&gt;n14 -->
-<g id="edge46" class="edge">
-<title>n19&#45;&gt;n14</title>
-<path fill="none" stroke="#555555" d="M1237.32,-334.24C1283.9,-327.36 1334.44,-319.89 1379.88,-313.18"/>
-<polygon fill="#555555" stroke="#555555" points="1237.07,-330.74 1227.69,-335.66 1238.09,-337.66 1237.07,-330.74"/>
-<text xml:space="preserve" text-anchor="middle" x="1307.38" y="-332.86" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:result</text>
-</g>
-<!-- n34_47 -->
-<g id="node38" class="node">
-<title>n34_47</title>
-<polygon fill="#ffffff" stroke="none" points="1426.88,-942 1426.88,-962 1621.62,-962 1621.62,-942 1426.88,-942"/>
-<text xml:space="preserve" text-anchor="start" x="1430.88" y="-949.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">&lt;https://www.wikidata.org/entity/Q7397&gt;</text>
-<polygon fill="none" stroke="black" stroke-dasharray="5,2" points="1426.88,-942 1426.88,-962 1621.62,-962 1621.62,-942 1426.88,-942"/>
-</g>
-<!-- n20&#45;&gt;n34_47 -->
-<g id="edge48" class="edge">
-<title>n20&#45;&gt;n34_47</title>
-<path fill="none" stroke="#555555" d="M1165.3,-952C1237.33,-952 1339.13,-952 1415.76,-952"/>
-<polygon fill="#555555" stroke="#555555" points="1415.37,-955.5 1425.37,-952 1415.37,-948.5 1415.37,-955.5"/>
-<text xml:space="preserve" text-anchor="middle" x="1307.38" y="-953.95" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:additionalType</text>
-</g>
-<!-- n34_48 -->
-<g id="node39" class="node">
-<title>n34_48</title>
-<polygon fill="#ffffff" stroke="none" points="2267.75,-78 2267.75,-98 2462.5,-98 2462.5,-78 2267.75,-78"/>
-<text xml:space="preserve" text-anchor="start" x="2271.75" y="-85.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">&lt;https://www.wikidata.org/entity/Q7397&gt;</text>
-<polygon fill="none" stroke="black" stroke-dasharray="5,2" points="2267.75,-78 2267.75,-98 2462.5,-98 2462.5,-78 2267.75,-78"/>
-</g>
-<!-- n21&#45;&gt;n34_48 -->
-<g id="edge49" class="edge">
-<title>n21&#45;&gt;n34_48</title>
-<path fill="none" stroke="#555555" d="M2128.41,-88C2171.32,-88 2216.81,-88 2256.26,-88"/>
-<polygon fill="#555555" stroke="#555555" points="2256.24,-91.5 2266.24,-88 2256.24,-84.5 2256.24,-91.5"/>
-<text xml:space="preserve" text-anchor="middle" x="2198.12" y="-89.95" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:additionalType</text>
-</g>
-<!-- n34_49 -->
-<g id="node40" class="node">
-<title>n34_49</title>
-<polygon fill="#ffffff" stroke="none" points="2267.75,-1116 2267.75,-1136 2462.5,-1136 2462.5,-1116 2267.75,-1116"/>
-<text xml:space="preserve" text-anchor="start" x="2271.75" y="-1123.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">&lt;https://www.wikidata.org/entity/Q7397&gt;</text>
-<polygon fill="none" stroke="black" stroke-dasharray="5,2" points="2267.75,-1116 2267.75,-1136 2462.5,-1136 2462.5,-1116 2267.75,-1116"/>
-</g>
-<!-- n22&#45;&gt;n34_49 -->
-<g id="edge50" class="edge">
-<title>n22&#45;&gt;n34_49</title>
-<path fill="none" stroke="#555555" d="M2128.41,-1126C2171.32,-1126 2216.81,-1126 2256.26,-1126"/>
-<polygon fill="#555555" stroke="#555555" points="2256.24,-1129.5 2266.24,-1126 2256.24,-1122.5 2256.24,-1129.5"/>
-<text xml:space="preserve" text-anchor="middle" x="2198.12" y="-1127.95" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:additionalType</text>
-</g>
-<!-- n34_50 -->
-<g id="node41" class="node">
-<title>n34_50</title>
-<polygon fill="#ffffff" stroke="none" points="2267.75,-732 2267.75,-752 2462.5,-752 2462.5,-732 2267.75,-732"/>
-<text xml:space="preserve" text-anchor="start" x="2271.75" y="-739.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">&lt;https://www.wikidata.org/entity/Q7397&gt;</text>
-<polygon fill="none" stroke="black" stroke-dasharray="5,2" points="2267.75,-732 2267.75,-752 2462.5,-752 2462.5,-732 2267.75,-732"/>
-</g>
-<!-- n23&#45;&gt;n34_50 -->
-<g id="edge51" class="edge">
-<title>n23&#45;&gt;n34_50</title>
-<path fill="none" stroke="#555555" d="M2128.41,-742C2171.32,-742 2216.81,-742 2256.26,-742"/>
-<polygon fill="#555555" stroke="#555555" points="2256.24,-745.5 2266.24,-742 2256.24,-738.5 2256.24,-745.5"/>
-<text xml:space="preserve" text-anchor="middle" x="2198.12" y="-743.95" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:additionalType</text>
-</g>
-<!-- n34_51 -->
-<g id="node42" class="node">
-<title>n34_51</title>
-<polygon fill="#ffffff" stroke="none" points="2267.75,-462 2267.75,-482 2462.5,-482 2462.5,-462 2267.75,-462"/>
-<text xml:space="preserve" text-anchor="start" x="2271.75" y="-469.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">&lt;https://www.wikidata.org/entity/Q7397&gt;</text>
-<polygon fill="none" stroke="black" stroke-dasharray="5,2" points="2267.75,-462 2267.75,-482 2462.5,-482 2462.5,-462 2267.75,-462"/>
-</g>
-<!-- n24&#45;&gt;n34_51 -->
-<g id="edge52" class="edge">
-<title>n24&#45;&gt;n34_51</title>
-<path fill="none" stroke="#555555" d="M2128.41,-472C2171.32,-472 2216.81,-472 2256.26,-472"/>
-<polygon fill="#555555" stroke="#555555" points="2256.24,-475.5 2266.24,-472 2256.24,-468.5 2256.24,-475.5"/>
-<text xml:space="preserve" text-anchor="middle" x="2198.12" y="-473.95" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:additionalType</text>
-</g>
-<!-- n25&#45;&gt;n14 -->
-<g id="edge47" class="edge">
-<title>n25&#45;&gt;n14</title>
-<path fill="none" stroke="#555555" d="M1169.56,-254C1230.36,-260.53 1310.98,-269.19 1379.89,-276.6"/>
-<polygon fill="#555555" stroke="#555555" points="1170.26,-250.55 1159.95,-252.97 1169.51,-257.51 1170.26,-250.55"/>
-<text xml:space="preserve" text-anchor="middle" x="1307.38" y="-275.66" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:result</text>
-</g>
-<!-- n26 -->
-<g id="node27" class="node">
-<title>n26</title>
-<polygon fill="#ffffff" stroke="none" points="969.88,-156 969.88,-176 1181.12,-176 1181.12,-156 969.88,-156"/>
-<text xml:space="preserve" text-anchor="start" x="973.88" y="-163.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">&lt;https://registry.identifiers.org/registry/doi&gt;</text>
-<polygon fill="none" stroke="black" points="969.88,-156 969.88,-176 1181.12,-176 1181.12,-156 969.88,-156"/>
+<!-- n6&#45;&gt;n30 -->
+<g id="edge4" class="edge">
+<title>n6&#45;&gt;n30</title>
+<path fill="none" stroke="#555555" d="M313.8,-88.5C321.3,-87.15 328.73,-85.81 336,-84.5 381.65,-76.3 431.59,-67.44 476.2,-59.56"/>
+<polygon fill="#555555" stroke="#555555" points="476.69,-63.03 485.93,-57.84 475.48,-56.14 476.69,-63.03"/>
+<text xml:space="preserve" text-anchor="middle" x="381.38" y="-86.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:identifier</text>
 </g>
 <!-- n27 -->
 <g id="node28" class="node">
 <title>n27</title>
-<polygon fill="#ffffff" stroke="none" points="1859.5,-1194 1859.5,-1214 2079.75,-1214 2079.75,-1194 1859.5,-1194"/>
-<text xml:space="preserve" text-anchor="start" x="1863.5" y="-1201.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">&lt;https://registry.identifiers.org/registry/orcid&gt;</text>
-<polygon fill="none" stroke="black" points="1859.5,-1194 1859.5,-1214 2079.75,-1214 2079.75,-1194 1859.5,-1194"/>
+<polygon fill="#ffffff" stroke="none" points="996.12,-66 996.12,-86 1148.88,-86 1148.88,-66 996.12,-66"/>
+<text xml:space="preserve" text-anchor="start" x="1000.12" y="-73.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">&lt;https://w3id.org/cdif/core/2.0&gt;</text>
+<polygon fill="none" stroke="black" points="996.12,-66 996.12,-86 1148.88,-86 1148.88,-66 996.12,-66"/>
 </g>
-<!-- n35&#45;&gt;n27 -->
+<!-- n7&#45;&gt;n27 -->
+<g id="edge7" class="edge">
+<title>n7&#45;&gt;n27</title>
+<path fill="none" stroke="#555555" d="M711.72,-108.13C793.14,-100.86 907.23,-90.67 984.96,-83.73"/>
+<polygon fill="#555555" stroke="#555555" points="985,-87.24 994.65,-82.86 984.37,-80.27 985,-87.24"/>
+<text xml:space="preserve" text-anchor="middle" x="842.12" y="-102.12" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">dcterms:conformsTo</text>
+</g>
+<!-- n28 -->
+<g id="node29" class="node">
+<title>n28</title>
+<polygon fill="#ffffff" stroke="none" points="979.25,-108 979.25,-128 1165.75,-128 1165.75,-108 979.25,-108"/>
+<text xml:space="preserve" text-anchor="start" x="983.25" y="-115.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">&lt;https://w3id.org/cdif/provenance/2.0&gt;</text>
+<polygon fill="none" stroke="black" points="979.25,-108 979.25,-128 1165.75,-128 1165.75,-108 979.25,-108"/>
+</g>
+<!-- n7&#45;&gt;n28 -->
+<g id="edge8" class="edge">
+<title>n7&#45;&gt;n28</title>
+<path fill="none" stroke="#555555" d="M711.72,-117.22C787.49,-117.38 891.54,-117.61 968.26,-117.78"/>
+<polygon fill="#555555" stroke="#555555" points="967.85,-121.27 977.86,-117.8 967.87,-114.27 967.85,-121.27"/>
+<text xml:space="preserve" text-anchor="middle" x="842.12" y="-119.54" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">dcterms:conformsTo</text>
+</g>
+<!-- n8 -->
+<g id="node9" class="node">
+<title>n8</title>
+<polygon fill="#ffffff" stroke="none" points="918.5,-492 918.5,-566 1226.5,-566 1226.5,-492 918.5,-492"/>
+<text xml:space="preserve" text-anchor="start" x="1032.38" y="-553.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:fes2Procedure</text>
+<text xml:space="preserve" text-anchor="start" x="1038.38" y="-535.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:HowTo</text>
+<g id="a_node9_4"><a xlink:href="#" xlink:title="The workflow&#39;s four tool steps as this invocation ran them. Steps 1 and 2 are independent; step 3 needs step 2, and step 4 needs steps 1 to 3.">
+<text xml:space="preserve" text-anchor="start" x="922.5" y="-516.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: The workflow&#39;s four tool steps as this invocati…</text>
+</a>
+</g>
+<text xml:space="preserve" text-anchor="start" x="922.5" y="-498.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: FeS2 Analysis, as run</text>
+<polygon fill="none" stroke="black" points="918.5,-492 918.5,-566 1226.5,-566 1226.5,-492 918.5,-492"/>
+</g>
+<!-- n10 -->
+<g id="node11" class="node">
+<title>n10</title>
+<polygon fill="#9fb1fc" stroke="none" points="1358.62,-807 1358.62,-953 1652.38,-953 1652.38,-807 1358.62,-807"/>
+<text xml:space="preserve" text-anchor="start" x="1476.25" y="-940.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:fes2Step1</text>
+<text xml:space="preserve" text-anchor="start" x="1425.62" y="-922.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:Action, schema:HowToStep</text>
+<text xml:space="preserve" text-anchor="start" x="1362.62" y="-903.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:actionStatus: http://schema.org/CompletedActionStatus</text>
+<text xml:space="preserve" text-anchor="start" x="1362.62" y="-885.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:additionalType: cdifact:DataAdjustmentAndNormalization</text>
+<text xml:space="preserve" text-anchor="start" x="1362.62" y="-867.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:endTime: 2024&#45;10&#45;23T14:10:04.994552</text>
+<text xml:space="preserve" text-anchor="start" x="1362.62" y="-849.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: Normalize the absorption spectrum (Larch Athena)</text>
+<text xml:space="preserve" text-anchor="start" x="1362.62" y="-831.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:position: 1</text>
+<text xml:space="preserve" text-anchor="start" x="1362.62" y="-813.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:startTime: 2024&#45;10&#45;23T14:09:56.823447</text>
+<polygon fill="none" stroke="black" points="1358.62,-807 1358.62,-953 1652.38,-953 1652.38,-807 1358.62,-807"/>
+</g>
+<!-- n8&#45;&gt;n10 -->
+<g id="edge11" class="edge">
+<title>n8&#45;&gt;n10</title>
+<path fill="none" stroke="#555555" d="M1205.37,-565.92C1215.39,-569.44 1225.28,-573.14 1234.75,-577 1246.55,-581.81 1328.66,-620.26 1336.25,-630.5 1367.1,-672.13 1333.06,-699.71 1358.25,-745 1369.15,-764.59 1383.92,-782.93 1399.89,-799.38"/>
+<polygon fill="#555555" stroke="#555555" points="1397.2,-801.64 1406.75,-806.23 1402.15,-796.69 1397.2,-801.64"/>
+<text xml:space="preserve" text-anchor="middle" x="1296.5" y="-632.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:step</text>
+</g>
+<!-- n8&#45;&gt;n11 -->
+<g id="edge12" class="edge">
+<title>n8&#45;&gt;n11</title>
+<path fill="none" stroke="#555555" d="M1226.16,-548.18C1262.75,-554.91 1301.32,-563.82 1336.25,-575.5 1343.83,-578.04 1351.5,-580.87 1359.17,-583.91"/>
+<polygon fill="#555555" stroke="#555555" points="1357.63,-587.06 1368.21,-587.61 1360.28,-580.58 1357.63,-587.06"/>
+<text xml:space="preserve" text-anchor="middle" x="1296.5" y="-577.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:step</text>
+</g>
+<!-- n12 -->
+<g id="node13" class="node">
+<title>n12</title>
+<polygon fill="#9fb1fc" stroke="none" points="1360.88,-420 1360.88,-566 1650.12,-566 1650.12,-420 1360.88,-420"/>
+<text xml:space="preserve" text-anchor="start" x="1476.25" y="-553.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:fes2Step3</text>
+<text xml:space="preserve" text-anchor="start" x="1425.62" y="-535.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:Action, schema:HowToStep</text>
+<text xml:space="preserve" text-anchor="start" x="1364.88" y="-516.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:actionStatus: http://schema.org/CompletedActionStatus</text>
+<text xml:space="preserve" text-anchor="start" x="1364.88" y="-498.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:additionalType: cdifact:DataExtraction</text>
+<text xml:space="preserve" text-anchor="start" x="1364.88" y="-480.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:endTime: 2024&#45;10&#45;23T14:10:09.006182</text>
+<text xml:space="preserve" text-anchor="start" x="1364.88" y="-462.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: Select the paths to fit (Larch select paths)</text>
+<text xml:space="preserve" text-anchor="start" x="1364.88" y="-444.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:position: 3</text>
+<text xml:space="preserve" text-anchor="start" x="1364.88" y="-426.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:startTime: 2024&#45;10&#45;23T14:09:57.007640</text>
+<polygon fill="none" stroke="black" points="1360.88,-420 1360.88,-566 1650.12,-566 1650.12,-420 1360.88,-420"/>
+</g>
+<!-- n8&#45;&gt;n12 -->
+<g id="edge13" class="edge">
+<title>n8&#45;&gt;n12</title>
+<path fill="none" stroke="#555555" d="M1226.36,-516.23C1266.41,-512.89 1309.62,-509.28 1349.76,-505.92"/>
+<polygon fill="#555555" stroke="#555555" points="1349.82,-509.43 1359.49,-505.11 1349.24,-502.46 1349.82,-509.43"/>
+<text xml:space="preserve" text-anchor="middle" x="1296.5" y="-515.11" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:step</text>
+</g>
+<!-- n8&#45;&gt;n13 -->
+<g id="edge14" class="edge">
+<title>n8&#45;&gt;n13</title>
+<path fill="none" stroke="#555555" d="M1221.86,-492.19C1226.43,-488.78 1230.76,-485.06 1234.75,-481 1260.16,-455.17 1233.48,-430.28 1256.75,-402.5 1281.66,-372.76 1315.71,-349.87 1350.58,-332.46"/>
+<polygon fill="#555555" stroke="#555555" points="1352.08,-335.63 1359.57,-328.13 1349.04,-329.32 1352.08,-335.63"/>
+<text xml:space="preserve" text-anchor="middle" x="1296.5" y="-404.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:step</text>
+</g>
+<!-- n14 -->
+<g id="node15" class="node">
+<title>n14</title>
+<polygon fill="#ffffff" stroke="none" points="1463.62,-378 1463.62,-398 1547.38,-398 1547.38,-378 1463.62,-378"/>
+<text xml:space="preserve" text-anchor="start" x="1467.62" y="-385.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:fes2Workflow</text>
+<polygon fill="none" stroke="black" points="1463.62,-378 1463.62,-398 1547.38,-398 1547.38,-378 1463.62,-378"/>
+</g>
+<!-- n8&#45;&gt;n14 -->
+<g id="edge10" class="edge">
+<title>n8&#45;&gt;n14</title>
+<path fill="none" stroke="#555555" d="M1206.84,-492.06C1216.38,-488.58 1225.77,-484.89 1234.75,-481 1293.06,-455.76 1298.25,-429.9 1358.25,-409 1388.48,-398.47 1424,-393.21 1452.46,-390.6"/>
+<polygon fill="#555555" stroke="#555555" points="1452.6,-394.1 1462.28,-389.78 1452.02,-387.12 1452.6,-394.1"/>
+<text xml:space="preserve" text-anchor="middle" x="1296.5" y="-470.81" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:isBasedOn</text>
+</g>
+<!-- n9&#45;&gt;n0 -->
+<g id="edge18" class="edge">
+<title>n9&#45;&gt;n0</title>
+<path fill="none" stroke="#555555" d="M773.92,-565.95C816.57,-575.7 862.66,-586.24 905.54,-596.05"/>
+<polygon fill="#555555" stroke="#555555" points="904.66,-599.43 915.18,-598.25 906.22,-592.61 904.66,-599.43"/>
+<text xml:space="preserve" text-anchor="middle" x="842.12" y="-592.85" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:object</text>
+</g>
+<!-- n9&#45;&gt;n3 -->
+<g id="edge16" class="edge">
+<title>n9&#45;&gt;n3</title>
+<path fill="none" stroke="#555555" d="M646.35,-601.7C692.96,-693.52 785.41,-850 910.25,-937 937.13,-955.73 969.67,-971.37 998.46,-983.24"/>
+<polygon fill="#555555" stroke="#555555" points="996.9,-986.38 1007.48,-986.87 999.51,-979.89 996.9,-986.38"/>
+<text xml:space="preserve" text-anchor="middle" x="842.12" y="-914.3" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:agent</text>
+</g>
+<!-- n9&#45;&gt;n4 -->
+<g id="edge20" class="edge">
+<title>n9&#45;&gt;n4</title>
+<path fill="none" stroke="#555555" d="M773.92,-492.05C837.85,-477.44 909.51,-461.05 966.48,-448.02"/>
+<polygon fill="#555555" stroke="#555555" points="967.23,-451.44 976.2,-445.79 965.67,-444.61 967.23,-451.44"/>
+<text xml:space="preserve" text-anchor="middle" x="842.12" y="-487.85" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:result</text>
+</g>
+<!-- n9&#45;&gt;n8 -->
+<g id="edge15" class="edge">
+<title>n9&#45;&gt;n8</title>
+<path fill="none" stroke="#555555" d="M773.92,-529C817.16,-529 863.95,-529 907.33,-529"/>
+<polygon fill="#555555" stroke="#555555" points="907.06,-532.5 917.06,-529 907.06,-525.5 907.06,-532.5"/>
+<text xml:space="preserve" text-anchor="middle" x="842.12" y="-530.95" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:actionProcess</text>
+</g>
+<!-- n16 -->
+<g id="node17" class="node">
+<title>n16</title>
+<polygon fill="#ffffff" stroke="none" points="910.25,-834 910.25,-926 1234.75,-926 1234.75,-834 910.25,-834"/>
+<text xml:space="preserve" text-anchor="start" x="1016.62" y="-913.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:fes2_rt01_mar02.xmu</text>
+<text xml:space="preserve" text-anchor="start" x="1026.38" y="-895.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:MediaObject</text>
+<g id="a_node17_5"><a xlink:href="#" xlink:title="Fe K&#45;edge absorption spectrum of FeS2 at room temperature: energy and mu(E) columns.">
+<text xml:space="preserve" text-anchor="start" x="914.25" y="-876.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: Fe K&#45;edge absorption spectrum of FeS2 at room t…</text>
+</a>
+</g>
+<text xml:space="preserve" text-anchor="start" x="914.25" y="-858.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:encodingFormat: text/plain</text>
+<text xml:space="preserve" text-anchor="start" x="914.25" y="-840.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: fes2_rt01_mar02.xmu</text>
+<polygon fill="none" stroke="black" points="910.25,-834 910.25,-926 1234.75,-926 1234.75,-834 910.25,-834"/>
+</g>
+<!-- n9&#45;&gt;n16 -->
+<g id="edge19" class="edge">
+<title>n9&#45;&gt;n16</title>
+<path fill="none" stroke="#555555" d="M670.04,-601.95C725.44,-667.76 814.63,-763.14 910.25,-823 913.4,-824.97 916.62,-826.88 919.9,-828.74"/>
+<polygon fill="#555555" stroke="#555555" points="918.14,-831.76 928.6,-833.43 921.46,-825.6 918.14,-831.76"/>
+<text xml:space="preserve" text-anchor="middle" x="842.12" y="-806.2" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:object</text>
+</g>
+<!-- n18 -->
+<g id="node19" class="node">
+<title>n18</title>
+<polygon fill="#ffffff" stroke="none" points="921.5,-264 921.5,-356 1223.5,-356 1223.5,-264 921.5,-264"/>
+<text xml:space="preserve" text-anchor="start" x="1018.88" y="-343.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:fit_report_FeS2.feffit</text>
+<text xml:space="preserve" text-anchor="start" x="1026.38" y="-325.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:MediaObject</text>
+<g id="a_node19_6"><a xlink:href="#" xlink:title="Fit report: fitted parameters, uncertainties and statistics.">
+<text xml:space="preserve" text-anchor="start" x="925.5" y="-306.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: Fit report: fitted parameters, uncertainties an…</text>
+</a>
+</g>
+<text xml:space="preserve" text-anchor="start" x="925.5" y="-288.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:encodingFormat: text/plain</text>
+<text xml:space="preserve" text-anchor="start" x="925.5" y="-270.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: fit_report_FeS2</text>
+<polygon fill="none" stroke="black" points="921.5,-264 921.5,-356 1223.5,-356 1223.5,-264 921.5,-264"/>
+</g>
+<!-- n9&#45;&gt;n18 -->
+<g id="edge21" class="edge">
+<title>n9&#45;&gt;n18</title>
+<path fill="none" stroke="#555555" d="M735.89,-456.12C788.64,-426.5 851.5,-393.16 910.25,-367 915.46,-364.68 920.79,-362.39 926.2,-360.13"/>
+<polygon fill="#555555" stroke="#555555" points="927.35,-363.44 935.29,-356.42 924.7,-356.96 927.35,-363.44"/>
+<text xml:space="preserve" text-anchor="middle" x="842.12" y="-422.29" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:result</text>
+</g>
+<!-- n19 -->
+<g id="node20" class="node">
+<title>n19</title>
+<polygon fill="#ffffff" stroke="none" points="926.38,-702 926.38,-812 1218.62,-812 1218.62,-702 926.38,-702"/>
+<text xml:space="preserve" text-anchor="start" x="1034.25" y="-799.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:galaxyEngine</text>
+<text xml:space="preserve" text-anchor="start" x="1010.25" y="-781.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:SoftwareApplication</text>
+<text xml:space="preserve" text-anchor="start" x="930.38" y="-762.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:additionalType: &lt;https://www.wikidata.org/entity/Q7397&gt;</text>
+<text xml:space="preserve" text-anchor="start" x="930.38" y="-744.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: Galaxy workflow engine</text>
+<text xml:space="preserve" text-anchor="start" x="930.38" y="-726.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:url: https://galaxyproject.org/</text>
+<text xml:space="preserve" text-anchor="start" x="930.38" y="-708.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:version: 24.1</text>
+<polygon fill="none" stroke="black" points="926.38,-702 926.38,-812 1218.62,-812 1218.62,-702 926.38,-702"/>
+</g>
+<!-- n9&#45;&gt;n19 -->
+<g id="edge17" class="edge">
+<title>n9&#45;&gt;n19</title>
+<path fill="none" stroke="#555555" d="M739.08,-601.89C791.4,-630.94 853.08,-663.86 910.25,-691 914.75,-693.14 919.34,-695.27 923.99,-697.4"/>
+<polygon fill="#555555" stroke="#555555" points="922.32,-700.48 932.87,-701.41 925.2,-694.1 922.32,-700.48"/>
+<text xml:space="preserve" text-anchor="middle" x="842.12" y="-680.99" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:instrument</text>
+</g>
+<!-- n24 -->
+<g id="node25" class="node">
+<title>n24</title>
+<polygon fill="#ffffff" stroke="none" points="989.38,-150 989.38,-242 1155.62,-242 1155.62,-150 989.38,-150"/>
+<text xml:space="preserve" text-anchor="start" x="1032.75" y="-229.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:rmr_FeS2.png</text>
+<text xml:space="preserve" text-anchor="start" x="1026.38" y="-211.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:MediaObject</text>
+<text xml:space="preserve" text-anchor="start" x="993.38" y="-192.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: Fit in R space.</text>
+<text xml:space="preserve" text-anchor="start" x="993.38" y="-174.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:encodingFormat: image/png</text>
+<text xml:space="preserve" text-anchor="start" x="993.38" y="-156.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: rmr_FeS2</text>
+<polygon fill="none" stroke="black" points="989.38,-150 989.38,-242 1155.62,-242 1155.62,-150 989.38,-150"/>
+</g>
+<!-- n9&#45;&gt;n24 -->
+<g id="edge22" class="edge">
+<title>n9&#45;&gt;n24</title>
+<path fill="none" stroke="#555555" d="M675.06,-456.19C731.29,-394.76 818.83,-308.24 910.25,-253 931.3,-240.28 955.6,-229.83 978.85,-221.5"/>
+<polygon fill="#555555" stroke="#555555" points="979.72,-224.91 988.02,-218.32 977.42,-218.3 979.72,-224.91"/>
+<text xml:space="preserve" text-anchor="middle" x="842.12" y="-333.83" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:result</text>
+</g>
+<!-- n10&#45;&gt;n1 -->
+<g id="edge25" class="edge">
+<title>n10&#45;&gt;n1</title>
+<path fill="none" stroke="#555555" d="M1652.29,-847.1C1691.65,-838.22 1734.4,-828.57 1774.36,-819.55"/>
+<polygon fill="#555555" stroke="#555555" points="1775.09,-822.97 1784.07,-817.36 1773.55,-816.14 1775.09,-822.97"/>
+<text xml:space="preserve" text-anchor="middle" x="1713.38" y="-842.55" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:result</text>
+</g>
+<!-- n10&#45;&gt;n2 -->
+<g id="edge26" class="edge">
+<title>n10&#45;&gt;n2</title>
+<path fill="none" stroke="#555555" d="M1652.29,-931.41C1700.93,-948.56 1754.75,-967.54 1802.08,-984.23"/>
+<polygon fill="#555555" stroke="#555555" points="1800.69,-987.45 1811.28,-987.47 1803.01,-980.85 1800.69,-987.45"/>
+<text xml:space="preserve" text-anchor="middle" x="1713.38" y="-965.93" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:result</text>
+</g>
+<!-- n21 -->
+<g id="node22" class="node">
+<title>n21</title>
+<polygon fill="#ffffff" stroke="none" points="1774,-852 1774,-962 2091.75,-962 2091.75,-852 1774,-852"/>
+<text xml:space="preserve" text-anchor="start" x="1898" y="-949.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:larchAthena</text>
+<text xml:space="preserve" text-anchor="start" x="1870.62" y="-931.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:SoftwareApplication</text>
+<text xml:space="preserve" text-anchor="start" x="1778" y="-912.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:additionalType: &lt;https://www.wikidata.org/entity/Q7397&gt;</text>
+<g id="a_node22_7"><a xlink:href="#" xlink:title="toolshed.g2.bx.psu.edu/repos/muon&#45;spectroscopy&#45;computational&#45;project/larch_athena/larch_athena/0.9.75+galaxy0">
+<text xml:space="preserve" text-anchor="start" x="1778" y="-894.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:identifier: toolshed.g2.bx.psu.edu/repos/muon&#45;spectroscopy&#45;…</text>
+</a>
+</g>
+<text xml:space="preserve" text-anchor="start" x="1778" y="-876.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: larch_athena</text>
+<text xml:space="preserve" text-anchor="start" x="1778" y="-858.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:version: 0.9.75+galaxy0</text>
+<polygon fill="none" stroke="black" points="1774,-852 1774,-962 2091.75,-962 2091.75,-852 1774,-852"/>
+</g>
+<!-- n10&#45;&gt;n21 -->
+<g id="edge23" class="edge">
+<title>n10&#45;&gt;n21</title>
+<path fill="none" stroke="#555555" d="M1652.29,-889.25C1687.93,-891.52 1726.36,-893.95 1762.97,-896.28"/>
+<polygon fill="#555555" stroke="#555555" points="1762.56,-899.76 1772.76,-896.9 1763,-892.77 1762.56,-899.76"/>
+<text xml:space="preserve" text-anchor="middle" x="1713.38" y="-897.07" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:instrument</text>
+</g>
+<!-- n11&#45;&gt;n5 -->
+<g id="edge29" class="edge">
+<title>n11&#45;&gt;n5</title>
+<path fill="none" stroke="#555555" d="M1652.52,-647.92C1689.62,-637.77 1726.23,-620.63 1752,-592 1790.91,-548.77 1736.68,-507.61 1774,-463 1774.95,-461.87 1775.92,-460.76 1776.91,-459.67"/>
+<polygon fill="#555555" stroke="#555555" points="1779.2,-462.33 1783.88,-452.82 1774.29,-457.34 1779.2,-462.33"/>
+<text xml:space="preserve" text-anchor="middle" x="1713.38" y="-641.5" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:result</text>
+</g>
+<!-- n22 -->
+<g id="node23" class="node">
+<title>n22</title>
+<polygon fill="#ffffff" stroke="none" points="1774,-606 1774,-716 2091.75,-716 2091.75,-606 1774,-606"/>
+<text xml:space="preserve" text-anchor="start" x="1905.88" y="-703.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:larchFeff</text>
+<text xml:space="preserve" text-anchor="start" x="1870.62" y="-685.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:SoftwareApplication</text>
+<text xml:space="preserve" text-anchor="start" x="1778" y="-666.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:additionalType: &lt;https://www.wikidata.org/entity/Q7397&gt;</text>
+<g id="a_node23_8"><a xlink:href="#" xlink:title="toolshed.g2.bx.psu.edu/repos/muon&#45;spectroscopy&#45;computational&#45;project/larch_feff/larch_feff/0.9.75+galaxy0">
+<text xml:space="preserve" text-anchor="start" x="1778" y="-648.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:identifier: toolshed.g2.bx.psu.edu/repos/muon&#45;spectroscopy&#45;…</text>
+</a>
+</g>
+<text xml:space="preserve" text-anchor="start" x="1778" y="-630.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: larch_feff</text>
+<text xml:space="preserve" text-anchor="start" x="1778" y="-612.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:version: 0.9.75+galaxy0</text>
+<polygon fill="none" stroke="black" points="1774,-606 1774,-716 2091.75,-716 2091.75,-606 1774,-606"/>
+</g>
+<!-- n11&#45;&gt;n22 -->
+<g id="edge27" class="edge">
+<title>n11&#45;&gt;n22</title>
+<path fill="none" stroke="#555555" d="M1652.59,-661C1688.11,-661 1726.37,-661 1762.85,-661"/>
+<polygon fill="#555555" stroke="#555555" points="1762.6,-664.5 1772.6,-661 1762.6,-657.5 1762.6,-664.5"/>
+<text xml:space="preserve" text-anchor="middle" x="1713.38" y="-662.95" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:instrument</text>
+</g>
+<!-- n12&#45;&gt;n5 -->
+<g id="edge31" class="edge">
+<title>n12&#45;&gt;n5</title>
+<path fill="none" stroke="#555555" d="M1649.92,-463.67C1687.73,-455.93 1728.82,-447.53 1767.63,-439.59"/>
+<polygon fill="#555555" stroke="#555555" points="1767.94,-443.1 1777.03,-437.67 1766.53,-436.24 1767.94,-443.1"/>
+<text xml:space="preserve" text-anchor="middle" x="1713.38" y="-459.24" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:object</text>
+</g>
+<!-- n15 -->
+<g id="node16" class="node">
+<title>n15</title>
+<polygon fill="#ffffff" stroke="none" points="1782.25,-132 1782.25,-224 2083.5,-224 2083.5,-132 1782.25,-132"/>
+<text xml:space="preserve" text-anchor="start" x="1895.38" y="-211.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:fes2_gds.gds</text>
+<text xml:space="preserve" text-anchor="start" x="1886.75" y="-193.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:MediaObject</text>
+<g id="a_node16_9"><a xlink:href="#" xlink:title="Fit variables (guess, def, set) for the selected paths.">
+<text xml:space="preserve" text-anchor="start" x="1786.25" y="-174.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: Fit variables (guess, def, set) for the selecte…</text>
+</a>
+</g>
+<text xml:space="preserve" text-anchor="start" x="1786.25" y="-156.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:encodingFormat: text/csv</text>
+<text xml:space="preserve" text-anchor="start" x="1786.25" y="-138.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: fes2_gds</text>
+<polygon fill="none" stroke="black" points="1782.25,-132 1782.25,-224 2083.5,-224 2083.5,-132 1782.25,-132"/>
+</g>
+<!-- n12&#45;&gt;n15 -->
+<g id="edge32" class="edge">
+<title>n12&#45;&gt;n15</title>
+<path fill="none" stroke="#555555" d="M1642.72,-420.18C1646.26,-416.6 1649.62,-412.87 1652.75,-409 1672.86,-384.14 1653.66,-364.54 1674.75,-340.5 1699.79,-311.95 1726.99,-332.57 1752,-304 1773.2,-279.78 1751.67,-258.19 1774,-235 1775.2,-233.75 1776.43,-232.53 1777.69,-231.34"/>
+<polygon fill="#555555" stroke="#555555" points="1779.93,-234.03 1785.21,-224.84 1775.35,-228.73 1779.93,-234.03"/>
+<text xml:space="preserve" text-anchor="middle" x="1713.38" y="-342.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:result</text>
+</g>
+<!-- n17 -->
+<g id="node18" class="node">
+<title>n17</title>
+<polygon fill="#ffffff" stroke="none" points="1779.25,-246 1779.25,-338 2086.5,-338 2086.5,-246 1779.25,-246"/>
+<text xml:space="preserve" text-anchor="start" x="1901.38" y="-325.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:fes2_sp.sp</text>
+<text xml:space="preserve" text-anchor="start" x="1886.75" y="-307.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:MediaObject</text>
+<g id="a_node18_10"><a xlink:href="#" xlink:title="The selected scattering paths and their starting parameters.">
+<text xml:space="preserve" text-anchor="start" x="1783.25" y="-288.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:description: The selected scattering paths and their startin…</text>
+</a>
+</g>
+<text xml:space="preserve" text-anchor="start" x="1783.25" y="-270.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:encodingFormat: text/csv</text>
+<text xml:space="preserve" text-anchor="start" x="1783.25" y="-252.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: fes2_sp</text>
+<polygon fill="none" stroke="black" points="1779.25,-246 1779.25,-338 2086.5,-338 2086.5,-246 1779.25,-246"/>
+</g>
+<!-- n12&#45;&gt;n17 -->
+<g id="edge33" class="edge">
+<title>n12&#45;&gt;n17</title>
+<path fill="none" stroke="#555555" d="M1650.08,-436.25C1701.15,-415.63 1747.33,-396.3 1752,-392 1767.79,-377.46 1757.89,-363.19 1774,-349 1775.68,-347.52 1777.4,-346.08 1779.16,-344.67"/>
+<polygon fill="#555555" stroke="#555555" points="1781.08,-347.6 1787.04,-338.84 1776.92,-341.98 1781.08,-347.6"/>
+<text xml:space="preserve" text-anchor="middle" x="1713.38" y="-425.48" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:result</text>
+</g>
+<!-- n23 -->
+<g id="node24" class="node">
+<title>n23</title>
+<polygon fill="#ffffff" stroke="none" points="1774,-474 1774,-584 2091.75,-584 2091.75,-474 1774,-474"/>
+<text xml:space="preserve" text-anchor="start" x="1887.12" y="-571.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:larchSelectPaths</text>
+<text xml:space="preserve" text-anchor="start" x="1870.62" y="-553.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:SoftwareApplication</text>
+<text xml:space="preserve" text-anchor="start" x="1778" y="-534.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:additionalType: &lt;https://www.wikidata.org/entity/Q7397&gt;</text>
+<g id="a_node24_11"><a xlink:href="#" xlink:title="toolshed.g2.bx.psu.edu/repos/muon&#45;spectroscopy&#45;computational&#45;project/larch_select_paths/larch_select_paths/0.9.75+galaxy0">
+<text xml:space="preserve" text-anchor="start" x="1778" y="-516.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:identifier: toolshed.g2.bx.psu.edu/repos/muon&#45;spectroscopy&#45;…</text>
+</a>
+</g>
+<text xml:space="preserve" text-anchor="start" x="1778" y="-498.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: larch_select_paths</text>
+<text xml:space="preserve" text-anchor="start" x="1778" y="-480.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:version: 0.9.75+galaxy0</text>
+<polygon fill="none" stroke="black" points="1774,-474 1774,-584 2091.75,-584 2091.75,-474 1774,-474"/>
+</g>
+<!-- n12&#45;&gt;n23 -->
+<g id="edge30" class="edge">
+<title>n12&#45;&gt;n23</title>
+<path fill="none" stroke="#555555" d="M1649.92,-505.14C1686.25,-508.21 1725.61,-511.54 1763.07,-514.71"/>
+<polygon fill="#555555" stroke="#555555" points="1762.33,-518.16 1772.59,-515.52 1762.92,-511.19 1762.33,-518.16"/>
+<text xml:space="preserve" text-anchor="middle" x="1713.38" y="-515.11" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:instrument</text>
+</g>
+<!-- n13&#45;&gt;n1 -->
+<g id="edge35" class="edge">
+<title>n13&#45;&gt;n1</title>
+<path fill="none" stroke="#555555" d="M1644.21,-355.81C1647.28,-359.38 1650.13,-363.11 1652.75,-367 1693.31,-427.29 1635.1,-468.11 1674.75,-529 1696.74,-562.77 1729.83,-542.84 1752,-576.5 1789.18,-632.96 1731.25,-674.64 1774,-727 1775.09,-728.34 1776.22,-729.65 1777.38,-730.93"/>
+<polygon fill="#555555" stroke="#555555" points="1774.83,-733.33 1784.41,-737.86 1779.75,-728.34 1774.83,-733.33"/>
+<text xml:space="preserve" text-anchor="middle" x="1713.38" y="-578.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:object</text>
+</g>
+<!-- n13&#45;&gt;n5 -->
+<g id="edge36" class="edge">
+<title>n13&#45;&gt;n5</title>
+<path fill="none" stroke="#555555" d="M1649.82,-347.62C1658.19,-350.63 1666.54,-353.45 1674.75,-356 1704.38,-365.19 1736.47,-373.03 1767.61,-379.59"/>
+<polygon fill="#555555" stroke="#555555" points="1766.6,-382.95 1777.1,-381.55 1768.01,-376.1 1766.6,-382.95"/>
+<text xml:space="preserve" text-anchor="middle" x="1713.38" y="-377.99" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:object</text>
+</g>
+<!-- n13&#45;&gt;n15 -->
+<g id="edge37" class="edge">
+<title>n13&#45;&gt;n15</title>
+<path fill="none" stroke="#555555" d="M1649.92,-247.6C1689.03,-237.95 1731.64,-227.43 1771.62,-217.56"/>
+<polygon fill="#555555" stroke="#555555" points="1772.2,-221.02 1781.07,-215.22 1770.52,-214.22 1772.2,-221.02"/>
+<text xml:space="preserve" text-anchor="middle" x="1713.38" y="-241.85" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:object</text>
+</g>
+<!-- n13&#45;&gt;n17 -->
+<g id="edge38" class="edge">
+<title>n13&#45;&gt;n17</title>
+<path fill="none" stroke="#555555" d="M1649.92,-286.03C1687.9,-286.84 1729.18,-287.71 1768.15,-288.54"/>
+<polygon fill="#555555" stroke="#555555" points="1768.03,-292.03 1778.1,-288.75 1768.18,-285.04 1768.03,-292.03"/>
+<text xml:space="preserve" text-anchor="middle" x="1713.38" y="-289.99" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:object</text>
+</g>
+<!-- n20 -->
+<g id="node21" class="node">
+<title>n20</title>
+<polygon fill="#ffffff" stroke="none" points="1774,0 1774,-110 2091.75,-110 2091.75,0 1774,0"/>
+<text xml:space="preserve" text-anchor="start" x="1896.12" y="-97.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">ex:larchArtemis</text>
+<text xml:space="preserve" text-anchor="start" x="1870.62" y="-79.5" font-family="Helvetica,sans-Serif" font-style="italic" font-size="10.00">schema:SoftwareApplication</text>
+<text xml:space="preserve" text-anchor="start" x="1778" y="-60.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:additionalType: &lt;https://www.wikidata.org/entity/Q7397&gt;</text>
+<g id="a_node21_12"><a xlink:href="#" xlink:title="toolshed.g2.bx.psu.edu/repos/muon&#45;spectroscopy&#45;computational&#45;project/larch_artemis/larch_artemis/0.9.75+galaxy0">
+<text xml:space="preserve" text-anchor="start" x="1778" y="-42.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:identifier: toolshed.g2.bx.psu.edu/repos/muon&#45;spectroscopy&#45;…</text>
+</a>
+</g>
+<text xml:space="preserve" text-anchor="start" x="1778" y="-24.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:name: larch_artemis</text>
+<text xml:space="preserve" text-anchor="start" x="1778" y="-6.5" font-family="Helvetica,sans-Serif" font-size="10.00">schema:version: 0.9.75+galaxy0</text>
+<polygon fill="none" stroke="black" points="1774,0 1774,-110 2091.75,-110 2091.75,0 1774,0"/>
+</g>
+<!-- n13&#45;&gt;n20 -->
+<g id="edge34" class="edge">
+<title>n13&#45;&gt;n20</title>
+<path fill="none" stroke="#555555" d="M1618.6,-210.01C1665.69,-180.71 1721.61,-147.63 1774,-121 1778.17,-118.88 1782.43,-116.77 1786.74,-114.68"/>
+<polygon fill="#555555" stroke="#555555" points="1788.01,-117.95 1795.53,-110.49 1785,-111.63 1788.01,-117.95"/>
+<text xml:space="preserve" text-anchor="middle" x="1713.38" y="-177.01" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:instrument</text>
+</g>
+<!-- n16&#45;&gt;n10 -->
+<g id="edge24" class="edge">
+<title>n16&#45;&gt;n10</title>
+<path fill="none" stroke="#555555" d="M1245.65,-880C1283.16,-880 1322.5,-880 1358.87,-880"/>
+<polygon fill="#555555" stroke="#555555" points="1246.11,-876.5 1236.11,-880 1246.11,-883.5 1246.11,-876.5"/>
+<text xml:space="preserve" text-anchor="middle" x="1296.5" y="-881.95" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:object</text>
+</g>
+<!-- n18&#45;&gt;n13 -->
+<g id="edge40" class="edge">
+<title>n18&#45;&gt;n13</title>
+<path fill="none" stroke="#555555" d="M1234.67,-285.4C1242.12,-284.67 1249.51,-284.03 1256.75,-283.5 1290.43,-281.04 1326.74,-280.05 1360.92,-279.84"/>
+<polygon fill="#555555" stroke="#555555" points="1234.41,-281.91 1224.83,-286.42 1235.13,-288.87 1234.41,-281.91"/>
+<text xml:space="preserve" text-anchor="middle" x="1296.5" y="-285.45" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:result</text>
+</g>
+<!-- n24&#45;&gt;n13 -->
+<g id="edge41" class="edge">
+<title>n24&#45;&gt;n13</title>
+<path fill="none" stroke="#555555" d="M1166.7,-214.81C1223.46,-226.27 1297.13,-241.14 1361.18,-254.07"/>
+<polygon fill="#555555" stroke="#555555" points="1167.56,-211.42 1157.07,-212.87 1166.18,-218.28 1167.56,-211.42"/>
+<text xml:space="preserve" text-anchor="middle" x="1296.5" y="-249.24" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:result</text>
+</g>
+<!-- n25 -->
+<g id="node26" class="node">
+<title>n25</title>
+<polygon fill="#ffffff" stroke="none" points="966.88,-24 966.88,-44 1178.12,-44 1178.12,-24 966.88,-24"/>
+<text xml:space="preserve" text-anchor="start" x="970.88" y="-31.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">&lt;https://registry.identifiers.org/registry/doi&gt;</text>
+<polygon fill="none" stroke="black" points="966.88,-24 966.88,-44 1178.12,-44 1178.12,-24 966.88,-24"/>
+</g>
+<!-- n26 -->
+<g id="node27" class="node">
+<title>n26</title>
+<polygon fill="#ffffff" stroke="none" points="1822.75,-1098 1822.75,-1118 2043,-1118 2043,-1098 1822.75,-1098"/>
+<text xml:space="preserve" text-anchor="start" x="1826.75" y="-1105.5" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="10.00">&lt;https://registry.identifiers.org/registry/orcid&gt;</text>
+<polygon fill="none" stroke="black" points="1822.75,-1098 1822.75,-1118 2043,-1118 2043,-1098 1822.75,-1098"/>
+</g>
+<!-- n29&#45;&gt;n26 -->
 <g id="edge1" class="edge">
-<title>n35&#45;&gt;n27</title>
-<path fill="none" stroke="#555555" d="M1637.15,-1150.09C1689.7,-1160.95 1753.29,-1173.45 1810.75,-1183 1831.44,-1186.44 1853.74,-1189.68 1874.86,-1192.55"/>
-<polygon fill="#555555" stroke="#555555" points="1874.25,-1196 1884.63,-1193.85 1875.18,-1189.06 1874.25,-1196"/>
-<text xml:space="preserve" text-anchor="middle" x="1741.12" y="-1180.99" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:propertyID</text>
+<title>n29&#45;&gt;n26</title>
+<path fill="none" stroke="#555555" d="M1618.62,-1061.74C1666.44,-1069.94 1722.89,-1079.3 1774,-1087 1795.77,-1090.28 1819.27,-1093.55 1841.32,-1096.5"/>
+<polygon fill="#555555" stroke="#555555" points="1840.82,-1099.96 1851.2,-1097.81 1841.75,-1093.02 1840.82,-1099.96"/>
+<text xml:space="preserve" text-anchor="middle" x="1713.38" y="-1084.49" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:propertyID</text>
 </g>
-<!-- n36&#45;&gt;n26 -->
+<!-- n30&#45;&gt;n25 -->
 <g id="edge2" class="edge">
-<title>n36&#45;&gt;n26</title>
-<path fill="none" stroke="#555555" d="M645.77,-339.19C698.61,-297.1 806.49,-218.77 913.25,-187 927.84,-182.66 943.43,-179.21 958.97,-176.48"/>
-<polygon fill="#555555" stroke="#555555" points="959.46,-179.95 968.75,-174.86 958.32,-173.04 959.46,-179.95"/>
-<text xml:space="preserve" text-anchor="middle" x="843.62" y="-238.11" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:propertyID</text>
+<title>n30&#45;&gt;n25</title>
+<path fill="none" stroke="#555555" d="M735.11,-35.47C803.54,-35.17 888.26,-34.8 955.56,-34.51"/>
+<polygon fill="#555555" stroke="#555555" points="955.56,-38.01 965.55,-34.46 955.53,-31.01 955.56,-38.01"/>
+<text xml:space="preserve" text-anchor="middle" x="842.12" y="-37.13" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#333333">schema:propertyID</text>
 </g>
 </g>
 </svg>

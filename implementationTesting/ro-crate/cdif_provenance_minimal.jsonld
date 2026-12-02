@@ -55,6 +55,9 @@
     "@type": [
       "schema:CreateAction"
     ],
+    "schema:additionalType": [
+      {"@id": "https://w3id.org/cdif/concepts/provenance/activity/DataTransformation"}
+    ],
     "schema:name": "Seismic data processing, line 07",
     "schema:description": "Raw shot gathers from line 07 were processed with a standard reflection flow: deconvolution, stacking and migration.",
     "schema:startTime": "2025-01-10T00:00:00+00:00",

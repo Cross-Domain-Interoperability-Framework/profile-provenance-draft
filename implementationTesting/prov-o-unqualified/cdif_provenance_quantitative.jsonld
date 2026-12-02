@@ -6,6 +6,7 @@
     "schema": "http://schema.org/",
     "dcterms": "http://purl.org/dc/terms/",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "cdifact": "https://w3id.org/cdif/concepts/provenance/activity/",
     "prov:endedAtTime": {"@type": "xsd:dateTime"},
     "prov:generatedAtTime": {"@type": "xsd:dateTime"},
     "prov:invalidatedAtTime": {"@type": "xsd:dateTime"},
@@ -22,7 +23,8 @@
       "@type": [
         "prov:Activity",
         "ex:Assessment",
-        "ex:Validation"
+        "ex:Validation",
+        "cdifact:DataValidation"
       ],
       "prov:used": [
         {
@@ -49,7 +51,8 @@
               {
                 "@id": "ex:waterSampling01",
                 "@type": [
-                  "prov:Activity"
+                  "prov:Activity",
+                  "cdifact:Sampling"
                 ],
                 "prov:startedAtTime": "2026-11-04T08:10:00+00:00",
                 "prov:endedAtTime": "2026-11-04T08:15:00+00:00",
@@ -90,7 +93,8 @@
               "@type": [
                 "prov:Activity",
                 "ex:Derivation",
-                "ex:CalibrationBasedDerivation"
+                "ex:CalibrationBasedDerivation",
+                "cdifact:VariableAndUnitDerivation"
               ],
               "prov:startedAtTime": "2026-11-05T10:23:14+00:00",
               "prov:endedAtTime": "2026-11-05T10:23:18+00:00",
@@ -107,7 +111,8 @@
                       "@type": [
                         "prov:Activity",
                         "ex:Processing",
-                        "ex:Correction"
+                        "ex:Correction",
+                        "cdifact:DataAdjustmentAndNormalization"
                       ],
                       "prov:startedAtTime": "2026-11-05T10:21:00+00:00",
                       "prov:endedAtTime": "2026-11-05T10:21:04+00:00",
@@ -124,7 +129,8 @@
                             {
                               "@id": "ex:absorbanceMeasurement",
                               "@type": [
-                                "prov:Activity"
+                                "prov:Activity",
+                                "cdifact:Measurement"
                               ],
                               "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
                               "prov:startedAtTime": "2026-11-05T10:18:00+00:00",
@@ -208,7 +214,8 @@
               "@type": [
                 "prov:Activity",
                 "ex:Assessment",
-                "ex:UncertaintyAssessment"
+                "ex:UncertaintyAssessment",
+                "cdifact:Analysis"
               ],
               "prov:used": [
                 {
@@ -232,7 +239,8 @@
         "dcterms:hasPart": {
           "@id": "ex:concentrationRun",
           "@type": [
-            "prov:Activity"
+            "prov:Activity",
+            "cdifact:Analysis"
           ],
           "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
           "prov:startedAtTime": "2026-11-05T10:18:00+00:00",

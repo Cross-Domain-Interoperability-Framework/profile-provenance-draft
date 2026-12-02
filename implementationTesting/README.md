@@ -168,7 +168,10 @@ python tools/rdfToJsonLdTree.py implementationTesting/ro-crate/cdif_provenance_w
 ## Diagrams
 
 [`tools/rdfToSvg.py`](../tools/rdfToSvg.py) draws a graph with Graphviz (`dot` on the PATH): a box
-per resource with its literal properties, an arrow per link. Each record has one diagram,
+per resource with its literal properties, an arrow per link. A `schema:additionalType` IRI that
+the graph does not describe, such as a CDIF activity concept or a Wikidata kind term, is a row in
+its subject's box (`schema:additionalType: cdifact:Measurement`), not an arrow to a box of its own.
+Each record has one diagram,
 `<name>.svg`, beside its source: the whole graph, laid out with `--rooted` from the record's root
 (the dataset first), as its tree is.
 

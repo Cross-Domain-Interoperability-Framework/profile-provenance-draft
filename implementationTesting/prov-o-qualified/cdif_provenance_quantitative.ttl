@@ -19,6 +19,7 @@
 @prefix schema:  <http://schema.org/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix cdifact: <https://w3id.org/cdif/concepts/provenance/activity/> .                    # + illustrative
 
 # --- Agents ---------------------------------------------------------------------------------
 
@@ -147,3 +148,12 @@ ex:validation a prov:Activity, ex:Assessment, ex:Validation ;
     prov:wasAssociatedWith ex:analysisSoftware .
 ex:validationResult a prov:Entity, ex:ValidationObject ;
     prov:wasGeneratedBy ex:validation ; prov:wasDerivedFrom ex:concentration .
+
+# --- Activity types from the CDIF provenance activity vocabulary -------------------------- # + illustrative
+ex:waterSampling01 a cdifact:Sampling .                                                     # + illustrative
+ex:absorbanceMeasurement a cdifact:Measurement .                                            # + illustrative
+ex:concentrationRun a cdifact:Analysis .                                                    # + illustrative
+ex:blankCorrection a cdifact:DataAdjustmentAndNormalization .                               # + illustrative
+ex:calibrationDerivation a cdifact:VariableAndUnitDerivation .                              # + illustrative
+ex:uncertaintyAssessment a cdifact:Analysis .                                               # + illustrative
+ex:validation a cdifact:DataValidation .                                                    # + illustrative
