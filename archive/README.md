@@ -31,4 +31,5 @@ Earlier states of the files in [../vocabularies/](../vocabularies/):
 | [vocabularies/CDIF_Activities (2).ttl](<vocabularies/CDIF_Activities (2).ttl>) | the CDIF provenance activity vocabulary after the review of the draft (40 concepts, 271 triples, before `skos:notation` was added): the same graph as `vocabularies/CDIF_Activities.ttl` at commit `a059838` |
 | [vocabularies/CDIF_Activities_CHANGES.md](vocabularies/CDIF_Activities_CHANGES.md) | that review of the draft: the changes made and the open points for the group |
 | [vocabularies/activityTypesv0.1.jsonld](vocabularies/activityTypesv0.1.jsonld), [.ttl](vocabularies/activityTypesv0.1.ttl) | the v0.1 activity types before they were deprecated in commit `2db94d4` |
+| [vocabularies/CDIF_ActivitiesHierarchy.ttl](vocabularies/CDIF_ActivitiesHierarchy.ttl) | the hierarchy that put the activity concepts under one top concept, `…/activity/activity` (labelled "Access" there by mistake); merged into `vocabularies/CDIF_Activities.json` in commit `e263c73` |
 | [vocabularies/.project](vocabularies/.project) | an Eclipse project file for the folder |

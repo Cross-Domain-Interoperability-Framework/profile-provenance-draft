@@ -129,8 +129,9 @@ Equal counts are the invariant; a shortfall means a node was dropped.
 The pull requests merged into `main` have the details.
 
 - **Activity vocabulary: one top concept, CDIF concept-scheme profile form (2026-12-01)** —
-  `vocabularies/CDIF_Activities.json` merges the hierarchy from `CDIF_ActivitiesHierarchy.ttl`:
-  a new top concept Activity (`https://w3id.org/cdif/concepts/provenance/activity/activity`),
+  `vocabularies/CDIF_Activities.json` merges the hierarchy from `CDIF_ActivitiesHierarchy.ttl`
+  (now in `archive/vocabularies/`): a new top concept Activity
+  (`https://w3id.org/cdif/concepts/provenance/activity/activity`),
   with the 31 former top concepts (Overarching Activities included) as its narrower concepts.
   The file is now a nested `skos:ConceptScheme` tree with `skos:` keys, so it passes the CDIF
   concept-scheme profile's JSON Schema as well as its SHACL. The concept IRIs are unchanged.
