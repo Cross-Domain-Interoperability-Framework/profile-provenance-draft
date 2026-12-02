@@ -17,10 +17,10 @@
     "schema:Dataset"
   ],
   "schema:name": "Validation of theme 01",
-  "schema:description": "The outcome of validating theme 01, inferred from coded free-text responses: accepted. The qualitative-assessment scenario of the provenance-approach comparison (implementationTesting/APPROACHES.md), based on examples/cdif_provenance_qualitative.jsonld.",
   "schema:additionalType": [
     {"@id": "ex:ValidationObject"}
   ],
+  "schema:description": "The outcome of validating theme 01, inferred from coded free-text responses: accepted. The qualitative-assessment scenario of the provenance-approach comparison (implementationTesting/APPROACHES.md), based on examples/cdif_provenance_qualitative.jsonld.",
   "schema:dateModified": "2026-11-05",
   "schema:identifier": {
     "@type": [
@@ -52,11 +52,13 @@
     "prov:activity": {
       "@id": "ex:themeValidation",
       "@type": [
-        "prov:Activity",
-        "cdifact:DataValidation"
+        "prov:Activity"
       ],
       "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
       "schema:name": "Theme validation",
+      "schema:additionalType": [
+        {"@id": "cdifact:DataValidation"}
+      ],
       "schema:description": "The theme was checked against the coded data, taking the coding uncertainty into account, and accepted.",
       "prov:generated": {
         "@id": "ex:themeValidationResult",
@@ -123,10 +125,10 @@
               }
             ],
             "schema:name": "Coding uncertainty",
-            "schema:description": "Agreement between the first coding and an independent second coding.",
             "schema:additionalType": [
               {"@id": "ex:UncertaintyObject"}
             ],
+            "schema:description": "Agreement between the first coding and an independent second coding.",
             "prov:qualifiedGeneration": {
               "@type": [
                 "prov:Generation"
@@ -134,13 +136,15 @@
               "prov:activity": {
                 "@id": "ex:codingAssessment",
                 "@type": [
-                  "prov:Activity",
-                  "ex:Assessment",
-                  "ex:UncertaintyAssessment",
-                  "cdifact:QualityControlData"
+                  "prov:Activity"
                 ],
                 "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
                 "schema:name": "Coding uncertainty assessment",
+                "schema:additionalType": [
+                  {"@id": "ex:Assessment"},
+                  {"@id": "ex:UncertaintyAssessment"},
+                  {"@id": "cdifact:QualityControlData"}
+                ],
                 "schema:description": "A second researcher coded the segment independently, and the two codings were compared.",
                 "prov:generated": {"@id": "ex:codingUncertainty"},
                 "prov:qualifiedAssociation": {
@@ -167,11 +171,11 @@
                       "schema:Thing"
                     ],
                     "schema:name": "Code assignment",
-                    "schema:description": "The codes assigned to the response segment, with the coder's memos.",
                     "schema:additionalType": [
                       {"@id": "ex:CodeAssignment"},
                       {"@id": "ex:DerivedData"}
                     ],
+                    "schema:description": "The codes assigned to the response segment, with the coder's memos.",
                     "prov:qualifiedGeneration": {
                       "@type": [
                         "prov:Generation"
@@ -179,10 +183,7 @@
                       "prov:activity": {
                         "@id": "ex:codingActivity",
                         "@type": [
-                          "prov:Activity",
-                          "ex:Derivation",
-                          "ex:QualitativeCoding",
-                          "cdifact:DataClassificationAndCoding"
+                          "prov:Activity"
                         ],
                         "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
                         "schema:additionalProperty": [
@@ -196,6 +197,11 @@
                           }
                         ],
                         "schema:name": "Qualitative coding",
+                        "schema:additionalType": [
+                          {"@id": "ex:Derivation"},
+                          {"@id": "ex:QualitativeCoding"},
+                          {"@id": "cdifact:DataClassificationAndCoding"}
+                        ],
                         "schema:description": "Codes from version 2 of the codebook were assigned to the response segment.",
                         "prov:generated": {"@id": "ex:codeAssignment"},
                         "prov:qualifiedAssociation": {
@@ -242,11 +248,11 @@
                               "schema:Thing"
                             ],
                             "schema:name": "Response segment",
-                            "schema:description": "A segment of the submitted response, the unit of coding.",
                             "schema:additionalType": [
                               {"@id": "ex:ProcessedData"},
                               {"@id": "ex:ResponseSegment"}
                             ],
+                            "schema:description": "A segment of the submitted response, the unit of coding.",
                             "prov:qualifiedGeneration": {
                               "@type": [
                                 "prov:Generation"
@@ -254,12 +260,14 @@
                               "prov:activity": {
                                 "@id": "ex:textProcessing",
                                 "@type": [
-                                  "prov:Activity",
-                                  "ex:Processing",
-                                  "cdifact:DataTransformation"
+                                  "prov:Activity"
                                 ],
                                 "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
                                 "schema:name": "Text processing",
+                                "schema:additionalType": [
+                                  {"@id": "ex:Processing"},
+                                  {"@id": "cdifact:DataTransformation"}
+                                ],
                                 "schema:description": "The submitted response was cleaned and split into segments, following the processing guide.",
                                 "prov:generated": {"@id": "ex:responseSegment"},
                                 "prov:qualifiedAssociation": {
@@ -293,11 +301,11 @@
                                       "schema:Thing"
                                     ],
                                     "schema:name": "Submitted response",
-                                    "schema:description": "A free-text response submitted by a study participant.",
                                     "schema:additionalType": [
                                       {"@id": "ex:SourceData"},
                                       {"@id": "ex:SubmittedData"}
-                                    ]
+                                    ],
+                                    "schema:description": "A free-text response submitted by a study participant."
                                   }
                                 },
                                 "prov:endedAtTime": "2026-11-05T09:10:00+00:00",
@@ -327,11 +335,11 @@
               "schema:Thing"
             ],
             "schema:name": "Theme 01",
-            "schema:description": "A theme inferred from the code assignments.",
             "schema:additionalType": [
               {"@id": "ex:Finding"},
               {"@id": "ex:Theme"}
             ],
+            "schema:description": "A theme inferred from the code assignments.",
             "prov:qualifiedGeneration": {
               "@type": [
                 "prov:Generation"
@@ -339,13 +347,15 @@
               "prov:activity": {
                 "@id": "ex:themeDevelopment",
                 "@type": [
-                  "prov:Activity",
-                  "ex:Inference",
-                  "ex:ThematicSynthesis",
-                  "cdifact:Analysis"
+                  "prov:Activity"
                 ],
                 "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
                 "schema:name": "Theme development",
+                "schema:additionalType": [
+                  {"@id": "ex:Inference"},
+                  {"@id": "ex:ThematicSynthesis"},
+                  {"@id": "cdifact:Analysis"}
+                ],
                 "schema:description": "The code assignments were synthesized into a theme, following the analytical framework.",
                 "prov:generated": {"@id": "ex:theme01"},
                 "prov:qualifiedAssociation": {

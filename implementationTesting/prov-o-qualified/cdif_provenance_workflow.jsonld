@@ -25,11 +25,13 @@
     "prov:activity": {
       "@id": "ex:fes2Run",
       "@type": [
-        "prov:Activity",
-        "cdifact:Analysis"
+        "prov:Activity"
       ],
       "schema:description": "One invocation of the Galaxy workflow FeS2 Analysis: normalize the measured spectrum, compute and select scattering paths from the crystal structure, and fit them to the spectrum.",
       "schema:name": "FeS2 Analysis",
+      "schema:additionalType": [
+        {"@id": "cdifact:Analysis"}
+      ],
       "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
       "prov:endedAtTime": "2024-10-23T14:10:18.969215",
       "prov:qualifiedUsage": [
@@ -153,28 +155,21 @@
         {
           "@id": "ex:fes2Step1",
           "@type": [
-            "prov:Activity",
-            "cdifact:DataAdjustmentAndNormalization"
+            "prov:Activity"
           ],
           "schema:name": "Normalize the absorption spectrum (Larch Athena)",
+          "schema:additionalType": [
+            {"@id": "cdifact:DataAdjustmentAndNormalization"}
+          ],
           "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
           "schema:additionalProperty": [
             {
               "@type": [
                 "schema:PropertyValue"
               ],
-              "schema:name": "normalization range start",
-              "schema:propertyID": "processing.pre_edge.norm1",
-              "schema:value": 150,
-              "schema:unitText": "eV"
-            },
-            {
-              "@type": [
-                "schema:PropertyValue"
-              ],
-              "schema:name": "pre-edge range start",
-              "schema:propertyID": "processing.pre_edge.pre1",
-              "schema:value": -117,
+              "schema:name": "pre-edge range end",
+              "schema:propertyID": "processing.pre_edge.pre2",
+              "schema:value": -30,
               "schema:unitText": "eV"
             },
             {
@@ -189,15 +184,6 @@
               "@type": [
                 "schema:PropertyValue"
               ],
-              "schema:name": "pre-edge range end",
-              "schema:propertyID": "processing.pre_edge.pre2",
-              "schema:value": -30,
-              "schema:unitText": "eV"
-            },
-            {
-              "@type": [
-                "schema:PropertyValue"
-              ],
               "schema:name": "input format",
               "schema:propertyID": "merge_inputs.format.format",
               "schema:value": "plaintext"
@@ -206,9 +192,9 @@
               "@type": [
                 "schema:PropertyValue"
               ],
-              "schema:name": "normalization range end",
-              "schema:propertyID": "processing.pre_edge.norm2",
-              "schema:value": 850,
+              "schema:name": "pre-edge range start",
+              "schema:propertyID": "processing.pre_edge.pre1",
+              "schema:value": -117,
               "schema:unitText": "eV"
             },
             {
@@ -218,11 +204,36 @@
               "schema:name": "rebin",
               "schema:propertyID": "processing.rebin",
               "schema:value": 0
+            },
+            {
+              "@type": [
+                "schema:PropertyValue"
+              ],
+              "schema:name": "normalization range start",
+              "schema:propertyID": "processing.pre_edge.norm1",
+              "schema:value": 150,
+              "schema:unitText": "eV"
+            },
+            {
+              "@type": [
+                "schema:PropertyValue"
+              ],
+              "schema:name": "normalization range end",
+              "schema:propertyID": "processing.pre_edge.norm2",
+              "schema:value": 850,
+              "schema:unitText": "eV"
             }
           ],
           "schema:position": 1,
           "prov:endedAtTime": "2024-10-23T14:10:04.994552",
           "prov:qualifiedUsage": [
+            {
+              "@type": [
+                "prov:Usage"
+              ],
+              "prov:entity": {"@id": "ex:fes2_rt01_mar02.xmu"},
+              "prov:hadRole": {"@id": "ex:InputData"}
+            },
             {
               "@type": [
                 "prov:Usage"
@@ -241,13 +252,6 @@
                 "schema:version": "0.9.75+galaxy0"
               },
               "prov:hadRole": {"@id": "ex:Software"}
-            },
-            {
-              "@type": [
-                "prov:Usage"
-              ],
-              "prov:entity": {"@id": "ex:fes2_rt01_mar02.xmu"},
-              "prov:hadRole": {"@id": "ex:InputData"}
             }
           ],
           "prov:startedAtTime": "2024-10-23T14:09:56.823447",
@@ -291,20 +295,21 @@
         {
           "@id": "ex:fes2Step2",
           "@type": [
-            "prov:Activity",
-            "cdifact:Derivation"
+            "prov:Activity"
           ],
           "schema:name": "Compute scattering paths from the structure (Larch FEFF)",
+          "schema:additionalType": [
+            {"@id": "cdifact:Derivation"}
+          ],
           "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
           "schema:additionalProperty": [
             {
               "@type": [
                 "schema:PropertyValue"
               ],
-              "schema:name": "cluster radius",
-              "schema:propertyID": "format.radius",
-              "schema:value": 4,
-              "schema:unitText": "Å"
+              "schema:name": "absorbing atom index",
+              "schema:propertyID": "format.absorbing_atom",
+              "schema:value": 0
             },
             {
               "@type": [
@@ -318,9 +323,10 @@
               "@type": [
                 "schema:PropertyValue"
               ],
-              "schema:name": "absorbing atom index",
-              "schema:propertyID": "format.absorbing_atom",
-              "schema:value": 0
+              "schema:name": "cluster radius",
+              "schema:propertyID": "format.radius",
+              "schema:value": 4,
+              "schema:unitText": "Å"
             }
           ],
           "schema:position": 2,
@@ -375,12 +381,31 @@
         {
           "@id": "ex:fes2Step3",
           "@type": [
-            "prov:Activity",
-            "cdifact:DataExtraction"
+            "prov:Activity"
           ],
           "schema:name": "Select the paths to fit (Larch select paths)",
+          "schema:additionalType": [
+            {"@id": "cdifact:DataExtraction"}
+          ],
           "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
           "schema:additionalProperty": [
+            {
+              "@type": [
+                "schema:PropertyValue"
+              ],
+              "schema:name": "paths selected",
+              "schema:propertyID": "feff_outputs[0].selection.paths",
+              "schema:value": 3
+            },
+            {
+              "@type": [
+                "schema:PropertyValue"
+              ],
+              "schema:name": "initial sigma2",
+              "schema:propertyID": "feff_outputs[0].selection.paths[*].sigma2.value",
+              "schema:value": 0.003,
+              "schema:unitText": "Å²"
+            },
             {
               "@type": [
                 "schema:PropertyValue"
@@ -405,23 +430,6 @@
               "schema:name": "initial S02",
               "schema:propertyID": "feff_outputs[0].selection.paths[*].s02.value",
               "schema:value": 1
-            },
-            {
-              "@type": [
-                "schema:PropertyValue"
-              ],
-              "schema:name": "paths selected",
-              "schema:propertyID": "feff_outputs[0].selection.paths",
-              "schema:value": 3
-            },
-            {
-              "@type": [
-                "schema:PropertyValue"
-              ],
-              "schema:name": "initial sigma2",
-              "schema:propertyID": "feff_outputs[0].selection.paths[*].sigma2.value",
-              "schema:value": 0.003,
-              "schema:unitText": "Å²"
             },
             {
               "@type": [
@@ -466,23 +474,6 @@
           "prov:startedAtTime": "2024-10-23T14:09:57.007640",
           "prov:generated": [
             {
-              "@id": "ex:fes2_gds.gds",
-              "@type": [
-                "schema:MediaObject",
-                "prov:Entity"
-              ],
-              "schema:description": "Fit variables (guess, def, set) for the selected paths.",
-              "schema:encodingFormat": "text/csv",
-              "schema:name": "fes2_gds",
-              "prov:qualifiedGeneration": {
-                "@type": [
-                  "prov:Generation"
-                ],
-                "prov:activity": {"@id": "ex:fes2Step3"},
-                "prov:atTime": "2024-10-23T14:10:09.006182"
-              }
-            },
-            {
               "@id": "ex:fes2_sp.sp",
               "@type": [
                 "schema:MediaObject",
@@ -498,35 +489,37 @@
                 "prov:activity": {"@id": "ex:fes2Step3"},
                 "prov:atTime": "2024-10-23T14:10:09.006182"
               }
+            },
+            {
+              "@id": "ex:fes2_gds.gds",
+              "@type": [
+                "schema:MediaObject",
+                "prov:Entity"
+              ],
+              "schema:description": "Fit variables (guess, def, set) for the selected paths.",
+              "schema:encodingFormat": "text/csv",
+              "schema:name": "fes2_gds",
+              "prov:qualifiedGeneration": {
+                "@type": [
+                  "prov:Generation"
+                ],
+                "prov:activity": {"@id": "ex:fes2Step3"},
+                "prov:atTime": "2024-10-23T14:10:09.006182"
+              }
             }
           ]
         },
         {
           "@id": "ex:fes2Step4",
           "@type": [
-            "prov:Activity",
-            "cdifact:Analysis"
+            "prov:Activity"
           ],
           "schema:name": "Fit the paths to the spectrum (Larch Artemis)",
+          "schema:additionalType": [
+            {"@id": "cdifact:Analysis"}
+          ],
           "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
           "schema:additionalProperty": [
-            {
-              "@type": [
-                "schema:PropertyValue"
-              ],
-              "schema:name": "fit space",
-              "schema:propertyID": "fit_vars.fitspace",
-              "schema:value": "r"
-            },
-            {
-              "@type": [
-                "schema:PropertyValue"
-              ],
-              "schema:name": "R range end",
-              "schema:propertyID": "fit_vars.rmax",
-              "schema:value": 10,
-              "schema:unitText": "Å"
-            },
             {
               "@type": [
                 "schema:PropertyValue"
@@ -540,18 +533,9 @@
               "@type": [
                 "schema:PropertyValue"
               ],
-              "schema:name": "R range start",
-              "schema:propertyID": "fit_vars.rmin",
-              "schema:value": 0,
-              "schema:unitText": "Å"
-            },
-            {
-              "@type": [
-                "schema:PropertyValue"
-              ],
-              "schema:name": "execution",
-              "schema:propertyID": "execution.execution",
-              "schema:value": "parallel"
+              "schema:name": "fit space",
+              "schema:propertyID": "fit_vars.fitspace",
+              "schema:value": "r"
             },
             {
               "@type": [
@@ -566,9 +550,17 @@
               "@type": [
                 "schema:PropertyValue"
               ],
-              "schema:name": "k weight",
-              "schema:propertyID": "fit_vars.kweight",
-              "schema:value": 2
+              "schema:name": "window",
+              "schema:propertyID": "fit_vars.window",
+              "schema:value": "kaiser"
+            },
+            {
+              "@type": [
+                "schema:PropertyValue"
+              ],
+              "schema:name": "execution",
+              "schema:propertyID": "execution.execution",
+              "schema:value": "parallel"
             },
             {
               "@type": [
@@ -583,14 +575,46 @@
               "@type": [
                 "schema:PropertyValue"
               ],
-              "schema:name": "window",
-              "schema:propertyID": "fit_vars.window",
-              "schema:value": "kaiser"
+              "schema:name": "R range end",
+              "schema:propertyID": "fit_vars.rmax",
+              "schema:value": 10,
+              "schema:unitText": "Å"
+            },
+            {
+              "@type": [
+                "schema:PropertyValue"
+              ],
+              "schema:name": "R range start",
+              "schema:propertyID": "fit_vars.rmin",
+              "schema:value": 0,
+              "schema:unitText": "Å"
+            },
+            {
+              "@type": [
+                "schema:PropertyValue"
+              ],
+              "schema:name": "k weight",
+              "schema:propertyID": "fit_vars.kweight",
+              "schema:value": 2
             }
           ],
           "schema:position": 4,
           "prov:endedAtTime": "2024-10-23T14:10:18.969215",
           "prov:qualifiedUsage": [
+            {
+              "@type": [
+                "prov:Usage"
+              ],
+              "prov:entity": {"@id": "ex:fes2_sp.sp"},
+              "prov:hadRole": {"@id": "ex:InputData"}
+            },
+            {
+              "@type": [
+                "prov:Usage"
+              ],
+              "prov:entity": {"@id": "ex:fes2FeffPaths"},
+              "prov:hadRole": {"@id": "ex:InputData"}
+            },
             {
               "@type": [
                 "prov:Usage"
@@ -602,7 +626,7 @@
               "@type": [
                 "prov:Usage"
               ],
-              "prov:entity": {"@id": "ex:fes2FeffPaths"},
+              "prov:entity": {"@id": "ex:FeS2_athena.prj"},
               "prov:hadRole": {"@id": "ex:InputData"}
             },
             {
@@ -623,20 +647,6 @@
                 "schema:version": "0.9.75+galaxy0"
               },
               "prov:hadRole": {"@id": "ex:Software"}
-            },
-            {
-              "@type": [
-                "prov:Usage"
-              ],
-              "prov:entity": {"@id": "ex:fes2_sp.sp"},
-              "prov:hadRole": {"@id": "ex:InputData"}
-            },
-            {
-              "@type": [
-                "prov:Usage"
-              ],
-              "prov:entity": {"@id": "ex:FeS2_athena.prj"},
-              "prov:hadRole": {"@id": "ex:InputData"}
             }
           ],
           "prov:startedAtTime": "2024-10-23T14:09:57.141933"

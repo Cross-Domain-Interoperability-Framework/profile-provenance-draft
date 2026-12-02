@@ -7,32 +7,32 @@
 @prefix schema: <http://schema.org/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-ex:EPMAAnalysis a prov:Activity,
-        bios:LabProcess,
-        cdifact:Measurement ;
+ex:EPMAAnalysis a prov:Activity ;
     schema:actionStatus schema:CompletedActionStatus ;
     schema:additionalProperty [ a schema:PropertyValue ;
-            schema:name "Beam diameter" ;
-            schema:propertyID "beam diameter" ;
-            schema:value "focused (~1 µm)" ],
+            schema:name "Accelerating voltage" ;
+            schema:propertyID "accelerating voltage" ;
+            schema:unitText "kV" ;
+            schema:value 15 ],
+        [ a schema:PropertyValue ;
+            schema:name "Matrix correction model" ;
+            schema:propertyID "matrix correction model" ;
+            schema:value "ZAF (LINEMU MACs)" ],
         [ a schema:PropertyValue ;
             schema:name "Beam current" ;
             schema:propertyID "beam current" ;
             schema:unitText "nA" ;
             schema:value 20 ],
         [ a schema:PropertyValue ;
-            schema:name "Matrix correction model" ;
-            schema:propertyID "matrix correction model" ;
-            schema:value "ZAF (LINEMU MACs)" ],
+            schema:name "Beam diameter" ;
+            schema:propertyID "beam diameter" ;
+            schema:value "focused (~1 µm)" ],
         [ a schema:PropertyValue ;
             schema:name "Number of analyses" ;
             schema:propertyID "number of analyses" ;
-            schema:value 142 ],
-        [ a schema:PropertyValue ;
-            schema:name "Accelerating voltage" ;
-            schema:propertyID "accelerating voltage" ;
-            schema:unitText "kV" ;
-            schema:value 15 ] ;
+            schema:value 142 ] ;
+    schema:additionalType bios:LabProcess,
+        cdifact:Measurement ;
     schema:description "Quantitative WDS electron microprobe analysis of olivine for major and minor elements, at 15 kV and 20 nA: 142 point analyses of oxide concentrations (wt%), with detection limits and analytical totals." ;
     schema:name "EPMA major element analysis of olivine" ;
     prov:atLocation [ a schema:Place,
@@ -53,10 +53,10 @@ ex:EPMAAnalysis a prov:Activity,
             prov:hadRole ex:InputData ] ;
     prov:startedAtTime "2024-06-10T08:00:00+00:00"^^xsd:dateTime .
 
-ex:EPMASamplePreparation a prov:Activity,
-        bios:LabProcess,
-        cdifact:Configuration ;
+ex:EPMASamplePreparation a prov:Activity ;
     schema:actionStatus schema:CompletedActionStatus ;
+    schema:additionalType bios:LabProcess,
+        cdifact:Configuration ;
     schema:description "Olivine grains from drill core KI81-1 were mounted in epoxy, ground, polished, and carbon coated for electron microprobe analysis." ;
     schema:name "Sample preparation for EPMA" ;
     prov:endedAtTime "2024-06-03T00:00:00"^^xsd:dateTime ;
@@ -71,9 +71,9 @@ ex:EPMASamplePreparation a prov:Activity,
             prov:hadRole ex:Instrument ] ;
     prov:startedAtTime "2024-06-01T00:00:00"^^xsd:dateTime .
 
-ex:KI81Drilling a prov:Activity,
-        cdifact:Sampling ;
+ex:KI81Drilling a prov:Activity ;
     schema:actionStatus schema:CompletedActionStatus ;
+    schema:additionalType cdifact:Sampling ;
     schema:description "Core drilled through the crust of the Kilauea Iki lava lake (the 1959 eruption's ponded lava), recovering a vertical section of the lake's olivine-bearing basalt, in 1981." ;
     schema:name "Drilling of core KI81-1, Kilauea Iki lava lake" ;
     prov:atLocation [ a schema:Place,

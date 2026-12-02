@@ -18,37 +18,37 @@ ex:concentrationDeterminationPlan a prov:Entity,
         prov:Plan ;
     rdfs:label "Determine analyte concentration from absorbance, with uncertainty and validation" .
 
-ex:concentrationRun a prov:Activity,
-        cdifact:Analysis ;
+ex:concentrationRun a prov:Activity ;
     dcterms:hasPart ex:absorbanceMeasurement,
         ex:blankCorrection,
         ex:calibrationDerivation,
         ex:uncertaintyAssessment,
         ex:validation ;
     schema1:actionStatus schema1:CompletedActionStatus ;
+    schema1:additionalType cdifact:Analysis ;
     prov:startedAtTime "2026-11-05T10:18:00+00:00"^^xsd:dateTime ;
     prov:wasAssociatedWith ex:analyst01 .
 
-ex:validationResult a prov:Entity,
-        ex:ValidationObject ;
+ex:validationResult a prov:Entity ;
+    schema1:additionalType ex:ValidationObject ;
     prov:wasDerivedFrom ex:concentration ;
     prov:wasGeneratedBy ex:validation .
 
 ex:blankCorrectionSpec a prov:Entity,
-        prov:Plan,
-        ex:ProcessingSpecification .
+        prov:Plan ;
+    schema1:additionalType ex:ProcessingSpecification .
 
 ex:calibrationRelationship a prov:Entity,
-        prov:Plan,
-        ex:DerivationSpecification .
+        prov:Plan ;
+    schema1:additionalType ex:DerivationSpecification .
 
 ex:colourReagent01 a prov:Entity ;
     rdfs:label "Colour-forming reagent, 2 mL" ;
     prov:invalidatedAtTime "2026-11-05T10:19:00+00:00"^^xsd:dateTime ;
     prov:wasInvalidatedBy ex:absorbanceMeasurement .
 
-ex:concentrationUncertainty a prov:Entity,
-        ex:UncertaintyObject ;
+ex:concentrationUncertainty a prov:Entity ;
+    schema1:additionalType ex:UncertaintyObject ;
     prov:wasDerivedFrom ex:concentration ;
     prov:wasGeneratedBy ex:uncertaintyAssessment .
 
@@ -59,28 +59,28 @@ ex:spectrophotometer01 a prov:Entity ;
     rdfs:label "UV-Vis spectrophotometer" .
 
 ex:uncertaintySpec a prov:Entity,
-        prov:Plan,
-        ex:UncertaintySpecification .
+        prov:Plan ;
+    schema1:additionalType ex:UncertaintySpecification .
 
-ex:validationCriterion a prov:Entity,
-        ex:ValidationCriterion .
+ex:validationCriterion a prov:Entity ;
+    schema1:additionalType ex:ValidationCriterion .
 
-ex:waterSampling01 a prov:Activity,
-        cdifact:Sampling ;
+ex:waterSampling01 a prov:Activity ;
+    schema1:additionalType cdifact:Sampling ;
     prov:endedAtTime "2026-11-04T08:15:00+00:00"^^xsd:dateTime ;
     prov:startedAtTime "2026-11-04T08:10:00+00:00"^^xsd:dateTime ;
     prov:used ex:riverReach01 ;
     prov:wasAssociatedWith ex:analyst01 .
 
-ex:absorbanceSource a prov:Entity,
-        ex:AcquiredData,
-        ex:SourceData ;
+ex:absorbanceSource a prov:Entity ;
     schema1:about ex:waterSample01 ;
+    schema1:additionalType ex:AcquiredData,
+        ex:SourceData ;
     prov:generatedAtTime "2026-11-05T10:19:00+00:00"^^xsd:dateTime ;
     prov:wasGeneratedBy ex:absorbanceMeasurement .
 
-ex:blankCorrection a prov:Activity,
-        ex:Correction,
+ex:blankCorrection a prov:Activity ;
+    schema1:additionalType ex:Correction,
         ex:Processing,
         cdifact:DataAdjustmentAndNormalization ;
     prov:endedAtTime "2026-11-05T10:21:04+00:00"^^xsd:dateTime ;
@@ -89,8 +89,8 @@ ex:blankCorrection a prov:Activity,
         ex:blankCorrectionSpec ;
     prov:wasAssociatedWith ex:analysisSoftware .
 
-ex:calibrationDerivation a prov:Activity,
-        ex:CalibrationBasedDerivation,
+ex:calibrationDerivation a prov:Activity ;
+    schema1:additionalType ex:CalibrationBasedDerivation,
         ex:Derivation,
         cdifact:VariableAndUnitDerivation ;
     prov:endedAtTime "2026-11-05T10:23:18+00:00"^^xsd:dateTime ;
@@ -99,8 +99,8 @@ ex:calibrationDerivation a prov:Activity,
         ex:correctedAbsorbance ;
     prov:wasAssociatedWith ex:analysisSoftware .
 
-ex:correctedAbsorbance a prov:Entity,
-        ex:ProcessedData ;
+ex:correctedAbsorbance a prov:Entity ;
+    schema1:additionalType ex:ProcessedData ;
     prov:generatedAtTime "2026-11-05T10:21:04+00:00"^^xsd:dateTime ;
     prov:wasDerivedFrom ex:absorbanceSource ;
     prov:wasGeneratedBy ex:blankCorrection .
@@ -112,16 +112,16 @@ ex:laboratory01 a prov:Location,
 ex:riverReach01 a prov:Entity ;
     rdfs:label "River reach the water was taken from" .
 
-ex:uncertaintyAssessment a prov:Activity,
-        ex:Assessment,
+ex:uncertaintyAssessment a prov:Activity ;
+    schema1:additionalType ex:Assessment,
         ex:UncertaintyAssessment,
         cdifact:Analysis ;
     prov:used ex:concentration,
         ex:uncertaintySpec ;
     prov:wasAssociatedWith ex:analysisSoftware .
 
-ex:validation a prov:Activity,
-        ex:Assessment,
+ex:validation a prov:Activity ;
+    schema1:additionalType ex:Assessment,
         ex:Validation,
         cdifact:DataValidation ;
     prov:used ex:concentration,
@@ -129,9 +129,9 @@ ex:validation a prov:Activity,
         ex:validationCriterion ;
     prov:wasAssociatedWith ex:analysisSoftware .
 
-ex:absorbanceMeasurement a prov:Activity,
-        cdifact:Measurement ;
+ex:absorbanceMeasurement a prov:Activity ;
     schema1:actionStatus schema1:CompletedActionStatus ;
+    schema1:additionalType cdifact:Measurement ;
     prov:atLocation ex:laboratory01 ;
     prov:endedAtTime "2026-11-05T10:19:00+00:00"^^xsd:dateTime ;
     prov:startedAtTime "2026-11-05T10:18:00+00:00"^^xsd:dateTime ;
@@ -155,10 +155,10 @@ ex:waterSample01 a prov:Entity ;
 
 ex:analysisSoftware a prov:SoftwareAgent .
 
-ex:concentration a prov:Entity,
-        ex:DerivedData,
-        ex:DerivedQuantity ;
+ex:concentration a prov:Entity ;
     schema1:about ex:waterSample01 ;
+    schema1:additionalType ex:DerivedData,
+        ex:DerivedQuantity ;
     prov:generatedAtTime "2026-11-05T10:23:18+00:00"^^xsd:dateTime ;
     prov:wasDerivedFrom ex:correctedAbsorbance ;
     prov:wasGeneratedBy ex:calibrationDerivation .

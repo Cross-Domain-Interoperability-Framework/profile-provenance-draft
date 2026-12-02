@@ -36,7 +36,7 @@ the results it lists, and a step only the results its activity does not list.
 | several root `prov:wasGeneratedBy` activities, chained (one's `schema:result` is a later one's `schema:object`); the alternative is one activity with steps (the HowTo step row) | each a `prov:Activity`; only the last (whose results no listed activity takes as input) generates the root | same | each a `CreateAction` in the root's `mentions`; the dataset is the last one's `result` | field sample, lab measurement; branching and joining, qualitative |
 | root `schema:subjectOf` catalog record | copied (no PROV term) | copied | `ro-crate-metadata.json` descriptor (not the same thing: it describes the crate file) | workflow |
 | activity `[prov:Activity, schema:Action]` | `prov:Activity` | `prov:Activity` | `CreateAction` | workflow |
-| `schema:additionalType` (activity vocabulary IRI) | `rdf:type` | `rdf:type` | `additionalType` (lab protocol); the workflow crate leaves it out | workflow, lab protocol |
+| `schema:additionalType` (activity vocabulary IRI) | copied as `schema:additionalType`, not made an `rdf:type`: `rdf:type` holds only classes whose definitions say what properties the node has | copied | `additionalType`; the workflow crate leaves it out of the engine run and its control actions | workflow, lab protocol |
 | `schema:startTime`, `schema:endTime` | `prov:startedAtTime`, `prov:endedAtTime`; a date with no time becomes midnight of that date | same | `startTime`, `endTime`, with milliseconds at most and a `+HH:MM` offset (not `Z`) | workflow, field sample |
 | `schema:location` (a `schema:Place`, with `schema:geo`) | `prov:atLocation`; the place is also a `prov:Location`, and keeps its name and coordinates | same | `location`, a `Place` entity with a `GeoCoordinates` entity | field sample |
 | `schema:actionStatus` | copied, as an IRI (no PROV term) | copied | `actionStatus` | workflow |
@@ -61,7 +61,7 @@ the results it lists, and a step only the results its activity does not list.
 | `schema:result` of the activity, when a step also lists it | the activity's `prov:qualifiedGeneration` (at the activity's end); the step's is dropped (an entity gets one generation), the step being in the activity's `dcterms:hasPart`. So the run, not its last step, generates the dataset | same | `result` of the run's `CreateAction`, and of the step's | workflow, lab measurement, lab protocol |
 | `schema:additionalProperty` (a parameter value) | copied, as a `schema:PropertyValue` (PROV has no parameters) | copied | a `PropertyValue` in the step `CreateAction`'s `object`; its `propertyID` names the protocol's formal parameter where there is one (lab protocol) | workflow, lab protocol |
 | names, descriptions, versions, identifiers, `encodingFormat` | copied | copied | the same schema.org terms | workflow |
-| an entity's `schema:additionalType` (a type IRI) | copied as `schema:additionalType`, not made an `rdf:type` (an activity's is) | copied | `additionalType` | qualitative |
+| an entity's `schema:additionalType` (a type IRI) | copied as `schema:additionalType`, not made an `rdf:type` (as an activity's) | copied | `additionalType` | qualitative |
 | `schema:additionalProperty` on a result (a quality value) | copied on the entity | copied | a `PropertyValue` entity in the result's `additionalProperty` | qualitative |
 
 ## What each form cannot say

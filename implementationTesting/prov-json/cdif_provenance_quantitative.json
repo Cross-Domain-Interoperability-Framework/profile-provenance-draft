@@ -37,7 +37,7 @@
       "prov:label": "Absorbance measurement in a 1 cm cuvette"
     },
     "ex:absorbanceSource": {
-      "prov:type": [
+      "schema:additionalType": [
         {
           "$": "ex:SourceData",
           "type": "xsd:QName"
@@ -60,55 +60,49 @@
       "prov:label": "Determine analyte concentration from absorbance, with uncertainty and validation"
     },
     "ex:blankCorrectionSpec": {
-      "prov:type": [
-        {
-          "$": "prov:Plan",
-          "type": "xsd:QName"
-        },
-        {
-          "$": "ex:ProcessingSpecification",
-          "type": "xsd:QName"
-        }
-      ]
+      "prov:type": {
+        "$": "prov:Plan",
+        "type": "xsd:QName"
+      },
+      "schema:additionalType": {
+        "$": "ex:ProcessingSpecification",
+        "type": "xsd:QName"
+      }
     },
     "ex:calibrationRelationship": {
-      "prov:type": [
-        {
-          "$": "prov:Plan",
-          "type": "xsd:QName"
-        },
-        {
-          "$": "ex:DerivationSpecification",
-          "type": "xsd:QName"
-        }
-      ]
+      "prov:type": {
+        "$": "prov:Plan",
+        "type": "xsd:QName"
+      },
+      "schema:additionalType": {
+        "$": "ex:DerivationSpecification",
+        "type": "xsd:QName"
+      }
     },
     "ex:uncertaintySpec": {
-      "prov:type": [
-        {
-          "$": "prov:Plan",
-          "type": "xsd:QName"
-        },
-        {
-          "$": "ex:UncertaintySpecification",
-          "type": "xsd:QName"
-        }
-      ]
+      "prov:type": {
+        "$": "prov:Plan",
+        "type": "xsd:QName"
+      },
+      "schema:additionalType": {
+        "$": "ex:UncertaintySpecification",
+        "type": "xsd:QName"
+      }
     },
     "ex:validationCriterion": {
-      "prov:type": {
+      "schema:additionalType": {
         "$": "ex:ValidationCriterion",
         "type": "xsd:QName"
       }
     },
     "ex:correctedAbsorbance": {
-      "prov:type": {
+      "schema:additionalType": {
         "$": "ex:ProcessedData",
         "type": "xsd:QName"
       }
     },
     "ex:concentration": {
-      "prov:type": [
+      "schema:additionalType": [
         {
           "$": "ex:DerivedData",
           "type": "xsd:QName"
@@ -124,13 +118,13 @@
       }
     },
     "ex:concentrationUncertainty": {
-      "prov:type": {
+      "schema:additionalType": {
         "$": "ex:UncertaintyObject",
         "type": "xsd:QName"
       }
     },
     "ex:validationResult": {
-      "prov:type": {
+      "schema:additionalType": {
         "$": "ex:ValidationObject",
         "type": "xsd:QName"
       }
@@ -138,7 +132,7 @@
   },
   "activity": {
     "ex:waterSampling01": {
-      "prov:type": {
+      "schema:additionalType": {
         "$": "cdifact:Sampling",
         "type": "xsd:QName"
       },
@@ -146,7 +140,7 @@
       "prov:endTime": "2026-11-04T08:15:00Z"
     },
     "ex:absorbanceMeasurement": {
-      "prov:type": {
+      "schema:additionalType": {
         "$": "cdifact:Measurement",
         "type": "xsd:QName"
       },
@@ -162,7 +156,7 @@
       "prov:endTime": "2026-11-05T10:19:00Z"
     },
     "ex:concentrationRun": {
-      "prov:type": {
+      "schema:additionalType": {
         "$": "cdifact:Analysis",
         "type": "xsd:QName"
       },
@@ -195,7 +189,7 @@
       ]
     },
     "ex:blankCorrection": {
-      "prov:type": [
+      "schema:additionalType": [
         {
           "$": "ex:Processing",
           "type": "xsd:QName"
@@ -213,7 +207,7 @@
       "prov:startTime": "2026-11-05T10:21:00Z"
     },
     "ex:calibrationDerivation": {
-      "prov:type": [
+      "schema:additionalType": [
         {
           "$": "ex:Derivation",
           "type": "xsd:QName"
@@ -231,7 +225,7 @@
       "prov:endTime": "2026-11-05T10:23:18Z"
     },
     "ex:uncertaintyAssessment": {
-      "prov:type": [
+      "schema:additionalType": [
         {
           "$": "ex:Assessment",
           "type": "xsd:QName"
@@ -247,7 +241,7 @@
       ]
     },
     "ex:validation": {
-      "prov:type": [
+      "schema:additionalType": [
         {
           "$": "ex:Assessment",
           "type": "xsd:QName"

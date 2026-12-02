@@ -13,7 +13,8 @@ The mapping (implementationTesting/MAPPING.md has the table):
   prov:wasGeneratedBy, at the activity's end time, except an activity whose result another listed
   activity takes as its schema:object: in a chain, only the last activity generates the root.
 - An activity, and each step of an inline schema:actionProcess HowTo that is a schema:Action, is a
-  prov:Activity; its schema:additionalType IRIs become rdf:type; schema:startTime / schema:endTime
+  prov:Activity; its schema:additionalType IRIs are copied as schema:additionalType (rdf:type holds
+  only classes whose definitions say what properties the node has); schema:startTime / schema:endTime
   become prov:startedAtTime / prov:endedAtTime, and schema:location prov:atLocation (a prov:Location).
   A date with no time becomes midnight of that date, since PROV-O times are xsd:dateTime. The activity whose procedure a step is in lists
   the step in dcterms:hasPart, and the step keeps schema:position; the HowTo node itself has no PROV counterpart.
@@ -154,7 +155,7 @@ class Mapper:
         o.add((a, RDF.type, PROV.Activity))
         for t in g.objects(a, S.additionalType):
             if isinstance(t, URIRef):
-                o.add((a, RDF.type, t))
+                o.add((a, S.additionalType, t))
         for src, dst in ((S.startTime, PROV.startedAtTime), (S.endTime, PROV.endedAtTime)):
             t = self.dt(a, src)
             if t is not None:

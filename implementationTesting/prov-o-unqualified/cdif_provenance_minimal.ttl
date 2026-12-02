@@ -40,9 +40,9 @@ ex:line07Migrated-record a schema1:Dataset ;
     schema1:about ex:line07Migrated ;
     schema1:additionalType dcat:CatalogRecord .
 
-ex:line07Processing a prov:Activity,
-        cdifact:DataTransformation ;
+ex:line07Processing a prov:Activity ;
     schema1:actionStatus schema1:CompletedActionStatus ;
+    schema1:additionalType cdifact:DataTransformation ;
     schema1:description "Raw shot gathers from line 07 were processed with a standard reflection flow: deconvolution, stacking and migration." ;
     schema1:name "Seismic data processing, line 07" ;
     prov:endedAtTime "2025-03-20T00:00:00+00:00"^^xsd:dateTime ;

@@ -22,15 +22,15 @@ ex:analyticalFramework a prov:Entity,
 ex:codebookV2 a prov:Entity,
         prov:Plan .
 
-ex:codingActivity a prov:Activity,
-        ex:Derivation,
-        ex:QualitativeCoding,
-        cdifact:DataClassificationAndCoding ;
+ex:codingActivity a prov:Activity ;
     schema:actionStatus schema:CompletedActionStatus ;
     schema:additionalProperty [ a schema:PropertyValue ;
             schema:name "Coding unit" ;
             schema:propertyID "coding unit" ;
             schema:value "response segment" ] ;
+    schema:additionalType ex:Derivation,
+        ex:QualitativeCoding,
+        cdifact:DataClassificationAndCoding ;
     schema:description "Codes from version 2 of the codebook were assigned to the response segment." ;
     schema:name "Qualitative coding" ;
     prov:generated ex:codeAssignment ;
@@ -42,11 +42,11 @@ ex:codingActivity a prov:Activity,
             prov:entity ex:responseSegment ;
             prov:hadRole ex:InputData ] .
 
-ex:codingAssessment a prov:Activity,
-        ex:Assessment,
+ex:codingAssessment a prov:Activity ;
+    schema:actionStatus schema:CompletedActionStatus ;
+    schema:additionalType ex:Assessment,
         ex:UncertaintyAssessment,
         cdifact:QualityControlData ;
-    schema:actionStatus schema:CompletedActionStatus ;
     schema:description "A second researcher coded the segment independently, and the two codings were compared." ;
     schema:name "Coding uncertainty assessment" ;
     prov:generated ex:codingUncertainty ;
@@ -67,10 +67,10 @@ ex:submittedResponse a schema:Thing,
     schema:description "A free-text response submitted by a study participant." ;
     schema:name "Submitted response" .
 
-ex:textProcessing a prov:Activity,
-        ex:Processing,
-        cdifact:DataTransformation ;
+ex:textProcessing a prov:Activity ;
     schema:actionStatus schema:CompletedActionStatus ;
+    schema:additionalType ex:Processing,
+        cdifact:DataTransformation ;
     schema:description "The submitted response was cleaned and split into segments, following the processing guide." ;
     schema:name "Text processing" ;
     prov:endedAtTime "2026-11-05T09:10:00+00:00"^^xsd:dateTime ;
@@ -84,11 +84,11 @@ ex:textProcessing a prov:Activity,
             prov:hadRole ex:InputData ] ;
     prov:startedAtTime "2026-11-05T09:00:00+00:00"^^xsd:dateTime .
 
-ex:themeDevelopment a prov:Activity,
-        ex:Inference,
+ex:themeDevelopment a prov:Activity ;
+    schema:actionStatus schema:CompletedActionStatus ;
+    schema:additionalType ex:Inference,
         ex:ThematicSynthesis,
         cdifact:Analysis ;
-    schema:actionStatus schema:CompletedActionStatus ;
     schema:description "The code assignments were synthesized into a theme, following the analytical framework." ;
     schema:name "Theme development" ;
     prov:generated ex:theme01 ;
@@ -162,9 +162,9 @@ ex:theme01 a schema:Thing,
     prov:qualifiedGeneration [ a prov:Generation ;
             prov:activity ex:themeDevelopment ] .
 
-ex:themeValidation a prov:Activity,
-        cdifact:DataValidation ;
+ex:themeValidation a prov:Activity ;
     schema:actionStatus schema:CompletedActionStatus ;
+    schema:additionalType cdifact:DataValidation ;
     schema:description "The theme was checked against the coded data, taking the coding uncertainty into account, and accepted." ;
     schema:name "Theme validation" ;
     prov:generated ex:themeValidationResult ;

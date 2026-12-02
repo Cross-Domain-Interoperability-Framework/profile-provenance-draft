@@ -13,9 +13,9 @@
   "@id": "ex:validationResult",
   "@type": [
     "schema:Dataset",
-    "prov:Entity",
-    "ex:ValidationObject"
+    "prov:Entity"
   ],
+  "schema:additionalType": [{"@id": "ex:ValidationObject"}],
   "schema:name": "missing",
   "schema:identifier": {
     "@type": "schema:PropertyValue",
@@ -38,28 +38,25 @@
   "prov:wasGeneratedBy": {
     "@id": "ex:validation",
     "@type": [
-      "prov:Activity",
-      "ex:Assessment",
-      "ex:Validation"
+      "prov:Activity"
     ],
+    "schema:additionalType": [{"@id": "ex:Assessment"}, {"@id": "ex:Validation"}],
     "prov:used": [
       {
         "@id": "ex:concentration",
         "@type": [
-          "prov:Entity",
-          "ex:DerivedData",
-          "ex:DerivedQuantity"
+          "prov:Entity"
         ],
+        "schema:additionalType": [{"@id": "ex:DerivedData"}, {"@id": "ex:DerivedQuantity"}],
         "prov:qualifiedGeneration": {
           "@type": "prov:Generation",
           "prov:atTime": "2026-11-05T10:23:18Z",
           "prov:activity": {
             "@id": "ex:calibrationDerivation",
             "@type": [
-              "prov:Activity",
-              "ex:Derivation",
-              "ex:CalibrationBasedDerivation"
+              "prov:Activity"
             ],
+            "schema:additionalType": [{"@id": "ex:Derivation"}, {"@id": "ex:CalibrationBasedDerivation"}],
             "prov:startedAtTime": "2026-11-05T10:23:14Z",
             "prov:endedAtTime": "2026-11-05T10:23:18Z",
             "prov:qualifiedUsage": [
@@ -68,19 +65,18 @@
                 "prov:entity": {
                   "@id": "ex:correctedAbsorbance",
                   "@type": [
-                    "prov:Entity",
-                    "ex:ProcessedData"
+                    "prov:Entity"
                   ],
+                  "schema:additionalType": [{"@id": "ex:ProcessedData"}],
                   "prov:qualifiedGeneration": {
                     "@type": "prov:Generation",
                     "prov:atTime": "2026-11-05T10:21:04Z",
                     "prov:activity": {
                       "@id": "ex:blankCorrection",
                       "@type": [
-                        "prov:Activity",
-                        "ex:Processing",
-                        "ex:Correction"
+                        "prov:Activity"
                       ],
+                      "schema:additionalType": [{"@id": "ex:Processing"}, {"@id": "ex:Correction"}],
                       "prov:startedAtTime": "2026-11-05T10:21:00Z",
                       "prov:endedAtTime": "2026-11-05T10:21:04Z",
                       "prov:qualifiedUsage": [
@@ -89,10 +85,9 @@
                           "prov:entity": {
                             "@id": "ex:absorbanceSource",
                             "@type": [
-                              "prov:Entity",
-                              "ex:SourceData",
-                              "ex:AcquiredData"
-                            ]
+                              "prov:Entity"
+                            ],
+                            "schema:additionalType": [{"@id": "ex:SourceData"}, {"@id": "ex:AcquiredData"}]
                           },
                           "prov:hadRole": {"@id": "ex:InputData"}
                         },
@@ -102,9 +97,9 @@
                             "@id": "ex:blankCorrectionSpec",
                             "@type": [
                               "prov:Entity",
-                              "prov:Plan",
-                              "ex:ProcessingSpecification"
-                            ]
+                              "prov:Plan"
+                            ],
+                            "schema:additionalType": [{"@id": "ex:ProcessingSpecification"}]
                           },
                           "prov:hadRole": {"@id": "ex:ProcessingSpecificationRole"}
                         }
@@ -134,9 +129,9 @@
                   "@id": "ex:calibrationRelationship",
                   "@type": [
                     "prov:Entity",
-                    "prov:Plan",
-                    "ex:DerivationSpecification"
-                  ]
+                    "prov:Plan"
+                  ],
+                  "schema:additionalType": [{"@id": "ex:DerivationSpecification"}]
                 },
                 "prov:hadRole": {"@id": "ex:DerivationSpecificationRole"}
               }
@@ -158,25 +153,24 @@
       {
         "@id": "ex:concentrationUncertainty",
         "@type": [
-          "prov:Entity",
-          "ex:UncertaintyObject"
+          "prov:Entity"
         ],
+        "schema:additionalType": [{"@id": "ex:UncertaintyObject"}],
         "prov:wasGeneratedBy": {
           "@id": "ex:uncertaintyAssessment",
           "@type": [
-            "prov:Activity",
-            "ex:Assessment",
-            "ex:UncertaintyAssessment"
+            "prov:Activity"
           ],
+          "schema:additionalType": [{"@id": "ex:Assessment"}, {"@id": "ex:UncertaintyAssessment"}],
           "prov:used": [
             {"@id": "ex:concentration"},
             {
               "@id": "ex:uncertaintySpec",
               "@type": [
                 "prov:Entity",
-                "prov:Plan",
-                "ex:UncertaintySpecification"
-              ]
+                "prov:Plan"
+              ],
+              "schema:additionalType": [{"@id": "ex:UncertaintySpecification"}]
             }
           ],
           "prov:wasAssociatedWith": {"@id": "ex:analysisSoftware"}
@@ -186,9 +180,9 @@
       {
         "@id": "ex:validationCriterion",
         "@type": [
-          "prov:Entity",
-          "ex:ValidationCriterion"
-        ]
+          "prov:Entity"
+        ],
+        "schema:additionalType": [{"@id": "ex:ValidationCriterion"}]
       }
     ],
     "prov:wasAssociatedWith": {"@id": "ex:analysisSoftware"}

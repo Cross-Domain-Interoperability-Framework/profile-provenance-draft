@@ -14,8 +14,10 @@
   },
   "@id": "ex:concentrationRun",
   "@type": [
-    "prov:Activity",
-    "cdifact:Analysis"
+    "prov:Activity"
+  ],
+  "schema:additionalType": [
+    {"@id": "cdifact:Analysis"}
   ],
   "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
   "prov:startedAtTime": "2026-11-05T10:18:00+00:00",
@@ -40,8 +42,10 @@
     {
       "@id": "ex:absorbanceMeasurement",
       "@type": [
-        "prov:Activity",
-        "cdifact:Measurement"
+        "prov:Activity"
+      ],
+      "schema:additionalType": [
+        {"@id": "cdifact:Measurement"}
       ],
       "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
       "prov:startedAtTime": "2026-11-05T10:18:00+00:00",
@@ -57,8 +61,10 @@
             {
               "@id": "ex:waterSampling01",
               "@type": [
-                "prov:Activity",
-                "cdifact:Sampling"
+                "prov:Activity"
+              ],
+              "schema:additionalType": [
+                {"@id": "cdifact:Sampling"}
               ],
               "prov:startedAtTime": "2026-11-04T08:10:00+00:00",
               "prov:endedAtTime": "2026-11-04T08:15:00+00:00",
@@ -107,10 +113,12 @@
     {
       "@id": "ex:blankCorrection",
       "@type": [
-        "prov:Activity",
-        "ex:Processing",
-        "ex:Correction",
-        "cdifact:DataAdjustmentAndNormalization"
+        "prov:Activity"
+      ],
+      "schema:additionalType": [
+        {"@id": "ex:Processing"},
+        {"@id": "ex:Correction"},
+        {"@id": "cdifact:DataAdjustmentAndNormalization"}
       ],
       "prov:startedAtTime": "2026-11-05T10:21:00+00:00",
       "prov:endedAtTime": "2026-11-05T10:21:04+00:00",
@@ -118,9 +126,11 @@
         {
           "@id": "ex:absorbanceSource",
           "@type": [
-            "prov:Entity",
-            "ex:SourceData",
-            "ex:AcquiredData"
+            "prov:Entity"
+          ],
+          "schema:additionalType": [
+            {"@id": "ex:SourceData"},
+            {"@id": "ex:AcquiredData"}
           ],
           "schema:about": {"@id": "ex:waterSample01"},
           "prov:wasGeneratedBy": [
@@ -132,8 +142,10 @@
           "@id": "ex:blankCorrectionSpec",
           "@type": [
             "prov:Entity",
-            "prov:Plan",
-            "ex:ProcessingSpecification"
+            "prov:Plan"
+          ],
+          "schema:additionalType": [
+            {"@id": "ex:ProcessingSpecification"}
           ]
         }
       ],
@@ -147,10 +159,12 @@
     {
       "@id": "ex:calibrationDerivation",
       "@type": [
-        "prov:Activity",
-        "ex:Derivation",
-        "ex:CalibrationBasedDerivation",
-        "cdifact:VariableAndUnitDerivation"
+        "prov:Activity"
+      ],
+      "schema:additionalType": [
+        {"@id": "ex:Derivation"},
+        {"@id": "ex:CalibrationBasedDerivation"},
+        {"@id": "cdifact:VariableAndUnitDerivation"}
       ],
       "prov:startedAtTime": "2026-11-05T10:23:14+00:00",
       "prov:endedAtTime": "2026-11-05T10:23:18+00:00",
@@ -158,8 +172,10 @@
         {
           "@id": "ex:correctedAbsorbance",
           "@type": [
-            "prov:Entity",
-            "ex:ProcessedData"
+            "prov:Entity"
+          ],
+          "schema:additionalType": [
+            {"@id": "ex:ProcessedData"}
           ],
           "prov:wasGeneratedBy": [
             {"@id": "ex:blankCorrection"}
@@ -171,8 +187,10 @@
           "@id": "ex:calibrationRelationship",
           "@type": [
             "prov:Entity",
-            "prov:Plan",
-            "ex:DerivationSpecification"
+            "prov:Plan"
+          ],
+          "schema:additionalType": [
+            {"@id": "ex:DerivationSpecification"}
           ]
         }
       ],
@@ -181,26 +199,32 @@
     {
       "@id": "ex:uncertaintyAssessment",
       "@type": [
-        "prov:Activity",
-        "ex:Assessment",
-        "ex:UncertaintyAssessment",
-        "cdifact:Analysis"
+        "prov:Activity"
+      ],
+      "schema:additionalType": [
+        {"@id": "ex:Assessment"},
+        {"@id": "ex:UncertaintyAssessment"},
+        {"@id": "cdifact:Analysis"}
       ],
       "prov:used": [
         {
           "@id": "ex:uncertaintySpec",
           "@type": [
             "prov:Entity",
-            "prov:Plan",
-            "ex:UncertaintySpecification"
+            "prov:Plan"
+          ],
+          "schema:additionalType": [
+            {"@id": "ex:UncertaintySpecification"}
           ]
         },
         {
           "@id": "ex:concentration",
           "@type": [
-            "prov:Entity",
-            "ex:DerivedData",
-            "ex:DerivedQuantity"
+            "prov:Entity"
+          ],
+          "schema:additionalType": [
+            {"@id": "ex:DerivedData"},
+            {"@id": "ex:DerivedQuantity"}
           ],
           "schema:about": {"@id": "ex:waterSample01"},
           "prov:wasGeneratedBy": [
@@ -212,8 +236,10 @@
             "prov:wasDerivedFrom": {
               "@id": "ex:validationResult",
               "@type": [
-                "prov:Entity",
-                "ex:ValidationObject"
+                "prov:Entity"
+              ],
+              "schema:additionalType": [
+                {"@id": "ex:ValidationObject"}
               ],
               "prov:wasGeneratedBy": [
                 {"@id": "ex:validation"}
@@ -227,25 +253,31 @@
     {
       "@id": "ex:validation",
       "@type": [
-        "prov:Activity",
-        "ex:Assessment",
-        "ex:Validation",
-        "cdifact:DataValidation"
+        "prov:Activity"
+      ],
+      "schema:additionalType": [
+        {"@id": "ex:Assessment"},
+        {"@id": "ex:Validation"},
+        {"@id": "cdifact:DataValidation"}
       ],
       "prov:used": [
         {
           "@id": "ex:validationCriterion",
           "@type": [
-            "prov:Entity",
-            "ex:ValidationCriterion"
+            "prov:Entity"
+          ],
+          "schema:additionalType": [
+            {"@id": "ex:ValidationCriterion"}
           ]
         },
         {"@id": "ex:concentration"},
         {
           "@id": "ex:concentrationUncertainty",
           "@type": [
-            "prov:Entity",
-            "ex:UncertaintyObject"
+            "prov:Entity"
+          ],
+          "schema:additionalType": [
+            {"@id": "ex:UncertaintyObject"}
           ],
           "prov:wasGeneratedBy": [
             {"@id": "ex:uncertaintyAssessment"}

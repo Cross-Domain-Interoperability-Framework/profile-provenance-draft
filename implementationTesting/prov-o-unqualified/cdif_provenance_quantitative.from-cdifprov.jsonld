@@ -46,10 +46,12 @@
     {
       "@id": "ex:concentrationRun",
       "@type": [
-        "prov:Activity",
-        "cdifact:Analysis"
+        "prov:Activity"
       ],
       "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
+      "schema:additionalType": [
+        {"@id": "cdifact:Analysis"}
+      ],
       "schema:name": "Concentration determination run",
       "prov:wasAssociatedWith": {
         "@id": "ex:analyst01",
@@ -105,10 +107,12 @@
             {
               "@id": "ex:waterSampling01",
               "@type": [
-                "prov:Activity",
-                "cdifact:Sampling"
+                "prov:Activity"
               ],
               "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
+              "schema:additionalType": [
+                {"@id": "cdifact:Sampling"}
+              ],
               "schema:name": "Water sampling",
               "prov:endedAtTime": "2026-11-04T08:15:00+00:00",
               "prov:wasAssociatedWith": {"@id": "ex:analyst01"},
@@ -129,10 +133,10 @@
                   "schema:Place",
                   "prov:Location"
                 ],
-                "schema:name": "Sampling point on the river reach",
                 "schema:additionalType": [
                   "river bank sampling point"
                 ],
+                "schema:name": "Sampling point on the river reach",
                 "schema:geo": {
                   "@type": [
                     "schema:GeoCoordinates"
@@ -169,27 +173,17 @@
         {
           "@id": "ex:instrumentCalibration01",
           "@type": [
-            "prov:Activity",
-            "cdifact:Calibration"
+            "prov:Activity"
           ],
           "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
+          "schema:additionalType": [
+            {"@id": "cdifact:Calibration"}
+          ],
           "schema:name": "Instrument calibration",
           "schema:position": 1,
           "prov:endedAtTime": "2026-11-05T10:05:00+00:00",
           "prov:wasAssociatedWith": {"@id": "ex:analyst01"},
           "prov:used": [
-            {
-              "@id": "ex:calibrationStandards01",
-              "@type": [
-                "prov:Entity",
-                "schema:ChemicalSubstance",
-                "schema:Thing"
-              ],
-              "schema:name": "Certified calibration standards, 0-2 mg/L, lot CS-0042",
-              "schema:additionalType": [
-                {"@id": "https://www.wikidata.org/entity/Q2356542"}
-              ]
-            },
             {
               "@id": "ex:spectrophotometer01",
               "@type": [
@@ -197,10 +191,10 @@
                 "schema:Thing",
                 "schema:Product"
               ],
-              "schema:name": "UV-Vis spectrophotometer",
               "schema:additionalType": [
                 {"@id": "https://www.wikidata.org/entity/Q3099911"}
               ],
+              "schema:name": "UV-Vis spectrophotometer",
               "schema:description": "Double-beam UV-Vis spectrophotometer, 190-1100 nm.",
               "schema:identifier": {
                 "@type": [
@@ -242,6 +236,12 @@
                   "@type": [
                     "schema:Thing"
                   ],
+                  "schema:name": "Deuterium and tungsten lamps"
+                },
+                {
+                  "@type": [
+                    "schema:Thing"
+                  ],
                   "schema:name": "Grating monochromator"
                 },
                 {
@@ -249,12 +249,6 @@
                     "schema:Thing"
                   ],
                   "schema:name": "Silicon photodiode detector"
-                },
-                {
-                  "@type": [
-                    "schema:Thing"
-                  ],
-                  "schema:name": "Deuterium and tungsten lamps"
                 }
               ],
               "schema:manufacturer": {
@@ -270,6 +264,18 @@
                 "schema:name": "SP-1000"
               },
               "schema:owner": {"@id": "ex:laboratory01"}
+            },
+            {
+              "@id": "ex:calibrationStandards01",
+              "@type": [
+                "prov:Entity",
+                "schema:ChemicalSubstance",
+                "schema:Thing"
+              ],
+              "schema:additionalType": [
+                {"@id": "https://www.wikidata.org/entity/Q2356542"}
+              ],
+              "schema:name": "Certified calibration standards, 0-2 mg/L, lot CS-0042"
             }
           ],
           "prov:startedAtTime": "2026-11-05T09:40:00+00:00",
@@ -293,10 +299,12 @@
         {
           "@id": "ex:absorbanceMeasurementAttempt01",
           "@type": [
-            "prov:Activity",
-            "cdifact:Measurement"
+            "prov:Activity"
           ],
           "schema:actionStatus": {"@id": "schema:FailedActionStatus"},
+          "schema:additionalType": [
+            {"@id": "cdifact:Measurement"}
+          ],
           "schema:error": "Air bubble in the cuvette gave an unstable reading; the reading was rejected and the measurement repeated.",
           "schema:name": "Absorbance measurement, first attempt",
           "schema:position": 2,
@@ -310,10 +318,12 @@
         {
           "@id": "ex:absorbanceMeasurement",
           "@type": [
-            "prov:Activity",
-            "cdifact:Measurement"
+            "prov:Activity"
           ],
           "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
+          "schema:additionalType": [
+            {"@id": "cdifact:Measurement"}
+          ],
           "schema:name": "Absorbance measurement",
           "schema:position": 3,
           "prov:endedAtTime": "2026-11-05T10:19:00+00:00",
@@ -322,19 +332,6 @@
             {"@id": "ex:laboratory01"}
           ],
           "prov:used": [
-            {
-              "@id": "ex:colourReagent01",
-              "@type": [
-                "prov:Entity",
-                "schema:ChemicalSubstance",
-                "schema:Thing"
-              ],
-              "schema:name": "Colour-forming reagent, 2 mL",
-              "schema:additionalType": [
-                {"@id": "https://www.wikidata.org/entity/Q2356542"}
-              ]
-            },
-            {"@id": "ex:waterSample01"},
             {"@id": "ex:spectrophotometer01"},
             {
               "@id": "ex:cuvette01",
@@ -343,10 +340,23 @@
                 "schema:Thing",
                 "schema:Product"
               ],
-              "schema:name": "1 cm quartz cuvette",
               "schema:additionalType": [
                 {"@id": "https://www.wikidata.org/entity/Q3099911"}
-              ]
+              ],
+              "schema:name": "1 cm quartz cuvette"
+            },
+            {"@id": "ex:waterSample01"},
+            {
+              "@id": "ex:colourReagent01",
+              "@type": [
+                "prov:Entity",
+                "schema:ChemicalSubstance",
+                "schema:Thing"
+              ],
+              "schema:additionalType": [
+                {"@id": "https://www.wikidata.org/entity/Q2356542"}
+              ],
+              "schema:name": "Colour-forming reagent, 2 mL"
             }
           ],
           "prov:startedAtTime": "2026-11-05T10:18:00+00:00",
@@ -357,10 +367,10 @@
               "schema:Place",
               "prov:Location"
             ],
-            "schema:name": "Analytical laboratory, room B12",
             "schema:additionalType": [
               "analytical laboratory"
             ],
+            "schema:name": "Analytical laboratory, room B12",
             "schema:identifier": "LAB-B12",
             "schema:geo": {
               "@type": [
@@ -410,10 +420,12 @@
         {
           "@id": "ex:blankCorrection",
           "@type": [
-            "prov:Activity",
-            "cdifact:DataAdjustmentAndNormalization"
+            "prov:Activity"
           ],
           "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
+          "schema:additionalType": [
+            {"@id": "cdifact:DataAdjustmentAndNormalization"}
+          ],
           "schema:name": "Blank correction",
           "schema:position": 4,
           "prov:endedAtTime": "2026-11-05T10:21:04+00:00",
@@ -425,10 +437,10 @@
                 "prov:Entity",
                 "schema:SoftwareApplication"
               ],
-              "schema:name": "Analysis software",
               "schema:additionalType": [
                 {"@id": "https://www.wikidata.org/entity/Q7397"}
               ],
+              "schema:name": "Analysis software",
               "schema:url": "https://example.org/cdif-prov/software/analysis",
               "schema:identifier": "https://example.org/cdif-prov/software/analysis/2.4.1",
               "schema:softwareVersion": "2.4.1"
@@ -455,18 +467,20 @@
         {
           "@id": "ex:calibrationDerivation",
           "@type": [
-            "prov:Activity",
-            "cdifact:VariableAndUnitDerivation"
+            "prov:Activity"
           ],
           "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
+          "schema:additionalType": [
+            {"@id": "cdifact:VariableAndUnitDerivation"}
+          ],
           "schema:name": "Calibration-based derivation",
           "schema:position": 5,
           "prov:endedAtTime": "2026-11-05T10:23:18+00:00",
           "prov:wasAssociatedWith": {"@id": "ex:analyst01"},
           "prov:used": [
             {"@id": "ex:analysisSoftware"},
-            {"@id": "ex:correctedAbsorbance"},
-            {"@id": "ex:calibrationCurve"}
+            {"@id": "ex:calibrationCurve"},
+            {"@id": "ex:correctedAbsorbance"}
           ],
           "prov:startedAtTime": "2026-11-05T10:23:14+00:00",
           "schema:description": "Concentration computed from corrected absorbance with the calibration curve.",
@@ -486,6 +500,15 @@
             "schema:encodingFormat": "text/csv"
           },
           "schema:additionalProperty": [
+            {
+              "@type": [
+                "schema:PropertyValue"
+              ],
+              "schema:name": "Limit of detection",
+              "schema:propertyID": "limit of detection",
+              "schema:value": 0.02,
+              "schema:unitText": "mg/L"
+            },
             {
               "@type": [
                 "schema:PropertyValue"
@@ -510,25 +533,18 @@
               "schema:name": "Calibration intercept",
               "schema:propertyID": "calibration intercept",
               "schema:value": 0.003
-            },
-            {
-              "@type": [
-                "schema:PropertyValue"
-              ],
-              "schema:name": "Limit of detection",
-              "schema:propertyID": "limit of detection",
-              "schema:value": 0.02,
-              "schema:unitText": "mg/L"
             }
           ]
         },
         {
           "@id": "ex:uncertaintyAssessment",
           "@type": [
-            "prov:Activity",
-            "cdifact:Analysis"
+            "prov:Activity"
           ],
           "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
+          "schema:additionalType": [
+            {"@id": "cdifact:Analysis"}
+          ],
           "schema:name": "Uncertainty assessment",
           "schema:position": 6,
           "prov:wasAssociatedWith": {"@id": "ex:analyst01"},
@@ -564,14 +580,19 @@
         {
           "@id": "ex:validation",
           "@type": [
-            "prov:Activity",
-            "cdifact:DataValidation"
+            "prov:Activity"
           ],
           "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
+          "schema:additionalType": [
+            {"@id": "cdifact:DataValidation"}
+          ],
           "schema:name": "Validation",
           "schema:position": 7,
           "prov:wasAssociatedWith": {"@id": "ex:analyst01"},
           "prov:used": [
+            {"@id": "ex:concentrationUncertainty"},
+            {"@id": "ex:concentration"},
+            {"@id": "ex:analysisSoftware"},
             {
               "@id": "ex:validationCriterion",
               "@type": [
@@ -580,10 +601,7 @@
               ],
               "schema:name": "Acceptance criterion: relative expanded uncertainty at most 10 %",
               "schema:url": "https://example.org/cdif-prov/methods/acceptance-criterion"
-            },
-            {"@id": "ex:concentrationUncertainty"},
-            {"@id": "ex:concentration"},
-            {"@id": "ex:analysisSoftware"}
+            }
           ],
           "schema:description": "Concentration and its uncertainty checked against the acceptance criterion for the method."
         }

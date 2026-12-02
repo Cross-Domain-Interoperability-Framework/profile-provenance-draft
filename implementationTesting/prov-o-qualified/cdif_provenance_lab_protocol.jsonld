@@ -26,13 +26,15 @@
     "prov:activity": {
       "@id": "ex:bennuPyGCMSRun",
       "@type": [
-        "prov:Activity",
-        "cdifact:Measurement",
-        "bios:LabProcess"
+        "prov:Activity"
       ],
       "schema:description": "The py-GC-MS/MS analysis session for Bennu asteroid sample OREX-803003-0, session 20231121_GCMS_GSFC_OREX-803003-0_1.",
       "schema:name": "Py-GC-MS/MS analysis of OREX-803003-0",
       "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
+      "schema:additionalType": [
+        {"@id": "cdifact:Measurement"},
+        {"@id": "bios:LabProcess"}
+      ],
       "prov:qualifiedAssociation": {
         "@type": [
           "prov:Association"
@@ -66,10 +68,10 @@
           ],
           "schema:description": "About 1 mg aggregate of material from asteroid Bennu, collected by the OSIRIS-REx Touch-and-Go Sample Acquisition Mechanism (TAGSAM).",
           "schema:name": "Bennu asteroid sample OREX-803003-0",
-          "schema:identifier": "OREX-803003-0",
           "schema:additionalType": [
             {"@id": "bios:Sample"}
-          ]
+          ],
+          "schema:identifier": "OREX-803003-0"
         },
         "prov:hadRole": {
           "@id": "ex:InputData",
@@ -99,8 +101,7 @@
         {
           "@id": "ex:bennuSamplePrep",
           "@type": [
-            "prov:Activity",
-            "cdifact:SampleExtraction"
+            "prov:Activity"
           ],
           "schema:description": "About 1 mg of bulk aggregate from the TAGSAM collection device was loaded and weighed inside a quartz tube, and the tube was placed into the pyrolysis oven interfaced with the GC-MS.",
           "schema:name": "Load the sample into a quartz tube",
@@ -112,9 +113,12 @@
               ],
               "schema:name": "Sample mass",
               "schema:propertyID": {"@id": "ex:param_sampleMass"},
-              "schema:value": 1,
-              "schema:unitText": "mg"
+              "schema:unitText": "mg",
+              "schema:value": 1
             }
+          ],
+          "schema:additionalType": [
+            {"@id": "cdifact:SampleExtraction"}
           ],
           "schema:position": 1,
           "prov:qualifiedAssociation": {
@@ -136,13 +140,13 @@
                 "prov:Usage"
               ],
               "prov:entity": {
-                "@id": "ex:pyrolysisOven",
+                "@id": "ex:quartzTubes",
                 "@type": [
                   "prov:Entity",
                   "schema:Product"
                 ],
-                "schema:description": "Pyrolysis front-end interface coupled to the GC-MS. Flash heats at 10 °C/ms to temperatures up to 1300 °C.",
-                "schema:name": "Pyrolysis oven",
+                "schema:description": "Quartz tubes used for loading and weighing solid samples for pyrolysis.",
+                "schema:name": "Quartz sample tubes",
                 "schema:additionalType": [
                   {"@id": "https://www.wikidata.org/entity/Q3099911"}
                 ]
@@ -158,26 +162,26 @@
               "@type": [
                 "prov:Usage"
               ],
-              "prov:entity": {"@id": "ex:OREX-803003-0"},
-              "prov:hadRole": {"@id": "ex:InputData"}
-            },
-            {
-              "@type": [
-                "prov:Usage"
-              ],
               "prov:entity": {
-                "@id": "ex:quartzTubes",
+                "@id": "ex:pyrolysisOven",
                 "@type": [
                   "prov:Entity",
                   "schema:Product"
                 ],
-                "schema:description": "Quartz tubes used for loading and weighing solid samples for pyrolysis.",
-                "schema:name": "Quartz sample tubes",
+                "schema:description": "Pyrolysis front-end interface coupled to the GC-MS. Flash heats at 10 °C/ms to temperatures up to 1300 °C.",
+                "schema:name": "Pyrolysis oven",
                 "schema:additionalType": [
                   {"@id": "https://www.wikidata.org/entity/Q3099911"}
                 ]
               },
               "prov:hadRole": {"@id": "ex:Instrument"}
+            },
+            {
+              "@type": [
+                "prov:Usage"
+              ],
+              "prov:entity": {"@id": "ex:OREX-803003-0"},
+              "prov:hadRole": {"@id": "ex:InputData"}
             }
           ],
           "prov:generated": {
@@ -202,8 +206,7 @@
         {
           "@id": "ex:bennuPyrolysis",
           "@type": [
-            "prov:Activity",
-            "cdifact:Configuration"
+            "prov:Activity"
           ],
           "schema:description": "Flash-heated at 10 °C/ms to about 600 °C. The volatiles were carried in helium through the heated transfer line (300 °C) to the GC inlet. Bulk samples may contain soluble organic matter, which produces thermal degradation products and rearrangements.",
           "schema:name": "Flash pyrolysis at about 600 °C",
@@ -213,10 +216,10 @@
               "@type": [
                 "schema:PropertyValue"
               ],
-              "schema:name": "Heating rate",
-              "schema:propertyID": {"@id": "ex:param_pyrolysisRate"},
-              "schema:value": 10,
-              "schema:unitText": "°C/ms"
+              "schema:name": "Transfer line temperature",
+              "schema:propertyID": {"@id": "ex:param_transferLineTemp"},
+              "schema:unitText": "°C",
+              "schema:value": 300
             },
             {
               "@type": [
@@ -224,18 +227,21 @@
               ],
               "schema:name": "Target temperature",
               "schema:propertyID": {"@id": "ex:param_pyrolysisTemp"},
-              "schema:value": 600,
-              "schema:unitText": "°C"
+              "schema:unitText": "°C",
+              "schema:value": 600
             },
             {
               "@type": [
                 "schema:PropertyValue"
               ],
-              "schema:name": "Transfer line temperature",
-              "schema:propertyID": {"@id": "ex:param_transferLineTemp"},
-              "schema:value": 300,
-              "schema:unitText": "°C"
+              "schema:name": "Heating rate",
+              "schema:propertyID": {"@id": "ex:param_pyrolysisRate"},
+              "schema:unitText": "°C/ms",
+              "schema:value": 10
             }
+          ],
+          "schema:additionalType": [
+            {"@id": "cdifact:Configuration"}
           ],
           "schema:position": 2,
           "prov:qualifiedAssociation": {
@@ -252,6 +258,20 @@
             }
           },
           "prov:qualifiedUsage": [
+            {
+              "@type": [
+                "prov:Usage"
+              ],
+              "prov:entity": {"@id": "ex:pyrolysisOven"},
+              "prov:hadRole": {"@id": "ex:Instrument"}
+            },
+            {
+              "@type": [
+                "prov:Usage"
+              ],
+              "prov:entity": {"@id": "ex:bennuPreparedSample"},
+              "prov:hadRole": {"@id": "ex:InputData"}
+            },
             {
               "@type": [
                 "prov:Usage"
@@ -274,20 +294,6 @@
                   "prov:Role"
                 ]
               }
-            },
-            {
-              "@type": [
-                "prov:Usage"
-              ],
-              "prov:entity": {"@id": "ex:bennuPreparedSample"},
-              "prov:hadRole": {"@id": "ex:InputData"}
-            },
-            {
-              "@type": [
-                "prov:Usage"
-              ],
-              "prov:entity": {"@id": "ex:pyrolysisOven"},
-              "prov:hadRole": {"@id": "ex:Instrument"}
             }
           ],
           "prov:generated": {
@@ -312,8 +318,7 @@
         {
           "@id": "ex:bennuGCSeparation",
           "@type": [
-            "prov:Activity",
-            "cdifact:Measurement"
+            "prov:Activity"
           ],
           "schema:description": "Chromatographic separation on an Rtx-5ms column (30 m × 0.250 mm × 0.50 µm, 5 m guard), with split injection 10:1 at 300 °C and helium carrier at 1.500 mL/min. Run time 87.79 min.",
           "schema:name": "GC separation on an Rtx-5ms column",
@@ -323,9 +328,10 @@
               "@type": [
                 "schema:PropertyValue"
               ],
-              "schema:name": "Split ratio",
-              "schema:propertyID": {"@id": "ex:param_splitRatio"},
-              "schema:value": "10:1"
+              "schema:name": "Carrier gas flow",
+              "schema:propertyID": {"@id": "ex:param_carrierGasFlow"},
+              "schema:unitText": "mL/min",
+              "schema:value": 1.5
             },
             {
               "@type": [
@@ -333,8 +339,8 @@
               ],
               "schema:name": "Inlet temperature",
               "schema:propertyID": {"@id": "ex:param_inletTemp"},
-              "schema:value": 300,
-              "schema:unitText": "°C"
+              "schema:unitText": "°C",
+              "schema:value": 300
             },
             {
               "@type": [
@@ -348,11 +354,13 @@
               "@type": [
                 "schema:PropertyValue"
               ],
-              "schema:name": "Carrier gas flow",
-              "schema:propertyID": {"@id": "ex:param_carrierGasFlow"},
-              "schema:value": 1.5,
-              "schema:unitText": "mL/min"
+              "schema:name": "Split ratio",
+              "schema:propertyID": {"@id": "ex:param_splitRatio"},
+              "schema:value": "10:1"
             }
+          ],
+          "schema:additionalType": [
+            {"@id": "cdifact:Measurement"}
           ],
           "schema:position": 3,
           "prov:qualifiedAssociation": {
@@ -373,20 +381,6 @@
               "@type": [
                 "prov:Usage"
               ],
-              "prov:entity": {"@id": "ex:bennuPyrolysisProducts"},
-              "prov:hadRole": {"@id": "ex:InputData"}
-            },
-            {
-              "@type": [
-                "prov:Usage"
-              ],
-              "prov:entity": {"@id": "ex:helium"},
-              "prov:hadRole": {"@id": "ex:Reagent"}
-            },
-            {
-              "@type": [
-                "prov:Usage"
-              ],
               "prov:entity": {
                 "@id": "ex:gasChromatograph",
                 "@type": [
@@ -400,6 +394,20 @@
                 ]
               },
               "prov:hadRole": {"@id": "ex:Instrument"}
+            },
+            {
+              "@type": [
+                "prov:Usage"
+              ],
+              "prov:entity": {"@id": "ex:bennuPyrolysisProducts"},
+              "prov:hadRole": {"@id": "ex:InputData"}
+            },
+            {
+              "@type": [
+                "prov:Usage"
+              ],
+              "prov:entity": {"@id": "ex:helium"},
+              "prov:hadRole": {"@id": "ex:Reagent"}
             }
           ],
           "prov:generated": {
@@ -424,13 +432,38 @@
         {
           "@id": "ex:bennuMSDetection",
           "@type": [
-            "prov:Activity",
-            "cdifact:Measurement"
+            "prov:Activity"
           ],
           "schema:description": "Simultaneous full scan (m/z 50–500, EI positive, 0.100 s scan time) and timed SRM/MRM (38 compounds, 2–3 transitions each). Ion source and transfer line at 300 °C; detector gain 100,000.",
           "schema:name": "Dual-mode MS detection (full scan and MRM)",
           "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
           "schema:additionalProperty": [
+            {
+              "@type": [
+                "schema:PropertyValue"
+              ],
+              "schema:name": "Full scan time",
+              "schema:propertyID": "full scan time",
+              "schema:unitText": "s",
+              "schema:value": 0.1
+            },
+            {
+              "@type": [
+                "schema:PropertyValue"
+              ],
+              "schema:name": "Ion source temperature",
+              "schema:propertyID": "ion source temperature",
+              "schema:unitText": "°C",
+              "schema:value": 300
+            },
+            {
+              "@type": [
+                "schema:PropertyValue"
+              ],
+              "schema:name": "MRM target compounds",
+              "schema:propertyID": {"@id": "ex:param_mrmCompoundCount"},
+              "schema:value": 38
+            },
             {
               "@type": [
                 "schema:PropertyValue"
@@ -443,36 +476,13 @@
               "@type": [
                 "schema:PropertyValue"
               ],
-              "schema:name": "Full scan time",
-              "schema:propertyID": "full scan time",
-              "schema:value": 0.1,
-              "schema:unitText": "s"
-            },
-            {
-              "@type": [
-                "schema:PropertyValue"
-              ],
-              "schema:name": "Ion source temperature",
-              "schema:propertyID": "ion source temperature",
-              "schema:value": 300,
-              "schema:unitText": "°C"
-            },
-            {
-              "@type": [
-                "schema:PropertyValue"
-              ],
               "schema:name": "Ionization mode",
               "schema:propertyID": {"@id": "ex:param_ionizationMode"},
               "schema:value": "electron ionization (EI), positive polarity"
-            },
-            {
-              "@type": [
-                "schema:PropertyValue"
-              ],
-              "schema:name": "MRM target compounds",
-              "schema:propertyID": {"@id": "ex:param_mrmCompoundCount"},
-              "schema:value": 38
             }
+          ],
+          "schema:additionalType": [
+            {"@id": "cdifact:Measurement"}
           ],
           "schema:position": 4,
           "prov:qualifiedAssociation": {
@@ -501,10 +511,10 @@
                 ],
                 "schema:description": "TSQ triple-quadrupole MS, operated in EI mode, positive polarity, with simultaneous full scan and timed SRM/MRM.",
                 "schema:name": "Thermo Scientific TSQ triple-quadrupole mass spectrometer",
-                "schema:url": "https://www.thermofisher.com/",
                 "schema:additionalType": [
                   {"@id": "https://www.wikidata.org/entity/Q3099911"}
                 ],
+                "schema:url": "https://www.thermofisher.com/",
                 "schema:serialNumber": "TSQ96CI2301004"
               },
               "prov:hadRole": {"@id": "ex:Instrument"}
@@ -538,13 +548,13 @@
     "@type": [
       "schema:Dataset"
     ],
+    "schema:additionalType": [
+      {"@id": "dcat:CatalogRecord"}
+    ],
     "dcterms:conformsTo": [
       {"@id": "https://w3id.org/cdif/provenance/2.0"}
     ],
-    "schema:about": {"@id": "ex:bennuPyGCMSData"},
-    "schema:additionalType": [
-      {"@id": "dcat:CatalogRecord"}
-    ]
+    "schema:about": {"@id": "ex:bennuPyGCMSData"}
   },
   "schema:url": "http://www.opengis.net/def/nil/OGC/0/missing"
 }

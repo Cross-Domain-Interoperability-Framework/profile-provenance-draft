@@ -99,9 +99,9 @@ plans and agents, and these differences:
   HowTo's `schema:isBasedOn`, so it becomes `prov:hadPlan` only.
 - **One input role.** The source's input roles (`ex:SourceResponse`, `ex:AnalyticalInput`) become
   `ex:InputData`, because `schema:object` has no role.
-- **Entity types are annotations.** The source's `rdf:type`s on entities (`ex:Theme`, …) come out as
-  `schema:additionalType` values, which the tool copies but does not turn into types. Activity
-  types are turned into types.
+- **Entity and activity types are annotations.** The source's `rdf:type`s (`ex:Theme`,
+  `ex:Assessment`, …) come out as `schema:additionalType` values, which the tool copies but does not
+  turn into types: `rdf:type` holds only classes whose definitions say what properties a node has.
 
 ## Findings
 

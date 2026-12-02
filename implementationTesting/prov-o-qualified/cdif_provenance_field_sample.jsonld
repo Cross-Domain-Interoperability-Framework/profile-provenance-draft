@@ -51,9 +51,7 @@
     "prov:activity": {
       "@id": "ex:EPMAAnalysis",
       "@type": [
-        "prov:Activity",
-        "bios:LabProcess",
-        "cdifact:Measurement"
+        "prov:Activity"
       ],
       "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
       "schema:additionalProperty": [
@@ -61,18 +59,10 @@
           "@type": [
             "schema:PropertyValue"
           ],
-          "schema:name": "Beam diameter",
-          "schema:propertyID": "beam diameter",
-          "schema:value": "focused (~1 µm)"
-        },
-        {
-          "@type": [
-            "schema:PropertyValue"
-          ],
-          "schema:name": "Beam current",
-          "schema:propertyID": "beam current",
-          "schema:value": 20,
-          "schema:unitText": "nA"
+          "schema:name": "Accelerating voltage",
+          "schema:propertyID": "accelerating voltage",
+          "schema:unitText": "kV",
+          "schema:value": 15
         },
         {
           "@type": [
@@ -86,21 +76,33 @@
           "@type": [
             "schema:PropertyValue"
           ],
-          "schema:name": "Number of analyses",
-          "schema:propertyID": "number of analyses",
-          "schema:value": 142
+          "schema:name": "Beam current",
+          "schema:propertyID": "beam current",
+          "schema:unitText": "nA",
+          "schema:value": 20
         },
         {
           "@type": [
             "schema:PropertyValue"
           ],
-          "schema:name": "Accelerating voltage",
-          "schema:propertyID": "accelerating voltage",
-          "schema:value": 15,
-          "schema:unitText": "kV"
+          "schema:name": "Beam diameter",
+          "schema:propertyID": "beam diameter",
+          "schema:value": "focused (~1 µm)"
+        },
+        {
+          "@type": [
+            "schema:PropertyValue"
+          ],
+          "schema:name": "Number of analyses",
+          "schema:propertyID": "number of analyses",
+          "schema:value": 142
         }
       ],
       "schema:name": "EPMA major element analysis of olivine",
+      "schema:additionalType": [
+        {"@id": "bios:LabProcess"},
+        {"@id": "cdifact:Measurement"}
+      ],
       "schema:description": "Quantitative WDS electron microprobe analysis of olivine for major and minor elements, at 15 kV and 20 nA: 142 point analyses of oxide concentrations (wt%), with detection limits and analytical totals.",
       "prov:atLocation": {
         "@type": [
@@ -190,10 +192,10 @@
               "schema:SoftwareApplication"
             ],
             "schema:name": "Probe for EPMA",
-            "schema:description": "Used for the ZAF matrix correction and quantification.",
             "schema:additionalType": [
               {"@id": "https://www.wikidata.org/entity/Q7397"}
             ],
+            "schema:description": "Used for the ZAF matrix correction and quantification.",
             "schema:version": "13.0.6"
           },
           "prov:hadRole": {
@@ -214,10 +216,10 @@
               "schema:Thing"
             ],
             "schema:name": "Polished and carbon-coated epoxy mount A",
-            "schema:description": "Hand-picked olivine grains (Fo85-88) from KI81-1 in a 1-inch epoxy round.",
             "schema:additionalType": [
               {"@id": "bios:Sample"}
             ],
+            "schema:description": "Hand-picked olivine grains (Fo85-88) from KI81-1 in a 1-inch epoxy round.",
             "prov:qualifiedGeneration": {
               "@type": [
                 "prov:Generation"
@@ -225,12 +227,14 @@
               "prov:activity": {
                 "@id": "ex:EPMASamplePreparation",
                 "@type": [
-                  "prov:Activity",
-                  "bios:LabProcess",
-                  "cdifact:Configuration"
+                  "prov:Activity"
                 ],
                 "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
                 "schema:name": "Sample preparation for EPMA",
+                "schema:additionalType": [
+                  {"@id": "bios:LabProcess"},
+                  {"@id": "cdifact:Configuration"}
+                ],
                 "schema:description": "Olivine grains from drill core KI81-1 were mounted in epoxy, ground, polished, and carbon coated for electron microprobe analysis.",
                 "prov:endedAtTime": "2024-06-03T00:00:00",
                 "prov:qualifiedAssociation": {
@@ -251,10 +255,10 @@
                         "schema:Thing"
                       ],
                       "schema:name": "Drill core KI81-1",
-                      "schema:description": "Drill core from the Kilauea Iki lava lake.",
                       "schema:additionalType": [
                         {"@id": "bios:Sample"}
                       ],
+                      "schema:description": "Drill core from the Kilauea Iki lava lake.",
                       "schema:identifier": "KI81-1",
                       "prov:qualifiedGeneration": {
                         "@type": [
@@ -263,11 +267,13 @@
                         "prov:activity": {
                           "@id": "ex:KI81Drilling",
                           "@type": [
-                            "prov:Activity",
-                            "cdifact:Sampling"
+                            "prov:Activity"
                           ],
                           "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
                           "schema:name": "Drilling of core KI81-1, Kilauea Iki lava lake",
+                          "schema:additionalType": [
+                            {"@id": "cdifact:Sampling"}
+                          ],
                           "schema:description": "Core drilled through the crust of the Kilauea Iki lava lake (the 1959 eruption's ponded lava), recovering a vertical section of the lake's olivine-bearing basalt, in 1981.",
                           "prov:atLocation": {
                             "@type": [
@@ -334,10 +340,10 @@
                         "prov:Entity"
                       ],
                       "schema:name": "Denton DV-502A vacuum evaporator",
-                      "schema:description": "Used to coat the polished mounts with carbon.",
                       "schema:additionalType": [
                         {"@id": "https://www.wikidata.org/entity/Q3099911"}
-                      ]
+                      ],
+                      "schema:description": "Used to coat the polished mounts with carbon."
                     },
                     "prov:hadRole": {"@id": "ex:Instrument"}
                   }

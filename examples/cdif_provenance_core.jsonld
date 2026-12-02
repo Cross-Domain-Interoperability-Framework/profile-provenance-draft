@@ -14,9 +14,9 @@
   "@id": "ex:derivedData01",
   "@type": [
     "schema:Dataset",
-    "prov:Entity",
-    "ex:DerivedData"
+    "prov:Entity"
   ],
+  "schema:additionalType": [{"@id": "ex:DerivedData"}],
   "schema:name": "missing",
   "schema:identifier": {
     "@type": "schema:PropertyValue",
@@ -47,9 +47,9 @@
     "prov:entity": {
       "@id": "ex:processedData01",
       "@type": [
-        "prov:Entity",
-        "ex:ProcessedData"
+        "prov:Entity"
       ],
+      "schema:additionalType": [{"@id": "ex:ProcessedData"}],
       "prov:generatedAtTime":  "2026-11-05T10:21:04Z",
       "prov:qualifiedGeneration": {
         "@type": "prov:Generation",
@@ -57,9 +57,9 @@
         "prov:activity": {
           "@id": "ex:processing01",
           "@type": [
-            "prov:Activity",
-            "ex:Processing"
+            "prov:Activity"
           ],
+          "schema:additionalType": [{"@id": "ex:Processing"}],
           "prov:startedAtTime": "2026-11-05T10:21:00Z",
           "prov:endedAtTime":  "2026-11-05T10:21:04Z",
           "prov:qualifiedUsage": [
@@ -68,9 +68,9 @@
               "prov:entity": {
                 "@id": "ex:sourceData01",
                 "@type": [
-                  "prov:Entity",
-                  "ex:SourceData"
+                  "prov:Entity"
                 ],
+                "schema:additionalType": [{"@id": "ex:SourceData"}],
                 "prov:generatedAtTime": "2026-11-05T10:20:00Z"
               },
               "prov:hadRole": {"@id": "ex:InputData"}
@@ -81,9 +81,9 @@
                 "@id": "ex:processingSpec01",
                 "@type": [
                   "prov:Entity",
-                  "prov:Plan",
-                  "ex:ProcessingSpecification"
-                ]
+                  "prov:Plan"
+                ],
+                "schema:additionalType": [{"@id": "ex:ProcessingSpecification"}]
               },
               "prov:hadRole": {"@id": "ex:ProcessingSpecificationRole"}
             }
@@ -108,9 +108,9 @@
     "prov:hadActivity": {
       "@id": "ex:derivation01",
       "@type": [
-        "prov:Activity",
-        "ex:Derivation"
+        "prov:Activity"
       ],
+      "schema:additionalType": [{"@id": "ex:Derivation"}],
       "prov:startedAtTime":  "2026-11-05T10:23:14Z",
       "prov:endedAtTime":  "2026-11-05T10:23:18Z",
       "prov:qualifiedUsage": [
@@ -120,9 +120,9 @@
             "@id": "ex:derivationSpec01",
             "@type": [
               "prov:Entity",
-              "prov:Plan",
-              "ex:DerivationSpecification"
-            ]
+              "prov:Plan"
+            ],
+            "schema:additionalType": [{"@id": "ex:DerivationSpecification"}]
           },
           "prov:hadRole": {"@id": "ex:DerivationSpecificationRole"}
         },

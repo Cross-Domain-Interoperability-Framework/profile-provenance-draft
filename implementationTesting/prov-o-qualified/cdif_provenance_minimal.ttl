@@ -42,9 +42,9 @@ ex:line07Migrated-record a schema:Dataset ;
     schema:about ex:line07Migrated ;
     schema:additionalType dcat:CatalogRecord .
 
-ex:line07Processing a prov:Activity,
-        cdifact:DataTransformation ;
+ex:line07Processing a prov:Activity ;
     schema:actionStatus schema:CompletedActionStatus ;
+    schema:additionalType cdifact:DataTransformation ;
     schema:description "Raw shot gathers from line 07 were processed with a standard reflection flow: deconvolution, stacking and migration." ;
     schema:name "Seismic data processing, line 07" ;
     prov:endedAtTime "2025-03-20T00:00:00+00:00"^^xsd:dateTime ;
@@ -52,11 +52,11 @@ ex:line07Processing a prov:Activity,
             prov:agent ex:garciaMaria ;
             prov:hadPlan ex:reflectionProcessingFlow ] ;
     prov:qualifiedUsage [ a prov:Usage ;
-            prov:entity ex:line07_raw.segy ;
-            prov:hadRole ex:InputData ],
-        [ a prov:Usage ;
             prov:entity ex:seisUnix ;
-            prov:hadRole ex:Software ] ;
+            prov:hadRole ex:Software ],
+        [ a prov:Usage ;
+            prov:entity ex:line07_raw.segy ;
+            prov:hadRole ex:InputData ] ;
     prov:startedAtTime "2025-01-10T00:00:00+00:00"^^xsd:dateTime .
 
 ex:line07_raw.segy a schema:MediaObject,

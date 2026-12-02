@@ -50,11 +50,13 @@
     "prov:activity": {
       "@id": "ex:line07Processing",
       "@type": [
-        "prov:Activity",
-        "cdifact:DataTransformation"
+        "prov:Activity"
       ],
       "schema:name": "Seismic data processing, line 07",
       "schema:description": "Raw shot gathers from line 07 were processed with a standard reflection flow: deconvolution, stacking and migration.",
+      "schema:additionalType": [
+        {"@id": "cdifact:DataTransformation"}
+      ],
       "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
       "prov:endedAtTime": "2025-03-20T00:00:00+00:00",
       "prov:qualifiedAssociation": {
@@ -97,27 +99,6 @@
             "prov:Usage"
           ],
           "prov:entity": {
-            "@id": "ex:line07_raw.segy",
-            "@type": [
-              "prov:Entity",
-              "schema:MediaObject"
-            ],
-            "schema:name": "line07_raw.segy",
-            "schema:description": "Raw shot gathers for line 07, SEG-Y revision 1.",
-            "schema:encodingFormat": "application/octet-stream"
-          },
-          "prov:hadRole": {
-            "@id": "ex:InputData",
-            "@type": [
-              "prov:Role"
-            ]
-          }
-        },
-        {
-          "@type": [
-            "prov:Usage"
-          ],
-          "prov:entity": {
             "@id": "ex:seisUnix",
             "@type": [
               "prov:Entity",
@@ -132,6 +113,27 @@
           },
           "prov:hadRole": {
             "@id": "ex:Software",
+            "@type": [
+              "prov:Role"
+            ]
+          }
+        },
+        {
+          "@type": [
+            "prov:Usage"
+          ],
+          "prov:entity": {
+            "@id": "ex:line07_raw.segy",
+            "@type": [
+              "prov:Entity",
+              "schema:MediaObject"
+            ],
+            "schema:name": "line07_raw.segy",
+            "schema:description": "Raw shot gathers for line 07, SEG-Y revision 1.",
+            "schema:encodingFormat": "application/octet-stream"
+          },
+          "prov:hadRole": {
+            "@id": "ex:InputData",
             "@type": [
               "prov:Role"
             ]

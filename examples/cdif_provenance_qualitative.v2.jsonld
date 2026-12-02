@@ -10,9 +10,9 @@
   "@id": "ex:themeValidationResult",
   "@type": [
     "schema:Dataset",
-    "prov:Entity",
-    "ex:ValidationObject"
+    "prov:Entity"
   ],
+  "schema:additionalType": [{"@id": "ex:ValidationObject"}],
   "schema:name": "missing",
   "schema:identifier": {
     "@type": "schema:PropertyValue",
@@ -35,52 +35,46 @@
   "prov:wasGeneratedBy": {
     "@id": "ex:themeValidation",
     "@type": [
-      "prov:Activity",
-      "ex:Assessment",
-      "ex:Validation"
+      "prov:Activity"
     ],
+    "schema:additionalType": [{"@id": "ex:Assessment"}, {"@id": "ex:Validation"}],
     "prov:used": [
       {
         "@id": "ex:theme01",
         "@type": [
-          "prov:Entity",
-          "ex:Theme",
-          "ex:Finding"
+          "prov:Entity"
         ],
+        "schema:additionalType": [{"@id": "ex:Theme"}, {"@id": "ex:Finding"}],
         "prov:wasGeneratedBy": {
           "@id": "ex:themeDevelopment",
           "@type": [
-            "prov:Activity",
-            "ex:Inference",
-            "ex:ThematicSynthesis"
+            "prov:Activity"
           ],
+          "schema:additionalType": [{"@id": "ex:Inference"}, {"@id": "ex:ThematicSynthesis"}],
           "prov:qualifiedUsage": [
             {
               "@type": "prov:Usage",
               "prov:entity": {
                 "@id": "ex:codeAssignment",
                 "@type": [
-                  "prov:Entity",
-                  "ex:DerivedData",
-                  "ex:CodeAssignment"
+                  "prov:Entity"
                 ],
+                "schema:additionalType": [{"@id": "ex:DerivedData"}, {"@id": "ex:CodeAssignment"}],
                 "prov:wasGeneratedBy": {
                   "@id": "ex:codingActivity",
                   "@type": [
-                    "prov:Activity",
-                    "ex:Derivation",
-                    "ex:QualitativeCoding"
+                    "prov:Activity"
                   ],
+                  "schema:additionalType": [{"@id": "ex:Derivation"}, {"@id": "ex:QualitativeCoding"}],
                   "prov:qualifiedUsage": [
                     {
                       "@type": "prov:Usage",
                       "prov:entity": {
                         "@id": "ex:responseSegment",
                         "@type": [
-                          "prov:Entity",
-                          "ex:ProcessedData",
-                          "ex:ResponseSegment"
+                          "prov:Entity"
                         ],
+                        "schema:additionalType": [{"@id": "ex:ProcessedData"}, {"@id": "ex:ResponseSegment"}],
                         "prov:qualifiedGeneration": {
                           "@type": "prov:Generation",
                           "prov:atTime": {
@@ -90,9 +84,9 @@
                           "prov:activity": {
                             "@id": "ex:textProcessing",
                             "@type": [
-                              "prov:Activity",
-                              "ex:Processing"
+                              "prov:Activity"
                             ],
+                            "schema:additionalType": [{"@id": "ex:Processing"}],
                             "prov:startedAtTime": {
                               "@value": "2026-11-05T09:00:00Z",
                               "@type": "xsd:dateTime"
@@ -107,10 +101,9 @@
                                 "prov:entity": {
                                   "@id": "ex:submittedResponse",
                                   "@type": [
-                                    "prov:Entity",
-                                    "ex:SourceData",
-                                    "ex:SubmittedData"
-                                  ]
+                                    "prov:Entity"
+                                  ],
+                                  "schema:additionalType": [{"@id": "ex:SourceData"}, {"@id": "ex:SubmittedData"}]
                                 },
                                 "prov:hadRole": {"@id": "ex:InputData"}
                               },
@@ -120,9 +113,9 @@
                                   "@id": "ex:processingGuide",
                                   "@type": [
                                     "prov:Entity",
-                                    "prov:Plan",
-                                    "ex:ProcessingSpecification"
-                                  ]
+                                    "prov:Plan"
+                                  ],
+                                  "schema:additionalType": [{"@id": "ex:ProcessingSpecification"}]
                                 },
                                 "prov:hadRole": {"@id": "ex:ProcessingSpecificationRole"}
                               }
@@ -152,10 +145,9 @@
                         "@id": "ex:codebookV2",
                         "@type": [
                           "prov:Entity",
-                          "prov:Plan",
-                          "ex:DerivationSpecification",
-                          "ex:Codebook"
-                        ]
+                          "prov:Plan"
+                        ],
+                        "schema:additionalType": [{"@id": "ex:DerivationSpecification"}, {"@id": "ex:Codebook"}]
                       },
                       "prov:hadRole": {"@id": "ex:CodingSpecification"}
                     }
@@ -178,9 +170,9 @@
                 "@id": "ex:analyticalFramework",
                 "@type": [
                   "prov:Entity",
-                  "prov:Plan",
-                  "ex:InferenceSpecification"
-                ]
+                  "prov:Plan"
+                ],
+                "schema:additionalType": [{"@id": "ex:InferenceSpecification"}]
               },
               "prov:hadRole": {"@id": "ex:InferenceSpecificationRole"}
             }
@@ -198,16 +190,15 @@
       {
         "@id": "ex:codingUncertainty",
         "@type": [
-          "prov:Entity",
-          "ex:UncertaintyObject"
+          "prov:Entity"
         ],
+        "schema:additionalType": [{"@id": "ex:UncertaintyObject"}],
         "prov:wasGeneratedBy": {
           "@id": "ex:codingAssessment",
           "@type": [
-            "prov:Activity",
-            "ex:Assessment",
-            "ex:UncertaintyAssessment"
+            "prov:Activity"
           ],
+          "schema:additionalType": [{"@id": "ex:Assessment"}, {"@id": "ex:UncertaintyAssessment"}],
           "prov:used": {"@id": "ex:codeAssignment"}
         },
         "prov:wasDerivedFrom": {"@id": "ex:codeAssignment"}

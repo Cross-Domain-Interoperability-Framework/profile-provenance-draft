@@ -2,7 +2,9 @@
 # (cdif_provenance_quantitative.ttl, 2026 Dagstuhl week), extended so that it exercises the
 # features of the ODIS Jules Verne example (examples/ODIS_provExampleJulesVerne.json).
 #
-# Everything from the Dagstuhl source is kept as written, with the same IRIs. Every node or
+# Everything from the Dagstuhl source is kept as written, with the same IRIs, except that its ex:
+# types are schema:additionalType values, not rdf:types: rdf:type holds only classes whose
+# definitions say what properties a node has (prov:Entity, prov:Activity, prov:Plan). Every node or
 # statement marked "# + illustrative" is an ADDITION invented to exercise a feature: the
 # sampling, the sample and what it was taken from, the acquisition measurement, the instrument,
 # reagent and cuvette, the laboratory, the analyst, the overall run and its plan, the procedure's
@@ -89,7 +91,8 @@ ex:colourReagent01 prov:qualifiedInvalidation [ a prov:Invalidation ;           
     prov:activity ex:absorbanceMeasurement ; prov:atTime "2026-11-05T10:19:00Z"^^xsd:dateTime ] .
 
 # Dagstuhl source: ex:absorbanceSource a prov:Entity, ex:SourceData, ex:AcquiredData .
-ex:absorbanceSource a prov:Entity, ex:SourceData, ex:AcquiredData ;
+ex:absorbanceSource a prov:Entity ;
+    schema:additionalType ex:SourceData, ex:AcquiredData ;
     schema:about ex:waterSample01 ;                                       # + illustrative
     prov:qualifiedGeneration [ a prov:Generation ; prov:activity ex:absorbanceMeasurement ;   # + illustrative
                                prov:atTime "2026-11-05T10:19:00Z"^^xsd:dateTime ] .
@@ -107,53 +110,66 @@ ex:concentrationRun a prov:Activity ;
     prov:qualifiedAssociation [ a prov:Association ; prov:agent ex:analyst01 ; prov:hadRole ex:ResponsibleAnalyst ;
                                 prov:hadPlan ex:concentrationDeterminationPlan ] .
 
-# --- Dagstuhl source, unchanged except schema:about (the run lists these steps in dcterms:hasPart)
+# --- Dagstuhl source, unchanged except schema:about and its ex: types as schema:additionalType
+# (the run lists these steps in dcterms:hasPart)
 
-ex:blankCorrectionSpec a prov:Entity, prov:Plan, ex:ProcessingSpecification .
-ex:calibrationRelationship a prov:Entity, prov:Plan, ex:DerivationSpecification .
-ex:uncertaintySpec a prov:Entity, prov:Plan, ex:UncertaintySpecification .
-ex:validationCriterion a prov:Entity, ex:ValidationCriterion .
+ex:blankCorrectionSpec a prov:Entity, prov:Plan ;
+    schema:additionalType ex:ProcessingSpecification .
+ex:calibrationRelationship a prov:Entity, prov:Plan ;
+    schema:additionalType ex:DerivationSpecification .
+ex:uncertaintySpec a prov:Entity, prov:Plan ;
+    schema:additionalType ex:UncertaintySpecification .
+ex:validationCriterion a prov:Entity ;
+    schema:additionalType ex:ValidationCriterion .
 
-ex:blankCorrection a prov:Activity, ex:Processing, ex:Correction ;
+ex:blankCorrection a prov:Activity ;
+    schema:additionalType ex:Processing, ex:Correction ;
     prov:startedAtTime "2026-11-05T10:21:00Z"^^xsd:dateTime ;
     prov:endedAtTime "2026-11-05T10:21:04Z"^^xsd:dateTime ;
     prov:qualifiedUsage [ a prov:Usage ; prov:entity ex:absorbanceSource ; prov:hadRole ex:InputData ] ;
     prov:qualifiedUsage [ a prov:Usage ; prov:entity ex:blankCorrectionSpec ; prov:hadRole ex:ProcessingSpecificationRole ] ;
     prov:qualifiedAssociation [ a prov:Association ; prov:agent ex:analysisSoftware ; prov:hadRole ex:ProcessingAgent ; prov:hadPlan ex:blankCorrectionSpec ] .
 
-ex:correctedAbsorbance a prov:Entity, ex:ProcessedData ;
+ex:correctedAbsorbance a prov:Entity ;
+    schema:additionalType ex:ProcessedData ;
     prov:qualifiedGeneration [ a prov:Generation ; prov:activity ex:blankCorrection ; prov:atTime "2026-11-05T10:21:04Z"^^xsd:dateTime ] ;
     prov:qualifiedDerivation [ a prov:Derivation ; prov:entity ex:absorbanceSource ; prov:hadActivity ex:blankCorrection ] .
 
-ex:calibrationDerivation a prov:Activity, ex:Derivation, ex:CalibrationBasedDerivation ;
+ex:calibrationDerivation a prov:Activity ;
+    schema:additionalType ex:Derivation, ex:CalibrationBasedDerivation ;
     prov:startedAtTime "2026-11-05T10:23:14Z"^^xsd:dateTime ;
     prov:endedAtTime "2026-11-05T10:23:18Z"^^xsd:dateTime ;
     prov:qualifiedUsage [ a prov:Usage ; prov:entity ex:correctedAbsorbance ; prov:hadRole ex:InputData ] ;
     prov:qualifiedUsage [ a prov:Usage ; prov:entity ex:calibrationRelationship ; prov:hadRole ex:DerivationSpecificationRole ] ;
     prov:qualifiedAssociation [ a prov:Association ; prov:agent ex:analysisSoftware ; prov:hadRole ex:DerivationAgent ; prov:hadPlan ex:calibrationRelationship ] .
 
-ex:concentration a prov:Entity, ex:DerivedData, ex:DerivedQuantity ;
+ex:concentration a prov:Entity ;
+    schema:additionalType ex:DerivedData, ex:DerivedQuantity ;
     schema:about ex:waterSample01 ;                                       # + illustrative
     prov:qualifiedGeneration [ a prov:Generation ; prov:activity ex:calibrationDerivation ; prov:atTime "2026-11-05T10:23:18Z"^^xsd:dateTime ] ;
     prov:qualifiedDerivation [ a prov:Derivation ; prov:entity ex:correctedAbsorbance ; prov:hadActivity ex:calibrationDerivation ] .
 
-ex:uncertaintyAssessment a prov:Activity, ex:Assessment, ex:UncertaintyAssessment ;
+ex:uncertaintyAssessment a prov:Activity ;
+    schema:additionalType ex:Assessment, ex:UncertaintyAssessment ;
     prov:used ex:concentration, ex:uncertaintySpec ;
     prov:wasAssociatedWith ex:analysisSoftware .
-ex:concentrationUncertainty a prov:Entity, ex:UncertaintyObject ;
+ex:concentrationUncertainty a prov:Entity ;
+    schema:additionalType ex:UncertaintyObject ;
     prov:wasGeneratedBy ex:uncertaintyAssessment ; prov:wasDerivedFrom ex:concentration .
 
-ex:validation a prov:Activity, ex:Assessment, ex:Validation ;
+ex:validation a prov:Activity ;
+    schema:additionalType ex:Assessment, ex:Validation ;
     prov:used ex:concentration, ex:concentrationUncertainty, ex:validationCriterion ;
     prov:wasAssociatedWith ex:analysisSoftware .
-ex:validationResult a prov:Entity, ex:ValidationObject ;
+ex:validationResult a prov:Entity ;
+    schema:additionalType ex:ValidationObject ;
     prov:wasGeneratedBy ex:validation ; prov:wasDerivedFrom ex:concentration .
 
-# --- Activity types from the CDIF provenance activity vocabulary -------------------------- # + illustrative
-ex:waterSampling01 a cdifact:Sampling .                                                     # + illustrative
-ex:absorbanceMeasurement a cdifact:Measurement .                                            # + illustrative
-ex:concentrationRun a cdifact:Analysis .                                                    # + illustrative
-ex:blankCorrection a cdifact:DataAdjustmentAndNormalization .                               # + illustrative
-ex:calibrationDerivation a cdifact:VariableAndUnitDerivation .                              # + illustrative
-ex:uncertaintyAssessment a cdifact:Analysis .                                               # + illustrative
-ex:validation a cdifact:DataValidation .                                                    # + illustrative
+# --- Activity concepts from the CDIF provenance activity vocabulary ----------------------- # + illustrative
+ex:waterSampling01 schema:additionalType cdifact:Sampling .                                 # + illustrative
+ex:absorbanceMeasurement schema:additionalType cdifact:Measurement .                        # + illustrative
+ex:concentrationRun schema:additionalType cdifact:Analysis .                                # + illustrative
+ex:blankCorrection schema:additionalType cdifact:DataAdjustmentAndNormalization .           # + illustrative
+ex:calibrationDerivation schema:additionalType cdifact:VariableAndUnitDerivation .          # + illustrative
+ex:uncertaintyAssessment schema:additionalType cdifact:Analysis .                           # + illustrative
+ex:validation schema:additionalType cdifact:DataValidation .                                # + illustrative
