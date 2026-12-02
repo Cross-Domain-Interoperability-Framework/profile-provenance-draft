@@ -190,9 +190,14 @@
     },
     {
       "@id": "https://example.org/cdif-prov/EPMASamplePreparation",
-      "additionalType": {
-        "@id": "https://bioschemas.org/LabProcess"
-      },
+      "additionalType": [
+        {
+          "@id": "https://w3id.org/cdif/concepts/provenance/activity/Configuration"
+        },
+        {
+          "@id": "https://bioschemas.org/LabProcess"
+        }
+      ],
       "name": "Sample preparation for EPMA",
       "description": "Olivine grains from drill core KI81-1 were mounted in epoxy, ground, polished, and carbon coated for electron microprobe analysis.",
       "startTime": "2024-06-01",

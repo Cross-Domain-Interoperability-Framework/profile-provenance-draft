@@ -232,6 +232,9 @@
       "@type": [
         "schema:CreateAction"
       ],
+      "schema:additionalType": [
+        {"@id": "https://w3id.org/cdif/concepts/provenance/activity/Analysis"}
+      ],
       "schema:name": "FeS2 Analysis",
       "schema:description": "One invocation of the Galaxy workflow FeS2 Analysis: normalize the measured spectrum, compute and select scattering paths from the crystal structure, and fit them to the spectrum.",
       "schema:startTime": "2024-10-23T14:09:38.754+00:00",
@@ -334,6 +337,9 @@
         "schema:CreateAction"
       ],
       "schema:name": "Normalize the absorption spectrum (Larch Athena)",
+      "schema:additionalType": [
+        {"@id": "https://w3id.org/cdif/concepts/provenance/activity/DataAdjustmentAndNormalization"}
+      ],
       "schema:startTime": "2024-10-23T14:09:56.823+00:00",
       "schema:endTime": "2024-10-23T14:10:04.994+00:00",
       "schema:actionStatus": "http://schema.org/CompletedActionStatus",
@@ -431,6 +437,9 @@
         "schema:CreateAction"
       ],
       "schema:name": "Compute scattering paths from the structure (Larch FEFF)",
+      "schema:additionalType": [
+        {"@id": "https://w3id.org/cdif/concepts/provenance/activity/Derivation"}
+      ],
       "schema:startTime": "2024-10-23T14:09:56.910+00:00",
       "schema:endTime": "2024-10-23T14:10:05.023+00:00",
       "schema:actionStatus": "http://schema.org/CompletedActionStatus",
@@ -486,6 +495,9 @@
         "schema:CreateAction"
       ],
       "schema:name": "Select the paths to fit (Larch select paths)",
+      "schema:additionalType": [
+        {"@id": "https://w3id.org/cdif/concepts/provenance/activity/DataExtraction"}
+      ],
       "schema:startTime": "2024-10-23T14:09:57.007+00:00",
       "schema:endTime": "2024-10-23T14:10:09.006+00:00",
       "schema:actionStatus": "http://schema.org/CompletedActionStatus",
@@ -573,6 +585,9 @@
         "schema:CreateAction"
       ],
       "schema:name": "Fit the paths to the spectrum (Larch Artemis)",
+      "schema:additionalType": [
+        {"@id": "https://w3id.org/cdif/concepts/provenance/activity/Analysis"}
+      ],
       "schema:startTime": "2024-10-23T14:09:57.141+00:00",
       "schema:endTime": "2024-10-23T14:10:18.969+00:00",
       "schema:actionStatus": "http://schema.org/CompletedActionStatus",

@@ -51,6 +51,7 @@
             "schema:CreateAction"
           ],
           "schema:additionalType": [
+            {"@id": "https://w3id.org/cdif/concepts/provenance/activity/VariableAndUnitDerivation"},
             {"@id": "http://unece.org/5.5-DeriveNewVariablesAndUnits"}
           ],
           "schema:name": "Prepare the location file",
@@ -128,6 +129,7 @@
             "schema:CreateAction"
           ],
           "schema:additionalType": [
+            {"@id": "https://w3id.org/cdif/concepts/provenance/activity/Access"},
             {"@id": "http://unece.org/4.3-RunCollection"}
           ],
           "schema:name": "Retrieve raw weather data – Open-Meteo Historical Weather API",

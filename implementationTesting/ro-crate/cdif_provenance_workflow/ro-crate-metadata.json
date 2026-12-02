@@ -262,6 +262,11 @@
     },
     {
       "@id": "https://example.org/cdif-prov/fes2Run",
+      "additionalType": [
+        {
+          "@id": "https://w3id.org/cdif/concepts/provenance/activity/Analysis"
+        }
+      ],
       "@type": "CreateAction",
       "name": "FeS2 Analysis",
       "description": "One invocation of the Galaxy workflow FeS2 Analysis: normalize the measured spectrum, compute and select scattering paths from the crystal structure, and fit them to the spectrum.",
@@ -418,6 +423,11 @@
     },
     {
       "@id": "https://example.org/cdif-prov/fes2Step1",
+      "additionalType": [
+        {
+          "@id": "https://w3id.org/cdif/concepts/provenance/activity/DataAdjustmentAndNormalization"
+        }
+      ],
       "@type": "CreateAction",
       "name": "Normalize the absorption spectrum (Larch Athena)",
       "startTime": "2024-10-23T14:09:56.823+00:00",
@@ -499,6 +509,11 @@
     },
     {
       "@id": "https://example.org/cdif-prov/fes2Step2",
+      "additionalType": [
+        {
+          "@id": "https://w3id.org/cdif/concepts/provenance/activity/Derivation"
+        }
+      ],
       "@type": "CreateAction",
       "name": "Compute scattering paths from the structure (Larch FEFF)",
       "startTime": "2024-10-23T14:09:56.910+00:00",
@@ -586,6 +601,11 @@
     },
     {
       "@id": "https://example.org/cdif-prov/fes2Step3",
+      "additionalType": [
+        {
+          "@id": "https://w3id.org/cdif/concepts/provenance/activity/DataExtraction"
+        }
+      ],
       "@type": "CreateAction",
       "name": "Select the paths to fit (Larch select paths)",
       "startTime": "2024-10-23T14:09:57.007+00:00",
@@ -710,6 +730,11 @@
     },
     {
       "@id": "https://example.org/cdif-prov/fes2Step4",
+      "additionalType": [
+        {
+          "@id": "https://w3id.org/cdif/concepts/provenance/activity/Analysis"
+        }
+      ],
       "@type": "CreateAction",
       "name": "Fit the paths to the spectrum (Larch Artemis)",
       "startTime": "2024-10-23T14:09:57.141+00:00",
