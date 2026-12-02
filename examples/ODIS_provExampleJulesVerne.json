@@ -1,112 +1,148 @@
 {
   "@context": {
-    "schema": "http://schema.org/"
+    "schema": "http://schema.org/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "dcat": "http://www.w3.org/ns/dcat#"
   },
   "@type": [
-    "schema:Action"
+    "schema:Dataset"
   ],
-  "@id": "https://nautilus.verne/identifiers/Action-00252231.json",
-  "schema:name": "3D scanning of nautilus-collection-item:00515643",
-  "schema:agent": {
-    "@id": "https://nautilus.verne/identifiers/Person-00000562.json",
-    "@type": [
-      "schema:Person"
-    ],
-    "schema:givenName": "Pierre",
-    "schema:familyName": "Aronnax",
-    "schema:honorificPrefix": "Professor"
-  },
-  "schema:identifier": "nautilus-scanning-event:02552891",
-  "schema:actionStatus": "schema:CompletedActionStatus",
-  "schema:instrument": "Nautilus 3D scanning chamber",
-  "schema:object": "nautilus-collection-item:00515643",
-  "schema:result": {
-    "@id": "https://nautilus.verne/identifiers/Dataset-015481461",
+  "@id": "https://nautilus.verne/identifiers/Dataset-015481461",
+  "schema:identifier": "nautilus-3D-scan:02545642",
+  "schema:name": "3D Scan of Nautilus Collection Item 00515643",
+  "schema:about": "nautilus-collection-item:00515643",
+  "schema:dateModified": "1848-11-17",
+  "schema:conditionsOfAccess": [
+    "No license or access conditions are stated for this example."
+  ],
+  "schema:url": "http://www.opengis.net/def/nil/OGC/0/missing",
+  "schema:subjectOf": {
+    "@id": "https://nautilus.verne/identifiers/Dataset-015481461-record",
     "@type": [
       "schema:Dataset"
     ],
-    "schema:identifier": "nautilus-3D-scan:02545642",
-    "schema:name": "3D Scan of Nautilus Collection Item 00515643",
-    "schema:about": "nautilus-collection-item:00515643"
-  },
-  "schema:startTime": "1848-11-17T15:39:04Z",
-  "schema:endTime": "1848-11-17T15:50:19Z",
-  "schema:actionProcess": {
-    "@type": [
-      "schema:HowTo"
+    "schema:additionalType": [
+      {
+        "@id": "dcat:CatalogRecord"
+      }
     ],
-    "schema:name": "How to 3D scan a seashell with the Nautilus 3D scanning chamber",
-    "schema:estimatedCost": "20 Pounds Sterling and 40 shillings",
-    "schema:performTime": "T2H30M",
-    "schema:prepTime": "T30M",
-    "schema:supply": [
-      "ambergris",
-      "blank Amethyst data slate"
-    ],
-    "schema:tool": [
-      "asbestos gloves",
-      "kelp-leather apron",
-      "topaz protective goggles",
-      "soda-lime gas mask"
-    ],
-    "schema:yield": "Amethyst data slate with 3D scan data",
-    "schema:step": [
+    "schema:about": {
+      "@id": "https://nautilus.verne/identifiers/Dataset-015481461"
+    },
+    "dcterms:conformsTo": [
       {
-        "@type": [
-          "schema:HowToStep"
-        ],
-        "schema:name": "Initialisation of the Nautilus 3D scanning chamber",
-        "schema:description": "Add three grains of ambergris to the device's brass thurible",
-        "schema:subjectOf": {
-          "@type": [
-            "schema:VideoObject"
-          ],
-          "schema:name": "Videographic guide to the initialisation of the Nautilus 3D scanning chamber",
-          "schema:contentUrl": "https://nautilus.verne/video-archive/26623.video"
-        }
+        "@id": "https://w3id.org/cdif/core/2.0"
       },
       {
-        "@type": [
-          "schema:HowToStep"
-        ],
-        "schema:name": "Sample loading",
-        "schema:description": "Place the object to be scanned in the copper casket ornamented with krakens at the centre of the chamber"
-      },
-      {
-        "@type": [
-          "schema:HowToStep"
-        ],
-        "schema:name": "Configuration of the scanning process",
-        "schema:description": "Approach the luminous display panel bordered by red coral. Speak clearly and deferentially to explain how the scanning should proceed. The Nautilus difference engine will configure the chamber to account for your preferences. Should there be uncertainties, the difference engine shall ask you for further clarification."
-      },
-      {
-        "@type": [
-          "schema:HowToStep"
-        ],
-        "schema:name": "Shelter or depart",
-        "schema:description": "Shelter behind at least 4 inches of cinnabar-coated lead during the operation of the machine. Alternatively, leave the scanning laboratory entirely - the scanning requires no supervision."
-      },
-      {
-        "@type": [
-          "schema:HowToStep"
-        ],
-        "schema:name": "Scanning",
-        "schema:description": "The chamber will scan the sample by eldritch means. Scanning is complete when the copper casket ornamented with Krakens opens."
-      },
-      {
-        "@type": [
-          "schema:HowToStep"
-        ],
-        "schema:name": "Sample retrieval",
-        "schema:description": "Retrieve the sample from the copper casket ornamented with Krakens opens. Return to secure archiving or storage as needed."
-      },
-      {
-        "@type": [
-          "schema:HowToStep"
-        ],
-        "schema:name": "Data slate retrieval",
-        "schema:description": "Approach the alcove ornamented with hippocampi in rampant pose. An amethyst data slate will emerge. Wait for it to cool and retrieve it. Your 3D scan is examinable with the Nautilus holographicum."
+        "@id": "https://w3id.org/cdif/provenance/2.0"
       }
     ]
-  }
+  },
+  "prov:wasGeneratedBy": [
+    {
+      "@type": [
+        "schema:Action",
+        "prov:Activity"
+      ],
+      "@id": "https://nautilus.verne/identifiers/Action-00252231.json",
+      "schema:name": "3D scanning of nautilus-collection-item:00515643",
+      "schema:agent": {
+        "@id": "https://nautilus.verne/identifiers/Person-00000562.json",
+        "@type": [
+          "schema:Person"
+        ],
+        "schema:givenName": "Pierre",
+        "schema:familyName": "Aronnax",
+        "schema:honorificPrefix": "Professor"
+      },
+      "schema:identifier": "nautilus-scanning-event:02552891",
+      "schema:actionStatus": "schema:CompletedActionStatus",
+      "schema:instrument": "Nautilus 3D scanning chamber",
+      "schema:object": "nautilus-collection-item:00515643",
+      "schema:result": {
+        "@id": "https://nautilus.verne/identifiers/Dataset-015481461"
+      },
+      "schema:startTime": "1848-11-17T15:39:04Z",
+      "schema:endTime": "1848-11-17T15:50:19Z",
+      "schema:actionProcess": {
+        "@type": [
+          "schema:HowTo"
+        ],
+        "schema:name": "How to 3D scan a seashell with the Nautilus 3D scanning chamber",
+        "schema:estimatedCost": "20 Pounds Sterling and 40 shillings",
+        "schema:performTime": "T2H30M",
+        "schema:prepTime": "T30M",
+        "schema:supply": [
+          "ambergris",
+          "blank Amethyst data slate"
+        ],
+        "schema:tool": [
+          "asbestos gloves",
+          "kelp-leather apron",
+          "topaz protective goggles",
+          "soda-lime gas mask"
+        ],
+        "schema:yield": "Amethyst data slate with 3D scan data",
+        "schema:step": [
+          {
+            "@type": [
+              "schema:HowToStep"
+            ],
+            "schema:name": "Initialisation of the Nautilus 3D scanning chamber",
+            "schema:description": "Add three grains of ambergris to the device's brass thurible",
+            "schema:subjectOf": {
+              "@type": [
+                "schema:VideoObject"
+              ],
+              "schema:name": "Videographic guide to the initialisation of the Nautilus 3D scanning chamber",
+              "schema:contentUrl": "https://nautilus.verne/video-archive/26623.video"
+            }
+          },
+          {
+            "@type": [
+              "schema:HowToStep"
+            ],
+            "schema:name": "Sample loading",
+            "schema:description": "Place the object to be scanned in the copper casket ornamented with krakens at the centre of the chamber"
+          },
+          {
+            "@type": [
+              "schema:HowToStep"
+            ],
+            "schema:name": "Configuration of the scanning process",
+            "schema:description": "Approach the luminous display panel bordered by red coral. Speak clearly and deferentially to explain how the scanning should proceed. The Nautilus difference engine will configure the chamber to account for your preferences. Should there be uncertainties, the difference engine shall ask you for further clarification."
+          },
+          {
+            "@type": [
+              "schema:HowToStep"
+            ],
+            "schema:name": "Shelter or depart",
+            "schema:description": "Shelter behind at least 4 inches of cinnabar-coated lead during the operation of the machine. Alternatively, leave the scanning laboratory entirely - the scanning requires no supervision."
+          },
+          {
+            "@type": [
+              "schema:HowToStep"
+            ],
+            "schema:name": "Scanning",
+            "schema:description": "The chamber will scan the sample by eldritch means. Scanning is complete when the copper casket ornamented with Krakens opens."
+          },
+          {
+            "@type": [
+              "schema:HowToStep"
+            ],
+            "schema:name": "Sample retrieval",
+            "schema:description": "Retrieve the sample from the copper casket ornamented with Krakens opens. Return to secure archiving or storage as needed."
+          },
+          {
+            "@type": [
+              "schema:HowToStep"
+            ],
+            "schema:name": "Data slate retrieval",
+            "schema:description": "Approach the alcove ornamented with hippocampi in rampant pose. An amethyst data slate will emerge. Wait for it to cool and retrieve it. Your 3D scan is examinable with the Nautilus holographicum."
+          }
+        ]
+      }
+    }
+  ]
 }

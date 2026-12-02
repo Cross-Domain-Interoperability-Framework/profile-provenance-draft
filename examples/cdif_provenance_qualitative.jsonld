@@ -1,6 +1,9 @@
 {
   "@context": {
     "prov": "http://www.w3.org/ns/prov#",
+    "schema": "http://schema.org/",
+    "dcterms": "http://purl.org/dc/terms/",
+    "dcat": "http://www.w3.org/ns/dcat#",
     "ex": "https://example.org/cdif-prov/",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
     "prov:startedAtTime": {"@type": "xsd:dateTime"},
@@ -9,9 +12,29 @@
   },
   "@id": "ex:themeValidationResult",
   "@type": [
+    "schema:Dataset",
     "prov:Entity",
     "ex:ValidationObject"
   ],
+  "schema:name": "missing",
+  "schema:identifier": {
+    "@type": "schema:PropertyValue",
+    "schema:propertyID": "example.org",
+    "schema:value": "http://www.opengis.net/def/nil/OGC/0/missing"
+  },
+  "schema:dateModified": "2026-11-05",
+  "schema:conditionsOfAccess": ["No license or access conditions are stated for this example."],
+  "schema:url": "http://www.opengis.net/def/nil/OGC/0/missing",
+  "schema:subjectOf": {
+    "@id": "ex:themeValidationResult-record",
+    "@type": "schema:Dataset",
+    "schema:additionalType": [{"@id": "dcat:CatalogRecord"}],
+    "schema:about": {"@id": "ex:themeValidationResult"},
+    "dcterms:conformsTo": [
+      {"@id": "https://w3id.org/cdif/core/2.0"},
+      {"@id": "https://w3id.org/cdif/provenance/2.0"}
+    ]
+  },
   "prov:wasGeneratedBy": {
     "@id": "ex:themeValidation",
     "@type": [
