@@ -1,8 +1,10 @@
 @prefix cdifact: <https://w3id.org/cdif/concepts/provenance/activity/> .
+@prefix gsbpm: <https://w3id.org/cdif/concepts/GSBPM-5.2/activity/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 
 cdifact:QualityControl a skos:Concept ;
-    skos:broader cdifact:activity ;
+    skos:broader gsbpm:QualityManagement,
+        cdifact:activity ;
     skos:definition "An activity through which an entity's compliance to a set of defined criteria is assessed, resulting in acceptance or rejection of that entity in a set of further activities."@en ;
     skos:inScheme cdifact:conceptScheme ;
     skos:narrower cdifact:QualityControlData,

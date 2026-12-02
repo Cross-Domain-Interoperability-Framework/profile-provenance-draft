@@ -93,7 +93,11 @@ def to_turtle(doc):
 
 
 def concepts(nodes):
+    """Every concept described inline in a nested tree. A bare {"@id"} under skos:narrower is a
+    second parent's reference to a concept described elsewhere in the tree, so it is skipped."""
     for c in nodes:
+        if c.keys() == {'@id'}:
+            continue
         yield c
         yield from concepts(c.get('skos:narrower', []))
 

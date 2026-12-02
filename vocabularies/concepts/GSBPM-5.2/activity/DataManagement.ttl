@@ -18,6 +18,9 @@ gsbpm:DataManagement a skos:Concept ;
  - Performing disposition activities once the retention period of the data is expired."""@en ;
     skos:exactMatch <http://unece.org/DataManagement> ;
     skos:inScheme cdifact:conceptScheme ;
+    skos:narrower cdifact:Archiving,
+        cdifact:Cataloguing,
+        cdifact:DigitalPreservation ;
     skos:notation "DataManagement" ;
     skos:prefLabel "Data Management"@en .
 

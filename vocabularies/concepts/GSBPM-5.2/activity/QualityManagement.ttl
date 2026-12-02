@@ -28,6 +28,7 @@ gsbpm:QualityManagement a skos:Concept ;
  Quality indicators support a process-oriented quality management. A suggested list of quality indicators for phases and sub-processes of the GSBPM as well as for the overarching quality and Metadata Management processes can be found at the Quality Indicators for the GSBPM – for Statistics derived from Surveys and Administrative Data Sources9. Among others, they can be used as a checklist to identify gaps and/or duplication of work in the organisation."""@en ;
     skos:exactMatch <http://unece.org/QualityManagement> ;
     skos:inScheme cdifact:conceptScheme ;
+    skos:narrower cdifact:QualityControl ;
     skos:notation "QualityManagement" ;
     skos:prefLabel "Quality Management"@en .
 

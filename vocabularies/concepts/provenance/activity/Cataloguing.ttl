@@ -1,8 +1,10 @@
 @prefix cdifact: <https://w3id.org/cdif/concepts/provenance/activity/> .
+@prefix gsbpm: <https://w3id.org/cdif/concepts/GSBPM-5.2/activity/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 
 cdifact:Cataloguing a skos:Concept ;
-    skos:broader cdifact:activity ;
+    skos:broader gsbpm:DataManagement,
+        cdifact:activity ;
     skos:definition "An activity during which the existence of an entity is added to a systematic list."@en ;
     skos:inScheme cdifact:conceptScheme ;
     skos:notation "Cataloguing" ;

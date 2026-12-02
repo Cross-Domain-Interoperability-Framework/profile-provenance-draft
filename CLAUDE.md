@@ -49,7 +49,9 @@ Authored here:
   now edited here, as a nested scheme tree with `skos:` keys (the concept-scheme profile's form):
   keep `skos:broader` on each concept as well as the nesting, and each concept's notation equal to
   its IRI's last segment, which the build checks and the w3id rules map onto
-  `vocabularies/concepts/<IRI path>.*`;
+  `vocabularies/concepts/<IRI path>.*`. A concept with a second parent (four sit under GSBPM
+  Data or Quality Management as well as Activity) is described once and listed under the other
+  parent's `skos:narrower` as a bare `{"@id"}`;
 - `vocabularies/activityTypes.jsonld`, the DEPRECATED v0.1 activity types
   (`https://w3id.org/cdif/provenance/activityType/`), kept so its IRIs resolve. Every concept is
   `owl:deprecated` with `dcterms:isReplacedBy` its CDIF replacement, or the geochemistry concept

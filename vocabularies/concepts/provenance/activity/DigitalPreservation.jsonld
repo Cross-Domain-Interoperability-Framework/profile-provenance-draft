@@ -6,5 +6,8 @@
   "skos:notation": "DigitalPreservation",
   "skos:definition": {"@value": "Series of managed activities necessary to ensure continued access to digital materials for as long as necessary that ensures materials are accessible, understandable, and valuable to designated communities.", "@language": "en"},
   "skos:inScheme": {"@id": "https://w3id.org/cdif/concepts/provenance/activity/conceptScheme"},
-  "skos:broader": [{"@id": "cdifact:activity"}]
+  "skos:broader": [
+    {"@id": "cdifact:activity"},
+    {"@id": "gsbpm:DataManagement"}
+  ]
 }

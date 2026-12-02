@@ -6,5 +6,8 @@
   "skos:notation": "Cataloguing",
   "skos:definition": {"@value": "An activity during which the existence of an entity is added to a systematic list.", "@language": "en"},
   "skos:inScheme": {"@id": "https://w3id.org/cdif/concepts/provenance/activity/conceptScheme"},
-  "skos:broader": [{"@id": "cdifact:activity"}]
+  "skos:broader": [
+    {"@id": "cdifact:activity"},
+    {"@id": "gsbpm:DataManagement"}
+  ]
 }

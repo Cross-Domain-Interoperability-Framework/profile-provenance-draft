@@ -6,7 +6,10 @@
   "skos:notation": "QualityControl",
   "skos:definition": {"@value": "An activity through which an entity's compliance to a set of defined criteria is assessed, resulting in acceptance or rejection of that entity in a set of further activities.", "@language": "en"},
   "skos:inScheme": {"@id": "https://w3id.org/cdif/concepts/provenance/activity/conceptScheme"},
-  "skos:broader": [{"@id": "cdifact:activity"}],
+  "skos:broader": [
+    {"@id": "cdifact:activity"},
+    {"@id": "gsbpm:QualityManagement"}
+  ],
   "skos:narrower": [
     {"@id": "cdifact:QualityControlData"},
     {"@id": "cdifact:QualityControlMetadata"}
