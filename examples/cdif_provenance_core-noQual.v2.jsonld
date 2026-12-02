@@ -1,0 +1,119 @@
+{
+  "@context": {
+    "prov": "http://www.w3.org/ns/prov#",
+    "schema": "http://schema.org/",
+    "dcterms": "http://purl.org/dc/terms/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "ex": "https://example.org/cdif-prov/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@id": "ex:derivedData01",
+  "@type": [
+    "schema:Dataset",
+    "prov:Entity",
+    "ex:DerivedData"
+  ],
+  "schema:name": "missing",
+  "schema:identifier": {
+    "@type": "schema:PropertyValue",
+    "schema:propertyID": "example.org",
+    "schema:value": "http://www.opengis.net/def/nil/OGC/0/missing"
+  },
+  "schema:dateModified": "2026-11-05",
+  "schema:conditionsOfAccess": ["No license or access conditions are stated for this example."],
+  "schema:url": "http://www.opengis.net/def/nil/OGC/0/missing",
+  "schema:subjectOf": {
+    "@id": "ex:derivedData01-record",
+    "@type": "schema:Dataset",
+    "schema:additionalType": [{"@id": "dcat:CatalogRecord"}],
+    "schema:about": {"@id": "ex:derivedData01"},
+    "dcterms:conformsTo": [
+      {"@id": "https://w3id.org/cdif/core/2.0"},
+      {"@id": "https://w3id.org/cdif/provenance/2.0"}
+    ]
+  },
+  "prov:wasGeneratedBy": {
+    "@id": "ex:derivation01",
+    "@type": [
+      "prov:Activity",
+      "ex:Derivation"
+    ],
+    "prov:startedAtTime": {
+      "@value": "2026-11-05T10:23:14Z",
+      "@type": "xsd:dateTime"
+    },
+    "prov:endedAtTime": {
+      "@value": "2026-11-05T10:23:18Z",
+      "@type": "xsd:dateTime"
+    },
+    "prov:used": [
+      {
+        "@id": "ex:derivationSpec01",
+        "@type": [
+          "prov:Entity",
+          "prov:Plan",
+          "ex:DerivationSpecification"
+        ]
+      },
+      {
+        "prov:entity": {"@id": "ex:processedData01"},
+        "prov:hadRole": {"@id": "ex:InputData"}
+      }
+    ],
+    "prov:qualifiedAssociation": {
+      "@type": "prov:Association",
+      "prov:agent": {"@id": "ex:software01"},
+      "prov:hadRole": {"@id": "ex:DerivationAgent"},
+      "prov:hadPlan": {"@id": "ex:derivationSpec01"}
+    }
+  },
+  "prov:wasDerivedFrom": {
+    "@id": "ex:processedData01",
+    "@type": [
+      "prov:Entity",
+      "ex:ProcessedData"
+    ],
+    "prov:wasGeneratedBy": {
+      "@id": "ex:processing01",
+      "@type": [
+        "prov:Activity",
+        "ex:Processing"
+      ],
+      "prov:startedAtTime": {
+        "@value": "2026-11-05T10:21:00Z",
+        "@type": "xsd:dateTime"
+      },
+      "prov:endedAtTime": {
+        "@value": "2026-11-05T10:21:04Z",
+        "@type": "xsd:dateTime"
+      },
+      "prov:used": [
+        {
+          "@id": "ex:sourceData01",
+          "@type": [
+            "prov:Entity",
+            "ex:SourceData"
+          ],
+          "prov:generatedAtTime": {
+            "@value": "2026-11-05T10:20:00Z",
+            "@type": "xsd:dateTime"
+          },
+          "prov:hadRole": {"@id": "ex:InputData"}
+        },
+        {
+          "@id": "ex:processingSpec01",
+          "@type": [
+            "prov:Entity",
+            "prov:Plan",
+            "ex:ProcessingSpecification"
+          ]
+        }
+      ]
+    }
+  },
+  "prov:qualifiedDerivation": {
+    "@type": "prov:Derivation",
+    "prov:entity": {"@id": "ex:sourceData01"},
+    "prov:hadActivity": {"@id": "ex:processing01"}
+  }
+}
