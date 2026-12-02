@@ -28,100 +28,88 @@ Namespace:
 **History**
 
 
-- [Access](#access)
-
-- [Aggregation](#aggregation)
-
-- [Analysis](#analysis)
-
-- [Archiving](#archiving)
-
-- [Calibration](#calibration)
-
-- [Cataloguing](#cataloguing)
-
-- [Configuration](#configuration)
-
-- [Count](#count)
-
-- [Creation](#creation)
-
-- [Data Adjustment and Normalization](#dataadjustmentandnormalization)
-
-- [Data and Metadata Mappings](#dataandmetadatamappings)
-
-- [Data Classification and Coding](#dataclassificationandcoding)
-
-- [Data Extraction](#dataextraction)
-
-- [Data Harmonisation](#dataharmonisation)
-
-- [Data Integration](#dataintegration)
-
-- [Data Validation](#datavalidation)
-
-- [Derivation](#derivation)
-
-- [Digital Preservation](#digitalpreservation)
-
-- [Disclosure Control](#disclosurecontrol)
-
-- [Experimental Design](#experimentaldesign)
-
-- [Format Standardization](#formatstandardization)
-
-- [Measurement](#measurement)
-
-- [Observation](#observation)
-
-- [Output Interpretation and Explanation](#outputinterpretationandexplanation)
-
-- [Extraction (Sample)](#sampleextraction)
-
-- [Sampling](#sampling)
-
-- [Variable and Unit Derivation](#variableandunitderivation)
-
-- [Weighting](#weighting)
-
-- [Data Transformation](#datatransformation)
-    - [Data Cleaning](#datacleaning)
-
-- [Quality Control](#qualitycontrol)
-    - [Quality Control (Data)](#qualitycontroldata)
-    - [Quality Control (Metadata)](#qualitycontrolmetadata)
-
-- [Overarching Activities](#overarchingactivities)
-    - [Data Management](#datamanagement)
-    - [Data Supplier Management](#datasuppliermanagement)
-    - [Knowledge Management](#knowledgemanagement)
-    - [Metadata Management](#metadatamanagement)
-    - [Process Data Management](#processdatamanagement)
-    - [Quality Management](#qualitymanagement)
+- [Activity](#activity)
+    - [Access](#access)
+    - [Aggregation](#aggregation)
+    - [Analysis](#analysis)
+    - [Calibration](#calibration)
+    - [Configuration](#configuration)
+    - [Count](#count)
+    - [Creation](#creation)
+    - [Data Adjustment and Normalization](#dataadjustmentandnormalization)
+    - [Data and Metadata Mappings](#dataandmetadatamappings)
+    - [Data Classification and Coding](#dataclassificationandcoding)
+    - [Data Extraction](#dataextraction)
+    - [Data Harmonisation](#dataharmonisation)
+    - [Data Integration](#dataintegration)
+    - [Data Validation](#datavalidation)
+    - [Derivation](#derivation)
+    - [Disclosure Control](#disclosurecontrol)
+    - [Experimental Design](#experimentaldesign)
+    - [Format Standardization](#formatstandardization)
+    - [Measurement](#measurement)
+    - [Observation](#observation)
+    - [Output Interpretation and Explanation](#outputinterpretationandexplanation)
+    - [Extraction (Sample)](#sampleextraction)
+    - [Sampling](#sampling)
+    - [Variable and Unit Derivation](#variableandunitderivation)
+    - [Weighting](#weighting)
+    - [Archiving](#archiving)
+    - [Cataloguing](#cataloguing)
+    - [Data Transformation](#datatransformation)
+        - [Data Cleaning](#datacleaning)
+    - [Digital Preservation](#digitalpreservation)
+    - [Quality Control](#qualitycontrol)
+        - [Quality Control (Data)](#qualitycontroldata)
+        - [Quality Control (Metadata)](#qualitycontrolmetadata)
+    - [Overarching Activities](#overarchingactivities)
+        - [Data Supplier Management](#datasuppliermanagement)
+        - [Knowledge Management](#knowledgemanagement)
+        - [Metadata Management](#metadatamanagement)
+        - [Process Data Management](#processdatamanagement)
+        - [Quality Management](#qualitymanagement)
+            - [Quality Control](#qualitycontrol)
+                - [Quality Control (Data)](#qualitycontroldata)
+                - [Quality Control (Metadata)](#qualitycontrolmetadata)
+        - [Data Management](#datamanagement)
+            - [Archiving](#archiving)
+            - [Cataloguing](#cataloguing)
+            - [Digital Preservation](#digitalpreservation)
 
 **Concepts**
 
+[]{#activity}
+
+##  Activity
+- Top concept for provenance activities.
+- Concept URI: https://w3id.org/cdif/concepts/provenance/activity/activity
+
+
 []{#access}
 
-##  Access
+###  Access
+- Child of:
+ [`activity`](#activity)
 - An activity during which an agent realises its rights and abilities
 to interact with a disseminating agency to obtain an entity.
 - Concept URI: https://w3id.org/cdif/concepts/provenance/activity/Access
 
 
-
 []{#aggregation}
 
-##  Aggregation
+###  Aggregation
+- Child of:
+ [`activity`](#activity)
 - An activity during which multiple entities are gathered together and
 assembled into a whole based on a defined set of criteria.
 - Concept URI: https://w3id.org/cdif/concepts/provenance/activity/Aggregation
 
 
-
 []{#analysis}
 
-##  Analysis
+###  Analysis
+- Child of:
+ [`activity`](#activity)
 - An activity during which one or more entities are studied by
 examining their constituent parts and the interrelationships between
 those parts in order to increase the user's knowledge about those
@@ -129,19 +117,11 @@ entities.
 - Concept URI: https://w3id.org/cdif/concepts/provenance/activity/Analysis
 
 
-
-[]{#archiving}
-
-##  Archiving
-- An activity through which an entity is transferred to a facility
-charged with its long-term (generally >10 years) preservation.
-- Concept URI: https://w3id.org/cdif/concepts/provenance/activity/Archiving
-
-
-
 []{#calibration}
 
-##  Calibration
+###  Calibration
+- Child of:
+ [`activity`](#activity)
 - An activity during which measurement data produced by a (physical)
 instrument (like a sensor) or similar entity are compared to a
 reference dataset or other material with known accuracy in order to
@@ -149,132 +129,125 @@ establish, verify, or document the accuracy of the instrument.
 - Concept URI: https://w3id.org/cdif/concepts/provenance/activity/Calibration
 
 
-
-[]{#cataloguing}
-
-##  Cataloguing
-- An activity during which the existence of an entity is added to a
-systematic list.
-- Concept URI: https://w3id.org/cdif/concepts/provenance/activity/Cataloguing
-
-
-
 []{#configuration}
 
-##  Configuration
+###  Configuration
+- Child of:
+ [`activity`](#activity)
 - An activity during which an entity (e.g. a system resource) is
 modified to grant it desirable properties or dispose it to desirable
 behaviour (for example by adjusting parameters).
 - Concept URI: https://w3id.org/cdif/concepts/provenance/activity/Configuration
 
 
-
 []{#count}
 
-##  Count
+###  Count
+- Child of:
+ [`activity`](#activity)
 - An activity which results in an enumeration of some aspect of a
 population or its members.
 - Concept URI: https://w3id.org/cdif/concepts/provenance/activity/Count
 
 
-
 []{#creation}
 
-##  Creation
+###  Creation
+- Child of:
+ [`activity`](#activity)
 - An activity through which an entity is brought into existence.
 Serves as a superclass for other more expressive classes that create
 entities, such as authoring.
 - Concept URI: https://w3id.org/cdif/concepts/provenance/activity/Creation
 
 
-
 []{#dataadjustmentandnormalization}
 
-##  Data Adjustment and Normalization
+###  Data Adjustment and Normalization
+- Child of:
+ [`activity`](#activity)
 - Perform seasonal and other statistical adjustments to data values to
 improve accuracy and align data values to a notionally common scale or
 a probability distribution to make datasets comparable.
 - Concept URI: https://w3id.org/cdif/concepts/provenance/activity/DataAdjustmentAndNormalization
 
 
-
 []{#dataandmetadatamappings}
 
-##  Data and Metadata Mappings
+###  Data and Metadata Mappings
+- Child of:
+ [`activity`](#activity)
 - Provide correspondences between units, variables and their
 representations for data integration and alignment.
 - Concept URI: https://w3id.org/cdif/concepts/provenance/activity/DataAndMetadataMappings
 
 
-
 []{#dataclassificationandcoding}
 
-##  Data Classification and Coding
+###  Data Classification and Coding
+- Child of:
+ [`activity`](#activity)
 - Assign codes to textual descriptions according to pre-determined
 classification schemes.
 - Concept URI: https://w3id.org/cdif/concepts/provenance/activity/DataClassificationAndCoding
 
 
-
 []{#dataextraction}
 
-##  Data Extraction
+###  Data Extraction
+- Child of:
+ [`activity`](#activity)
 - An activity through which a part of data is selected and isolated
 according to some criteria and for a specific purpose.
 - Concept URI: https://w3id.org/cdif/concepts/provenance/activity/DataExtraction
 
 
-
 []{#dataharmonisation}
 
-##  Data Harmonisation
+###  Data Harmonisation
+- Child of:
+ [`activity`](#activity)
 - An (ex post) activity through which data are transformed to
 regularise their properties, allowing meaningful collective treatment.
 - Concept URI: https://w3id.org/cdif/concepts/provenance/activity/DataHarmonisation
 
 
-
 []{#dataintegration}
 
-##  Data Integration
+###  Data Integration
+- Child of:
+ [`activity`](#activity)
 - An activity through which multiple data sources are combined into a
 coherent whole.
 - Concept URI: https://w3id.org/cdif/concepts/provenance/activity/DataIntegration
 
 
-
 []{#datavalidation}
 
-##  Data Validation
+###  Data Validation
+- Child of:
+ [`activity`](#activity)
 - An activity during which data is evaluated in relation to some
 specification or criteria, usually assessing its soundness,
 justifiability, or appropriateness for a specified purpose.
 - Concept URI: https://w3id.org/cdif/concepts/provenance/activity/DataValidation
 
 
-
 []{#derivation}
 
-##  Derivation
+###  Derivation
+- Child of:
+ [`activity`](#activity)
 - A process through which a new data entity (dataset or variable) is
 created from parts or all of pre-existing data entities.
 - Concept URI: https://w3id.org/cdif/concepts/provenance/activity/Derivation
 
 
-
-[]{#digitalpreservation}
-
-##  Digital Preservation
-- Series of managed activities necessary to ensure continued access to
-digital materials for as long as necessary that ensures materials are
-accessible, understandable, and valuable to designated communities.
-- Concept URI: https://w3id.org/cdif/concepts/provenance/activity/DigitalPreservation
-
-
-
 []{#disclosurecontrol}
 
-##  Disclosure Control
+###  Disclosure Control
+- Child of:
+ [`activity`](#activity)
 - Ensures that the data (and metadata) to be disseminated or
 internally stored for future use do not breach the appropriate rules
 on confidentiality according to either organisational policies and
@@ -282,10 +255,11 @@ rules, or to the process-specific methodology used.
 - Concept URI: https://w3id.org/cdif/concepts/provenance/activity/DisclosureControl
 
 
-
 []{#experimentaldesign}
 
-##  Experimental Design
+###  Experimental Design
+- Child of:
+ [`activity`](#activity)
 - The systematic planning of an experiment, including the selection
 and allocation of experimental units, treatments, controls, and
 measurement procedures, to evaluate causal relationships while
@@ -293,90 +267,121 @@ minimizing bias and controlling variability.
 - Concept URI: https://w3id.org/cdif/concepts/provenance/activity/ExperimentalDesign
 
 
-
 []{#formatstandardization}
 
-##  Format Standardization
+###  Format Standardization
+- Child of:
+ [`activity`](#activity)
 - Modify physical representations and data types to conform to
 standards and to best support interoperability.
 - Concept URI: https://w3id.org/cdif/concepts/provenance/activity/FormatStandardization
 
 
-
 []{#measurement}
 
-##  Measurement
+###  Measurement
+- Child of:
+ [`activity`](#activity)
 - An activity which results in a quantitative value describing some
 characteristic of the object of interest.
 - Concept URI: https://w3id.org/cdif/concepts/provenance/activity/Measurement
 
 
-
 []{#observation}
 
-##  Observation
+###  Observation
+- Child of:
+ [`activity`](#activity)
 - An activity which results in a record describing the object of
 interest.
 - Concept URI: https://w3id.org/cdif/concepts/provenance/activity/Observation
 
 
-
 []{#outputinterpretationandexplanation}
 
-##  Output Interpretation and Explanation
+###  Output Interpretation and Explanation
+- Child of:
+ [`activity`](#activity)
 - Examination and analysis of statistical outputs to identify and
 explain patterns, trends, relationships, differences, and unexpected
 results.
 - Concept URI: https://w3id.org/cdif/concepts/provenance/activity/OutputInterpretationAndExplanation
 
 
-
 []{#sampleextraction}
 
-##  Extraction (Sample)
+###  Extraction (Sample)
+- Child of:
+ [`activity`](#activity)
 - An activity through which a physical sample is collected from the
 environment, from a (museum or other) collection, aliquoted from a
 stock (solution) or otherwise sampled for analysis.
 - Concept URI: https://w3id.org/cdif/concepts/provenance/activity/SampleExtraction
 
 
-
 []{#sampling}
 
-##  Sampling
+###  Sampling
+- Child of:
+ [`activity`](#activity)
 - An activity through which a portion of an entity is used to
 represent the whole, for some purpose.
 - Concept URI: https://w3id.org/cdif/concepts/provenance/activity/Sampling
 
 
-
 []{#variableandunitderivation}
 
-##  Variable and Unit Derivation
+###  Variable and Unit Derivation
+- Child of:
+ [`activity`](#activity)
 - Derives variables and units that are not explicitly provided in the
 collection, but are needed to deliver the required outputs.
 - Concept URI: https://w3id.org/cdif/concepts/provenance/activity/VariableAndUnitDerivation
 
 
-
 []{#weighting}
 
-##  Weighting
+###  Weighting
+- Child of:
+ [`activity`](#activity)
 - Creates weights for unit data records according to a methodology.
 - Concept URI: https://w3id.org/cdif/concepts/provenance/activity/Weighting
 
 
+[]{#archiving}
+
+###  Archiving
+- Child of:
+ [`DataManagement`](#DataManagement)
+ [`activity`](#activity)
+- An activity through which an entity is transferred to a facility
+charged with its long-term (generally >10 years) preservation.
+- Concept URI: https://w3id.org/cdif/concepts/provenance/activity/Archiving
+
+
+[]{#cataloguing}
+
+###  Cataloguing
+- Child of:
+ [`DataManagement`](#DataManagement)
+ [`activity`](#activity)
+- An activity during which the existence of an entity is added to a
+systematic list.
+- Concept URI: https://w3id.org/cdif/concepts/provenance/activity/Cataloguing
+
 
 []{#datatransformation}
 
-##  Data Transformation
+###  Data Transformation
+- Child of:
+ [`activity`](#activity)
 - An activity through which data is modified.
 - Concept URI: https://w3id.org/cdif/concepts/provenance/activity/DataTransformation
 
 
 []{#datacleaning}
 
-###  Data Cleaning
+####  Data Cleaning
 - Child of:
  [`DataTransformation`](#DataTransformation)
 - A data transformation during which erroneous, duplicated, or
@@ -384,10 +389,24 @@ corrupted data is edited or removed from a volume of data.
 - Concept URI: https://w3id.org/cdif/concepts/provenance/activity/DataCleaning
 
 
+[]{#digitalpreservation}
+
+###  Digital Preservation
+- Child of:
+ [`DataManagement`](#DataManagement)
+ [`activity`](#activity)
+- Series of managed activities necessary to ensure continued access to
+digital materials for as long as necessary that ensures materials are
+accessible, understandable, and valuable to designated communities.
+- Concept URI: https://w3id.org/cdif/concepts/provenance/activity/DigitalPreservation
+
 
 []{#qualitycontrol}
 
-##  Quality Control
+###  Quality Control
+- Child of:
+ [`QualityManagement`](#QualityManagement)
+ [`activity`](#activity)
 - An activity through which an entity's compliance to a set of defined
 criteria is assessed, resulting in acceptance or rejection of that
 entity in a set of further activities.
@@ -396,7 +415,7 @@ entity in a set of further activities.
 
 []{#qualitycontroldata}
 
-###  Quality Control (Data)
+####  Quality Control (Data)
 - Child of:
  [`QualityControl`](#QualityControl)
 - An activity through which a data entity's compliance to a set of
@@ -407,7 +426,7 @@ modification of that entity in a set of further activities.
 
 []{#qualitycontrolmetadata}
 
-###  Quality Control (Metadata)
+####  Quality Control (Metadata)
 - Child of:
  [`QualityControl`](#QualityControl)
 - An activity through which an entity's metadata compliance to a set
@@ -416,10 +435,11 @@ modification of that entity in a set of further activities.
 - Concept URI: https://w3id.org/cdif/concepts/provenance/activity/QualityControlMetadata
 
 
-
 []{#overarchingactivities}
 
-##  Overarching Activities
+###  Overarching Activities
+- Child of:
+ [`activity`](#activity)
 - The GSBPM recognises several overarching activities that apply
 throughout the production phases, and across statistical business
 processes. For example, quality is monitored and checked at various
@@ -433,42 +453,9 @@ close coordination with a central unit.
 - Concept URI: https://w3id.org/cdif/concepts/GSBPM-5.2/activity/OverarchingActivities
 
 
-[]{#datamanagement}
-
-###  Data Management
-- Child of:
- [`OverarchingActivities`](#OverarchingActivities)
-- Data management is essential as data are produced within many of the
-activities in the statistical business process and are the key
-outputs. The main goal of data management is to ensure that data are
-appropriately used and usable throughout their lifecycle. Managing
-data throughout their lifecycle covers activities such as planning and
-evaluation of data management processes as well as establishing and
-implementing processes related to collection, organisation, use,
-protection, preservation and disposal of the data.  How data are
-managed will be closely linked to the use of the data, which in turn
-is linked to the statistical business process where the data are
-created. Both data and the processes in which they are created must be
-well defined in order to ensure proper data management.  Examples of
-data management activities include:  - Designing data structures and
-associated data sets, and the provenance and flow of data through the
-statistical business process;  - Identifying database (repositories)
-to store the data and administration of the database;  - Documenting
-the data (e.g. registering and inventorying data, classifying data
-according to content, retention or other required classification);  -
-Determining retention periods of data and archiving;  - Securing data
-against unauthorised access and use;  - Safeguarding data against
-technological change, physical media degradation, data corruption; -
-Performing data integrity checks (e.g. periodic checks providing
-assurance about the accuracy and consistency of data over its entire
-lifecycle);  - Performing disposition activities once the retention
-period of the data is expired.
-- Concept URI: https://w3id.org/cdif/concepts/GSBPM-5.2/activity/DataManagement
-
-
 []{#datasuppliermanagement}
 
-###  Data Supplier Management
+####  Data Supplier Management
 - Child of:
  [`OverarchingActivities`](#OverarchingActivities)
 - The Data Supplier Management overarching activity within GSBPM
@@ -493,7 +480,7 @@ of contact information (e.g. within registers).
 
 []{#knowledgemanagement}
 
-###  Knowledge Management
+####  Knowledge Management
 - Child of:
  [`OverarchingActivities`](#OverarchingActivities)
 - The Knowledge Management overarching activity refers to the
@@ -523,7 +510,7 @@ process which can be documented in order to be passed on to others.
 
 []{#metadatamanagement}
 
-###  Metadata Management
+####  Metadata Management
 - Child of:
  [`OverarchingActivities`](#OverarchingActivities)
 - Metadata has an important role and must be managed at an operational
@@ -554,7 +541,7 @@ in the statistical information system.
 
 []{#processdatamanagement}
 
-###  Process Data Management
+####  Process Data Management
 - Child of:
  [`OverarchingActivities`](#OverarchingActivities)
 - The Process Data Management overarching activity within GSBPM refers
@@ -581,7 +568,7 @@ understand patterns in the data used to produce statistics.
 
 []{#qualitymanagement}
 
-###  Quality Management
+####  Quality Management
 - Child of:
  [`OverarchingActivities`](#OverarchingActivities)
 - The quality management overarching activity of GSBPM refers
@@ -674,6 +661,107 @@ Surveys and Administrative Data Sources9. Among others, they can be
 used as a checklist to identify gaps and/or duplication of work in the
 organisation.
 - Concept URI: https://w3id.org/cdif/concepts/GSBPM-5.2/activity/QualityManagement
+
+
+[]{#qualitycontrol}
+
+#####  Quality Control
+- Child of:
+ [`QualityManagement`](#QualityManagement)
+ [`activity`](#activity)
+- An activity through which an entity's compliance to a set of defined
+criteria is assessed, resulting in acceptance or rejection of that
+entity in a set of further activities.
+- Concept URI: https://w3id.org/cdif/concepts/provenance/activity/QualityControl
+
+
+[]{#qualitycontroldata}
+
+######  Quality Control (Data)
+- Child of:
+ [`QualityControl`](#QualityControl)
+- An activity through which a data entity's compliance to a set of
+defined criteria is assessed, resulting in acceptance, rejection or
+modification of that entity in a set of further activities.
+- Concept URI: https://w3id.org/cdif/concepts/provenance/activity/QualityControlData
+
+
+[]{#qualitycontrolmetadata}
+
+######  Quality Control (Metadata)
+- Child of:
+ [`QualityControl`](#QualityControl)
+- An activity through which an entity's metadata compliance to a set
+of defined criteria is assessed, resulting in acceptance, rejection or
+modification of that entity in a set of further activities.
+- Concept URI: https://w3id.org/cdif/concepts/provenance/activity/QualityControlMetadata
+
+
+[]{#datamanagement}
+
+####  Data Management
+- Child of:
+ [`OverarchingActivities`](#OverarchingActivities)
+- Data management is essential as data are produced within many of the
+activities in the statistical business process and are the key
+outputs. The main goal of data management is to ensure that data are
+appropriately used and usable throughout their lifecycle. Managing
+data throughout their lifecycle covers activities such as planning and
+evaluation of data management processes as well as establishing and
+implementing processes related to collection, organisation, use,
+protection, preservation and disposal of the data.  How data are
+managed will be closely linked to the use of the data, which in turn
+is linked to the statistical business process where the data are
+created. Both data and the processes in which they are created must be
+well defined in order to ensure proper data management.  Examples of
+data management activities include:  - Designing data structures and
+associated data sets, and the provenance and flow of data through the
+statistical business process;  - Identifying database (repositories)
+to store the data and administration of the database;  - Documenting
+the data (e.g. registering and inventorying data, classifying data
+according to content, retention or other required classification);  -
+Determining retention periods of data and archiving;  - Securing data
+against unauthorised access and use;  - Safeguarding data against
+technological change, physical media degradation, data corruption; -
+Performing data integrity checks (e.g. periodic checks providing
+assurance about the accuracy and consistency of data over its entire
+lifecycle);  - Performing disposition activities once the retention
+period of the data is expired.
+- Concept URI: https://w3id.org/cdif/concepts/GSBPM-5.2/activity/DataManagement
+
+
+[]{#archiving}
+
+#####  Archiving
+- Child of:
+ [`DataManagement`](#DataManagement)
+ [`activity`](#activity)
+- An activity through which an entity is transferred to a facility
+charged with its long-term (generally >10 years) preservation.
+- Concept URI: https://w3id.org/cdif/concepts/provenance/activity/Archiving
+
+
+[]{#cataloguing}
+
+#####  Cataloguing
+- Child of:
+ [`DataManagement`](#DataManagement)
+ [`activity`](#activity)
+- An activity during which the existence of an entity is added to a
+systematic list.
+- Concept URI: https://w3id.org/cdif/concepts/provenance/activity/Cataloguing
+
+
+[]{#digitalpreservation}
+
+#####  Digital Preservation
+- Child of:
+ [`DataManagement`](#DataManagement)
+ [`activity`](#activity)
+- Series of managed activities necessary to ensure continued access to
+digital materials for as long as necessary that ensures materials are
+accessible, understandable, and valuable to designated communities.
+- Concept URI: https://w3id.org/cdif/concepts/provenance/activity/DigitalPreservation
 
 
 
