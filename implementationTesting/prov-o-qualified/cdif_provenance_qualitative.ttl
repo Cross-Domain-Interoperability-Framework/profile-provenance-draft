@@ -117,7 +117,8 @@ ex:themeValidationMetadata a schema:Dataset,
             prov:activity ex:themeValidation ] .
 
 ex:themeValidationMetadata-record a schema:Dataset ;
-    dcterms:conformsTo <https://w3id.org/cdif/provenance/2.0> ;
+    dcterms:conformsTo <https://w3id.org/cdif/core/2.0>,
+        <https://w3id.org/cdif/provenance/2.0> ;
     schema:about ex:themeValidationMetadata ;
     schema:additionalType dcat:CatalogRecord .
 
@@ -172,10 +173,10 @@ ex:themeValidation a prov:Activity ;
             prov:agent ex:researcherB ;
             prov:hadRole ex:Validator ] ;
     prov:qualifiedUsage [ a prov:Usage ;
-            prov:entity ex:codingUncertainty ;
+            prov:entity ex:theme01 ;
             prov:hadRole ex:InputData ],
         [ a prov:Usage ;
-            prov:entity ex:theme01 ;
+            prov:entity ex:codingUncertainty ;
             prov:hadRole ex:InputData ] .
 
 ex:codeAssignment a schema:Thing,

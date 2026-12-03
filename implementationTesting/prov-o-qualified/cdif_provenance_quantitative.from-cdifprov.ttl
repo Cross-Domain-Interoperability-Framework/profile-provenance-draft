@@ -70,17 +70,17 @@ ex:validation a prov:Activity ;
             prov:agent ex:analyst01 ;
             prov:hadRole ex:Supervisor ] ;
     prov:qualifiedUsage [ a prov:Usage ;
-            prov:entity ex:validationCriterion ;
-            prov:hadRole ex:InputData ],
-        [ a prov:Usage ;
-            prov:entity ex:analysisSoftware ;
-            prov:hadRole ex:Software ],
-        [ a prov:Usage ;
             prov:entity ex:concentration ;
             prov:hadRole ex:InputData ],
         [ a prov:Usage ;
+            prov:entity ex:validationCriterion ;
+            prov:hadRole ex:InputData ],
+        [ a prov:Usage ;
             prov:entity ex:concentrationUncertainty ;
-            prov:hadRole ex:InputData ] .
+            prov:hadRole ex:InputData ],
+        [ a prov:Usage ;
+            prov:entity ex:analysisSoftware ;
+            prov:hadRole ex:Software ] .
 
 ex:validationCriterion a schema:CreativeWork,
         prov:Entity ;
@@ -103,7 +103,8 @@ ex:validationMetadata a schema:Dataset,
             prov:activity ex:concentrationRun ] .
 
 ex:validationMetadata-record a schema:Dataset ;
-    dcterms:conformsTo <https://w3id.org/cdif/provenance/2.0> ;
+    dcterms:conformsTo <https://w3id.org/cdif/core/2.0>,
+        <https://w3id.org/cdif/provenance/2.0> ;
     schema:about ex:validationMetadata ;
     schema:additionalType dcat:CatalogRecord .
 
@@ -173,17 +174,17 @@ ex:absorbanceMeasurement a prov:Activity ;
             prov:hadPlan ex:absorbanceProcedure ;
             prov:hadRole ex:DataCollector ] ;
     prov:qualifiedUsage [ a prov:Usage ;
-            prov:entity ex:spectrophotometer01 ;
-            prov:hadRole ex:Instrument ],
-        [ a prov:Usage ;
             prov:entity ex:waterSample01 ;
             prov:hadRole ex:InputData ],
         [ a prov:Usage ;
-            prov:entity ex:colourReagent01 ;
-            prov:hadRole ex:Reagent ],
-        [ a prov:Usage ;
             prov:entity ex:cuvette01 ;
-            prov:hadRole ex:Instrument ] ;
+            prov:hadRole ex:Instrument ],
+        [ a prov:Usage ;
+            prov:entity ex:spectrophotometer01 ;
+            prov:hadRole ex:Instrument ],
+        [ a prov:Usage ;
+            prov:entity ex:colourReagent01 ;
+            prov:hadRole ex:Reagent ] ;
     prov:startedAtTime "2026-11-05T10:18:00+00:00"^^xsd:dateTime .
 
 ex:absorbanceSource a schema:CreativeWork,
@@ -228,14 +229,14 @@ ex:calibrationCurve a schema:CreativeWork,
 ex:calibrationDerivation a prov:Activity ;
     schema:actionStatus schema:CompletedActionStatus ;
     schema:additionalProperty [ a schema:PropertyValue ;
-            schema:name "Treatment of values below the limit of detection" ;
-            schema:propertyID "treatment of values below the limit of detection" ;
-            schema:value "Reported as '<0.02'; no value substituted." ],
-        [ a schema:PropertyValue ;
             schema:name "Calibration slope" ;
             schema:propertyID "calibration slope" ;
             schema:unitText "L/mg" ;
             schema:value 4.12e-01 ],
+        [ a schema:PropertyValue ;
+            schema:name "Treatment of values below the limit of detection" ;
+            schema:propertyID "treatment of values below the limit of detection" ;
+            schema:value "Reported as '<0.02'; no value substituted." ],
         [ a schema:PropertyValue ;
             schema:name "Limit of detection" ;
             schema:propertyID "limit of detection" ;
@@ -256,13 +257,13 @@ ex:calibrationDerivation a prov:Activity ;
             prov:hadPlan ex:calibrationRelationship ;
             prov:hadRole ex:Researcher ] ;
     prov:qualifiedUsage [ a prov:Usage ;
-            prov:entity ex:correctedAbsorbance ;
+            prov:entity ex:calibrationCurve ;
             prov:hadRole ex:InputData ],
         [ a prov:Usage ;
             prov:entity ex:analysisSoftware ;
             prov:hadRole ex:Software ],
         [ a prov:Usage ;
-            prov:entity ex:calibrationCurve ;
+            prov:entity ex:correctedAbsorbance ;
             prov:hadRole ex:InputData ] ;
     prov:startedAtTime "2026-11-05T10:23:14+00:00"^^xsd:dateTime .
 
@@ -319,11 +320,11 @@ ex:instrumentCalibration01 a prov:Activity ;
             prov:agent ex:analyst01 ;
             prov:hadRole ex:DataCollector ] ;
     prov:qualifiedUsage [ a prov:Usage ;
-            prov:entity ex:spectrophotometer01 ;
-            prov:hadRole ex:Instrument ],
-        [ a prov:Usage ;
             prov:entity ex:calibrationStandards01 ;
-            prov:hadRole ex:Reagent ] ;
+            prov:hadRole ex:Reagent ],
+        [ a prov:Usage ;
+            prov:entity ex:spectrophotometer01 ;
+            prov:hadRole ex:Instrument ] ;
     prov:startedAtTime "2026-11-05T09:40:00+00:00"^^xsd:dateTime .
 
 ex:spectrophotometer01 a schema:Product,
@@ -347,12 +348,12 @@ ex:spectrophotometer01 a schema:Product,
             schema:additionalType <https://www.wikidata.org/entity/Q175943> ;
             schema:name "Silicon photodiode detector" ],
         [ a schema:Product ;
-            schema:additionalType <https://www.wikidata.org/entity/Q117802455> ;
-            schema:name "Grating monochromator" ],
-        [ a schema:Product ;
             schema:additionalType <https://www.wikidata.org/entity/Q1114190>,
                 <https://www.wikidata.org/entity/Q5266198> ;
-            schema:name "Deuterium and tungsten lamps" ] ;
+            schema:name "Deuterium and tungsten lamps" ],
+        [ a schema:Product ;
+            schema:additionalType <https://www.wikidata.org/entity/Q117802455> ;
+            schema:name "Grating monochromator" ] ;
     schema:identifier [ a schema:PropertyValue ;
             schema:propertyID "manufacturer serial number" ;
             schema:value "SN-000123" ] ;
@@ -379,11 +380,11 @@ ex:uncertaintyAssessment a prov:Activity ;
             prov:hadPlan ex:uncertaintySpec ;
             prov:hadRole ex:Researcher ] ;
     prov:qualifiedUsage [ a prov:Usage ;
-            prov:entity ex:concentration ;
-            prov:hadRole ex:InputData ],
-        [ a prov:Usage ;
             prov:entity ex:analysisSoftware ;
-            prov:hadRole ex:Software ] .
+            prov:hadRole ex:Software ],
+        [ a prov:Usage ;
+            prov:entity ex:concentration ;
+            prov:hadRole ex:InputData ] .
 
 ex:DataCollector a prov:Role .
 

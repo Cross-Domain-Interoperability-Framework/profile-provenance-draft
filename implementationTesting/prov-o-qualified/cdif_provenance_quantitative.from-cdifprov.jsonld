@@ -38,6 +38,7 @@
       {"@id": "dcat:CatalogRecord"}
     ],
     "dcterms:conformsTo": [
+      {"@id": "https://w3id.org/cdif/core/2.0"},
       {"@id": "https://w3id.org/cdif/provenance/2.0"}
     ],
     "schema:about": {"@id": "ex:validationMetadata"}
@@ -249,6 +250,29 @@
                 "prov:Usage"
               ],
               "prov:entity": {
+                "@id": "ex:calibrationStandards01",
+                "@type": [
+                  "prov:Entity",
+                  "schema:ChemicalSubstance",
+                  "schema:Thing"
+                ],
+                "schema:additionalType": [
+                  {"@id": "https://www.wikidata.org/entity/Q2356542"}
+                ],
+                "schema:name": "Certified calibration standards, 0-2 mg/L, lot CS-0042"
+              },
+              "prov:hadRole": {
+                "@id": "ex:Reagent",
+                "@type": [
+                  "prov:Role"
+                ]
+              }
+            },
+            {
+              "@type": [
+                "prov:Usage"
+              ],
+              "prov:entity": {
                 "@id": "ex:spectrophotometer01",
                 "@type": [
                   "prov:Entity",
@@ -310,19 +334,19 @@
                       "schema:Product"
                     ],
                     "schema:additionalType": [
-                      {"@id": "https://www.wikidata.org/entity/Q117802455"}
+                      {"@id": "https://www.wikidata.org/entity/Q1114190"},
+                      {"@id": "https://www.wikidata.org/entity/Q5266198"}
                     ],
-                    "schema:name": "Grating monochromator"
+                    "schema:name": "Deuterium and tungsten lamps"
                   },
                   {
                     "@type": [
                       "schema:Product"
                     ],
                     "schema:additionalType": [
-                      {"@id": "https://www.wikidata.org/entity/Q1114190"},
-                      {"@id": "https://www.wikidata.org/entity/Q5266198"}
+                      {"@id": "https://www.wikidata.org/entity/Q117802455"}
                     ],
-                    "schema:name": "Deuterium and tungsten lamps"
+                    "schema:name": "Grating monochromator"
                   }
                 ],
                 "schema:manufacturer": {
@@ -341,29 +365,6 @@
               },
               "prov:hadRole": {
                 "@id": "ex:Instrument",
-                "@type": [
-                  "prov:Role"
-                ]
-              }
-            },
-            {
-              "@type": [
-                "prov:Usage"
-              ],
-              "prov:entity": {
-                "@id": "ex:calibrationStandards01",
-                "@type": [
-                  "prov:Entity",
-                  "schema:ChemicalSubstance",
-                  "schema:Thing"
-                ],
-                "schema:additionalType": [
-                  {"@id": "https://www.wikidata.org/entity/Q2356542"}
-                ],
-                "schema:name": "Certified calibration standards, 0-2 mg/L, lot CS-0042"
-              },
-              "prov:hadRole": {
-                "@id": "ex:Reagent",
                 "@type": [
                   "prov:Role"
                 ]
@@ -463,33 +464,8 @@
               "@type": [
                 "prov:Usage"
               ],
-              "prov:entity": {"@id": "ex:spectrophotometer01"},
-              "prov:hadRole": {"@id": "ex:Instrument"}
-            },
-            {
-              "@type": [
-                "prov:Usage"
-              ],
               "prov:entity": {"@id": "ex:waterSample01"},
               "prov:hadRole": {"@id": "ex:InputData"}
-            },
-            {
-              "@type": [
-                "prov:Usage"
-              ],
-              "prov:entity": {
-                "@id": "ex:colourReagent01",
-                "@type": [
-                  "prov:Entity",
-                  "schema:ChemicalSubstance",
-                  "schema:Thing"
-                ],
-                "schema:additionalType": [
-                  {"@id": "https://www.wikidata.org/entity/Q2356542"}
-                ],
-                "schema:name": "Colour-forming reagent, 2 mL"
-              },
-              "prov:hadRole": {"@id": "ex:Reagent"}
             },
             {
               "@type": [
@@ -508,6 +484,31 @@
                 "schema:name": "1 cm quartz cuvette"
               },
               "prov:hadRole": {"@id": "ex:Instrument"}
+            },
+            {
+              "@type": [
+                "prov:Usage"
+              ],
+              "prov:entity": {"@id": "ex:spectrophotometer01"},
+              "prov:hadRole": {"@id": "ex:Instrument"}
+            },
+            {
+              "@type": [
+                "prov:Usage"
+              ],
+              "prov:entity": {
+                "@id": "ex:colourReagent01",
+                "@type": [
+                  "prov:Entity",
+                  "schema:ChemicalSubstance",
+                  "schema:Thing"
+                ],
+                "schema:additionalType": [
+                  {"@id": "https://www.wikidata.org/entity/Q2356542"}
+                ],
+                "schema:name": "Colour-forming reagent, 2 mL"
+              },
+              "prov:hadRole": {"@id": "ex:Reagent"}
             }
           ],
           "prov:startedAtTime": "2026-11-05T10:18:00+00:00",
@@ -685,7 +686,7 @@
               "@type": [
                 "prov:Usage"
               ],
-              "prov:entity": {"@id": "ex:correctedAbsorbance"},
+              "prov:entity": {"@id": "ex:calibrationCurve"},
               "prov:hadRole": {"@id": "ex:InputData"}
             },
             {
@@ -699,7 +700,7 @@
               "@type": [
                 "prov:Usage"
               ],
-              "prov:entity": {"@id": "ex:calibrationCurve"},
+              "prov:entity": {"@id": "ex:correctedAbsorbance"},
               "prov:hadRole": {"@id": "ex:InputData"}
             }
           ],
@@ -727,18 +728,18 @@
               "@type": [
                 "schema:PropertyValue"
               ],
-              "schema:name": "Treatment of values below the limit of detection",
-              "schema:propertyID": "treatment of values below the limit of detection",
-              "schema:value": "Reported as '<0.02'; no value substituted."
+              "schema:name": "Calibration slope",
+              "schema:propertyID": "calibration slope",
+              "schema:value": 0.412,
+              "schema:unitText": "L/mg"
             },
             {
               "@type": [
                 "schema:PropertyValue"
               ],
-              "schema:name": "Calibration slope",
-              "schema:propertyID": "calibration slope",
-              "schema:value": 0.412,
-              "schema:unitText": "L/mg"
+              "schema:name": "Treatment of values below the limit of detection",
+              "schema:propertyID": "treatment of values below the limit of detection",
+              "schema:value": "Reported as '<0.02'; no value substituted."
             },
             {
               "@type": [
@@ -789,15 +790,15 @@
               "@type": [
                 "prov:Usage"
               ],
-              "prov:entity": {"@id": "ex:concentration"},
-              "prov:hadRole": {"@id": "ex:InputData"}
+              "prov:entity": {"@id": "ex:analysisSoftware"},
+              "prov:hadRole": {"@id": "ex:Software"}
             },
             {
               "@type": [
                 "prov:Usage"
               ],
-              "prov:entity": {"@id": "ex:analysisSoftware"},
-              "prov:hadRole": {"@id": "ex:Software"}
+              "prov:entity": {"@id": "ex:concentration"},
+              "prov:hadRole": {"@id": "ex:InputData"}
             }
           ],
           "schema:description": "Combined standard uncertainty of the concentration from calibration, repeatability and volume contributions.",
@@ -851,6 +852,13 @@
               "@type": [
                 "prov:Usage"
               ],
+              "prov:entity": {"@id": "ex:concentration"},
+              "prov:hadRole": {"@id": "ex:InputData"}
+            },
+            {
+              "@type": [
+                "prov:Usage"
+              ],
               "prov:entity": {
                 "@id": "ex:validationCriterion",
                 "@type": [
@@ -866,22 +874,15 @@
               "@type": [
                 "prov:Usage"
               ],
-              "prov:entity": {"@id": "ex:analysisSoftware"},
-              "prov:hadRole": {"@id": "ex:Software"}
-            },
-            {
-              "@type": [
-                "prov:Usage"
-              ],
-              "prov:entity": {"@id": "ex:concentration"},
-              "prov:hadRole": {"@id": "ex:InputData"}
-            },
-            {
-              "@type": [
-                "prov:Usage"
-              ],
               "prov:entity": {"@id": "ex:concentrationUncertainty"},
               "prov:hadRole": {"@id": "ex:InputData"}
+            },
+            {
+              "@type": [
+                "prov:Usage"
+              ],
+              "prov:entity": {"@id": "ex:analysisSoftware"},
+              "prov:hadRole": {"@id": "ex:Software"}
             }
           ],
           "schema:description": "Concentration and its uncertainty checked against the acceptance criterion for the method."

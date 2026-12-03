@@ -107,18 +107,6 @@
             },
             {"@id": "ex:OREX-803003-0"},
             {
-              "@id": "ex:pyrolysisOven",
-              "@type": [
-                "prov:Entity",
-                "schema:Product"
-              ],
-              "schema:description": "Pyrolysis front-end interface coupled to the GC-MS. Flash heats at 10 °C/ms to temperatures up to 1300 °C.",
-              "schema:name": "Pyrolysis oven",
-              "schema:additionalType": [
-                {"@id": "https://www.wikidata.org/entity/Q3099911"}
-              ]
-            },
-            {
               "@id": "ex:quartzTubes",
               "@type": [
                 "prov:Entity",
@@ -126,6 +114,18 @@
               ],
               "schema:description": "Quartz tubes used for loading and weighing solid samples for pyrolysis.",
               "schema:name": "Quartz sample tubes",
+              "schema:additionalType": [
+                {"@id": "https://www.wikidata.org/entity/Q3099911"}
+              ]
+            },
+            {
+              "@id": "ex:pyrolysisOven",
+              "@type": [
+                "prov:Entity",
+                "schema:Product"
+              ],
+              "schema:description": "Pyrolysis front-end interface coupled to the GC-MS. Flash heats at 10 °C/ms to temperatures up to 1300 °C.",
+              "schema:name": "Pyrolysis oven",
               "schema:additionalType": [
                 {"@id": "https://www.wikidata.org/entity/Q3099911"}
               ]
@@ -145,15 +145,6 @@
               "@type": [
                 "schema:PropertyValue"
               ],
-              "schema:name": "Heating rate",
-              "schema:propertyID": {"@id": "ex:param_pyrolysisRate"},
-              "schema:value": 10,
-              "schema:unitText": "°C/ms"
-            },
-            {
-              "@type": [
-                "schema:PropertyValue"
-              ],
               "schema:name": "Target temperature",
               "schema:propertyID": {"@id": "ex:param_pyrolysisTemp"},
               "schema:value": 600,
@@ -167,6 +158,15 @@
               "schema:propertyID": {"@id": "ex:param_transferLineTemp"},
               "schema:value": 300,
               "schema:unitText": "°C"
+            },
+            {
+              "@type": [
+                "schema:PropertyValue"
+              ],
+              "schema:name": "Heating rate",
+              "schema:propertyID": {"@id": "ex:param_pyrolysisRate"},
+              "schema:value": 10,
+              "schema:unitText": "°C/ms"
             }
           ],
           "schema:additionalType": [
@@ -182,6 +182,7 @@
                 "prov:Plan"
               ]
             },
+            {"@id": "ex:pyrolysisOven"},
             {
               "@id": "ex:helium",
               "@type": [
@@ -194,7 +195,6 @@
                 {"@id": "https://www.wikidata.org/entity/Q2356542"}
               ]
             },
-            {"@id": "ex:pyrolysisOven"},
             {
               "@id": "ex:bennuPreparedSample",
               "@type": [
@@ -233,6 +233,15 @@
               "@type": [
                 "schema:PropertyValue"
               ],
+              "schema:name": "Carrier gas flow",
+              "schema:propertyID": {"@id": "ex:param_carrierGasFlow"},
+              "schema:value": 1.5,
+              "schema:unitText": "mL/min"
+            },
+            {
+              "@type": [
+                "schema:PropertyValue"
+              ],
               "schema:name": "Inlet temperature",
               "schema:propertyID": {"@id": "ex:param_inletTemp"},
               "schema:value": 300,
@@ -245,15 +254,6 @@
               "schema:name": "Column",
               "schema:propertyID": {"@id": "ex:param_columnType"},
               "schema:value": "Rtx-5ms, 30 m × 0.250 mm × 0.50 µm + 5 m guard"
-            },
-            {
-              "@type": [
-                "schema:PropertyValue"
-              ],
-              "schema:name": "Carrier gas flow",
-              "schema:propertyID": {"@id": "ex:param_carrierGasFlow"},
-              "schema:value": 1.5,
-              "schema:unitText": "mL/min"
             }
           ],
           "schema:additionalType": [
@@ -269,7 +269,6 @@
                 "prov:Plan"
               ]
             },
-            {"@id": "ex:helium"},
             {
               "@id": "ex:gasChromatograph",
               "@type": [
@@ -282,6 +281,7 @@
                 {"@id": "https://www.wikidata.org/entity/Q3099911"}
               ]
             },
+            {"@id": "ex:helium"},
             {
               "@id": "ex:bennuPyrolysisProducts",
               "@type": [
@@ -312,26 +312,17 @@
               "@type": [
                 "schema:PropertyValue"
               ],
-              "schema:name": "Ionization mode",
-              "schema:propertyID": {"@id": "ex:param_ionizationMode"},
-              "schema:value": "electron ionization (EI), positive polarity"
-            },
-            {
-              "@type": [
-                "schema:PropertyValue"
-              ],
-              "schema:name": "Ion source temperature",
-              "schema:propertyID": "ion source temperature",
-              "schema:value": 300,
-              "schema:unitText": "°C"
-            },
-            {
-              "@type": [
-                "schema:PropertyValue"
-              ],
               "schema:name": "Full scan range",
               "schema:propertyID": {"@id": "ex:param_scanRange"},
               "schema:value": "m/z 50–500"
+            },
+            {
+              "@type": [
+                "schema:PropertyValue"
+              ],
+              "schema:name": "Ionization mode",
+              "schema:propertyID": {"@id": "ex:param_ionizationMode"},
+              "schema:value": "electron ionization (EI), positive polarity"
             },
             {
               "@type": [
@@ -349,6 +340,15 @@
               "schema:propertyID": "full scan time",
               "schema:value": 0.1,
               "schema:unitText": "s"
+            },
+            {
+              "@type": [
+                "schema:PropertyValue"
+              ],
+              "schema:name": "Ion source temperature",
+              "schema:propertyID": "ion source temperature",
+              "schema:value": 300,
+              "schema:unitText": "°C"
             }
           ],
           "schema:additionalType": [
@@ -420,6 +420,7 @@
       {"@id": "dcat:CatalogRecord"}
     ],
     "dcterms:conformsTo": [
+      {"@id": "https://w3id.org/cdif/core/2.0"},
       {"@id": "https://w3id.org/cdif/provenance/2.0"}
     ],
     "schema:about": {"@id": "ex:bennuPyGCMSMetadata"}

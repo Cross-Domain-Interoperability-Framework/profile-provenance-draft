@@ -6,6 +6,12 @@
 @prefix schema1: <http://schema.org/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
+ex:analyticalFramework a prov:Entity,
+        prov:Plan .
+
+ex:codebookV2 a prov:Entity,
+        prov:Plan .
+
 ex:codingActivity a prov:Activity ;
     schema1:actionStatus schema1:CompletedActionStatus ;
     schema1:additionalProperty [ a schema1:PropertyValue ;
@@ -17,7 +23,6 @@ ex:codingActivity a prov:Activity ;
         cdifact:DataClassificationAndCoding ;
     schema1:description "Codes from version 2 of the codebook were assigned to the response segment." ;
     schema1:name "Qualitative coding" ;
-    prov:generated ex:codeAssignment ;
     prov:used ex:codebookV2,
         ex:responseSegment ;
     prov:wasAssociatedWith ex:researcherA .
@@ -29,9 +34,37 @@ ex:codingAssessment a prov:Activity ;
         cdifact:QualityControlData ;
     schema1:description "A second researcher coded the segment independently, and the two codings were compared." ;
     schema1:name "Coding uncertainty assessment" ;
-    prov:generated ex:codingUncertainty ;
     prov:used ex:codeAssignment ;
     prov:wasAssociatedWith ex:researcherB .
+
+ex:codingUncertainty a schema1:Thing,
+        prov:Entity ;
+    schema1:additionalProperty [ a schema1:PropertyValue ;
+            schema1:name "Inter-coder agreement (Cohen's kappa)" ;
+            schema1:propertyID "Cohen's kappa" ;
+            schema1:value 7.8e-01 ] ;
+    schema1:additionalType ex:UncertaintyObject ;
+    schema1:description "Agreement between the first coding and an independent second coding." ;
+    schema1:name "Coding uncertainty" ;
+    prov:wasGeneratedBy ex:codingAssessment .
+
+ex:processingGuide a prov:Entity,
+        prov:Plan .
+
+ex:responseSegment a schema1:Thing,
+        prov:Entity ;
+    schema1:additionalType ex:ProcessedData,
+        ex:ResponseSegment ;
+    schema1:description "A segment of the submitted response, the unit of coding." ;
+    schema1:name "Response segment" ;
+    prov:wasGeneratedBy ex:textProcessing .
+
+ex:submittedResponse a schema1:Thing,
+        prov:Entity ;
+    schema1:additionalType ex:SourceData,
+        ex:SubmittedData ;
+    schema1:description "A free-text response submitted by a study participant." ;
+    schema1:name "Submitted response" .
 
 ex:textProcessing a prov:Activity ;
     schema1:actionStatus schema1:CompletedActionStatus ;
@@ -40,11 +73,18 @@ ex:textProcessing a prov:Activity ;
     schema1:description "The submitted response was cleaned and split into segments, following the processing guide." ;
     schema1:name "Text processing" ;
     prov:endedAtTime "2026-11-05T09:10:00+00:00"^^xsd:dateTime ;
-    prov:generated ex:responseSegment ;
     prov:startedAtTime "2026-11-05T09:00:00+00:00"^^xsd:dateTime ;
     prov:used ex:processingGuide,
         ex:submittedResponse ;
     prov:wasAssociatedWith ex:researcherA .
+
+ex:theme01 a schema1:Thing,
+        prov:Entity ;
+    schema1:additionalType ex:Finding,
+        ex:Theme ;
+    schema1:description "A theme inferred from the code assignments." ;
+    schema1:name "Theme 01" ;
+    prov:wasGeneratedBy ex:themeDevelopment .
 
 ex:themeDevelopment a prov:Activity ;
     schema1:actionStatus schema1:CompletedActionStatus ;
@@ -53,26 +93,9 @@ ex:themeDevelopment a prov:Activity ;
         cdifact:Analysis ;
     schema1:description "The code assignments were synthesized into a theme, following the analytical framework." ;
     schema1:name "Theme development" ;
-    prov:generated ex:theme01 ;
     prov:used ex:analyticalFramework,
         ex:codeAssignment ;
     prov:wasAssociatedWith ex:researcherA .
-
-ex:analyticalFramework a prov:Entity,
-        prov:Plan .
-
-ex:codebookV2 a prov:Entity,
-        prov:Plan .
-
-ex:processingGuide a prov:Entity,
-        prov:Plan .
-
-ex:submittedResponse a schema1:Thing,
-        prov:Entity ;
-    schema1:additionalType ex:SourceData,
-        ex:SubmittedData ;
-    schema1:description "A free-text response submitted by a study participant." ;
-    schema1:name "Submitted response" .
 
 ex:themeValidation a prov:Activity ;
     schema1:actionStatus schema1:CompletedActionStatus ;
@@ -100,49 +123,27 @@ ex:themeValidationMetadata a schema1:Dataset,
     prov:wasGeneratedBy ex:themeValidation .
 
 ex:themeValidationMetadata-record a schema1:Dataset ;
-    dcterms:conformsTo <https://w3id.org/cdif/provenance/2.0> ;
+    dcterms:conformsTo <https://w3id.org/cdif/core/2.0>,
+        <https://w3id.org/cdif/provenance/2.0> ;
     schema1:about ex:themeValidationMetadata ;
     schema1:additionalType dcat:CatalogRecord .
 
 ex:themeValidationResult a schema1:Dataset,
         prov:Entity .
 
-ex:codingUncertainty a schema1:Thing,
+ex:codeAssignment a schema1:Thing,
         prov:Entity ;
-    schema1:additionalProperty [ a schema1:PropertyValue ;
-            schema1:name "Inter-coder agreement (Cohen's kappa)" ;
-            schema1:propertyID "Cohen's kappa" ;
-            schema1:value 7.8e-01 ] ;
-    schema1:additionalType ex:UncertaintyObject ;
-    schema1:description "Agreement between the first coding and an independent second coding." ;
-    schema1:name "Coding uncertainty" .
+    schema1:additionalType ex:CodeAssignment,
+        ex:DerivedData ;
+    schema1:description "The codes assigned to the response segment, with the coder's memos." ;
+    schema1:name "Code assignment" ;
+    prov:wasGeneratedBy ex:codingActivity .
 
 ex:researcherB a schema1:Person,
         prov:Person ;
     schema1:contactPoint [ a schema1:ContactPoint ;
             schema1:email "researcher.b@example.org" ] ;
     schema1:name "Researcher B" .
-
-ex:responseSegment a schema1:Thing,
-        prov:Entity ;
-    schema1:additionalType ex:ProcessedData,
-        ex:ResponseSegment ;
-    schema1:description "A segment of the submitted response, the unit of coding." ;
-    schema1:name "Response segment" .
-
-ex:theme01 a schema1:Thing,
-        prov:Entity ;
-    schema1:additionalType ex:Finding,
-        ex:Theme ;
-    schema1:description "A theme inferred from the code assignments." ;
-    schema1:name "Theme 01" .
-
-ex:codeAssignment a schema1:Thing,
-        prov:Entity ;
-    schema1:additionalType ex:CodeAssignment,
-        ex:DerivedData ;
-    schema1:description "The codes assigned to the response segment, with the coder's memos." ;
-    schema1:name "Code assignment" .
 
 ex:researcherA a schema1:Person,
         prov:Person ;
