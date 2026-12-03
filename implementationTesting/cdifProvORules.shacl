@@ -14,7 +14,7 @@
 #     so the kind term is what tells an instrument, software or reagent apart from an input.
 #   - A plan is used by an activity (prov:used, or in qualified PROV-O prov:hadPlan or a prov:qualifiedUsage).
 #   - An entity with a generation time has a generating activity, stated from either side
-#     (prov:wasGeneratedBy, or the activity's prov:generated).
+#     (prov:wasGeneratedBy, or the activity's prov:generated), or in a prov:qualifiedGeneration.
 #   - An agent is a person or an organization (prov:Person, prov:Organization, prov:SoftwareAgent,
 #     schema:Person or schema:Organization), and software is not an agent: CDIF records software
 #     that runs a step as something the step used (agents.md), so a software agent is a warning.
@@ -92,7 +92,8 @@ cdifpo:PlanUsedShape a sh:NodeShape ;
 cdifpo:GeneratedByShape a sh:NodeShape ;
     sh:targetSubjectsOf prov:generatedAtTime ;
     sh:property [
-        sh:path [ sh:alternativePath ( prov:wasGeneratedBy [ sh:inversePath prov:generated ] ) ] ;
+        sh:path [ sh:alternativePath ( prov:wasGeneratedBy [ sh:inversePath prov:generated ]
+                                       ( prov:qualifiedGeneration prov:activity ) ) ] ;
         sh:minCount 1 ;
         sh:severity sh:Warning ;
         sh:message "An entity with a generation time should name the activity that generated it." ] .

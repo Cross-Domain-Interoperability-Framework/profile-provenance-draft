@@ -29,8 +29,7 @@
     ],
     "schema:about": {"@id": "ex:dataderivationmetadata"},
     "dcterms:conformsTo": [
-      {"@id": "https://w3id.org/cdif/core/2.0"},
-      {"@id": "https://w3id.org/cdif/provenance/2.0"}
+      {"@id": "https://w3id.org/cdif/core/2.0"}
     ]
   },
   "prov:generatedAtTime": {
@@ -46,6 +45,7 @@
     "prov:activity": {
       "@id": "ex:compositeProcess01",
       "@type": ["prov:Activity"],
+      "schema:additionalType": [{"@id": "https://w3id.org/cdif/concepts/provenance/activity/Derivation"}],
       "schema:name": "Source-to-product processing pipeline",
       "prov:startedAtTime": {
         "@value": "2026-11-05T10:21:00Z",
@@ -62,7 +62,7 @@
           "@type": [
             "prov:Activity"
           ],
-          "schema:additionalType": [{"@id": "ex:Processing"}],
+          "schema:additionalType": [{"@id": "ex:Processing"}, {"@id": "https://w3id.org/cdif/concepts/provenance/activity/DataTransformation"}],
           "prov:startedAtTime": {
             "@value": "2026-11-05T10:21:00Z",
             "@type": "xsd:dateTime"
@@ -98,17 +98,20 @@
                 "schema:additionalType": [{"@id": "ex:ProcessingSpecification"}]
               },
               "prov:hadRole": {"@id": "ex:ProcessingSpecificationRole"}
+            },
+            {
+              "@type": "prov:Usage",
+              "prov:entity": {
+                "@id": "ex:software01",
+                "@type": [
+                  "prov:Entity",
+                  "schema:SoftwareApplication"
+                ],
+                "schema:additionalType": [{"@id": "https://www.wikidata.org/entity/Q7397"}]
+              },
+              "prov:hadRole": {"@id": "ex:ProcessingSoftwareRole"}
             }
           ],
-          "prov:qualifiedAssociation": {
-            "@type": "prov:Association",
-            "prov:agent": {
-              "@id": "ex:software01",
-              "@type": "prov:SoftwareAgent"
-            },
-            "prov:hadRole": {"@id": "ex:ProcessingAgent"},
-            "prov:hadPlan": {"@id": "ex:processingSpec01"}
-          },
           "prov:generated": {
             "@id": "ex:processedData01",
             "@type": [
@@ -126,7 +129,7 @@
           "@type": [
             "prov:Activity"
           ],
-          "schema:additionalType": [{"@id": "ex:Derivation"}],
+          "schema:additionalType": [{"@id": "ex:Derivation"}, {"@id": "https://w3id.org/cdif/concepts/provenance/activity/Derivation"}],
           "prov:startedAtTime": {
             "@value": "2026-11-05T10:23:14Z",
             "@type": "xsd:dateTime"
@@ -153,14 +156,13 @@
                 "schema:additionalType": [{"@id": "ex:DerivationSpecification"}]
               },
               "prov:hadRole": {"@id": "ex:DerivationSpecificationRole"}
+            },
+            {
+              "@type": "prov:Usage",
+              "prov:entity": {"@id": "ex:software01"},
+              "prov:hadRole": {"@id": "ex:DerivationSoftwareRole"}
             }
-          ],
-          "prov:qualifiedAssociation": {
-            "@type": "prov:Association",
-            "prov:agent": {"@id": "ex:software01"},
-            "prov:hadRole": {"@id": "ex:DerivationAgent"},
-            "prov:hadPlan": {"@id": "ex:derivationSpec01"}
-          }
+          ]
         }
       ]
     }

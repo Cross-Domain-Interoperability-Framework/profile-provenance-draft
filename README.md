@@ -97,14 +97,14 @@ Framing selects the node matching the frame's root `@type`, which in `cdifProven
 
 Until 2026-12-02 five examples did not meet this. `ODIS_provExampleJulesVerne.json` had an Action root, so the frame picked its result dataset instead; the four PROV-O examples had no `schema:Dataset` at all, so they framed to an empty document, which the JSON Schema passed with nothing to check. All five now have a `schema:Dataset` root. Where the source gives no value for a property CDIF Core requires, the root carries a placeholder: `schema:name` `"missing"` (the OGC nil term; the PROV-O examples only), a `schema:identifier` PropertyValue whose value, and the `schema:url`, is `http://www.opengis.net/def/nil/OGC/0/missing`, a `schema:conditionsOfAccess` saying none are stated, `schema:dateModified` the day of the generating activities, and a catalog record in `schema:subjectOf` declaring CDIF Core 2.0 and Provenance 2.0.
 
-Being checked now shows what the frame used to hide: their activities are plain PROV-O (or, for ODIS, a string instrument and an unnamed person), not CDIF provenance activities, so they cannot pass the provenance schema. ODIS still fails it. `cdif_provenance_core.jsonld` (and `.v2`) passes it only because the schema does not look inside `prov:qualifiedGeneration`.
+Being checked now shows what the frame used to hide: their activities are plain PROV-O (or, for ODIS, a string instrument and an unnamed person), not CDIF provenance activities, so they cannot pass the provenance schema. ODIS still fails it.
 
-The other six PROV-O examples (`cdif_provenance_core-noQaul`, `core-noQual.v2`, `qualitative`, `qualitative.v2`, `quantitative`, `quantitative.v2`) stay PROV-O, so since 2026-12-03 they are checked by the rules that fit them:
+The eight PROV-O examples (`cdif_provenance_core`, `core-noQaul`, `qualitative` and `quantitative`, each with its `.v2`) stay PROV-O, so since 2026-12-03 they are checked by the rules that fit them:
 
 - **What they declare:** CDIF Core 2.0 only, which is what conformance detection finds.
 - **CDIF Core's schema:** each passes (`FrameAndValidate.py <file> -v --schema ../metadataBuildingBlocks/_sources/profiles/cdifProfile/cdifCore/resolvedSchema.json`) and frames with no triples lost.
-- **The draft CDIF profile for PROV-O, [`implementationTesting/cdifProvORules.shacl`](implementationTesting/cdifProvORules.shacl):** all six conform. The one warning left is on `-noQual`'s `sourceData01`, which has a generation time but no generating activity.
-- **The provenance schema:** they fail it by design.
+- **The draft CDIF profile for PROV-O, [`implementationTesting/cdifProvORules.shacl`](implementationTesting/cdifProvORules.shacl):** all eight conform. The one warning left is on the `-noQual` pair's `sourceData01`, which has a generation time but no generating activity.
+- **The provenance schema:** they fail it by design. Until then the `cdif_provenance_core` pair passed it only because the schema does not look inside `prov:qualifiedGeneration`.
 
 To get there:
 
@@ -143,12 +143,13 @@ Equal counts are the invariant; a shortfall means a node was dropped.
 
 The pull requests merged into `main` have the details.
 
-- **The six PROV-O examples are checked as PROV-O (2026-12-03)** — `cdif_provenance_core-noQaul`,
-  `qualitative` and `quantitative` (each with its `.v2`) declare CDIF Core 2.0 only, pass Core's
+- **The eight PROV-O examples are checked as PROV-O (2026-12-03)** — `cdif_provenance_core`,
+  `core-noQaul`, `qualitative` and `quantitative` (each with its `.v2`) declare CDIF Core 2.0 only, pass Core's
   schema and conform to the draft PROV-O profile `implementationTesting/cdifProvORules.shacl`:
   CDIF activity concepts in `schema:additionalType`, software used rather than an agent, and a
   `prov:used` entry without `@id` made a reference. The frame no longer embeds
-  `prov:wasDerivedFrom`, and the profile counts a qualified usage of a plan as using it. See
+  `prov:wasDerivedFrom`. The profile counts a qualified usage of a plan as using it, and a
+  qualified generation's activity as naming the generator. See
   *Every example is framed on its root dataset*.
 
 - **Activity vocabulary: four activities under GSBPM overarching activities (2026-12-02)** —

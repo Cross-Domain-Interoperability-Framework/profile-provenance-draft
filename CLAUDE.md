@@ -118,13 +118,11 @@ violation counts unchanged).
   2026-12-02 every example has a `schema:Dataset` root (ODIS and the four PROV-O examples were
   restructured, with CDIF Core placeholder values; README, *Every example is framed on its root
   dataset*), and none is an expected mismatch.
-  - Their activities are not cdifProv activities. ODIS still fails the provenance schema, and the
-    `cdif_provenance_core` pair passes it only because the schema does not look inside
-    `prov:qualifiedGeneration`.
-  - The other six PROV-O examples (`core-noQaul`, `core-noQual.v2`, `qualitative*`,
-    `quantitative*`) declare only CDIF Core and fail the provenance schema by design. They are
-    checked against mBB's Core `resolvedSchema.json` (`--schema`), which they pass, and against
-    `implementationTesting/cdifProvORules.shacl`, to which they conform.
+  - Their activities are not cdifProv activities, and ODIS still fails the provenance schema.
+  - The eight PROV-O examples (`cdif_provenance_core*`, `core-noQaul`, `core-noQual.v2`,
+    `qualitative*`, `quantitative*`) declare only CDIF Core and fail the provenance schema by
+    design. They are checked against mBB's Core `resolvedSchema.json` (`--schema`), which they
+    pass, and against `implementationTesting/cdifProvORules.shacl`, to which they conform.
   - Judge a sync by all these results staying where they were.
   - The selection (`pick_main_entity`) is fixed in the validation repo, never here.
 - **An `@id` that is not a valid IRI silently drops the node and its incoming triple** during RDF
