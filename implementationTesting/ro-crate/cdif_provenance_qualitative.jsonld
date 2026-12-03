@@ -38,6 +38,12 @@
       "schema:license": {"@id": "https://creativecommons.org/licenses/by/4.0/"},
       "schema:url": "https://example.org/cdif-prov/themeValidationResult",
       "schema:description": "The outcome of validating theme 01, inferred from coded free-text responses: accepted. The qualitative-assessment scenario of the provenance-approach comparison (implementationTesting/APPROACHES.md), based on examples/cdif_provenance_qualitative.jsonld."
+    },
+    {
+      "@id": "ex:themeValidationResult",
+      "@type": [
+        "schema:Dataset"
+      ]
     }
   ],
   "schema:mentions": [

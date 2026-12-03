@@ -28,9 +28,14 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "hasPart": {
-        "@id": "https://example.org/cdif-prov/sogreenRawDailyWeatherMetadata"
-      },
+      "hasPart": [
+        {
+          "@id": "https://example.org/cdif-prov/sogreenRawDailyWeatherMetadata"
+        },
+        {
+          "@id": "urn:int-esseric:9b46ea10-67eb-4faa-862b-4c38566b0b85"
+        }
+      ],
       "mentions": [
         {
           "@id": "urn:int-esseric:3dcb2a1d-6f90-4a6f-ac6d-40e3d9674330"
@@ -249,6 +254,10 @@
     {
       "@id": "https://gitlab.sikt.no/nsd-no/dataforvaltning/dataprosessering/faggruppe/sogreen-open-meteo/-/blob/6f3b4ce71575c68898d4e23fb52266af5171c698/make_test_locations.py",
       "@type": "SoftwareSourceCode"
+    },
+    {
+      "@id": "urn:int-esseric:9b46ea10-67eb-4faa-862b-4c38566b0b85",
+      "@type": "Dataset"
     }
   ]
 }

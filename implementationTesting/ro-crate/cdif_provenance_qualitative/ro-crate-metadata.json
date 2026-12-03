@@ -28,9 +28,14 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "hasPart": {
-        "@id": "https://example.org/cdif-prov/themeValidationMetadata"
-      },
+      "hasPart": [
+        {
+          "@id": "https://example.org/cdif-prov/themeValidationMetadata"
+        },
+        {
+          "@id": "https://example.org/cdif-prov/themeValidationResult"
+        }
+      ],
       "mentions": [
         {
           "@id": "https://example.org/cdif-prov/textProcessing"
@@ -377,6 +382,10 @@
     {
       "@id": "https://example.org/cdif-prov/analyticalFramework",
       "@type": "HowTo"
+    },
+    {
+      "@id": "https://example.org/cdif-prov/themeValidationResult",
+      "@type": "Dataset"
     }
   ]
 }

@@ -28,9 +28,14 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "hasPart": {
-        "@id": "https://example.org/cdif-prov/climateProfileMetadata"
-      },
+      "hasPart": [
+        {
+          "@id": "https://example.org/cdif-prov/climateProfileMetadata"
+        },
+        {
+          "@id": "https://example.org/cdif-prov/climateProfileDatasetCollection"
+        }
+      ],
       "mentions": [
         {
           "@id": "https://example.org/cdif-prov/climateProfileWorkflow"
@@ -1157,6 +1162,10 @@
     },
     {
       "@id": "https://cds.climate.copernicus.eu/datasets/projections-cordex-domains-single-levels",
+      "@type": "Dataset"
+    },
+    {
+      "@id": "https://example.org/cdif-prov/climateProfileDatasetCollection",
       "@type": "Dataset"
     }
   ]

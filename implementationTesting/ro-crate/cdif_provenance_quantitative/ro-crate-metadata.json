@@ -28,9 +28,14 @@
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "hasPart": {
-        "@id": "https://example.org/cdif-prov/validationMetadata"
-      },
+      "hasPart": [
+        {
+          "@id": "https://example.org/cdif-prov/validationMetadata"
+        },
+        {
+          "@id": "https://example.org/cdif-prov/validationResult"
+        }
+      ],
       "mentions": [
         {
           "@id": "https://example.org/cdif-prov/waterSampling01"
@@ -110,6 +115,9 @@
     {
       "@id": "https://example.org/cdif-prov/waterSample01",
       "@type": "Thing",
+      "additionalType": {
+        "@id": "https://bioschemas.org/Sample"
+      },
       "name": "Filtered water sample",
       "description": "500 mL surface water, filtered at 0.45 µm, kept at 4 °C until analysis."
     },
@@ -842,6 +850,10 @@
     {
       "@id": "https://example.org/cdif-prov/concentrationDeterminationPlan",
       "@type": "HowTo"
+    },
+    {
+      "@id": "https://example.org/cdif-prov/validationResult",
+      "@type": "Dataset"
     }
   ]
 }
