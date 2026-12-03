@@ -41,8 +41,7 @@ ex:climateProfileMetadata a schema1:Collection,
 ex:climateProfileMetadata-record a schema1:Dataset ;
     dcterms:conformsTo <https://w3id.org/cdif/core/2.0>,
         <https://w3id.org/cdif/discovery/2.0>,
-        <https://w3id.org/cdif/manifest/2.0>,
-        <https://w3id.org/cdif/provenance/2.0> ;
+        <https://w3id.org/cdif/manifest/2.0> ;
     schema1:about ex:climateProfileMetadata ;
     schema1:additionalType dcat:CatalogRecord .
 

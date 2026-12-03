@@ -73,14 +73,14 @@ ex:validation a prov:Activity ;
             prov:entity ex:concentration ;
             prov:hadRole ex:InputData ],
         [ a prov:Usage ;
-            prov:entity ex:validationCriterion ;
-            prov:hadRole ex:InputData ],
+            prov:entity ex:analysisSoftware ;
+            prov:hadRole ex:Software ],
         [ a prov:Usage ;
             prov:entity ex:concentrationUncertainty ;
             prov:hadRole ex:InputData ],
         [ a prov:Usage ;
-            prov:entity ex:analysisSoftware ;
-            prov:hadRole ex:Software ] .
+            prov:entity ex:validationCriterion ;
+            prov:hadRole ex:InputData ] .
 
 ex:validationCriterion a schema:CreativeWork,
         prov:Entity ;
@@ -103,8 +103,7 @@ ex:validationMetadata a schema:Dataset,
             prov:activity ex:concentrationRun ] .
 
 ex:validationMetadata-record a schema:Dataset ;
-    dcterms:conformsTo <https://w3id.org/cdif/core/2.0>,
-        <https://w3id.org/cdif/provenance/2.0> ;
+    dcterms:conformsTo <https://w3id.org/cdif/core/2.0> ;
     schema:about ex:validationMetadata ;
     schema:additionalType dcat:CatalogRecord .
 
@@ -174,13 +173,13 @@ ex:absorbanceMeasurement a prov:Activity ;
             prov:hadPlan ex:absorbanceProcedure ;
             prov:hadRole ex:DataCollector ] ;
     prov:qualifiedUsage [ a prov:Usage ;
+            prov:entity ex:spectrophotometer01 ;
+            prov:hadRole ex:Instrument ],
+        [ a prov:Usage ;
             prov:entity ex:waterSample01 ;
             prov:hadRole ex:InputData ],
         [ a prov:Usage ;
             prov:entity ex:cuvette01 ;
-            prov:hadRole ex:Instrument ],
-        [ a prov:Usage ;
-            prov:entity ex:spectrophotometer01 ;
             prov:hadRole ex:Instrument ],
         [ a prov:Usage ;
             prov:entity ex:colourReagent01 ;
@@ -210,11 +209,11 @@ ex:blankCorrection a prov:Activity ;
             prov:hadPlan ex:blankCorrectionSpec ;
             prov:hadRole ex:Researcher ] ;
     prov:qualifiedUsage [ a prov:Usage ;
-            prov:entity ex:absorbanceSource ;
-            prov:hadRole ex:InputData ],
-        [ a prov:Usage ;
             prov:entity ex:analysisSoftware ;
-            prov:hadRole ex:Software ] ;
+            prov:hadRole ex:Software ],
+        [ a prov:Usage ;
+            prov:entity ex:absorbanceSource ;
+            prov:hadRole ex:InputData ] ;
     prov:startedAtTime "2026-11-05T10:21:00+00:00"^^xsd:dateTime .
 
 ex:calibrationCurve a schema:CreativeWork,
@@ -229,14 +228,14 @@ ex:calibrationCurve a schema:CreativeWork,
 ex:calibrationDerivation a prov:Activity ;
     schema:actionStatus schema:CompletedActionStatus ;
     schema:additionalProperty [ a schema:PropertyValue ;
+            schema:name "Treatment of values below the limit of detection" ;
+            schema:propertyID "treatment of values below the limit of detection" ;
+            schema:value "Reported as '<0.02'; no value substituted." ],
+        [ a schema:PropertyValue ;
             schema:name "Calibration slope" ;
             schema:propertyID "calibration slope" ;
             schema:unitText "L/mg" ;
             schema:value 4.12e-01 ],
-        [ a schema:PropertyValue ;
-            schema:name "Treatment of values below the limit of detection" ;
-            schema:propertyID "treatment of values below the limit of detection" ;
-            schema:value "Reported as '<0.02'; no value substituted." ],
         [ a schema:PropertyValue ;
             schema:name "Limit of detection" ;
             schema:propertyID "limit of detection" ;
@@ -260,11 +259,11 @@ ex:calibrationDerivation a prov:Activity ;
             prov:entity ex:calibrationCurve ;
             prov:hadRole ex:InputData ],
         [ a prov:Usage ;
-            prov:entity ex:analysisSoftware ;
-            prov:hadRole ex:Software ],
-        [ a prov:Usage ;
             prov:entity ex:correctedAbsorbance ;
-            prov:hadRole ex:InputData ] ;
+            prov:hadRole ex:InputData ],
+        [ a prov:Usage ;
+            prov:entity ex:analysisSoftware ;
+            prov:hadRole ex:Software ] ;
     prov:startedAtTime "2026-11-05T10:23:14+00:00"^^xsd:dateTime .
 
 ex:concentrationRun a prov:Activity ;
@@ -331,15 +330,15 @@ ex:spectrophotometer01 a schema:Product,
         schema:Thing,
         prov:Entity ;
     schema:additionalProperty [ a schema:PropertyValue ;
-            schema:name "Spectral bandwidth" ;
-            schema:propertyID "spectral bandwidth" ;
-            schema:unitText "nm" ;
-            schema:value 2 ],
-        [ a schema:PropertyValue ;
             schema:name "Measurement wavelength" ;
             schema:propertyID "measurement wavelength" ;
             schema:unitText "nm" ;
-            schema:value 540 ] ;
+            schema:value 540 ],
+        [ a schema:PropertyValue ;
+            schema:name "Spectral bandwidth" ;
+            schema:propertyID "spectral bandwidth" ;
+            schema:unitText "nm" ;
+            schema:value 2 ] ;
     schema:additionalType <https://www.wikidata.org/entity/Q3099911> ;
     schema:category [ a schema:DefinedTerm ;
             schema:name "UV-Vis spectrophotometer" ] ;

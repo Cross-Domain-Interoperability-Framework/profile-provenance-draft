@@ -250,7 +250,10 @@ There is no test suite. After a change:
 - **cdifProv records:** `python FrameAndValidate.py implementationTesting/cdifprov-schemaorg/<name>.json -v`
   passes, and `pyshacl -s provenanceRules.shacl -df json-ld -f human <file>` shows no new results.
 - **Generated PROV-O:** regenerating from cdifProv gives a graph isomorphic to the committed one
-  (`rdflib.compare.isomorphic`), unless the converter or the record changed on purpose.
+  (`rdflib.compare.isomorphic`), unless the converter or the record changed on purpose. Its
+  catalog record declares what its record declares except cdifProvenance, since PROV-O is not the
+  cdifProv form. `FrameAndValidate.py <tree>.jsonld -v --schema` with mBB's CDIF Core
+  `resolvedSchema.json` passes and reports the conformance consistent.
 - **PROV-O profile:** `pyshacl -s implementationTesting/cdifProvORules.shacl` finds no violation in
   any PROV-O file or view, and no warnings beyond those listed above.
 - **RO-Crates:** `rocrate-validator validate -p <profile> -m <crate folder>` (roc-validator

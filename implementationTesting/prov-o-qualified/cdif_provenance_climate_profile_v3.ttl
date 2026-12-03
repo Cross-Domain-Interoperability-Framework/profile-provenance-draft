@@ -42,8 +42,7 @@ ex:climateProfileMetadata a schema:Collection,
 ex:climateProfileMetadata-record a schema:Dataset ;
     dcterms:conformsTo <https://w3id.org/cdif/core/2.0>,
         <https://w3id.org/cdif/discovery/2.0>,
-        <https://w3id.org/cdif/manifest/2.0>,
-        <https://w3id.org/cdif/provenance/2.0> ;
+        <https://w3id.org/cdif/manifest/2.0> ;
     schema:about ex:climateProfileMetadata ;
     schema:additionalType dcat:CatalogRecord .
 
@@ -86,17 +85,17 @@ Converting into a table with a variable per column""" ;
     schema:name "S4: Generate annual climate indicators" ;
     schema:position 1 ;
     prov:qualifiedUsage [ a prov:Usage ;
-            prov:entity <urn:int-esseric:3db57574-77fd-4e6e-a7bf-f835236c1dae> ;
+            prov:entity <https://github.com/CA4EOSC/climate-profile-service/blob/main/copernikus_down.ipynb> ;
+            prov:hadRole ex:Software ],
+        [ a prov:Usage ;
+            prov:entity <urn:int-esseric:1f0408b2-4734-44a5-8160-902d07e4a5a6> ;
             prov:hadRole ex:InputData ],
         [ a prov:Usage ;
             prov:entity <urn:int-esseric:e9dcba37-9694-4cb4-b45c-b17bf1052bc9> ;
             prov:hadRole ex:InputData ],
         [ a prov:Usage ;
-            prov:entity <urn:int-esseric:1f0408b2-4734-44a5-8160-902d07e4a5a6> ;
-            prov:hadRole ex:InputData ],
-        [ a prov:Usage ;
-            prov:entity <https://github.com/CA4EOSC/climate-profile-service/blob/main/copernikus_down.ipynb> ;
-            prov:hadRole ex:Software ] .
+            prov:entity <urn:int-esseric:3db57574-77fd-4e6e-a7bf-f835236c1dae> ;
+            prov:hadRole ex:InputData ] .
 
 <urn:int-esseric:212346bc-26fc-4bfc-9cca-cf05a11b7645-file> a schema:DataDownload ;
     schema:contentUrl "http://www.opengis.net/def/nil/OGC/0/missing" ;
@@ -137,11 +136,11 @@ Converting into a table with a variable per column""" ;
     schema:name "S1: Configure climate data request" ;
     schema:position 1 ;
     prov:qualifiedUsage [ a prov:Usage ;
-            prov:entity <urn:int-esseric:3db57574-77fd-4e6e-a7bf-f835236c1dae> ;
-            prov:hadRole ex:InputData ],
-        [ a prov:Usage ;
             prov:entity <https://github.com/CA4EOSC/climate-profile-service/blob/main/copernikus_down.ipynb> ;
-            prov:hadRole ex:Software ] .
+            prov:hadRole ex:Software ],
+        [ a prov:Usage ;
+            prov:entity <urn:int-esseric:3db57574-77fd-4e6e-a7bf-f835236c1dae> ;
+            prov:hadRole ex:InputData ] .
 
 <urn:int-esseric:611efbd7-69bb-4553-aa59-75e2b3799477> a prov:Activity ;
     schema:additionalType cdifact:Aggregation ;
@@ -149,14 +148,14 @@ Converting into a table with a variable per column""" ;
     schema:name "S3: Merge Cropped Climate Datasets" ;
     schema:position 1 ;
     prov:qualifiedUsage [ a prov:Usage ;
-            prov:entity <urn:int-esseric:7f1974c3-e0cd-4059-9f9e-c728aea4e649> ;
-            prov:hadRole ex:InputData ],
-        [ a prov:Usage ;
             prov:entity <urn:int-esseric:3db57574-77fd-4e6e-a7bf-f835236c1dae> ;
             prov:hadRole ex:InputData ],
         [ a prov:Usage ;
             prov:entity <https://github.com/CA4EOSC/climate-profile-service/blob/main/copernikus_down.ipynb> ;
-            prov:hadRole ex:Software ] .
+            prov:hadRole ex:Software ],
+        [ a prov:Usage ;
+            prov:entity <urn:int-esseric:7f1974c3-e0cd-4059-9f9e-c728aea4e649> ;
+            prov:hadRole ex:InputData ] .
 
 <urn:int-esseric:66996e2b-8bdd-4e3a-8e89-b816bca8c9e1> a schema:PropertyValue ;
     schema:name "json" .
@@ -192,20 +191,20 @@ Converting into a table with a variable per column""" ;
     schema:name "S5: Merge Historical and Scenario Climate Indicators" ;
     schema:position 1 ;
     prov:qualifiedUsage [ a prov:Usage ;
-            prov:entity <urn:int-esseric:1f0408b2-4734-44a5-8160-902d07e4a5a6> ;
-            prov:hadRole ex:InputData ],
-        [ a prov:Usage ;
-            prov:entity <urn:int-esseric:3db57574-77fd-4e6e-a7bf-f835236c1dae> ;
-            prov:hadRole ex:InputData ],
-        [ a prov:Usage ;
             prov:entity <urn:int-esseric:b44de2bc-d250-4150-9e35-6343f75c4398> ;
             prov:hadRole ex:InputData ],
         [ a prov:Usage ;
             prov:entity <urn:int-esseric:0a33c44b-8935-43b6-b27b-80f03f79c5ef> ;
             prov:hadRole ex:InputData ],
         [ a prov:Usage ;
+            prov:entity <urn:int-esseric:3db57574-77fd-4e6e-a7bf-f835236c1dae> ;
+            prov:hadRole ex:InputData ],
+        [ a prov:Usage ;
             prov:entity <https://github.com/CA4EOSC/climate-profile-service/blob/main/copernikus_down.ipynb> ;
-            prov:hadRole ex:Software ] .
+            prov:hadRole ex:Software ],
+        [ a prov:Usage ;
+            prov:entity <urn:int-esseric:1f0408b2-4734-44a5-8160-902d07e4a5a6> ;
+            prov:hadRole ex:InputData ] .
 
 <urn:int-esseric:ae9c5764-7373-4a2d-a749-96e94166ac1b> a schema:PropertyValue ;
     schema:name "Climate Variable" .
@@ -246,11 +245,11 @@ Converting into a table with a variable per column""" ;
     schema:name "S2: Download and crop climate datasets" ;
     schema:position 2 ;
     prov:qualifiedUsage [ a prov:Usage ;
-            prov:entity <urn:int-esseric:3db57574-77fd-4e6e-a7bf-f835236c1dae> ;
-            prov:hadRole ex:InputData ],
-        [ a prov:Usage ;
             prov:entity <https://github.com/CA4EOSC/climate-profile-service/blob/main/copernikus_down.ipynb> ;
-            prov:hadRole ex:Software ] .
+            prov:hadRole ex:Software ],
+        [ a prov:Usage ;
+            prov:entity <urn:int-esseric:3db57574-77fd-4e6e-a7bf-f835236c1dae> ;
+            prov:hadRole ex:InputData ] .
 
 <urn:int-esseric:e9dcba37-9694-4cb4-b45c-b17bf1052bc9-file> a schema:DataDownload ;
     schema:contentUrl "http://www.opengis.net/def/nil/OGC/0/missing" ;
@@ -274,11 +273,11 @@ Converting into a table with a variable per column""" ;
     schema:name "S6.2: Compute Spatial Mean Time Series" ;
     schema:position 2 ;
     prov:qualifiedUsage [ a prov:Usage ;
-            prov:entity <https://github.com/CA4EOSC/climate-profile-service/blob/main/copernikus_down.ipynb> ;
-            prov:hadRole ex:Software ],
-        [ a prov:Usage ;
             prov:entity <urn:int-esseric:8d8c2426-1c8f-4150-80a9-9e30a22f414c> ;
-            prov:hadRole ex:InputData ] .
+            prov:hadRole ex:InputData ],
+        [ a prov:Usage ;
+            prov:entity <https://github.com/CA4EOSC/climate-profile-service/blob/main/copernikus_down.ipynb> ;
+            prov:hadRole ex:Software ] .
 
 <urn:int-esseric:fe988828-2f99-47b0-8cf2-a739c19ae690> a schema:PropertyValue ;
     schema:name "variable_name" .
@@ -380,22 +379,22 @@ Converting into a table with a variable per column""" ;
             prov:entity <urn:int-esseric:212346bc-26fc-4bfc-9cca-cf05a11b7645> ;
             prov:hadRole ex:InputData ],
         [ a prov:Usage ;
-            prov:entity <urn:int-esseric:e9dcba37-9694-4cb4-b45c-b17bf1052bc9> ;
-            prov:hadRole ex:InputData ],
-        [ a prov:Usage ;
-            prov:entity <urn:int-esseric:999a6f60-abef-4bf0-9c28-a2d0d2ee199b> ;
-            prov:hadRole ex:InputData ],
-        [ a prov:Usage ;
-            prov:entity <urn:int-esseric:f4cccd74-9d10-4411-9698-8196e8b3c83f> ;
-            prov:hadRole ex:InputData ],
-        [ a prov:Usage ;
-            prov:entity <urn:int-esseric:8c2bffef-5b2d-4cc6-8074-2f7a7ef7dea8> ;
+            prov:entity <urn:int-esseric:5292d260-7edb-4fce-be40-a266b37706b9> ;
             prov:hadRole ex:InputData ],
         [ a prov:Usage ;
             prov:entity <urn:int-esseric:b608d6a2-505c-4fea-8f81-0d4139cf13ac> ;
             prov:hadRole ex:InputData ],
         [ a prov:Usage ;
-            prov:entity <urn:int-esseric:5292d260-7edb-4fce-be40-a266b37706b9> ;
+            prov:entity <urn:int-esseric:999a6f60-abef-4bf0-9c28-a2d0d2ee199b> ;
+            prov:hadRole ex:InputData ],
+        [ a prov:Usage ;
+            prov:entity <urn:int-esseric:8c2bffef-5b2d-4cc6-8074-2f7a7ef7dea8> ;
+            prov:hadRole ex:InputData ],
+        [ a prov:Usage ;
+            prov:entity <urn:int-esseric:f4cccd74-9d10-4411-9698-8196e8b3c83f> ;
+            prov:hadRole ex:InputData ],
+        [ a prov:Usage ;
+            prov:entity <urn:int-esseric:e9dcba37-9694-4cb4-b45c-b17bf1052bc9> ;
             prov:hadRole ex:InputData ] .
 
 <urn:int-esseric:0a33c44b-8935-43b6-b27b-80f03f79c5ef> a schema:Dataset,
@@ -549,10 +548,10 @@ ex:Software a prov:Role .
         <urn:int-esseric:55bce2b7-b8ac-4496-9826-a688343f9d66>,
         <urn:int-esseric:8d8c2426-1c8f-4150-80a9-9e30a22f414c> ;
     prov:qualifiedUsage [ a prov:Usage ;
-            prov:entity <urn:int-esseric:a0d0b61d-7419-4abb-9897-358df8b85a75> ;
+            prov:entity <urn:int-esseric:8d8c2426-1c8f-4150-80a9-9e30a22f414c> ;
             prov:hadRole ex:InputData ],
         [ a prov:Usage ;
-            prov:entity <urn:int-esseric:8d8c2426-1c8f-4150-80a9-9e30a22f414c> ;
+            prov:entity <urn:int-esseric:a0d0b61d-7419-4abb-9897-358df8b85a75> ;
             prov:hadRole ex:InputData ] .
 
 <urn:int-esseric:23011d98-d87a-493a-b06e-202d3a41242f> a prov:Activity ;

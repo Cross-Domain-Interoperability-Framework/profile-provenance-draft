@@ -29,8 +29,7 @@ ex:sogreenRawDailyWeatherMetadata a schema:Dataset,
             prov:activity <urn:int-esseric:96032b1d-6add-4cb0-8f4c-6e6cb2a03173> ] .
 
 ex:sogreenRawDailyWeatherMetadata-record a schema:Dataset ;
-    dcterms:conformsTo <https://w3id.org/cdif/core/2.0>,
-        <https://w3id.org/cdif/provenance/2.0> ;
+    dcterms:conformsTo <https://w3id.org/cdif/core/2.0> ;
     schema:about ex:sogreenRawDailyWeatherMetadata ;
     schema:additionalType dcat:CatalogRecord .
 
@@ -51,10 +50,10 @@ ex:sogreenRawDailyWeatherMetadata-record a schema:Dataset ;
     prov:endedAtTime "2026-09-21T20:20:00+00:00"^^xsd:dateTime ;
     prov:generated <urn:int-esseric:e9d264d0-e979-43bb-856c-e4c89dde8d44> ;
     prov:qualifiedAssociation [ a prov:Association ;
-            prov:agent <urn:int-esseric:e2a3d6c6-4b9d-44d2-afc1-d42be5a34802> ;
-            prov:hadPlan <https://gitlab.sikt.no/nsd-no/dataforvaltning/dataprosessering/faggruppe/sogreen-open-meteo/-/blob/6f3b4ce71575c68898d4e23fb52266af5171c698/make_test_locations.py> ],
+            prov:agent <urn:int-esseric:56b09350-298d-4a37-b764-889df8d91b43> ],
         [ a prov:Association ;
-            prov:agent <urn:int-esseric:56b09350-298d-4a37-b764-889df8d91b43> ] ;
+            prov:agent <urn:int-esseric:e2a3d6c6-4b9d-44d2-afc1-d42be5a34802> ;
+            prov:hadPlan <https://gitlab.sikt.no/nsd-no/dataforvaltning/dataprosessering/faggruppe/sogreen-open-meteo/-/blob/6f3b4ce71575c68898d4e23fb52266af5171c698/make_test_locations.py> ] ;
     prov:qualifiedUsage [ a prov:Usage ;
             prov:entity <urn:int-esseric:0a2c46eb-f2e4-49ce-919d-13320f7c1bbd> ;
             prov:hadRole ex:InputData ] ;
@@ -93,15 +92,15 @@ ex:InputData a prov:Role .
     prov:endedAtTime "2026-09-22T07:39:01+00:00"^^xsd:dateTime ;
     prov:generated <urn:int-esseric:cf50818c-c272-41d1-898b-9b93e8698c1b> ;
     prov:qualifiedAssociation [ a prov:Association ;
-            prov:agent <urn:int-esseric:56b09350-298d-4a37-b764-889df8d91b43> ],
+            prov:agent <urn:int-esseric:e2a3d6c6-4b9d-44d2-afc1-d42be5a34802> ],
         [ a prov:Association ;
-            prov:agent <urn:int-esseric:e2a3d6c6-4b9d-44d2-afc1-d42be5a34802> ] ;
+            prov:agent <urn:int-esseric:56b09350-298d-4a37-b764-889df8d91b43> ] ;
     prov:qualifiedUsage [ a prov:Usage ;
-            prov:entity <urn:int-esseric:e9d264d0-e979-43bb-856c-e4c89dde8d44> ;
-            prov:hadRole ex:InputData ],
-        [ a prov:Usage ;
             prov:entity <https://archive-api.open-meteo.com/v1/archive> ;
-            prov:hadRole ex:Software ] ;
+            prov:hadRole ex:Software ],
+        [ a prov:Usage ;
+            prov:entity <urn:int-esseric:e9d264d0-e979-43bb-856c-e4c89dde8d44> ;
+            prov:hadRole ex:InputData ] ;
     prov:startedAtTime "2026-09-21T20:07:56+00:00"^^xsd:dateTime .
 
 <urn:int-esseric:e2a3d6c6-4b9d-44d2-afc1-d42be5a34802> a schema:Person,

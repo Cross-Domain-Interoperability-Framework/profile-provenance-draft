@@ -137,13 +137,6 @@
               "@type": [
                 "prov:Usage"
               ],
-              "prov:entity": {"@id": "ex:OREX-803003-0"},
-              "prov:hadRole": {"@id": "ex:InputData"}
-            },
-            {
-              "@type": [
-                "prov:Usage"
-              ],
               "prov:entity": {
                 "@id": "ex:quartzTubes",
                 "@type": [
@@ -162,6 +155,13 @@
                   "prov:Role"
                 ]
               }
+            },
+            {
+              "@type": [
+                "prov:Usage"
+              ],
+              "prov:entity": {"@id": "ex:OREX-803003-0"},
+              "prov:hadRole": {"@id": "ex:InputData"}
             },
             {
               "@type": [
@@ -214,10 +214,10 @@
               "@type": [
                 "schema:PropertyValue"
               ],
-              "schema:name": "Target temperature",
-              "schema:propertyID": {"@id": "ex:param_pyrolysisTemp"},
-              "schema:value": 600,
-              "schema:unitText": "°C"
+              "schema:name": "Heating rate",
+              "schema:propertyID": {"@id": "ex:param_pyrolysisRate"},
+              "schema:value": 10,
+              "schema:unitText": "°C/ms"
             },
             {
               "@type": [
@@ -232,10 +232,10 @@
               "@type": [
                 "schema:PropertyValue"
               ],
-              "schema:name": "Heating rate",
-              "schema:propertyID": {"@id": "ex:param_pyrolysisRate"},
-              "schema:value": 10,
-              "schema:unitText": "°C/ms"
+              "schema:name": "Target temperature",
+              "schema:propertyID": {"@id": "ex:param_pyrolysisTemp"},
+              "schema:value": 600,
+              "schema:unitText": "°C"
             }
           ],
           "schema:additionalType": [
@@ -326,23 +326,6 @@
               "@type": [
                 "schema:PropertyValue"
               ],
-              "schema:name": "Split ratio",
-              "schema:propertyID": {"@id": "ex:param_splitRatio"},
-              "schema:value": "10:1"
-            },
-            {
-              "@type": [
-                "schema:PropertyValue"
-              ],
-              "schema:name": "Carrier gas flow",
-              "schema:propertyID": {"@id": "ex:param_carrierGasFlow"},
-              "schema:value": 1.5,
-              "schema:unitText": "mL/min"
-            },
-            {
-              "@type": [
-                "schema:PropertyValue"
-              ],
               "schema:name": "Inlet temperature",
               "schema:propertyID": {"@id": "ex:param_inletTemp"},
               "schema:value": 300,
@@ -355,6 +338,23 @@
               "schema:name": "Column",
               "schema:propertyID": {"@id": "ex:param_columnType"},
               "schema:value": "Rtx-5ms, 30 m × 0.250 mm × 0.50 µm + 5 m guard"
+            },
+            {
+              "@type": [
+                "schema:PropertyValue"
+              ],
+              "schema:name": "Split ratio",
+              "schema:propertyID": {"@id": "ex:param_splitRatio"},
+              "schema:value": "10:1"
+            },
+            {
+              "@type": [
+                "schema:PropertyValue"
+              ],
+              "schema:name": "Carrier gas flow",
+              "schema:propertyID": {"@id": "ex:param_carrierGasFlow"},
+              "schema:value": 1.5,
+              "schema:unitText": "mL/min"
             }
           ],
           "schema:additionalType": [
@@ -379,6 +379,20 @@
               "@type": [
                 "prov:Usage"
               ],
+              "prov:entity": {"@id": "ex:bennuPyrolysisProducts"},
+              "prov:hadRole": {"@id": "ex:InputData"}
+            },
+            {
+              "@type": [
+                "prov:Usage"
+              ],
+              "prov:entity": {"@id": "ex:helium"},
+              "prov:hadRole": {"@id": "ex:Reagent"}
+            },
+            {
+              "@type": [
+                "prov:Usage"
+              ],
               "prov:entity": {
                 "@id": "ex:gasChromatograph",
                 "@type": [
@@ -392,20 +406,6 @@
                 ]
               },
               "prov:hadRole": {"@id": "ex:Instrument"}
-            },
-            {
-              "@type": [
-                "prov:Usage"
-              ],
-              "prov:entity": {"@id": "ex:helium"},
-              "prov:hadRole": {"@id": "ex:Reagent"}
-            },
-            {
-              "@type": [
-                "prov:Usage"
-              ],
-              "prov:entity": {"@id": "ex:bennuPyrolysisProducts"},
-              "prov:hadRole": {"@id": "ex:InputData"}
             }
           ],
           "prov:generated": {
@@ -440,25 +440,9 @@
               "@type": [
                 "schema:PropertyValue"
               ],
-              "schema:name": "Full scan range",
-              "schema:propertyID": {"@id": "ex:param_scanRange"},
-              "schema:value": "m/z 50–500"
-            },
-            {
-              "@type": [
-                "schema:PropertyValue"
-              ],
               "schema:name": "Ionization mode",
               "schema:propertyID": {"@id": "ex:param_ionizationMode"},
               "schema:value": "electron ionization (EI), positive polarity"
-            },
-            {
-              "@type": [
-                "schema:PropertyValue"
-              ],
-              "schema:name": "MRM target compounds",
-              "schema:propertyID": {"@id": "ex:param_mrmCompoundCount"},
-              "schema:value": 38
             },
             {
               "@type": [
@@ -468,6 +452,22 @@
               "schema:propertyID": "full scan time",
               "schema:value": 0.1,
               "schema:unitText": "s"
+            },
+            {
+              "@type": [
+                "schema:PropertyValue"
+              ],
+              "schema:name": "Full scan range",
+              "schema:propertyID": {"@id": "ex:param_scanRange"},
+              "schema:value": "m/z 50–500"
+            },
+            {
+              "@type": [
+                "schema:PropertyValue"
+              ],
+              "schema:name": "MRM target compounds",
+              "schema:propertyID": {"@id": "ex:param_mrmCompoundCount"},
+              "schema:value": 38
             },
             {
               "@type": [
@@ -501,13 +501,6 @@
               "@type": [
                 "prov:Usage"
               ],
-              "prov:entity": {"@id": "ex:bennuSeparatedEluent"},
-              "prov:hadRole": {"@id": "ex:InputData"}
-            },
-            {
-              "@type": [
-                "prov:Usage"
-              ],
               "prov:entity": {
                 "@id": "ex:tsqMassSpectrometer",
                 "@type": [
@@ -523,6 +516,13 @@
                 "schema:serialNumber": "TSQ96CI2301004"
               },
               "prov:hadRole": {"@id": "ex:Instrument"}
+            },
+            {
+              "@type": [
+                "prov:Usage"
+              ],
+              "prov:entity": {"@id": "ex:bennuSeparatedEluent"},
+              "prov:hadRole": {"@id": "ex:InputData"}
             }
           ]
         }
@@ -551,8 +551,7 @@
       {"@id": "dcat:CatalogRecord"}
     ],
     "dcterms:conformsTo": [
-      {"@id": "https://w3id.org/cdif/core/2.0"},
-      {"@id": "https://w3id.org/cdif/provenance/2.0"}
+      {"@id": "https://w3id.org/cdif/core/2.0"}
     ],
     "schema:about": {"@id": "ex:bennuPyGCMSMetadata"}
   }

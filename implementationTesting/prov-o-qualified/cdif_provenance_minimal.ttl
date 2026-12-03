@@ -36,8 +36,7 @@ ex:line07Migrated a schema:Dataset,
             prov:activity ex:line07Processing ] .
 
 ex:line07Migrated-record a schema:Dataset ;
-    dcterms:conformsTo <https://w3id.org/cdif/core/2.0>,
-        <https://w3id.org/cdif/provenance/2.0> ;
+    dcterms:conformsTo <https://w3id.org/cdif/core/2.0> ;
     schema:about ex:line07Migrated ;
     schema:additionalType dcat:CatalogRecord .
 
@@ -51,11 +50,11 @@ ex:line07Processing a prov:Activity ;
             prov:agent ex:garciaMaria ;
             prov:hadPlan ex:reflectionProcessingFlow ] ;
     prov:qualifiedUsage [ a prov:Usage ;
-            prov:entity ex:seisUnix ;
-            prov:hadRole ex:Software ],
-        [ a prov:Usage ;
             prov:entity ex:line07_raw.segy ;
-            prov:hadRole ex:InputData ] ;
+            prov:hadRole ex:InputData ],
+        [ a prov:Usage ;
+            prov:entity ex:seisUnix ;
+            prov:hadRole ex:Software ] ;
     prov:startedAtTime "2025-01-10T00:00:00+00:00"^^xsd:dateTime .
 
 ex:line07_raw.segy a schema:MediaObject,

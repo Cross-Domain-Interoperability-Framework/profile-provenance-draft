@@ -43,8 +43,7 @@
       {"@id": "dcat:CatalogRecord"}
     ],
     "dcterms:conformsTo": [
-      {"@id": "https://w3id.org/cdif/core/2.0"},
-      {"@id": "https://w3id.org/cdif/provenance/2.0"}
+      {"@id": "https://w3id.org/cdif/core/2.0"}
     ],
     "schema:about": {"@id": "ex:sogreenRawDailyWeatherMetadata"}
   },
@@ -96,20 +95,6 @@
             "prov:Association"
           ],
           "prov:agent": {
-            "@id": "urn:int-esseric:56b09350-298d-4a37-b764-889df8d91b43",
-            "@type": [
-              "schema:Organization",
-              "prov:Organization"
-            ],
-            "schema:name": "Sikt - Norwegian Agency for Shared Services in Education and Research",
-            "schema:url": "https://www.sikt.no/"
-          }
-        },
-        {
-          "@type": [
-            "prov:Association"
-          ],
-          "prov:agent": {
             "@id": "urn:int-esseric:e2a3d6c6-4b9d-44d2-afc1-d42be5a34802",
             "@type": [
               "schema:Person",
@@ -131,9 +116,46 @@
               "schema:email": "benjamin.beuster@sikt.no"
             }
           }
+        },
+        {
+          "@type": [
+            "prov:Association"
+          ],
+          "prov:agent": {
+            "@id": "urn:int-esseric:56b09350-298d-4a37-b764-889df8d91b43",
+            "@type": [
+              "schema:Organization",
+              "prov:Organization"
+            ],
+            "schema:name": "Sikt - Norwegian Agency for Shared Services in Education and Research",
+            "schema:url": "https://www.sikt.no/"
+          }
         }
       ],
       "prov:qualifiedUsage": [
+        {
+          "@type": [
+            "prov:Usage"
+          ],
+          "prov:entity": {
+            "@id": "https://archive-api.open-meteo.com/v1/archive",
+            "@type": [
+              "schema:SoftwareApplication",
+              "prov:Entity"
+            ],
+            "schema:additionalType": [
+              {"@id": "https://www.wikidata.org/entity/Q7397"}
+            ],
+            "schema:description": "Historical reanalysis weather API; model pinned to era5_seamless (ERA5-Land 0.1° + ERA5 0.25°), daily values, wind in m/s, timezone=auto.",
+            "schema:name": "Open-Meteo Historical Weather API"
+          },
+          "prov:hadRole": {
+            "@id": "ex:Software",
+            "@type": [
+              "prov:Role"
+            ]
+          }
+        },
         {
           "@type": [
             "prov:Usage"
@@ -169,6 +191,12 @@
                     "@type": [
                       "prov:Association"
                     ],
+                    "prov:agent": {"@id": "urn:int-esseric:56b09350-298d-4a37-b764-889df8d91b43"}
+                  },
+                  {
+                    "@type": [
+                      "prov:Association"
+                    ],
                     "prov:agent": {"@id": "urn:int-esseric:e2a3d6c6-4b9d-44d2-afc1-d42be5a34802"},
                     "prov:hadPlan": {
                       "@id": "https://gitlab.sikt.no/nsd-no/dataforvaltning/dataprosessering/faggruppe/sogreen-open-meteo/-/blob/6f3b4ce71575c68898d4e23fb52266af5171c698/make_test_locations.py",
@@ -177,12 +205,6 @@
                         "prov:Plan"
                       ]
                     }
-                  },
-                  {
-                    "@type": [
-                      "prov:Association"
-                    ],
-                    "prov:agent": {"@id": "urn:int-esseric:56b09350-298d-4a37-b764-889df8d91b43"}
                   }
                 ],
                 "prov:qualifiedUsage": {
@@ -210,29 +232,6 @@
             }
           },
           "prov:hadRole": {"@id": "ex:InputData"}
-        },
-        {
-          "@type": [
-            "prov:Usage"
-          ],
-          "prov:entity": {
-            "@id": "https://archive-api.open-meteo.com/v1/archive",
-            "@type": [
-              "schema:SoftwareApplication",
-              "prov:Entity"
-            ],
-            "schema:additionalType": [
-              {"@id": "https://www.wikidata.org/entity/Q7397"}
-            ],
-            "schema:description": "Historical reanalysis weather API; model pinned to era5_seamless (ERA5-Land 0.1° + ERA5 0.25°), daily values, wind in m/s, timezone=auto.",
-            "schema:name": "Open-Meteo Historical Weather API"
-          },
-          "prov:hadRole": {
-            "@id": "ex:Software",
-            "@type": [
-              "prov:Role"
-            ]
-          }
         }
       ],
       "prov:startedAtTime": "2026-09-21T20:07:56+00:00"

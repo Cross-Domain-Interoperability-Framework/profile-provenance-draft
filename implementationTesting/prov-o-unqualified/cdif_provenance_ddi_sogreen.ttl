@@ -26,8 +26,7 @@ ex:sogreenRawDailyWeatherMetadata a schema1:Dataset,
     prov:wasGeneratedBy <urn:int-esseric:96032b1d-6add-4cb0-8f4c-6e6cb2a03173> .
 
 ex:sogreenRawDailyWeatherMetadata-record a schema1:Dataset ;
-    dcterms:conformsTo <https://w3id.org/cdif/core/2.0>,
-        <https://w3id.org/cdif/provenance/2.0> ;
+    dcterms:conformsTo <https://w3id.org/cdif/core/2.0> ;
     schema1:about ex:sogreenRawDailyWeatherMetadata ;
     schema1:additionalType dcat:CatalogRecord .
 

@@ -10,6 +10,15 @@
 ex:EPMAAnalysis a prov:Activity ;
     schema1:actionStatus schema1:CompletedActionStatus ;
     schema1:additionalProperty [ a schema1:PropertyValue ;
+            schema1:name "Accelerating voltage" ;
+            schema1:propertyID "accelerating voltage" ;
+            schema1:unitText "kV" ;
+            schema1:value 15 ],
+        [ a schema1:PropertyValue ;
+            schema1:name "Number of analyses" ;
+            schema1:propertyID "number of analyses" ;
+            schema1:value 142 ],
+        [ a schema1:PropertyValue ;
             schema1:name "Beam diameter" ;
             schema1:propertyID "beam diameter" ;
             schema1:value "focused (~1 µm)" ],
@@ -21,16 +30,7 @@ ex:EPMAAnalysis a prov:Activity ;
         [ a schema1:PropertyValue ;
             schema1:name "Matrix correction model" ;
             schema1:propertyID "matrix correction model" ;
-            schema1:value "ZAF (LINEMU MACs)" ],
-        [ a schema1:PropertyValue ;
-            schema1:name "Number of analyses" ;
-            schema1:propertyID "number of analyses" ;
-            schema1:value 142 ],
-        [ a schema1:PropertyValue ;
-            schema1:name "Accelerating voltage" ;
-            schema1:propertyID "accelerating voltage" ;
-            schema1:unitText "kV" ;
-            schema1:value 15 ] ;
+            schema1:value "ZAF (LINEMU MACs)" ] ;
     schema1:additionalType bios:LabProcess,
         cdifact:Measurement ;
     schema1:description "Quantitative WDS electron microprobe analysis of olivine for major and minor elements, at 15 kV and 20 nA: 142 point analyses of oxide concentrations (wt%), with detection limits and analytical totals." ;
@@ -114,8 +114,7 @@ ex:olivineKilaueaIki a schema1:Dataset,
     prov:wasGeneratedBy ex:EPMASession .
 
 ex:olivineKilaueaIki-record a schema1:Dataset ;
-    dcterms:conformsTo <https://w3id.org/cdif/core/2.0>,
-        <https://w3id.org/cdif/provenance/2.0> ;
+    dcterms:conformsTo <https://w3id.org/cdif/core/2.0> ;
     schema1:about ex:olivineKilaueaIki ;
     schema1:additionalType dcat:CatalogRecord .
 

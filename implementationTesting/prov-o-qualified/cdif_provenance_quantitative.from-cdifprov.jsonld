@@ -38,8 +38,7 @@
       {"@id": "dcat:CatalogRecord"}
     ],
     "dcterms:conformsTo": [
-      {"@id": "https://w3id.org/cdif/core/2.0"},
-      {"@id": "https://w3id.org/cdif/provenance/2.0"}
+      {"@id": "https://w3id.org/cdif/core/2.0"}
     ],
     "schema:about": {"@id": "ex:validationMetadata"}
   },
@@ -296,18 +295,18 @@
                     "@type": [
                       "schema:PropertyValue"
                     ],
-                    "schema:name": "Spectral bandwidth",
-                    "schema:propertyID": "spectral bandwidth",
-                    "schema:value": 2,
+                    "schema:name": "Measurement wavelength",
+                    "schema:propertyID": "measurement wavelength",
+                    "schema:value": 540,
                     "schema:unitText": "nm"
                   },
                   {
                     "@type": [
                       "schema:PropertyValue"
                     ],
-                    "schema:name": "Measurement wavelength",
-                    "schema:propertyID": "measurement wavelength",
-                    "schema:value": 540,
+                    "schema:name": "Spectral bandwidth",
+                    "schema:propertyID": "spectral bandwidth",
+                    "schema:value": 2,
                     "schema:unitText": "nm"
                   }
                 ],
@@ -464,6 +463,13 @@
               "@type": [
                 "prov:Usage"
               ],
+              "prov:entity": {"@id": "ex:spectrophotometer01"},
+              "prov:hadRole": {"@id": "ex:Instrument"}
+            },
+            {
+              "@type": [
+                "prov:Usage"
+              ],
               "prov:entity": {"@id": "ex:waterSample01"},
               "prov:hadRole": {"@id": "ex:InputData"}
             },
@@ -483,13 +489,6 @@
                 ],
                 "schema:name": "1 cm quartz cuvette"
               },
-              "prov:hadRole": {"@id": "ex:Instrument"}
-            },
-            {
-              "@type": [
-                "prov:Usage"
-              ],
-              "prov:entity": {"@id": "ex:spectrophotometer01"},
               "prov:hadRole": {"@id": "ex:Instrument"}
             },
             {
@@ -607,13 +606,6 @@
               "@type": [
                 "prov:Usage"
               ],
-              "prov:entity": {"@id": "ex:absorbanceSource"},
-              "prov:hadRole": {"@id": "ex:InputData"}
-            },
-            {
-              "@type": [
-                "prov:Usage"
-              ],
               "prov:entity": {
                 "@id": "ex:analysisSoftware",
                 "@type": [
@@ -634,6 +626,13 @@
                   "prov:Role"
                 ]
               }
+            },
+            {
+              "@type": [
+                "prov:Usage"
+              ],
+              "prov:entity": {"@id": "ex:absorbanceSource"},
+              "prov:hadRole": {"@id": "ex:InputData"}
             }
           ],
           "prov:startedAtTime": "2026-11-05T10:21:00+00:00",
@@ -693,15 +692,15 @@
               "@type": [
                 "prov:Usage"
               ],
-              "prov:entity": {"@id": "ex:analysisSoftware"},
-              "prov:hadRole": {"@id": "ex:Software"}
+              "prov:entity": {"@id": "ex:correctedAbsorbance"},
+              "prov:hadRole": {"@id": "ex:InputData"}
             },
             {
               "@type": [
                 "prov:Usage"
               ],
-              "prov:entity": {"@id": "ex:correctedAbsorbance"},
-              "prov:hadRole": {"@id": "ex:InputData"}
+              "prov:entity": {"@id": "ex:analysisSoftware"},
+              "prov:hadRole": {"@id": "ex:Software"}
             }
           ],
           "prov:startedAtTime": "2026-11-05T10:23:14+00:00",
@@ -728,18 +727,18 @@
               "@type": [
                 "schema:PropertyValue"
               ],
-              "schema:name": "Calibration slope",
-              "schema:propertyID": "calibration slope",
-              "schema:value": 0.412,
-              "schema:unitText": "L/mg"
+              "schema:name": "Treatment of values below the limit of detection",
+              "schema:propertyID": "treatment of values below the limit of detection",
+              "schema:value": "Reported as '<0.02'; no value substituted."
             },
             {
               "@type": [
                 "schema:PropertyValue"
               ],
-              "schema:name": "Treatment of values below the limit of detection",
-              "schema:propertyID": "treatment of values below the limit of detection",
-              "schema:value": "Reported as '<0.02'; no value substituted."
+              "schema:name": "Calibration slope",
+              "schema:propertyID": "calibration slope",
+              "schema:value": 0.412,
+              "schema:unitText": "L/mg"
             },
             {
               "@type": [
@@ -859,16 +858,8 @@
               "@type": [
                 "prov:Usage"
               ],
-              "prov:entity": {
-                "@id": "ex:validationCriterion",
-                "@type": [
-                  "prov:Entity",
-                  "schema:CreativeWork"
-                ],
-                "schema:name": "Acceptance criterion: relative expanded uncertainty at most 10 %",
-                "schema:url": "https://example.org/cdif-prov/methods/acceptance-criterion"
-              },
-              "prov:hadRole": {"@id": "ex:InputData"}
+              "prov:entity": {"@id": "ex:analysisSoftware"},
+              "prov:hadRole": {"@id": "ex:Software"}
             },
             {
               "@type": [
@@ -881,8 +872,16 @@
               "@type": [
                 "prov:Usage"
               ],
-              "prov:entity": {"@id": "ex:analysisSoftware"},
-              "prov:hadRole": {"@id": "ex:Software"}
+              "prov:entity": {
+                "@id": "ex:validationCriterion",
+                "@type": [
+                  "prov:Entity",
+                  "schema:CreativeWork"
+                ],
+                "schema:name": "Acceptance criterion: relative expanded uncertainty at most 10 %",
+                "schema:url": "https://example.org/cdif-prov/methods/acceptance-criterion"
+              },
+              "prov:hadRole": {"@id": "ex:InputData"}
             }
           ],
           "schema:description": "Concentration and its uncertainty checked against the acceptance criterion for the method."

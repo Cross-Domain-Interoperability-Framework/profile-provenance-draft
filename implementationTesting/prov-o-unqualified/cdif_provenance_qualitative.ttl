@@ -123,8 +123,7 @@ ex:themeValidationMetadata a schema1:Dataset,
     prov:wasGeneratedBy ex:themeValidation .
 
 ex:themeValidationMetadata-record a schema1:Dataset ;
-    dcterms:conformsTo <https://w3id.org/cdif/core/2.0>,
-        <https://w3id.org/cdif/provenance/2.0> ;
+    dcterms:conformsTo <https://w3id.org/cdif/core/2.0> ;
     schema1:about ex:themeValidationMetadata ;
     schema1:additionalType dcat:CatalogRecord .
 

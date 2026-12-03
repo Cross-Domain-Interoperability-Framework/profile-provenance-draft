@@ -139,8 +139,7 @@ ex:validationMetadata a schema1:Dataset,
     prov:wasGeneratedBy ex:concentrationRun .
 
 ex:validationMetadata-record a schema1:Dataset ;
-    dcterms:conformsTo <https://w3id.org/cdif/core/2.0>,
-        <https://w3id.org/cdif/provenance/2.0> ;
+    dcterms:conformsTo <https://w3id.org/cdif/core/2.0> ;
     schema1:about ex:validationMetadata ;
     schema1:additionalType dcat:CatalogRecord .
 
@@ -167,15 +166,15 @@ ex:waterSampling01 a prov:Activity ;
 ex:absorbanceMeasurement a prov:Activity ;
     schema1:actionStatus schema1:CompletedActionStatus ;
     schema1:additionalProperty [ a schema1:PropertyValue ;
-            schema1:name "Colour development time" ;
-            schema1:propertyID "colour development time" ;
-            schema1:unitText "min" ;
-            schema1:value 10 ],
-        [ a schema1:PropertyValue ;
             schema1:name "Cuvette path length" ;
             schema1:propertyID "cuvette path length" ;
             schema1:unitText "cm" ;
-            schema1:value 1 ] ;
+            schema1:value 1 ],
+        [ a schema1:PropertyValue ;
+            schema1:name "Colour development time" ;
+            schema1:propertyID "colour development time" ;
+            schema1:unitText "min" ;
+            schema1:value 10 ] ;
     schema1:additionalType cdifact:Measurement ;
     schema1:description "Colour reagent added to an aliquot of the sample; absorbance read at 540 nm against a reagent blank." ;
     schema1:identifier "MEAS-2026-11-05-002" ;
@@ -268,15 +267,15 @@ ex:spectrophotometer01 a schema1:Product,
         schema1:Thing,
         prov:Entity ;
     schema1:additionalProperty [ a schema1:PropertyValue ;
-            schema1:name "Spectral bandwidth" ;
-            schema1:propertyID "spectral bandwidth" ;
-            schema1:unitText "nm" ;
-            schema1:value 2 ],
-        [ a schema1:PropertyValue ;
             schema1:name "Measurement wavelength" ;
             schema1:propertyID "measurement wavelength" ;
             schema1:unitText "nm" ;
-            schema1:value 540 ] ;
+            schema1:value 540 ],
+        [ a schema1:PropertyValue ;
+            schema1:name "Spectral bandwidth" ;
+            schema1:propertyID "spectral bandwidth" ;
+            schema1:unitText "nm" ;
+            schema1:value 2 ] ;
     schema1:additionalType <https://www.wikidata.org/entity/Q3099911> ;
     schema1:category [ a schema1:DefinedTerm ;
             schema1:name "UV-Vis spectrophotometer" ] ;
@@ -285,12 +284,12 @@ ex:spectrophotometer01 a schema1:Product,
             schema1:additionalType <https://www.wikidata.org/entity/Q117802455> ;
             schema1:name "Grating monochromator" ],
         [ a schema1:Product ;
-            schema1:additionalType <https://www.wikidata.org/entity/Q175943> ;
-            schema1:name "Silicon photodiode detector" ],
-        [ a schema1:Product ;
             schema1:additionalType <https://www.wikidata.org/entity/Q1114190>,
                 <https://www.wikidata.org/entity/Q5266198> ;
-            schema1:name "Deuterium and tungsten lamps" ] ;
+            schema1:name "Deuterium and tungsten lamps" ],
+        [ a schema1:Product ;
+            schema1:additionalType <https://www.wikidata.org/entity/Q175943> ;
+            schema1:name "Silicon photodiode detector" ] ;
     schema1:identifier [ a schema1:PropertyValue ;
             schema1:propertyID "manufacturer serial number" ;
             schema1:value "SN-000123" ] ;

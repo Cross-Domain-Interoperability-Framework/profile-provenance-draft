@@ -10,27 +10,27 @@
 ex:EPMAAnalysis a prov:Activity ;
     schema:actionStatus schema:CompletedActionStatus ;
     schema:additionalProperty [ a schema:PropertyValue ;
-            schema:name "Beam diameter" ;
-            schema:propertyID "beam diameter" ;
-            schema:value "focused (~1 µm)" ],
+            schema:name "Accelerating voltage" ;
+            schema:propertyID "accelerating voltage" ;
+            schema:unitText "kV" ;
+            schema:value 15 ],
         [ a schema:PropertyValue ;
             schema:name "Beam current" ;
             schema:propertyID "beam current" ;
             schema:unitText "nA" ;
             schema:value 20 ],
         [ a schema:PropertyValue ;
+            schema:name "Matrix correction model" ;
+            schema:propertyID "matrix correction model" ;
+            schema:value "ZAF (LINEMU MACs)" ],
+        [ a schema:PropertyValue ;
             schema:name "Number of analyses" ;
             schema:propertyID "number of analyses" ;
             schema:value 142 ],
         [ a schema:PropertyValue ;
-            schema:name "Accelerating voltage" ;
-            schema:propertyID "accelerating voltage" ;
-            schema:unitText "kV" ;
-            schema:value 15 ],
-        [ a schema:PropertyValue ;
-            schema:name "Matrix correction model" ;
-            schema:propertyID "matrix correction model" ;
-            schema:value "ZAF (LINEMU MACs)" ] ;
+            schema:name "Beam diameter" ;
+            schema:propertyID "beam diameter" ;
+            schema:value "focused (~1 µm)" ] ;
     schema:additionalType bios:LabProcess,
         cdifact:Measurement ;
     schema:description "Quantitative WDS electron microprobe analysis of olivine for major and minor elements, at 15 kV and 20 nA: 142 point analyses of oxide concentrations (wt%), with detection limits and analytical totals." ;
@@ -44,14 +44,14 @@ ex:EPMAAnalysis a prov:Activity ;
             prov:agent ex:chenWei ;
             prov:hadPlan <https://registry.onegeochemistry.org/methods/jeol-8530f-olivine-v1> ] ;
     prov:qualifiedUsage [ a prov:Usage ;
-            prov:entity ex:probeForEPMA ;
-            prov:hadRole ex:Software ],
-        [ a prov:Usage ;
             prov:entity ex:polishedMountA ;
             prov:hadRole ex:InputData ],
         [ a prov:Usage ;
             prov:entity ex:jeolJXA8530F ;
-            prov:hadRole ex:Instrument ] ;
+            prov:hadRole ex:Instrument ],
+        [ a prov:Usage ;
+            prov:entity ex:probeForEPMA ;
+            prov:hadRole ex:Software ] ;
     prov:startedAtTime "2024-06-10T08:00:00+00:00"^^xsd:dateTime .
 
 ex:EPMASession a prov:Activity ;
@@ -131,8 +131,7 @@ ex:olivineKilaueaIki a schema:Dataset,
             prov:activity ex:EPMASession ] .
 
 ex:olivineKilaueaIki-record a schema:Dataset ;
-    dcterms:conformsTo <https://w3id.org/cdif/core/2.0>,
-        <https://w3id.org/cdif/provenance/2.0> ;
+    dcterms:conformsTo <https://w3id.org/cdif/core/2.0> ;
     schema:about ex:olivineKilaueaIki ;
     schema:additionalType dcat:CatalogRecord .
 
@@ -158,11 +157,11 @@ ex:EPMASamplePreparation a prov:Activity ;
     prov:qualifiedAssociation [ a prov:Association ;
             prov:agent ex:chenWei ] ;
     prov:qualifiedUsage [ a prov:Usage ;
-            prov:entity ex:dentonDV502A ;
-            prov:hadRole ex:Instrument ],
-        [ a prov:Usage ;
             prov:entity ex:KI81-1 ;
-            prov:hadRole ex:InputData ] ;
+            prov:hadRole ex:InputData ],
+        [ a prov:Usage ;
+            prov:entity ex:dentonDV502A ;
+            prov:hadRole ex:Instrument ] ;
     prov:startedAtTime "2024-06-01T00:00:00"^^xsd:dateTime .
 
 ex:Instrument a prov:Role .

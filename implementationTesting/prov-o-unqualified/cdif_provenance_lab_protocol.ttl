@@ -31,10 +31,6 @@ ex:SamplePrep_Protocol a prov:Entity,
 ex:bennuMSDetection a prov:Activity ;
     schema1:actionStatus schema1:CompletedActionStatus ;
     schema1:additionalProperty [ a schema1:PropertyValue ;
-            schema1:name "Full scan range" ;
-            schema1:propertyID ex:param_scanRange ;
-            schema1:value "m/z 50–500" ],
-        [ a schema1:PropertyValue ;
             schema1:name "MRM target compounds" ;
             schema1:propertyID ex:param_mrmCompoundCount ;
             schema1:value 38 ],
@@ -47,6 +43,10 @@ ex:bennuMSDetection a prov:Activity ;
             schema1:name "Ionization mode" ;
             schema1:propertyID ex:param_ionizationMode ;
             schema1:value "electron ionization (EI), positive polarity" ],
+        [ a schema1:PropertyValue ;
+            schema1:name "Full scan range" ;
+            schema1:propertyID ex:param_scanRange ;
+            schema1:value "m/z 50–500" ],
         [ a schema1:PropertyValue ;
             schema1:name "Full scan time" ;
             schema1:propertyID "full scan time" ;
@@ -82,8 +82,7 @@ ex:bennuPyGCMSData a schema1:Dataset,
     prov:wasGeneratedBy ex:bennuPyGCMSRun .
 
 ex:bennuPyGCMSData-record a schema1:Dataset ;
-    dcterms:conformsTo <https://w3id.org/cdif/core/2.0>,
-        <https://w3id.org/cdif/provenance/2.0> ;
+    dcterms:conformsTo <https://w3id.org/cdif/core/2.0> ;
     schema1:about ex:bennuPyGCMSData ;
     schema1:additionalType dcat:CatalogRecord .
 
@@ -148,23 +147,23 @@ ex:OREX-803003-0 a schema1:Thing,
 ex:bennuGCSeparation a prov:Activity ;
     schema1:actionStatus schema1:CompletedActionStatus ;
     schema1:additionalProperty [ a schema1:PropertyValue ;
+            schema1:name "Column" ;
+            schema1:propertyID ex:param_columnType ;
+            schema1:value "Rtx-5ms, 30 m × 0.250 mm × 0.50 µm + 5 m guard" ],
+        [ a schema1:PropertyValue ;
+            schema1:name "Carrier gas flow" ;
+            schema1:propertyID ex:param_carrierGasFlow ;
+            schema1:unitText "mL/min" ;
+            schema1:value 1.5e+00 ],
+        [ a schema1:PropertyValue ;
             schema1:name "Inlet temperature" ;
             schema1:propertyID ex:param_inletTemp ;
             schema1:unitText "°C" ;
             schema1:value 300 ],
         [ a schema1:PropertyValue ;
-            schema1:name "Column" ;
-            schema1:propertyID ex:param_columnType ;
-            schema1:value "Rtx-5ms, 30 m × 0.250 mm × 0.50 µm + 5 m guard" ],
-        [ a schema1:PropertyValue ;
             schema1:name "Split ratio" ;
             schema1:propertyID ex:param_splitRatio ;
-            schema1:value "10:1" ],
-        [ a schema1:PropertyValue ;
-            schema1:name "Carrier gas flow" ;
-            schema1:propertyID ex:param_carrierGasFlow ;
-            schema1:unitText "mL/min" ;
-            schema1:value 1.5e+00 ] ;
+            schema1:value "10:1" ] ;
     schema1:additionalType cdifact:Measurement ;
     schema1:description "Chromatographic separation on an Rtx-5ms column (30 m × 0.250 mm × 0.50 µm, 5 m guard), with split injection 10:1 at 300 °C and helium carrier at 1.500 mL/min. Run time 87.79 min." ;
     schema1:name "GC separation on an Rtx-5ms column" ;

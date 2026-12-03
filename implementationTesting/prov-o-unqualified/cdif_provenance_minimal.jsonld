@@ -34,8 +34,7 @@
       "schema:Dataset"
     ],
     "dcterms:conformsTo": [
-      {"@id": "https://w3id.org/cdif/core/2.0"},
-      {"@id": "https://w3id.org/cdif/provenance/2.0"}
+      {"@id": "https://w3id.org/cdif/core/2.0"}
     ],
     "schema:about": {"@id": "ex:line07Migrated"},
     "schema:additionalType": [
@@ -79,19 +78,6 @@
       },
       "prov:used": [
         {
-          "@id": "ex:seisUnix",
-          "@type": [
-            "prov:Entity",
-            "schema:SoftwareApplication"
-          ],
-          "schema:url": "https://wiki.seismic-unix.org/",
-          "schema:name": "Seismic Unix",
-          "schema:additionalType": [
-            {"@id": "https://www.wikidata.org/entity/Q7397"}
-          ],
-          "schema:version": "44R27"
-        },
-        {
           "@id": "ex:line07_raw.segy",
           "@type": [
             "prov:Entity",
@@ -107,6 +93,19 @@
             "prov:Entity",
             "prov:Plan"
           ]
+        },
+        {
+          "@id": "ex:seisUnix",
+          "@type": [
+            "prov:Entity",
+            "schema:SoftwareApplication"
+          ],
+          "schema:url": "https://wiki.seismic-unix.org/",
+          "schema:name": "Seismic Unix",
+          "schema:additionalType": [
+            {"@id": "https://www.wikidata.org/entity/Q7397"}
+          ],
+          "schema:version": "44R27"
         }
       ],
       "prov:startedAtTime": "2025-01-10T00:00:00+00:00"

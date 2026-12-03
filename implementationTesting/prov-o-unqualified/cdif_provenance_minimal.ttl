@@ -31,8 +31,7 @@ ex:line07Migrated a schema1:Dataset,
     prov:wasGeneratedBy ex:line07Processing .
 
 ex:line07Migrated-record a schema1:Dataset ;
-    dcterms:conformsTo <https://w3id.org/cdif/core/2.0>,
-        <https://w3id.org/cdif/provenance/2.0> ;
+    dcterms:conformsTo <https://w3id.org/cdif/core/2.0> ;
     schema1:about ex:line07Migrated ;
     schema1:additionalType dcat:CatalogRecord .
 
