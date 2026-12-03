@@ -34,7 +34,9 @@ so --omit schema:object@schema:PropertyValue drops just those.
 Boxes take the PROV-O colours: entities yellow, activities blue (a prov:Activity, or any schema.org
 Action type, such as an RO-Crate's CreateAction), agents orange. The nodes of a
 qualified relation (prov:Usage, prov:Generation, prov:Association, ...) are grey, and anything else
-is white.
+is white. The arrows of the diagram's five most frequent predicates each take a colour (ties go
+to the predicate first in alphabetical order), named in the legend; every other arrow is grey. The five are counted
+per diagram, so a predicate's colour can differ from one diagram to the next.
 
 usage:
     python tools/rdfToSvg.py SRC OUT.svg [--base IRI] [--prefix PFX=IRI ...] [--rooted | --root IRI]
@@ -59,6 +61,8 @@ from rdflib.compare import to_canonical_graph
 PROV = rdflib.Namespace("http://www.w3.org/ns/prov#")
 SCHEMA = ("http://schema.org/", "https://schema.org/")
 ENTITY, ACTIVITY, AGENT, INFLUENCE = "#FFFC87", "#9FB1FC", "#FED37F", "#E8E8E8"
+# arrow colours for the five most frequent predicates (Okabe-Ito, distinguishable with colour blindness)
+LINK_COLOURS = ["#0072B2", "#D55E00", "#009E73", "#CC79A7", "#E69F00"]
 AGENTS = {PROV.Agent, PROV.Person, PROV.Organization, PROV.SoftwareAgent}
 ACTIVITIES = {PROV.Activity}
 # (predicate, object type or None) left out of every diagram
@@ -262,16 +266,21 @@ def main():
     for n, i in ids.items():
         if n not in split:
             box(n, i)
+    counts = collections.Counter(curie(p) for _, p, _ in links)
+    top = sorted(counts, key=lambda c: (-counts[c], c))[:len(LINK_COLOURS)]
+    colour = dict(zip(top, LINK_COLOURS))
     for k, (s, p, o) in enumerate(links):
         target = ids[o]
         if o in split:
             target = f"{ids[o]}_{k}"
             box(o, target, dashed=True)
+        c = colour.get(curie(p))
+        attrs = f'label="{esc(curie(p))}"' + (f', color="{c}", fontcolor="{c}", penwidth=1.6' if c else "")
         if o not in split and dist.get(o, -1) >= 0 and dist[o] < dist.get(s, dist[o]):
             # o is nearer the root: lay the arrow out from o, drawn pointing at o as before
-            out.append(f'  {target} -> {ids[s]} [label="{esc(curie(p))}", dir=back];')
+            out.append(f'  {target} -> {ids[s]} [{attrs}, dir=back];')
         else:
-            out.append(f'  {ids[s]} -> {target} [label="{esc(curie(p))}"];')
+            out.append(f'  {ids[s]} -> {target} [{attrs}];')
     # the note on what is left out, then a legend of the box colours and borders
     rows = []
     if hidden:
@@ -286,6 +295,11 @@ def main():
                 'prov:Activity or a schema.org Action; agent: a prov:Agent, schema:Person or '
                 'schema:Organization; qualified relation: prov:Usage, prov:Generation, '
                 'prov:Association, ...</TD></TR>')
+    if top:
+        rows.append('<TR><TD ALIGN="LEFT" COLSPAN="6">arrows, this diagram\'s most frequent: '
+                    + ", ".join(f'<FONT COLOR="{colour[c]}"><B>—— {esc(c)}</B></FONT> ({counts[c]})'
+                                for c in top)
+                    + '; other arrows grey</TD></TR>')
     out.append(f'  labelloc=t; labeljust=l; fontname="Helvetica"; fontsize=10; '
                f'label=<<TABLE BORDER="0" CELLSPACING="4" CELLPADDING="3">{"".join(rows)}</TABLE>>;')
     out.append("}")

@@ -193,6 +193,10 @@ python tools/rdfToSvg.py implementationTesting/prov-o-qualified/cdif_provenance_
 - **Parameters:** every diagram leaves out `schema:additionalProperty` and the PropertyValues in a
   crate step's `object`, with the values only they reach; `--omit PREDICATE[@TYPE]` leaves out more.
   `--parameters` keeps them.
+- **Arrow colours:** the arrows of a diagram's five most frequent predicates each take a colour
+  (Okabe–Ito, readable with colour blindness), named with their counts in the legend; the other
+  arrows are grey. The five are counted per diagram, so a predicate's colour can differ between
+  diagrams.
 
 ## PROV-JSON
 
