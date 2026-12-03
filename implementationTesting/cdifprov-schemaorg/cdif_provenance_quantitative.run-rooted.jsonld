@@ -179,19 +179,29 @@
                 "@type": [
                   "schema:Product"
                 ],
-                "schema:name": "Deuterium and tungsten lamps"
+                "schema:name": "Deuterium and tungsten lamps",
+                "schema:additionalType": [
+                  {"@id": "https://www.wikidata.org/entity/Q5266198"},
+                  {"@id": "https://www.wikidata.org/entity/Q1114190"}
+                ]
               },
               {
                 "@type": [
                   "schema:Product"
                 ],
-                "schema:name": "Grating monochromator"
+                "schema:name": "Grating monochromator",
+                "schema:additionalType": [
+                  {"@id": "https://www.wikidata.org/entity/Q117802455"}
+                ]
               },
               {
                 "@type": [
                   "schema:Product"
                 ],
-                "schema:name": "Silicon photodiode detector"
+                "schema:name": "Silicon photodiode detector",
+                "schema:additionalType": [
+                  {"@id": "https://www.wikidata.org/entity/Q175943"}
+                ]
               }
             ]
           },

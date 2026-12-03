@@ -236,16 +236,30 @@
     {
       "@id": "https://example.org/cdif-prov/spectrophotometer01-hasPart-1",
       "@type": "Product",
+      "additionalType": [
+        {
+          "@id": "https://www.wikidata.org/entity/Q5266198"
+        },
+        {
+          "@id": "https://www.wikidata.org/entity/Q1114190"
+        }
+      ],
       "name": "Deuterium and tungsten lamps"
     },
     {
       "@id": "https://example.org/cdif-prov/spectrophotometer01-hasPart-2",
       "@type": "Product",
+      "additionalType": {
+        "@id": "https://www.wikidata.org/entity/Q117802455"
+      },
       "name": "Grating monochromator"
     },
     {
       "@id": "https://example.org/cdif-prov/spectrophotometer01-hasPart-3",
       "@type": "Product",
+      "additionalType": {
+        "@id": "https://www.wikidata.org/entity/Q175943"
+      },
       "name": "Silicon photodiode detector"
     },
     {

@@ -272,18 +272,18 @@
                     "@type": [
                       "schema:PropertyValue"
                     ],
-                    "schema:name": "Measurement wavelength",
-                    "schema:propertyID": "measurement wavelength",
-                    "schema:value": 540,
+                    "schema:name": "Spectral bandwidth",
+                    "schema:propertyID": "spectral bandwidth",
+                    "schema:value": 2,
                     "schema:unitText": "nm"
                   },
                   {
                     "@type": [
                       "schema:PropertyValue"
                     ],
-                    "schema:name": "Spectral bandwidth",
-                    "schema:propertyID": "spectral bandwidth",
-                    "schema:value": 2,
+                    "schema:name": "Measurement wavelength",
+                    "schema:propertyID": "measurement wavelength",
+                    "schema:value": 540,
                     "schema:unitText": "nm"
                   }
                 ],
@@ -300,17 +300,27 @@
                     "@type": [
                       "schema:Product"
                     ],
+                    "schema:additionalType": [
+                      {"@id": "https://www.wikidata.org/entity/Q175943"}
+                    ],
                     "schema:name": "Silicon photodiode detector"
                   },
                   {
                     "@type": [
                       "schema:Product"
                     ],
+                    "schema:additionalType": [
+                      {"@id": "https://www.wikidata.org/entity/Q117802455"}
+                    ],
                     "schema:name": "Grating monochromator"
                   },
                   {
                     "@type": [
                       "schema:Product"
+                    ],
+                    "schema:additionalType": [
+                      {"@id": "https://www.wikidata.org/entity/Q1114190"},
+                      {"@id": "https://www.wikidata.org/entity/Q5266198"}
                     ],
                     "schema:name": "Deuterium and tungsten lamps"
                   }
@@ -453,26 +463,15 @@
               "@type": [
                 "prov:Usage"
               ],
-              "prov:entity": {"@id": "ex:waterSample01"},
-              "prov:hadRole": {"@id": "ex:InputData"}
+              "prov:entity": {"@id": "ex:spectrophotometer01"},
+              "prov:hadRole": {"@id": "ex:Instrument"}
             },
             {
               "@type": [
                 "prov:Usage"
               ],
-              "prov:entity": {
-                "@id": "ex:cuvette01",
-                "@type": [
-                  "prov:Entity",
-                  "schema:Thing",
-                  "schema:Product"
-                ],
-                "schema:additionalType": [
-                  {"@id": "https://www.wikidata.org/entity/Q3099911"}
-                ],
-                "schema:name": "1 cm quartz cuvette"
-              },
-              "prov:hadRole": {"@id": "ex:Instrument"}
+              "prov:entity": {"@id": "ex:waterSample01"},
+              "prov:hadRole": {"@id": "ex:InputData"}
             },
             {
               "@type": [
@@ -496,7 +495,18 @@
               "@type": [
                 "prov:Usage"
               ],
-              "prov:entity": {"@id": "ex:spectrophotometer01"},
+              "prov:entity": {
+                "@id": "ex:cuvette01",
+                "@type": [
+                  "prov:Entity",
+                  "schema:Thing",
+                  "schema:Product"
+                ],
+                "schema:additionalType": [
+                  {"@id": "https://www.wikidata.org/entity/Q3099911"}
+                ],
+                "schema:name": "1 cm quartz cuvette"
+              },
               "prov:hadRole": {"@id": "ex:Instrument"}
             }
           ],
@@ -596,6 +606,13 @@
               "@type": [
                 "prov:Usage"
               ],
+              "prov:entity": {"@id": "ex:absorbanceSource"},
+              "prov:hadRole": {"@id": "ex:InputData"}
+            },
+            {
+              "@type": [
+                "prov:Usage"
+              ],
               "prov:entity": {
                 "@id": "ex:analysisSoftware",
                 "@type": [
@@ -616,13 +633,6 @@
                   "prov:Role"
                 ]
               }
-            },
-            {
-              "@type": [
-                "prov:Usage"
-              ],
-              "prov:entity": {"@id": "ex:absorbanceSource"},
-              "prov:hadRole": {"@id": "ex:InputData"}
             }
           ],
           "prov:startedAtTime": "2026-11-05T10:21:00+00:00",
@@ -682,15 +692,15 @@
               "@type": [
                 "prov:Usage"
               ],
-              "prov:entity": {"@id": "ex:calibrationCurve"},
-              "prov:hadRole": {"@id": "ex:InputData"}
+              "prov:entity": {"@id": "ex:analysisSoftware"},
+              "prov:hadRole": {"@id": "ex:Software"}
             },
             {
               "@type": [
                 "prov:Usage"
               ],
-              "prov:entity": {"@id": "ex:analysisSoftware"},
-              "prov:hadRole": {"@id": "ex:Software"}
+              "prov:entity": {"@id": "ex:calibrationCurve"},
+              "prov:hadRole": {"@id": "ex:InputData"}
             }
           ],
           "prov:startedAtTime": "2026-11-05T10:23:14+00:00",
@@ -717,6 +727,14 @@
               "@type": [
                 "schema:PropertyValue"
               ],
+              "schema:name": "Treatment of values below the limit of detection",
+              "schema:propertyID": "treatment of values below the limit of detection",
+              "schema:value": "Reported as '<0.02'; no value substituted."
+            },
+            {
+              "@type": [
+                "schema:PropertyValue"
+              ],
               "schema:name": "Calibration slope",
               "schema:propertyID": "calibration slope",
               "schema:value": 0.412,
@@ -726,9 +744,10 @@
               "@type": [
                 "schema:PropertyValue"
               ],
-              "schema:name": "Treatment of values below the limit of detection",
-              "schema:propertyID": "treatment of values below the limit of detection",
-              "schema:value": "Reported as '<0.02'; no value substituted."
+              "schema:name": "Limit of detection",
+              "schema:propertyID": "limit of detection",
+              "schema:value": 0.02,
+              "schema:unitText": "mg/L"
             },
             {
               "@type": [
@@ -737,15 +756,6 @@
               "schema:name": "Calibration intercept",
               "schema:propertyID": "calibration intercept",
               "schema:value": 0.003
-            },
-            {
-              "@type": [
-                "schema:PropertyValue"
-              ],
-              "schema:name": "Limit of detection",
-              "schema:propertyID": "limit of detection",
-              "schema:value": 0.02,
-              "schema:unitText": "mg/L"
             }
           ]
         },
@@ -841,13 +851,6 @@
               "@type": [
                 "prov:Usage"
               ],
-              "prov:entity": {"@id": "ex:concentrationUncertainty"},
-              "prov:hadRole": {"@id": "ex:InputData"}
-            },
-            {
-              "@type": [
-                "prov:Usage"
-              ],
               "prov:entity": {
                 "@id": "ex:validationCriterion",
                 "@type": [
@@ -871,6 +874,13 @@
                 "prov:Usage"
               ],
               "prov:entity": {"@id": "ex:concentration"},
+              "prov:hadRole": {"@id": "ex:InputData"}
+            },
+            {
+              "@type": [
+                "prov:Usage"
+              ],
+              "prov:entity": {"@id": "ex:concentrationUncertainty"},
               "prov:hadRole": {"@id": "ex:InputData"}
             }
           ],

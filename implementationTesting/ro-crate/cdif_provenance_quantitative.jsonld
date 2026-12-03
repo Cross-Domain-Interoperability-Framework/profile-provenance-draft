@@ -259,6 +259,10 @@
                     "@type": [
                       "schema:Product"
                     ],
+                    "schema:additionalType": [
+                      {"@id": "https://www.wikidata.org/entity/Q5266198"},
+                      {"@id": "https://www.wikidata.org/entity/Q1114190"}
+                    ],
                     "schema:name": "Deuterium and tungsten lamps"
                   },
                   {
@@ -266,12 +270,18 @@
                     "@type": [
                       "schema:Product"
                     ],
+                    "schema:additionalType": [
+                      {"@id": "https://www.wikidata.org/entity/Q117802455"}
+                    ],
                     "schema:name": "Grating monochromator"
                   },
                   {
                     "@id": "ex:spectrophotometer01-hasPart-3",
                     "@type": [
                       "schema:Product"
+                    ],
+                    "schema:additionalType": [
+                      {"@id": "https://www.wikidata.org/entity/Q175943"}
                     ],
                     "schema:name": "Silicon photodiode detector"
                   }

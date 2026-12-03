@@ -214,18 +214,18 @@
                   "@type": [
                     "schema:PropertyValue"
                   ],
-                  "schema:name": "Measurement wavelength",
-                  "schema:propertyID": "measurement wavelength",
-                  "schema:value": 540,
+                  "schema:name": "Spectral bandwidth",
+                  "schema:propertyID": "spectral bandwidth",
+                  "schema:value": 2,
                   "schema:unitText": "nm"
                 },
                 {
                   "@type": [
                     "schema:PropertyValue"
                   ],
-                  "schema:name": "Spectral bandwidth",
-                  "schema:propertyID": "spectral bandwidth",
-                  "schema:value": 2,
+                  "schema:name": "Measurement wavelength",
+                  "schema:propertyID": "measurement wavelength",
+                  "schema:value": 540,
                   "schema:unitText": "nm"
                 }
               ],
@@ -242,17 +242,27 @@
                   "@type": [
                     "schema:Product"
                   ],
+                  "schema:additionalType": [
+                    {"@id": "https://www.wikidata.org/entity/Q175943"}
+                  ],
                   "schema:name": "Silicon photodiode detector"
                 },
                 {
                   "@type": [
                     "schema:Product"
                   ],
+                  "schema:additionalType": [
+                    {"@id": "https://www.wikidata.org/entity/Q117802455"}
+                  ],
                   "schema:name": "Grating monochromator"
                 },
                 {
                   "@type": [
                     "schema:Product"
+                  ],
+                  "schema:additionalType": [
+                    {"@id": "https://www.wikidata.org/entity/Q1114190"},
+                    {"@id": "https://www.wikidata.org/entity/Q5266198"}
                   ],
                   "schema:name": "Deuterium and tungsten lamps"
                 }
@@ -334,6 +344,7 @@
             {"@id": "ex:analyst01"}
           ],
           "prov:used": [
+            {"@id": "ex:spectrophotometer01"},
             {"@id": "ex:waterSample01"},
             {
               "@id": "ex:absorbanceProcedure",
@@ -341,18 +352,6 @@
                 "prov:Entity",
                 "prov:Plan"
               ]
-            },
-            {
-              "@id": "ex:cuvette01",
-              "@type": [
-                "prov:Entity",
-                "schema:Thing",
-                "schema:Product"
-              ],
-              "schema:additionalType": [
-                {"@id": "https://www.wikidata.org/entity/Q3099911"}
-              ],
-              "schema:name": "1 cm quartz cuvette"
             },
             {
               "@id": "ex:colourReagent01",
@@ -366,7 +365,18 @@
               ],
               "schema:name": "Colour-forming reagent, 2 mL"
             },
-            {"@id": "ex:spectrophotometer01"}
+            {
+              "@id": "ex:cuvette01",
+              "@type": [
+                "prov:Entity",
+                "schema:Thing",
+                "schema:Product"
+              ],
+              "schema:additionalType": [
+                {"@id": "https://www.wikidata.org/entity/Q3099911"}
+              ],
+              "schema:name": "1 cm quartz cuvette"
+            }
           ],
           "prov:startedAtTime": "2026-11-05T10:18:00+00:00",
           "schema:description": "Colour reagent added to an aliquot of the sample; absorbance read at 540 nm against a reagent blank.",
@@ -436,6 +446,7 @@
           "prov:endedAtTime": "2026-11-05T10:21:04+00:00",
           "prov:wasAssociatedWith": {"@id": "ex:analyst01"},
           "prov:used": [
+            {"@id": "ex:absorbanceSource"},
             {
               "@id": "ex:analysisSoftware",
               "@type": [
@@ -456,8 +467,7 @@
                 "prov:Entity",
                 "prov:Plan"
               ]
-            },
-            {"@id": "ex:absorbanceSource"}
+            }
           ],
           "prov:startedAtTime": "2026-11-05T10:21:00+00:00",
           "schema:description": "Reagent-blank absorbance subtracted from the sample absorbance.",
@@ -487,6 +497,7 @@
           "prov:wasAssociatedWith": {"@id": "ex:analyst01"},
           "prov:used": [
             {"@id": "ex:correctedAbsorbance"},
+            {"@id": "ex:analysisSoftware"},
             {"@id": "ex:calibrationCurve"},
             {
               "@id": "ex:calibrationRelationship",
@@ -494,8 +505,7 @@
                 "prov:Entity",
                 "prov:Plan"
               ]
-            },
-            {"@id": "ex:analysisSoftware"}
+            }
           ],
           "prov:startedAtTime": "2026-11-05T10:23:14+00:00",
           "schema:description": "Concentration computed from corrected absorbance with the calibration curve.",
@@ -515,6 +525,14 @@
               "@type": [
                 "schema:PropertyValue"
               ],
+              "schema:name": "Treatment of values below the limit of detection",
+              "schema:propertyID": "treatment of values below the limit of detection",
+              "schema:value": "Reported as '<0.02'; no value substituted."
+            },
+            {
+              "@type": [
+                "schema:PropertyValue"
+              ],
               "schema:name": "Calibration slope",
               "schema:propertyID": "calibration slope",
               "schema:value": 0.412,
@@ -524,9 +542,10 @@
               "@type": [
                 "schema:PropertyValue"
               ],
-              "schema:name": "Treatment of values below the limit of detection",
-              "schema:propertyID": "treatment of values below the limit of detection",
-              "schema:value": "Reported as '<0.02'; no value substituted."
+              "schema:name": "Limit of detection",
+              "schema:propertyID": "limit of detection",
+              "schema:value": 0.02,
+              "schema:unitText": "mg/L"
             },
             {
               "@type": [
@@ -535,15 +554,6 @@
               "schema:name": "Calibration intercept",
               "schema:propertyID": "calibration intercept",
               "schema:value": 0.003
-            },
-            {
-              "@type": [
-                "schema:PropertyValue"
-              ],
-              "schema:name": "Limit of detection",
-              "schema:propertyID": "limit of detection",
-              "schema:value": 0.02,
-              "schema:unitText": "mg/L"
             }
           ]
         },
@@ -605,7 +615,6 @@
           "schema:position": 7,
           "prov:wasAssociatedWith": {"@id": "ex:analyst01"},
           "prov:used": [
-            {"@id": "ex:concentrationUncertainty"},
             {
               "@id": "ex:validationCriterion",
               "@type": [
@@ -616,7 +625,8 @@
               "schema:url": "https://example.org/cdif-prov/methods/acceptance-criterion"
             },
             {"@id": "ex:analysisSoftware"},
-            {"@id": "ex:concentration"}
+            {"@id": "ex:concentration"},
+            {"@id": "ex:concentrationUncertainty"}
           ],
           "schema:description": "Concentration and its uncertainty checked against the acceptance criterion for the method."
         }
