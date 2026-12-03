@@ -104,7 +104,8 @@ ex:themeValidationMetadata-record a schema1:Dataset ;
     schema1:about ex:themeValidationMetadata ;
     schema1:additionalType dcat:CatalogRecord .
 
-ex:themeValidationResult a prov:Entity .
+ex:themeValidationResult a schema1:Dataset,
+        prov:Entity .
 
 ex:codingUncertainty a schema1:Thing,
         prov:Entity ;

@@ -8,6 +8,7 @@
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "cdifact": "https://w3id.org/cdif/concepts/provenance/activity/",
     "wd": "https://www.wikidata.org/entity/",
+    "bios": "https://bioschemas.org/",
     "prov:endedAtTime": {"@type": "xsd:dateTime"},
     "prov:generatedAtTime": {"@type": "xsd:dateTime"},
     "prov:invalidatedAtTime": {"@type": "xsd:dateTime"},
@@ -78,6 +79,9 @@
           "@id": "ex:waterSample01",
           "@type": [
             "prov:Entity"
+          ],
+          "schema:additionalType": [
+            {"@id": "bios:Sample"}
           ],
           "rdfs:label": "Filtered water sample",
           "prov:wasGeneratedBy": [

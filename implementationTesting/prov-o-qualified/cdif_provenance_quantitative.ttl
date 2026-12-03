@@ -23,6 +23,7 @@
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix cdifact: <https://w3id.org/cdif/concepts/provenance/activity/> .                    # + illustrative
 @prefix wd:      <https://www.wikidata.org/entity/> .                                       # + illustrative
+@prefix bios:    <https://bioschemas.org/> .                                                # + illustrative
 
 # --- Agents ---------------------------------------------------------------------------------
 
@@ -55,6 +56,7 @@ ex:waterSampling01 a prov:Activity ;                                      # + il
     prov:qualifiedAssociation [ a prov:Association ; prov:agent ex:analyst01 ; prov:hadRole ex:Sampler ] .
 
 ex:waterSample01 a prov:Entity ;                                          # + illustrative
+    schema:additionalType bios:Sample ;
     rdfs:label "Filtered water sample" ;
     prov:qualifiedGeneration [ a prov:Generation ; prov:activity ex:waterSampling01 ;
                                prov:atTime "2026-11-04T08:15:00Z"^^xsd:dateTime ] ;

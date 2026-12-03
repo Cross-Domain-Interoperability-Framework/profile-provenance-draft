@@ -514,7 +514,10 @@
             ],
             "schema:object": [
               {
-                "@id": "https://cds.climate.copernicus.eu/datasets/projections-cordex-domains-single-levels"
+                "@id": "https://cds.climate.copernicus.eu/datasets/projections-cordex-domains-single-levels",
+                "@type": [
+                  "schema:Dataset"
+                ]
               }
             ],
             "schema:result": [

@@ -59,7 +59,8 @@
       "prov:generated": {
         "@id": "ex:themeValidationResult",
         "@type": [
-          "prov:Entity"
+          "prov:Entity",
+          "schema:Dataset"
         ]
       },
       "prov:wasAssociatedWith": {
@@ -159,6 +160,28 @@
       },
       "prov:used": [
         {
+          "@id": "ex:codingUncertainty",
+          "@type": [
+            "prov:Entity",
+            "schema:Thing"
+          ],
+          "schema:additionalProperty": [
+            {
+              "@type": [
+                "schema:PropertyValue"
+              ],
+              "schema:name": "Inter-coder agreement (Cohen's kappa)",
+              "schema:propertyID": "Cohen's kappa",
+              "schema:value": 0.78
+            }
+          ],
+          "schema:name": "Coding uncertainty",
+          "schema:additionalType": [
+            {"@id": "ex:UncertaintyObject"}
+          ],
+          "schema:description": "Agreement between the first coding and an independent second coding."
+        },
+        {
           "@id": "ex:theme01",
           "@type": [
             "prov:Entity",
@@ -250,28 +273,6 @@
               ]
             }
           }
-        },
-        {
-          "@id": "ex:codingUncertainty",
-          "@type": [
-            "prov:Entity",
-            "schema:Thing"
-          ],
-          "schema:additionalProperty": [
-            {
-              "@type": [
-                "schema:PropertyValue"
-              ],
-              "schema:name": "Inter-coder agreement (Cohen's kappa)",
-              "schema:propertyID": "Cohen's kappa",
-              "schema:value": 0.78
-            }
-          ],
-          "schema:name": "Coding uncertainty",
-          "schema:additionalType": [
-            {"@id": "ex:UncertaintyObject"}
-          ],
-          "schema:description": "Agreement between the first coding and an independent second coding."
         }
       ]
     }

@@ -5,7 +5,8 @@
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "dcterms": "http://purl.org/dc/terms/",
     "cdifact": "https://w3id.org/cdif/concepts/provenance/activity/",
-    "wd": "https://www.wikidata.org/entity/"
+    "wd": "https://www.wikidata.org/entity/",
+    "bios": "https://bioschemas.org/"
   },
   "entity": {
     "ex:riverReach01": {
@@ -16,6 +17,10 @@
       "prov:label": "River reach the water was taken from"
     },
     "ex:waterSample01": {
+      "schema:additionalType": {
+        "$": "bios:Sample",
+        "type": "xsd:QName"
+      },
       "prov:label": "Filtered water sample"
     },
     "ex:spectrophotometer01": {

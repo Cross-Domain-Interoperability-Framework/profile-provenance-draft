@@ -4,6 +4,7 @@
     "prov": "http://www.w3.org/ns/prov#",
     "dcterms": "http://purl.org/dc/terms/",
     "dcat": "http://www.w3.org/ns/dcat#",
+    "bios": "https://bioschemas.org/",
     "cdifact": "https://w3id.org/cdif/concepts/provenance/activity/",
     "ex": "https://example.org/cdif-prov/"
   },
@@ -85,9 +86,17 @@
       "schema:Thing"
     ],
     "schema:name": "Filtered water sample",
-    "schema:description": "500 mL surface water, filtered at 0.45 µm, kept at 4 °C until analysis."
+    "schema:description": "500 mL surface water, filtered at 0.45 µm, kept at 4 °C until analysis.",
+    "schema:additionalType": [
+      {"@id": "bios:Sample"}
+    ]
   },
-  "schema:result": {"@id": "ex:validationResult"},
+  "schema:result": {
+    "@id": "ex:validationResult",
+    "@type": [
+      "schema:Dataset"
+    ]
+  },
   "schema:actionProcess": {
     "@id": "ex:concentrationRunProcedure",
     "@type": [

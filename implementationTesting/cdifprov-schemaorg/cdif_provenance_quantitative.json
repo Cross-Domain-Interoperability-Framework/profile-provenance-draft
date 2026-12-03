@@ -110,6 +110,11 @@
           "prov:Entity",
           "schema:Thing"
         ],
+        "schema:additionalType": [
+          {
+            "@id": "bios:Sample"
+          }
+        ],
         "schema:name": "Filtered water sample",
         "schema:description": "500 mL surface water, filtered at 0.45 µm, kept at 4 °C until analysis."
       }
@@ -869,7 +874,10 @@
               }
             ],
             "schema:result": {
-              "@id": "ex:validationResult"
+              "@id": "ex:validationResult",
+              "@type": [
+                "schema:Dataset"
+              ]
             },
             "schema:instrument": [
               {

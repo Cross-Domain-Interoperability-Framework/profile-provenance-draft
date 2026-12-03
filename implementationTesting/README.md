@@ -225,11 +225,10 @@ pyshacl -s implementationTesting/cdifProvORules.shacl -f human implementationTes
 ```
 
 Every PROV-O file here conforms, qualified or plain, and so does each view (DDI-CDI, ProvONE,
-P-Plan, SOSA), alone or merged with the master. The warnings left are true: the master's
-`ex:analysisSoftware` is a `prov:SoftwareAgent` (as in the Dagstuhl source); five entities in
-four cdifProv records say nothing about what they are (three are bare `{@id}` references, and
-`ex:waterSample01` is only a `schema:Thing`); and a view on its own lacks the entity types the
-master gives. Activities are found by
+P-Plan, SOSA), alone or merged with the master. No file made from a cdifProv record has a
+warning. The warnings left are in the master and the views: the master's `ex:analysisSoftware`
+is a `prov:SoftwareAgent` (as in the Dagstuhl source), and a view on its own lacks the entity types
+the master gives. Activities are found by
 `rdf:type prov:Activity` or by a PROV-O property, so a ProvONE execution is checked. A DDI-CDI step,
 a P-Plan activity on its own, or a SOSA observation is not, unless RDFS inference over its ontology
 types it `prov:Activity`. Entities and agents are checked against CDIF's conventions only: CDIF

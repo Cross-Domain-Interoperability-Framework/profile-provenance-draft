@@ -1,3 +1,4 @@
+@prefix bios: <https://bioschemas.org/> .
 @prefix cdifact: <https://w3id.org/cdif/concepts/provenance/activity/> .
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
@@ -75,11 +76,11 @@ ex:validation a prov:Activity ;
             prov:entity ex:concentration ;
             prov:hadRole ex:InputData ],
         [ a prov:Usage ;
-            prov:entity ex:analysisSoftware ;
-            prov:hadRole ex:Software ],
-        [ a prov:Usage ;
             prov:entity ex:validationCriterion ;
-            prov:hadRole ex:InputData ] .
+            prov:hadRole ex:InputData ],
+        [ a prov:Usage ;
+            prov:entity ex:analysisSoftware ;
+            prov:hadRole ex:Software ] .
 
 ex:validationCriterion a schema:CreativeWork,
         prov:Entity ;
@@ -106,7 +107,8 @@ ex:validationMetadata-record a schema:Dataset ;
     schema:about ex:validationMetadata ;
     schema:additionalType dcat:CatalogRecord .
 
-ex:validationResult a prov:Entity ;
+ex:validationResult a schema:Dataset,
+        prov:Entity ;
     prov:qualifiedGeneration [ a prov:Generation ;
             prov:activity ex:concentrationRun ] .
 
@@ -174,10 +176,10 @@ ex:absorbanceMeasurement a prov:Activity ;
             prov:entity ex:colourReagent01 ;
             prov:hadRole ex:Reagent ],
         [ a prov:Usage ;
-            prov:entity ex:spectrophotometer01 ;
+            prov:entity ex:cuvette01 ;
             prov:hadRole ex:Instrument ],
         [ a prov:Usage ;
-            prov:entity ex:cuvette01 ;
+            prov:entity ex:spectrophotometer01 ;
             prov:hadRole ex:Instrument ],
         [ a prov:Usage ;
             prov:entity ex:waterSample01 ;
@@ -226,18 +228,18 @@ ex:calibrationCurve a schema:CreativeWork,
 ex:calibrationDerivation a prov:Activity ;
     schema:actionStatus schema:CompletedActionStatus ;
     schema:additionalProperty [ a schema:PropertyValue ;
-            schema:name "Calibration intercept" ;
-            schema:propertyID "calibration intercept" ;
-            schema:value 3e-03 ],
+            schema:name "Treatment of values below the limit of detection" ;
+            schema:propertyID "treatment of values below the limit of detection" ;
+            schema:value "Reported as '<0.02'; no value substituted." ],
         [ a schema:PropertyValue ;
             schema:name "Calibration slope" ;
             schema:propertyID "calibration slope" ;
             schema:unitText "L/mg" ;
             schema:value 4.12e-01 ],
         [ a schema:PropertyValue ;
-            schema:name "Treatment of values below the limit of detection" ;
-            schema:propertyID "treatment of values below the limit of detection" ;
-            schema:value "Reported as '<0.02'; no value substituted." ],
+            schema:name "Calibration intercept" ;
+            schema:propertyID "calibration intercept" ;
+            schema:value 3e-03 ],
         [ a schema:PropertyValue ;
             schema:name "Limit of detection" ;
             schema:propertyID "limit of detection" ;
@@ -254,10 +256,10 @@ ex:calibrationDerivation a prov:Activity ;
             prov:hadPlan ex:calibrationRelationship ;
             prov:hadRole ex:Researcher ] ;
     prov:qualifiedUsage [ a prov:Usage ;
-            prov:entity ex:correctedAbsorbance ;
+            prov:entity ex:calibrationCurve ;
             prov:hadRole ex:InputData ],
         [ a prov:Usage ;
-            prov:entity ex:calibrationCurve ;
+            prov:entity ex:correctedAbsorbance ;
             prov:hadRole ex:InputData ],
         [ a prov:Usage ;
             prov:entity ex:analysisSoftware ;
@@ -317,36 +319,36 @@ ex:instrumentCalibration01 a prov:Activity ;
             prov:agent ex:analyst01 ;
             prov:hadRole ex:DataCollector ] ;
     prov:qualifiedUsage [ a prov:Usage ;
-            prov:entity ex:calibrationStandards01 ;
-            prov:hadRole ex:Reagent ],
-        [ a prov:Usage ;
             prov:entity ex:spectrophotometer01 ;
-            prov:hadRole ex:Instrument ] ;
+            prov:hadRole ex:Instrument ],
+        [ a prov:Usage ;
+            prov:entity ex:calibrationStandards01 ;
+            prov:hadRole ex:Reagent ] ;
     prov:startedAtTime "2026-11-05T09:40:00+00:00"^^xsd:dateTime .
 
 ex:spectrophotometer01 a schema:Product,
         schema:Thing,
         prov:Entity ;
     schema:additionalProperty [ a schema:PropertyValue ;
-            schema:name "Measurement wavelength" ;
-            schema:propertyID "measurement wavelength" ;
-            schema:unitText "nm" ;
-            schema:value 540 ],
-        [ a schema:PropertyValue ;
             schema:name "Spectral bandwidth" ;
             schema:propertyID "spectral bandwidth" ;
             schema:unitText "nm" ;
-            schema:value 2 ] ;
+            schema:value 2 ],
+        [ a schema:PropertyValue ;
+            schema:name "Measurement wavelength" ;
+            schema:propertyID "measurement wavelength" ;
+            schema:unitText "nm" ;
+            schema:value 540 ] ;
     schema:additionalType <https://www.wikidata.org/entity/Q3099911> ;
     schema:category [ a schema:DefinedTerm ;
             schema:name "UV-Vis spectrophotometer" ] ;
     schema:description "Double-beam UV-Vis spectrophotometer, 190-1100 nm." ;
     schema:hasPart [ a schema:Thing ;
+            schema:name "Grating monochromator" ],
+        [ a schema:Thing ;
             schema:name "Deuterium and tungsten lamps" ],
         [ a schema:Thing ;
-            schema:name "Silicon photodiode detector" ],
-        [ a schema:Thing ;
-            schema:name "Grating monochromator" ] ;
+            schema:name "Silicon photodiode detector" ] ;
     schema:identifier [ a schema:PropertyValue ;
             schema:propertyID "manufacturer serial number" ;
             schema:value "SN-000123" ] ;
@@ -413,6 +415,7 @@ ex:analysisSoftware a schema:SoftwareApplication,
 
 ex:waterSample01 a schema:Thing,
         prov:Entity ;
+    schema:additionalType bios:Sample ;
     schema:description "500 mL surface water, filtered at 0.45 µm, kept at 4 °C until analysis." ;
     schema:name "Filtered water sample" ;
     prov:qualifiedGeneration [ a prov:Generation ;

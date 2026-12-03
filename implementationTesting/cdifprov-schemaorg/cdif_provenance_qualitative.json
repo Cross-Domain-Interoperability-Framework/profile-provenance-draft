@@ -391,7 +391,10 @@
       ],
       "schema:result": [
         {
-          "@id": "ex:themeValidationResult"
+          "@id": "ex:themeValidationResult",
+          "@type": [
+            "schema:Dataset"
+          ]
         }
       ]
     }

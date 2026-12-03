@@ -1,5 +1,6 @@
 {
   "@context": {
+    "bios": "https://bioschemas.org/",
     "cdifact": "https://w3id.org/cdif/concepts/provenance/activity/",
     "dcat": "http://www.w3.org/ns/dcat#",
     "dcterms": "http://purl.org/dc/terms/",
@@ -144,6 +145,9 @@
             "prov:Entity",
             "schema:Thing"
           ],
+          "schema:additionalType": [
+            {"@id": "bios:Sample"}
+          ],
           "schema:name": "Filtered water sample",
           "schema:description": "500 mL surface water, filtered at 0.45 µm, kept at 4 °C until analysis."
         },
@@ -167,7 +171,8 @@
       "prov:generated": {
         "@id": "ex:validationResult",
         "@type": [
-          "prov:Entity"
+          "prov:Entity",
+          "schema:Dataset"
         ]
       },
       "dcterms:hasPart": [
@@ -185,18 +190,6 @@
           "prov:endedAtTime": "2026-11-05T10:05:00+00:00",
           "prov:wasAssociatedWith": {"@id": "ex:analyst01"},
           "prov:used": [
-            {
-              "@id": "ex:calibrationStandards01",
-              "@type": [
-                "prov:Entity",
-                "schema:ChemicalSubstance",
-                "schema:Thing"
-              ],
-              "schema:additionalType": [
-                {"@id": "https://www.wikidata.org/entity/Q2356542"}
-              ],
-              "schema:name": "Certified calibration standards, 0-2 mg/L, lot CS-0042"
-            },
             {
               "@id": "ex:spectrophotometer01",
               "@type": [
@@ -221,18 +214,18 @@
                   "@type": [
                     "schema:PropertyValue"
                   ],
-                  "schema:name": "Measurement wavelength",
-                  "schema:propertyID": "measurement wavelength",
-                  "schema:value": 540,
+                  "schema:name": "Spectral bandwidth",
+                  "schema:propertyID": "spectral bandwidth",
+                  "schema:value": 2,
                   "schema:unitText": "nm"
                 },
                 {
                   "@type": [
                     "schema:PropertyValue"
                   ],
-                  "schema:name": "Spectral bandwidth",
-                  "schema:propertyID": "spectral bandwidth",
-                  "schema:value": 2,
+                  "schema:name": "Measurement wavelength",
+                  "schema:propertyID": "measurement wavelength",
+                  "schema:value": 540,
                   "schema:unitText": "nm"
                 }
               ],
@@ -249,6 +242,12 @@
                   "@type": [
                     "schema:Thing"
                   ],
+                  "schema:name": "Grating monochromator"
+                },
+                {
+                  "@type": [
+                    "schema:Thing"
+                  ],
                   "schema:name": "Deuterium and tungsten lamps"
                 },
                 {
@@ -256,12 +255,6 @@
                     "schema:Thing"
                   ],
                   "schema:name": "Silicon photodiode detector"
-                },
-                {
-                  "@type": [
-                    "schema:Thing"
-                  ],
-                  "schema:name": "Grating monochromator"
                 }
               ],
               "schema:manufacturer": {
@@ -277,6 +270,18 @@
                 "schema:name": "SP-1000"
               },
               "schema:owner": {"@id": "ex:laboratory01"}
+            },
+            {
+              "@id": "ex:calibrationStandards01",
+              "@type": [
+                "prov:Entity",
+                "schema:ChemicalSubstance",
+                "schema:Thing"
+              ],
+              "schema:additionalType": [
+                {"@id": "https://www.wikidata.org/entity/Q2356542"}
+              ],
+              "schema:name": "Certified calibration standards, 0-2 mg/L, lot CS-0042"
             }
           ],
           "prov:startedAtTime": "2026-11-05T09:40:00+00:00",
@@ -341,7 +346,6 @@
               ],
               "schema:name": "Colour-forming reagent, 2 mL"
             },
-            {"@id": "ex:spectrophotometer01"},
             {
               "@id": "ex:cuvette01",
               "@type": [
@@ -354,6 +358,7 @@
               ],
               "schema:name": "1 cm quartz cuvette"
             },
+            {"@id": "ex:spectrophotometer01"},
             {"@id": "ex:waterSample01"},
             {
               "@id": "ex:absorbanceProcedure",
@@ -481,7 +486,6 @@
           "prov:endedAtTime": "2026-11-05T10:23:18+00:00",
           "prov:wasAssociatedWith": {"@id": "ex:analyst01"},
           "prov:used": [
-            {"@id": "ex:correctedAbsorbance"},
             {"@id": "ex:calibrationCurve"},
             {
               "@id": "ex:calibrationRelationship",
@@ -490,6 +494,7 @@
                 "prov:Plan"
               ]
             },
+            {"@id": "ex:correctedAbsorbance"},
             {"@id": "ex:analysisSoftware"}
           ],
           "prov:startedAtTime": "2026-11-05T10:23:14+00:00",
@@ -510,9 +515,9 @@
               "@type": [
                 "schema:PropertyValue"
               ],
-              "schema:name": "Calibration intercept",
-              "schema:propertyID": "calibration intercept",
-              "schema:value": 0.003
+              "schema:name": "Treatment of values below the limit of detection",
+              "schema:propertyID": "treatment of values below the limit of detection",
+              "schema:value": "Reported as '<0.02'; no value substituted."
             },
             {
               "@type": [
@@ -527,9 +532,9 @@
               "@type": [
                 "schema:PropertyValue"
               ],
-              "schema:name": "Treatment of values below the limit of detection",
-              "schema:propertyID": "treatment of values below the limit of detection",
-              "schema:value": "Reported as '<0.02'; no value substituted."
+              "schema:name": "Calibration intercept",
+              "schema:propertyID": "calibration intercept",
+              "schema:value": 0.003
             },
             {
               "@type": [
@@ -602,7 +607,6 @@
           "prov:used": [
             {"@id": "ex:concentrationUncertainty"},
             {"@id": "ex:concentration"},
-            {"@id": "ex:analysisSoftware"},
             {
               "@id": "ex:validationCriterion",
               "@type": [
@@ -611,7 +615,8 @@
               ],
               "schema:name": "Acceptance criterion: relative expanded uncertainty at most 10 %",
               "schema:url": "https://example.org/cdif-prov/methods/acceptance-criterion"
-            }
+            },
+            {"@id": "ex:analysisSoftware"}
           ],
           "schema:description": "Concentration and its uncertainty checked against the acceptance criterion for the method."
         }

@@ -6,7 +6,8 @@
 @prefix schema1: <http://schema.org/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://cds.climate.copernicus.eu/datasets/projections-cordex-domains-single-levels> a prov:Entity .
+<https://cds.climate.copernicus.eu/datasets/projections-cordex-domains-single-levels> a schema1:Dataset,
+        prov:Entity .
 
 ex:climateProfileMetadata a schema1:Collection,
         schema1:Dataset,
