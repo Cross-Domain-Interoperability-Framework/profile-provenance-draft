@@ -80,9 +80,6 @@
           "schema:propertyID": "int.esseric",
           "schema:value": "cf50818c-c272-41d1-898b-9b93e8698c1b"
         },
-        "prov:wasGeneratedBy": [
-          {"@id": "urn:int-esseric:96032b1d-6add-4cb0-8f4c-6e6cb2a03173"}
-        ],
         "prov:generatedAtTime": "2026-09-22T07:39:01+00:00",
         "schema:url": "http://www.opengis.net/def/nil/OGC/0/missing"
       },
@@ -94,7 +91,44 @@
             "prov:Organization"
           ],
           "schema:name": "Sikt - Norwegian Agency for Shared Services in Education and Research",
-          "schema:url": "https://www.sikt.no/"
+          "schema:url": "https://www.sikt.no/",
+          "@reverse": {
+            "prov:wasAssociatedWith": {
+              "@id": "urn:int-esseric:3dcb2a1d-6f90-4a6f-ac6d-40e3d9674330",
+              "@type": [
+                "prov:Activity"
+              ],
+              "schema:additionalType": [
+                {"@id": "http://unece.org/5.5-DeriveNewVariablesAndUnits"},
+                {"@id": "cdifact:VariableAndUnitDerivation"}
+              ],
+              "schema:description": "Build the id, coordinate and interview-date file the downloads run on. Test run: 100 cases sampled from the CRONOS3 file with synthetic coordinates. Production: geo-impute the postcodes of all 9,677 respondents into id,latitude,longitude,interview_date (D7.1).",
+              "schema:name": "Prepare the location file",
+              "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
+              "prov:endedAtTime": "2026-09-21T20:20:00+00:00",
+              "prov:generated": {"@id": "urn:int-esseric:e9d264d0-e979-43bb-856c-e4c89dde8d44"},
+              "prov:wasAssociatedWith": {"@id": "urn:int-esseric:e2a3d6c6-4b9d-44d2-afc1-d42be5a34802"},
+              "prov:used": [
+                {
+                  "@id": "https://gitlab.sikt.no/nsd-no/dataforvaltning/dataprosessering/faggruppe/sogreen-open-meteo/-/blob/6f3b4ce71575c68898d4e23fb52266af5171c698/make_test_locations.py",
+                  "@type": [
+                    "prov:Entity",
+                    "prov:Plan"
+                  ]
+                },
+                {
+                  "@id": "urn:int-esseric:0a2c46eb-f2e4-49ce-919d-13320f7c1bbd",
+                  "@type": [
+                    "prov:Entity",
+                    "schema:Dataset"
+                  ],
+                  "schema:description": "Restricted (non-public) CRONOS3 wave 6 file with the SoGreen module, merged with the respondents' postcodes: 9,677 respondents in 11 countries, 150 columns. Only the columns used by this workflow are documented here. Source of ids and interview dates for the test locations; input to the geo-imputation for the production run.",
+                  "schema:name": "CRONOS3 SoGreen respondents with postcodes"
+                }
+              ],
+              "prov:startedAtTime": "2026-09-21T20:20:00+00:00"
+            }
+          }
         },
         {
           "@id": "urn:int-esseric:e2a3d6c6-4b9d-44d2-afc1-d42be5a34802",
@@ -128,46 +162,6 @@
           ],
           "schema:description": "TEST INPUT. 100 CRONOS3 ids sampled by country (at least one per country, rest proportional) with their real interview date and a random coordinate inside the country's bounding box. The coordinates are synthetic stand-ins for the D7.1 geo-imputed points and must not be read as respondent locations. Postcodes are not carried over.",
           "schema:name": "Test locations – 100 synthetic points",
-          "prov:wasGeneratedBy": [
-            {
-              "@id": "urn:int-esseric:3dcb2a1d-6f90-4a6f-ac6d-40e3d9674330",
-              "@type": [
-                "prov:Activity"
-              ],
-              "schema:additionalType": [
-                {"@id": "http://unece.org/5.5-DeriveNewVariablesAndUnits"},
-                {"@id": "cdifact:VariableAndUnitDerivation"}
-              ],
-              "schema:description": "Build the id, coordinate and interview-date file the downloads run on. Test run: 100 cases sampled from the CRONOS3 file with synthetic coordinates. Production: geo-impute the postcodes of all 9,677 respondents into id,latitude,longitude,interview_date (D7.1).",
-              "schema:name": "Prepare the location file",
-              "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
-              "prov:endedAtTime": "2026-09-21T20:20:00+00:00",
-              "prov:generated": {"@id": "urn:int-esseric:e9d264d0-e979-43bb-856c-e4c89dde8d44"},
-              "prov:wasAssociatedWith": [
-                {"@id": "urn:int-esseric:e2a3d6c6-4b9d-44d2-afc1-d42be5a34802"},
-                {"@id": "urn:int-esseric:56b09350-298d-4a37-b764-889df8d91b43"}
-              ],
-              "prov:used": [
-                {
-                  "@id": "https://gitlab.sikt.no/nsd-no/dataforvaltning/dataprosessering/faggruppe/sogreen-open-meteo/-/blob/6f3b4ce71575c68898d4e23fb52266af5171c698/make_test_locations.py",
-                  "@type": [
-                    "prov:Entity",
-                    "prov:Plan"
-                  ]
-                },
-                {
-                  "@id": "urn:int-esseric:0a2c46eb-f2e4-49ce-919d-13320f7c1bbd",
-                  "@type": [
-                    "prov:Entity",
-                    "schema:Dataset"
-                  ],
-                  "schema:description": "Restricted (non-public) CRONOS3 wave 6 file with the SoGreen module, merged with the respondents' postcodes: 9,677 respondents in 11 countries, 150 columns. Only the columns used by this workflow are documented here. Source of ids and interview dates for the test locations; input to the geo-imputation for the production run.",
-                  "schema:name": "CRONOS3 SoGreen respondents with postcodes"
-                }
-              ],
-              "prov:startedAtTime": "2026-09-21T20:20:00+00:00"
-            }
-          ],
           "prov:generatedAtTime": "2026-09-21T20:20:00+00:00"
         },
         {

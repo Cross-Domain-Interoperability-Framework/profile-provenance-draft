@@ -56,10 +56,11 @@ settled. It now follows them:
 - **Plans are named, not described.** Each HowTo used to carry the plan's IRI as its `@id`. Now the
   HowTo is the procedure as performed, with its own `@id` and the plan in `schema:isBasedOn`. Its
   name, description, URL, times and cost stay on the HowTo.
-- **Steps have no activity types.** A step's `schema:additionalType` is string-only, so the CDIF
-  activity types that each activity had (`cdifact:Calibration`, `cdifact:Measurement`, and so on)
-  would be literals there, and are left out. The run keeps `cdifact:Analysis` and the sampling
-  `cdifact:Sampling`.
+- **Steps have activity types.** Each step carries the CDIF activity concept its activity had
+  (`cdifact:Calibration`, `cdifact:Measurement`, and so on), as the run (`cdifact:Analysis`) and
+  the sampling (`cdifact:Sampling`) do. When the steps form was first written, a step's
+  `schema:additionalType` took strings only, so these were left out; metadataBuildingBlocks #165
+  lets it take a concept IRI.
 - **Added:** a `propertyID` on every parameter value, and a contact point for the analyst.
 
 ## Files
@@ -68,7 +69,7 @@ settled. It now follows them:
 |---|---|---|---|
 | **cdifProv** (master for this page) | [cdifprov-schemaorg/cdif\_provenance\_quantitative.json](cdifprov-schemaorg/cdif_provenance_quantitative.json), [run-rooted tree](cdifprov-schemaorg/cdif_provenance_quantitative.run-rooted.jsonld) | hand-written, then restructured as above | `FrameAndValidate.py -v` against cdifProvenance 2.0: passes; conformance consistent (provenance 2.0; not core 2.0, since the dataset has no identifier); 404 triples, all kept by framing; `provenanceRules.shacl` (advanced): conforms, no results; key counts = triple counts |
 | **PROV-O, qualified** | [prov-o-qualified/cdif\_provenance\_quantitative.from-cdifprov.ttl](prov-o-qualified/cdif_provenance_quantitative.from-cdifprov.ttl), [.jsonld](prov-o-qualified/cdif_provenance_quantitative.from-cdifprov.jsonld) | generated: `python tools/cdifProvToProvO.py <cdifProv> <out.ttl> --generated` | 450 triples: 9 activities (the 7 steps in the run's `dcterms:hasPart`), 7 generations, 20 usages, 10 associations (5 with a plan), 2 `prov:atLocation`; 7 `prov:generated`, each activity to what it generates; the tree is isomorphic under rdflib and pyld |
-| **PROV-O, plain** | [prov-o-unqualified/cdif\_provenance\_quantitative.from-cdifprov.ttl](prov-o-unqualified/cdif_provenance_quantitative.from-cdifprov.ttl), [.jsonld](prov-o-unqualified/cdif_provenance_quantitative.from-cdifprov.jsonld) | generated: the same with `--unqualified` | 344 triples; the roles are lost, and each plan is a `prov:used` of its activity; `--unqualify` of the qualified file gives the same graph; the tree is isomorphic |
+| **PROV-O, plain** | [prov-o-unqualified/cdif\_provenance\_quantitative.from-cdifprov.ttl](prov-o-unqualified/cdif_provenance_quantitative.from-cdifprov.ttl), [.jsonld](prov-o-unqualified/cdif_provenance_quantitative.from-cdifprov.jsonld) | generated: the same with `--unqualified` | 337 triples; the roles are lost, and each plan is a `prov:used` of its activity; `--unqualify` of the qualified file gives the same graph; the tree is isomorphic |
 | **RO-Crate 1.1** | [ro-crate/cdif\_provenance\_quantitative/ro-crate-metadata.json](ro-crate/cdif_provenance_quantitative/ro-crate-metadata.json), [tree](ro-crate/cdif_provenance_quantitative.jsonld) | written from the cdifProv file | 64 entities; 345 triples; the tree is isomorphic. `rocrate-validator` 0.14.0, `-p ro-crate-1.1 -m` (metadata only): every REQUIRED check passes; 6 RECOMMENDED checks fail, listed below |
 
 The PROV-O files are named `.from-cdifprov` because the comparison's master,
@@ -131,6 +132,7 @@ association.
   `ex:Datacollector`; it is now `ex:DataCollector`.
 - **"Step is part of the run" is now expressible in cdifProv**, through the step form; the matrix in
   APPROACHES.md changes from ✘ to ✔. The cost is that a planned step done twice is two steps.
-- **A step cannot take an activity type.** As in the lab-protocol scenario, a step's
-  `schema:additionalType` takes strings only, not an activity-vocabulary IRI, so the steps lose the
-  activity types that the separate activities had.
+- **A step can take an activity type.** At first it could not: as in the lab-protocol scenario, a
+  step's `schema:additionalType` took strings only, so the steps lost the activity types that the
+  separate activities had. metadataBuildingBlocks #165 lets it take a concept IRI, and each step
+  now has its CDIF activity concept.

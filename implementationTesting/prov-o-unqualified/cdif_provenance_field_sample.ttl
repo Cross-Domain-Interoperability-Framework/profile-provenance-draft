@@ -7,45 +7,6 @@
 @prefix schema1: <http://schema.org/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-ex:EPMAAnalysis a prov:Activity ;
-    schema1:actionStatus schema1:CompletedActionStatus ;
-    schema1:additionalProperty [ a schema1:PropertyValue ;
-            schema1:name "Matrix correction model" ;
-            schema1:propertyID "matrix correction model" ;
-            schema1:value "ZAF (LINEMU MACs)" ],
-        [ a schema1:PropertyValue ;
-            schema1:name "Number of analyses" ;
-            schema1:propertyID "number of analyses" ;
-            schema1:value 142 ],
-        [ a schema1:PropertyValue ;
-            schema1:name "Accelerating voltage" ;
-            schema1:propertyID "accelerating voltage" ;
-            schema1:unitText "kV" ;
-            schema1:value 15 ],
-        [ a schema1:PropertyValue ;
-            schema1:name "Beam diameter" ;
-            schema1:propertyID "beam diameter" ;
-            schema1:value "focused (~1 µm)" ],
-        [ a schema1:PropertyValue ;
-            schema1:name "Beam current" ;
-            schema1:propertyID "beam current" ;
-            schema1:unitText "nA" ;
-            schema1:value 20 ] ;
-    schema1:additionalType bios:LabProcess,
-        cdifact:Measurement ;
-    schema1:description "Quantitative WDS electron microprobe analysis of olivine for major and minor elements, at 15 kV and 20 nA: 142 point analyses of oxide concentrations (wt%), with detection limits and analytical totals." ;
-    schema1:name "EPMA major element analysis of olivine" ;
-    prov:atLocation [ a schema1:Place,
-                prov:Location ;
-            schema1:name "Electron Microprobe Laboratory, Department of Earth Sciences, Example University" ] ;
-    prov:endedAtTime "2024-06-10T17:30:00+00:00"^^xsd:dateTime ;
-    prov:startedAtTime "2024-06-10T08:00:00+00:00"^^xsd:dateTime ;
-    prov:used ex:jeolJXA8530F,
-        ex:polishedMountA,
-        ex:probeForEPMA,
-        <https://registry.onegeochemistry.org/methods/jeol-8530f-olivine-v1> ;
-    prov:wasAssociatedWith ex:chenWei .
-
 ex:EPMASamplePreparation a prov:Activity ;
     schema1:actionStatus schema1:CompletedActionStatus ;
     schema1:additionalType bios:LabProcess,
@@ -73,6 +34,45 @@ ex:KI81Drilling a prov:Activity ;
     prov:generated ex:KI81-1 ;
     prov:used ex:kilaueaIkiLavaLake ;
     prov:wasAssociatedWith ex:USGS .
+
+ex:EPMAAnalysis a prov:Activity ;
+    schema1:actionStatus schema1:CompletedActionStatus ;
+    schema1:additionalProperty [ a schema1:PropertyValue ;
+            schema1:name "Beam current" ;
+            schema1:propertyID "beam current" ;
+            schema1:unitText "nA" ;
+            schema1:value 20 ],
+        [ a schema1:PropertyValue ;
+            schema1:name "Accelerating voltage" ;
+            schema1:propertyID "accelerating voltage" ;
+            schema1:unitText "kV" ;
+            schema1:value 15 ],
+        [ a schema1:PropertyValue ;
+            schema1:name "Number of analyses" ;
+            schema1:propertyID "number of analyses" ;
+            schema1:value 142 ],
+        [ a schema1:PropertyValue ;
+            schema1:name "Beam diameter" ;
+            schema1:propertyID "beam diameter" ;
+            schema1:value "focused (~1 µm)" ],
+        [ a schema1:PropertyValue ;
+            schema1:name "Matrix correction model" ;
+            schema1:propertyID "matrix correction model" ;
+            schema1:value "ZAF (LINEMU MACs)" ] ;
+    schema1:additionalType bios:LabProcess,
+        cdifact:Measurement ;
+    schema1:description "Quantitative WDS electron microprobe analysis of olivine for major and minor elements, at 15 kV and 20 nA: 142 point analyses of oxide concentrations (wt%), with detection limits and analytical totals." ;
+    schema1:name "EPMA major element analysis of olivine" ;
+    prov:atLocation [ a schema1:Place,
+                prov:Location ;
+            schema1:name "Electron Microprobe Laboratory, Department of Earth Sciences, Example University" ] ;
+    prov:endedAtTime "2024-06-10T17:30:00+00:00"^^xsd:dateTime ;
+    prov:startedAtTime "2024-06-10T08:00:00+00:00"^^xsd:dateTime ;
+    prov:used ex:jeolJXA8530F,
+        ex:polishedMountA,
+        ex:probeForEPMA,
+        <https://registry.onegeochemistry.org/methods/jeol-8530f-olivine-v1> ;
+    prov:wasAssociatedWith ex:chenWei .
 
 ex:USGS a schema1:Organization,
         prov:Organization ;
@@ -135,8 +135,7 @@ ex:KI81-1 a schema1:Thing,
     schema1:additionalType bios:Sample ;
     schema1:description "Drill core from the Kilauea Iki lava lake." ;
     schema1:identifier "KI81-1" ;
-    schema1:name "Drill core KI81-1" ;
-    prov:wasGeneratedBy ex:KI81Drilling .
+    schema1:name "Drill core KI81-1" .
 
 ex:chenWei a schema1:Person,
         prov:Person ;
@@ -153,6 +152,5 @@ ex:polishedMountA a schema1:Thing,
     schema1:additionalType bios:Sample ;
     schema1:description "Hand-picked olivine grains (Fo85-88) from KI81-1 in a 1-inch epoxy round." ;
     schema1:name "Polished and carbon-coated epoxy mount A" ;
-    prov:generatedAtTime "2024-06-03T00:00:00"^^xsd:dateTime ;
-    prov:wasGeneratedBy ex:EPMASamplePreparation .
+    prov:generatedAtTime "2024-06-03T00:00:00"^^xsd:dateTime .
 

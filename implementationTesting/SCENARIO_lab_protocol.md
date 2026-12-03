@@ -61,8 +61,11 @@ The source has to change in several ways to take the steps form:
   session starts, so the steps carry no times.
 - **The oven program is a sub-procedure.** In the source it is a parameter value with a text value;
   here it is the GC step's three sub-steps.
-- **Activity types on steps are left out.** A step's `schema:additionalType` is a string, so
-  `bios:LabProcess` there would be a literal, not a type. The session keeps it.
+- **Steps carry CDIF activity concepts, and the session keeps `bios:LabProcess`.** Each step has
+  its CDIF activity concept (`cdifact:SampleExtraction`, `cdifact:Configuration`,
+  `cdifact:Measurement`). When the steps form was first written, a step's `schema:additionalType`
+  took strings only, so activity types on steps were left out; metadataBuildingBlocks #165 lets it
+  take a concept IRI.
 
 **Added or changed:**
 
@@ -83,7 +86,7 @@ record declares provenance 2.0 only, as the source does.
 |---|---|---|---|
 | **cdifProv** (master) | [cdifprov-schemaorg/cdif\_provenance\_lab\_protocol.json](cdifprov-schemaorg/cdif_provenance_lab_protocol.json) | hand-written | `FrameAndValidate.py -v` against cdifProvenance 2.0: passes; conformance consistent (provenance 2.0); 233 triples, all kept by framing; `provenanceRules.shacl` (advanced): conforms, no results; key counts = triple counts |
 | **PROV-O, qualified** | [prov-o-qualified/cdif\_provenance\_lab\_protocol.ttl](prov-o-qualified/cdif_provenance_lab_protocol.ttl), [.jsonld](prov-o-qualified/cdif_provenance_lab_protocol.jsonld) | generated: `python tools/cdifProvToProvO.py <cdifProv> <out.ttl> --generated` | 280 triples: 5 activities (the session and its 4 steps, in the session's `dcterms:hasPart`), 5 associations each with its plan (the protocol and the 4 sub-protocols), 12 usages (5 inputs, 5 instruments, 2 of the reagent), 5 generations (the data file by the session, which also lists it as its result, not by the detection step); 4 `prov:generated`, each activity to what it generates; the tree is isomorphic under rdflib and pyld |
-| **PROV-O, plain** | [prov-o-unqualified/cdif\_provenance\_lab\_protocol.ttl](prov-o-unqualified/cdif_provenance_lab_protocol.ttl), [.jsonld](prov-o-unqualified/cdif_provenance_lab_protocol.jsonld) | generated: the same with `--unqualified` | 225 triples; the roles are lost, and each plan is a `prov:used` of its activity; the tree is isomorphic |
+| **PROV-O, plain** | [prov-o-unqualified/cdif\_provenance\_lab\_protocol.ttl](prov-o-unqualified/cdif_provenance_lab_protocol.ttl), [.jsonld](prov-o-unqualified/cdif_provenance_lab_protocol.jsonld) | generated: the same with `--unqualified` | 221 triples; the roles are lost, and each plan is a `prov:used` of its activity; the tree is isomorphic |
 | **RO-Crate 1.1** | [ro-crate/cdif\_provenance\_lab\_protocol/ro-crate-metadata.json](ro-crate/cdif_provenance_lab_protocol/ro-crate-metadata.json), [tree](ro-crate/cdif_provenance_lab_protocol.jsonld) | written from the cdifProv file | 49 entities; 249 triples; the tree is isomorphic. `rocrate-validator` 0.14.0, `-p ro-crate-1.1 -m` (metadata only): every REQUIRED check passes; 6 RECOMMENDED checks fail, listed below |
 
 The crate is plain RO-Crate 1.1, not a Process Run Crate.
@@ -125,8 +128,10 @@ The crate also carries five things differently from the cdifProv file:
   - its method name ("Pyrolysis-GC-MS/MS").
 
   The parameter values keep a reference to their formal parameters, which nothing then describes.
-- **A step cannot take an activity type.** The workflow scenario found this too: a HowTo step's
-  `schema:additionalType` is a string, so `bios:LabProcess` cannot type a step.
+- **A step can take an activity type.** At first it could not: as the workflow scenario also
+  found, a HowTo step's `schema:additionalType` took strings only, so `bios:LabProcess` could not
+  type a step. metadataBuildingBlocks #165 lets it take a concept IRI, and each step now has its
+  CDIF activity concept.
 - **PROV-O needs an agent for a step's plan.** `tools/cdifProvToProvO.py` now associates a step
   that has a plan but no agent with its activity's agent. Before, the four sub-protocols were lost.
 - **PROV-O has no counterpart for the sub-procedures.** It keeps a sub-procedure's plan, but not

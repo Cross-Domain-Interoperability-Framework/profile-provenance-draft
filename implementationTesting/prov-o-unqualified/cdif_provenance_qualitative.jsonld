@@ -61,9 +61,6 @@
         "@id": "ex:themeValidationResult",
         "@type": [
           "prov:Entity"
-        ],
-        "prov:wasGeneratedBy": [
-          {"@id": "ex:themeValidation"}
         ]
       },
       "prov:wasAssociatedWith": {
@@ -78,6 +75,88 @@
             "schema:ContactPoint"
           ],
           "schema:email": "researcher.b@example.org"
+        },
+        "@reverse": {
+          "prov:wasAssociatedWith": {
+            "@id": "ex:codingAssessment",
+            "@type": [
+              "prov:Activity"
+            ],
+            "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
+            "schema:name": "Coding uncertainty assessment",
+            "schema:additionalType": [
+              {"@id": "ex:Assessment"},
+              {"@id": "ex:UncertaintyAssessment"},
+              {"@id": "cdifact:QualityControlData"}
+            ],
+            "schema:description": "A second researcher coded the segment independently, and the two codings were compared.",
+            "prov:generated": {"@id": "ex:codingUncertainty"},
+            "prov:used": [
+              {
+                "@id": "ex:codeAssignment",
+                "@type": [
+                  "prov:Entity",
+                  "schema:Thing"
+                ],
+                "schema:name": "Code assignment",
+                "schema:additionalType": [
+                  {"@id": "ex:CodeAssignment"},
+                  {"@id": "ex:DerivedData"}
+                ],
+                "schema:description": "The codes assigned to the response segment, with the coder's memos.",
+                "@reverse": {
+                  "prov:generated": {
+                    "@id": "ex:codingActivity",
+                    "@type": [
+                      "prov:Activity"
+                    ],
+                    "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
+                    "schema:additionalProperty": [
+                      {
+                        "@type": [
+                          "schema:PropertyValue"
+                        ],
+                        "schema:name": "Coding unit",
+                        "schema:propertyID": "coding unit",
+                        "schema:value": "response segment"
+                      }
+                    ],
+                    "schema:name": "Qualitative coding",
+                    "schema:additionalType": [
+                      {"@id": "ex:Derivation"},
+                      {"@id": "ex:QualitativeCoding"},
+                      {"@id": "cdifact:DataClassificationAndCoding"}
+                    ],
+                    "schema:description": "Codes from version 2 of the codebook were assigned to the response segment.",
+                    "prov:wasAssociatedWith": {"@id": "ex:researcherA"},
+                    "prov:used": [
+                      {
+                        "@id": "ex:codebookV2",
+                        "@type": [
+                          "prov:Entity",
+                          "prov:Plan"
+                        ]
+                      },
+                      {
+                        "@id": "ex:responseSegment",
+                        "@type": [
+                          "prov:Entity",
+                          "schema:Thing"
+                        ],
+                        "schema:name": "Response segment",
+                        "schema:additionalType": [
+                          {"@id": "ex:ProcessedData"},
+                          {"@id": "ex:ResponseSegment"}
+                        ],
+                        "schema:description": "A segment of the submitted response, the unit of coding.",
+                        "prov:generatedAtTime": "2026-11-05T09:10:00+00:00"
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
         }
       },
       "prov:used": [
@@ -101,145 +180,7 @@
           "schema:additionalType": [
             {"@id": "ex:UncertaintyObject"}
           ],
-          "schema:description": "Agreement between the first coding and an independent second coding.",
-          "prov:wasGeneratedBy": [
-            {
-              "@id": "ex:codingAssessment",
-              "@type": [
-                "prov:Activity"
-              ],
-              "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
-              "schema:name": "Coding uncertainty assessment",
-              "schema:additionalType": [
-                {"@id": "ex:Assessment"},
-                {"@id": "ex:UncertaintyAssessment"},
-                {"@id": "cdifact:QualityControlData"}
-              ],
-              "schema:description": "A second researcher coded the segment independently, and the two codings were compared.",
-              "prov:generated": {"@id": "ex:codingUncertainty"},
-              "prov:wasAssociatedWith": {"@id": "ex:researcherB"},
-              "prov:used": [
-                {
-                  "@id": "ex:codeAssignment",
-                  "@type": [
-                    "prov:Entity",
-                    "schema:Thing"
-                  ],
-                  "schema:name": "Code assignment",
-                  "schema:additionalType": [
-                    {"@id": "ex:CodeAssignment"},
-                    {"@id": "ex:DerivedData"}
-                  ],
-                  "schema:description": "The codes assigned to the response segment, with the coder's memos.",
-                  "prov:wasGeneratedBy": [
-                    {
-                      "@id": "ex:codingActivity",
-                      "@type": [
-                        "prov:Activity"
-                      ],
-                      "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
-                      "schema:additionalProperty": [
-                        {
-                          "@type": [
-                            "schema:PropertyValue"
-                          ],
-                          "schema:name": "Coding unit",
-                          "schema:propertyID": "coding unit",
-                          "schema:value": "response segment"
-                        }
-                      ],
-                      "schema:name": "Qualitative coding",
-                      "schema:additionalType": [
-                        {"@id": "ex:Derivation"},
-                        {"@id": "ex:QualitativeCoding"},
-                        {"@id": "cdifact:DataClassificationAndCoding"}
-                      ],
-                      "schema:description": "Codes from version 2 of the codebook were assigned to the response segment.",
-                      "prov:generated": {"@id": "ex:codeAssignment"},
-                      "prov:wasAssociatedWith": {
-                        "@id": "ex:researcherA",
-                        "@type": [
-                          "schema:Person",
-                          "prov:Person"
-                        ],
-                        "schema:name": "Researcher A",
-                        "schema:contactPoint": {
-                          "@type": [
-                            "schema:ContactPoint"
-                          ],
-                          "schema:email": "researcher.a@example.org"
-                        }
-                      },
-                      "prov:used": [
-                        {
-                          "@id": "ex:codebookV2",
-                          "@type": [
-                            "prov:Entity",
-                            "prov:Plan"
-                          ]
-                        },
-                        {
-                          "@id": "ex:responseSegment",
-                          "@type": [
-                            "prov:Entity",
-                            "schema:Thing"
-                          ],
-                          "schema:name": "Response segment",
-                          "schema:additionalType": [
-                            {"@id": "ex:ProcessedData"},
-                            {"@id": "ex:ResponseSegment"}
-                          ],
-                          "schema:description": "A segment of the submitted response, the unit of coding.",
-                          "prov:wasGeneratedBy": [
-                            {
-                              "@id": "ex:textProcessing",
-                              "@type": [
-                                "prov:Activity"
-                              ],
-                              "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
-                              "schema:name": "Text processing",
-                              "schema:additionalType": [
-                                {"@id": "ex:Processing"},
-                                {"@id": "cdifact:DataTransformation"}
-                              ],
-                              "schema:description": "The submitted response was cleaned and split into segments, following the processing guide.",
-                              "prov:generated": {"@id": "ex:responseSegment"},
-                              "prov:wasAssociatedWith": {"@id": "ex:researcherA"},
-                              "prov:used": [
-                                {
-                                  "@id": "ex:processingGuide",
-                                  "@type": [
-                                    "prov:Entity",
-                                    "prov:Plan"
-                                  ]
-                                },
-                                {
-                                  "@id": "ex:submittedResponse",
-                                  "@type": [
-                                    "prov:Entity",
-                                    "schema:Thing"
-                                  ],
-                                  "schema:name": "Submitted response",
-                                  "schema:additionalType": [
-                                    {"@id": "ex:SourceData"},
-                                    {"@id": "ex:SubmittedData"}
-                                  ],
-                                  "schema:description": "A free-text response submitted by a study participant."
-                                }
-                              ],
-                              "prov:endedAtTime": "2026-11-05T09:10:00+00:00",
-                              "prov:startedAtTime": "2026-11-05T09:00:00+00:00"
-                            }
-                          ],
-                          "prov:generatedAtTime": "2026-11-05T09:10:00+00:00"
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
+          "schema:description": "Agreement between the first coding and an independent second coding."
         },
         {
           "@id": "ex:theme01",
@@ -253,8 +194,8 @@
             {"@id": "ex:Theme"}
           ],
           "schema:description": "A theme inferred from the code assignments.",
-          "prov:wasGeneratedBy": [
-            {
+          "@reverse": {
+            "prov:generated": {
               "@id": "ex:themeDevelopment",
               "@type": [
                 "prov:Activity"
@@ -267,20 +208,72 @@
                 {"@id": "cdifact:Analysis"}
               ],
               "schema:description": "The code assignments were synthesized into a theme, following the analytical framework.",
-              "prov:generated": {"@id": "ex:theme01"},
-              "prov:wasAssociatedWith": {"@id": "ex:researcherA"},
+              "prov:wasAssociatedWith": {
+                "@id": "ex:researcherA",
+                "@type": [
+                  "schema:Person",
+                  "prov:Person"
+                ],
+                "schema:name": "Researcher A",
+                "schema:contactPoint": {
+                  "@type": [
+                    "schema:ContactPoint"
+                  ],
+                  "schema:email": "researcher.a@example.org"
+                },
+                "@reverse": {
+                  "prov:wasAssociatedWith": {
+                    "@id": "ex:textProcessing",
+                    "@type": [
+                      "prov:Activity"
+                    ],
+                    "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
+                    "schema:name": "Text processing",
+                    "schema:additionalType": [
+                      {"@id": "ex:Processing"},
+                      {"@id": "cdifact:DataTransformation"}
+                    ],
+                    "schema:description": "The submitted response was cleaned and split into segments, following the processing guide.",
+                    "prov:generated": {"@id": "ex:responseSegment"},
+                    "prov:used": [
+                      {
+                        "@id": "ex:processingGuide",
+                        "@type": [
+                          "prov:Entity",
+                          "prov:Plan"
+                        ]
+                      },
+                      {
+                        "@id": "ex:submittedResponse",
+                        "@type": [
+                          "prov:Entity",
+                          "schema:Thing"
+                        ],
+                        "schema:name": "Submitted response",
+                        "schema:additionalType": [
+                          {"@id": "ex:SourceData"},
+                          {"@id": "ex:SubmittedData"}
+                        ],
+                        "schema:description": "A free-text response submitted by a study participant."
+                      }
+                    ],
+                    "prov:endedAtTime": "2026-11-05T09:10:00+00:00",
+                    "prov:startedAtTime": "2026-11-05T09:00:00+00:00"
+                  }
+                }
+              },
               "prov:used": [
+                {"@id": "ex:codeAssignment"},
                 {
                   "@id": "ex:analyticalFramework",
                   "@type": [
                     "prov:Entity",
                     "prov:Plan"
                   ]
-                },
-                {"@id": "ex:codeAssignment"}
+                }
               ]
             }
-          ]
+          }
         }
       ]
     }

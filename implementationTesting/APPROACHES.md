@@ -284,7 +284,7 @@ Checked against the content model and competency questions in `CDIF prov profile
 
 |draft provision|in the example|
 |-|-|
-|activity type (1..\*)|`schema:additionalType` → CDIF activity concepts, on the sampling (`cdifact:Sampling`) and the run (`cdifact:Analysis`) only: a step's `schema:additionalType` is string-only|
+|activity type (1..\*)|`schema:additionalType` → CDIF activity concepts, on the sampling (`cdifact:Sampling`), the run (`cdifact:Analysis`) and each of the run's 7 steps (`cdifact:Calibration`, `cdifact:Measurement`, …): since metadataBuildingBlocks #165 a step's `schema:additionalType` takes a concept IRI, not only a string|
 |activity description, identifier|`schema:description`; `schema:identifier` as a `PropertyValue` and as a string|
 |ordered sequence of activities|the run's procedure lists its 7 steps, each an action, with `schema:position` (see note 23)|
 |input (observation data, external information)|`schema:object`; external inputs are the certified standards, the calibration curve and the acceptance criterion|
@@ -321,7 +321,7 @@ except the failed attempt; the schema itself requires none of them.
 ## What this suggests
 
 * **Qualified PROV-O is the most expressive serialization**, and the only one that keeps who and what played which part without inventing keys. Plain PROV-O and RO-Crate lose exactly that.
-* **cdifProv covers the Jules Verne features best** (person, status, procedure details, result about the sample, instrument as a typed thing), but its steps are those of the run as performed (the plan is a reference only, so a planned step done twice is two steps), a step cannot take an activity type (its `schema:additionalType` takes strings only), the tool role is weak, and the draft's quality and acquisition-mode provisions have no slot.
+* **cdifProv covers the Jules Verne features best** (person, status, procedure details, result about the sample, instrument as a typed thing), but its steps are those of the run as performed (the plan is a reference only, so a planned step done twice is two steps), the tool role is weak, and the draft's quality and acquisition-mode provisions have no slot.
 * **The overlays answer different questions and combine.** P-Plan or ProvONE adds the plan and wiring that every retrospective form lacks; SOSA adds what was measured (feature, sample, property, sensor) that none of the others can say. Each needs PROV for the rest.
 * **DDI-CDI** is strong on structure (steps, sequence, information flow) and weak on the run (no times, roles or status). It needs review by someone who uses it before any conclusion.
 

@@ -33,13 +33,6 @@
       "prov:endedAtTime": "2024-10-23T14:10:18.969215",
       "prov:used": [
         {
-          "@id": "ex:fes2Workflow",
-          "@type": [
-            "prov:Entity",
-            "prov:Plan"
-          ]
-        },
-        {
           "@id": "ex:galaxyEngine",
           "@type": [
             "prov:Entity",
@@ -71,6 +64,13 @@
           "schema:description": "Crystal structure of FeS2 (pyrite), used to compute the scattering paths.",
           "schema:encodingFormat": "chemical/x-cif",
           "schema:name": "1564889.cif"
+        },
+        {
+          "@id": "ex:fes2Workflow",
+          "@type": [
+            "prov:Entity",
+            "prov:Plan"
+          ]
         }
       ],
       "prov:startedAtTime": "2024-10-23T14:09:38.754317",
@@ -84,9 +84,6 @@
           "schema:description": "Fit in k and R space.",
           "schema:encodingFormat": "image/png",
           "schema:name": "chikr_FeS2",
-          "prov:wasGeneratedBy": [
-            {"@id": "ex:fes2Run"}
-          ],
           "prov:generatedAtTime": "2024-10-23T14:10:18.969215"
         },
         {
@@ -98,9 +95,6 @@
           "schema:description": "Fit report: fitted parameters, uncertainties and statistics.",
           "schema:encodingFormat": "text/plain",
           "schema:name": "fit_report_FeS2",
-          "prov:wasGeneratedBy": [
-            {"@id": "ex:fes2Run"}
-          ],
           "prov:generatedAtTime": "2024-10-23T14:10:18.969215"
         },
         {
@@ -112,9 +106,6 @@
           "schema:description": "Fit in R space.",
           "schema:encodingFormat": "image/png",
           "schema:name": "rmr_FeS2",
-          "prov:wasGeneratedBy": [
-            {"@id": "ex:fes2Run"}
-          ],
           "prov:generatedAtTime": "2024-10-23T14:10:18.969215"
         }
       ],
@@ -220,9 +211,6 @@
               "schema:description": "Plot of the normalized spectrum.",
               "schema:encodingFormat": "image/png",
               "schema:name": "FeS2_plot",
-              "prov:wasGeneratedBy": [
-                {"@id": "ex:fes2Step1"}
-              ],
               "prov:generatedAtTime": "2024-10-23T14:10:04.994552"
             },
             {
@@ -234,9 +222,6 @@
               "schema:description": "Athena project with the normalized spectrum.",
               "schema:encodingFormat": "application/octet-stream",
               "schema:name": "FeS2_athena",
-              "prov:wasGeneratedBy": [
-                {"@id": "ex:fes2Step1"}
-              ],
               "prov:generatedAtTime": "2024-10-23T14:10:04.994552"
             }
           ]
@@ -306,9 +291,6 @@
             "schema:description": "FEFF scattering-path calculation for Fe in FeS2.",
             "schema:encodingFormat": "application/zip",
             "schema:name": "FEFF output",
-            "prov:wasGeneratedBy": [
-              {"@id": "ex:fes2Step2"}
-            ],
             "prov:generatedAtTime": "2024-10-23T14:10:05.023876"
           }
         },
@@ -404,9 +386,6 @@
               "schema:description": "The selected scattering paths and their starting parameters.",
               "schema:encodingFormat": "text/csv",
               "schema:name": "fes2_sp",
-              "prov:wasGeneratedBy": [
-                {"@id": "ex:fes2Step3"}
-              ],
               "prov:generatedAtTime": "2024-10-23T14:10:09.006182"
             },
             {
@@ -418,9 +397,6 @@
               "schema:description": "Fit variables (guess, def, set) for the selected paths.",
               "schema:encodingFormat": "text/csv",
               "schema:name": "fes2_gds",
-              "prov:wasGeneratedBy": [
-                {"@id": "ex:fes2Step3"}
-              ],
               "prov:generatedAtTime": "2024-10-23T14:10:09.006182"
             }
           ]

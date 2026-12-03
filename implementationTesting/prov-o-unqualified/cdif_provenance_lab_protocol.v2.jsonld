@@ -72,9 +72,6 @@
         "schema:description": "Raw analytical data (full scan and MRM) in Common Data Format, from Chromeleon sequence 20231929_Bennu_01.seq.",
         "schema:encodingFormat": "application/x-netcdf",
         "schema:name": "20231121_002_OREX-803003-0.cdf",
-        "prov:wasGeneratedBy": [
-          {"@id": "ex:bennuPyGCMSRun"}
-        ],
         "prov:generatedAtTime": "2023-11-21T23:59:59+00:00"
       },
       "dcterms:hasPart": [
@@ -144,9 +141,6 @@
             ],
             "schema:description": "About 1 mg of Bennu aggregate, loaded and weighed in a quartz tube, ready for pyrolysis.",
             "schema:name": "Prepared sample in quartz tube",
-            "prov:wasGeneratedBy": [
-              {"@id": "ex:bennuSamplePrep"}
-            ],
             "schema:additionalType": [
               {"@id": "bios:Sample"}
             ]
@@ -225,9 +219,6 @@
             ],
             "schema:description": "Thermally extracted volatiles from flash pyrolysis, carried in helium through the heated transfer line at 300 °C to the GC inlet.",
             "schema:name": "Pyrolysis volatiles in helium carrier stream",
-            "prov:wasGeneratedBy": [
-              {"@id": "ex:bennuPyrolysis"}
-            ],
             "schema:additionalType": [
               {"@id": "bios:Sample"}
             ]
@@ -313,9 +304,6 @@
             ],
             "schema:description": "Time-resolved stream of separated compounds eluting from the GC column into the mass spectrometer.",
             "schema:name": "Chromatographically separated eluent",
-            "prov:wasGeneratedBy": [
-              {"@id": "ex:bennuGCSeparation"}
-            ],
             "schema:additionalType": [
               {"@id": "bios:Sample"}
             ]

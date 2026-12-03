@@ -129,6 +129,99 @@
             "schema:ContactPoint"
           ],
           "schema:email": "w.chen@example.org"
+        },
+        "@reverse": {
+          "prov:wasAssociatedWith": {
+            "@id": "ex:EPMASamplePreparation",
+            "@type": [
+              "prov:Activity"
+            ],
+            "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
+            "schema:name": "Sample preparation for EPMA",
+            "schema:additionalType": [
+              {"@id": "bios:LabProcess"},
+              {"@id": "cdifact:Configuration"}
+            ],
+            "schema:description": "Olivine grains from drill core KI81-1 were mounted in epoxy, ground, polished, and carbon coated for electron microprobe analysis.",
+            "prov:endedAtTime": "2024-06-03T00:00:00",
+            "prov:used": [
+              {
+                "@id": "ex:KI81-1",
+                "@type": [
+                  "prov:Entity",
+                  "schema:Thing"
+                ],
+                "schema:name": "Drill core KI81-1",
+                "schema:additionalType": [
+                  {"@id": "bios:Sample"}
+                ],
+                "schema:description": "Drill core from the Kilauea Iki lava lake.",
+                "schema:identifier": "KI81-1",
+                "@reverse": {
+                  "prov:generated": {
+                    "@id": "ex:KI81Drilling",
+                    "@type": [
+                      "prov:Activity"
+                    ],
+                    "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
+                    "schema:name": "Drilling of core KI81-1, Kilauea Iki lava lake",
+                    "schema:additionalType": [
+                      {"@id": "cdifact:Sampling"}
+                    ],
+                    "schema:description": "Core drilled through the crust of the Kilauea Iki lava lake (the 1959 eruption's ponded lava), recovering a vertical section of the lake's olivine-bearing basalt, in 1981.",
+                    "prov:atLocation": {
+                      "@type": [
+                        "schema:Place",
+                        "prov:Location"
+                      ],
+                      "schema:name": "Kilauea Iki lava lake, Hawaii",
+                      "schema:geo": {
+                        "@type": [
+                          "schema:GeoCoordinates"
+                        ],
+                        "schema:latitude": 19.414,
+                        "schema:longitude": -155.249
+                      }
+                    },
+                    "prov:wasAssociatedWith": {
+                      "@id": "ex:USGS",
+                      "@type": [
+                        "schema:Organization",
+                        "prov:Organization"
+                      ],
+                      "schema:name": "U.S. Geological Survey",
+                      "schema:url": "https://www.usgs.gov/"
+                    },
+                    "prov:used": [
+                      {
+                        "@id": "ex:kilaueaIkiLavaLake",
+                        "@type": [
+                          "schema:Place",
+                          "prov:Entity"
+                        ],
+                        "schema:name": "Kilauea Iki lava lake",
+                        "schema:description": "The lava lake ponded in Kilauea Iki crater by the 1959 eruption."
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "@id": "ex:dentonDV502A",
+                "@type": [
+                  "schema:Product",
+                  "prov:Entity"
+                ],
+                "schema:name": "Denton DV-502A vacuum evaporator",
+                "schema:additionalType": [
+                  {"@id": "https://www.wikidata.org/entity/Q3099911"}
+                ],
+                "schema:description": "Used to coat the polished mounts with carbon."
+              }
+            ],
+            "prov:startedAtTime": "2024-06-01T00:00:00",
+            "prov:generated": {"@id": "ex:polishedMountA"}
+          }
         }
       },
       "prov:used": [
@@ -186,101 +279,6 @@
             {"@id": "bios:Sample"}
           ],
           "schema:description": "Hand-picked olivine grains (Fo85-88) from KI81-1 in a 1-inch epoxy round.",
-          "prov:wasGeneratedBy": [
-            {
-              "@id": "ex:EPMASamplePreparation",
-              "@type": [
-                "prov:Activity"
-              ],
-              "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
-              "schema:name": "Sample preparation for EPMA",
-              "schema:additionalType": [
-                {"@id": "bios:LabProcess"},
-                {"@id": "cdifact:Configuration"}
-              ],
-              "schema:description": "Olivine grains from drill core KI81-1 were mounted in epoxy, ground, polished, and carbon coated for electron microprobe analysis.",
-              "prov:endedAtTime": "2024-06-03T00:00:00",
-              "prov:wasAssociatedWith": {"@id": "ex:chenWei"},
-              "prov:used": [
-                {
-                  "@id": "ex:KI81-1",
-                  "@type": [
-                    "prov:Entity",
-                    "schema:Thing"
-                  ],
-                  "schema:name": "Drill core KI81-1",
-                  "schema:additionalType": [
-                    {"@id": "bios:Sample"}
-                  ],
-                  "schema:description": "Drill core from the Kilauea Iki lava lake.",
-                  "schema:identifier": "KI81-1",
-                  "prov:wasGeneratedBy": [
-                    {
-                      "@id": "ex:KI81Drilling",
-                      "@type": [
-                        "prov:Activity"
-                      ],
-                      "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
-                      "schema:name": "Drilling of core KI81-1, Kilauea Iki lava lake",
-                      "schema:additionalType": [
-                        {"@id": "cdifact:Sampling"}
-                      ],
-                      "schema:description": "Core drilled through the crust of the Kilauea Iki lava lake (the 1959 eruption's ponded lava), recovering a vertical section of the lake's olivine-bearing basalt, in 1981.",
-                      "prov:atLocation": {
-                        "@type": [
-                          "schema:Place",
-                          "prov:Location"
-                        ],
-                        "schema:name": "Kilauea Iki lava lake, Hawaii",
-                        "schema:geo": {
-                          "@type": [
-                            "schema:GeoCoordinates"
-                          ],
-                          "schema:latitude": 19.414,
-                          "schema:longitude": -155.249
-                        }
-                      },
-                      "prov:wasAssociatedWith": {
-                        "@id": "ex:USGS",
-                        "@type": [
-                          "schema:Organization",
-                          "prov:Organization"
-                        ],
-                        "schema:name": "U.S. Geological Survey",
-                        "schema:url": "https://www.usgs.gov/"
-                      },
-                      "prov:used": [
-                        {
-                          "@id": "ex:kilaueaIkiLavaLake",
-                          "@type": [
-                            "schema:Place",
-                            "prov:Entity"
-                          ],
-                          "schema:name": "Kilauea Iki lava lake",
-                          "schema:description": "The lava lake ponded in Kilauea Iki crater by the 1959 eruption."
-                        }
-                      ],
-                      "prov:generated": {"@id": "ex:KI81-1"}
-                    }
-                  ]
-                },
-                {
-                  "@id": "ex:dentonDV502A",
-                  "@type": [
-                    "schema:Product",
-                    "prov:Entity"
-                  ],
-                  "schema:name": "Denton DV-502A vacuum evaporator",
-                  "schema:additionalType": [
-                    {"@id": "https://www.wikidata.org/entity/Q3099911"}
-                  ],
-                  "schema:description": "Used to coat the polished mounts with carbon."
-                }
-              ],
-              "prov:startedAtTime": "2024-06-01T00:00:00",
-              "prov:generated": {"@id": "ex:polishedMountA"}
-            }
-          ],
           "prov:generatedAtTime": "2024-06-03T00:00:00"
         }
       ],

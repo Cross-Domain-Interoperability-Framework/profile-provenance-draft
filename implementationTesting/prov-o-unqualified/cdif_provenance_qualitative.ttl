@@ -6,12 +6,6 @@
 @prefix schema1: <http://schema.org/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-ex:analyticalFramework a prov:Entity,
-        prov:Plan .
-
-ex:codebookV2 a prov:Entity,
-        prov:Plan .
-
 ex:codingActivity a prov:Activity ;
     schema1:actionStatus schema1:CompletedActionStatus ;
     schema1:additionalProperty [ a schema1:PropertyValue ;
@@ -39,16 +33,6 @@ ex:codingAssessment a prov:Activity ;
     prov:used ex:codeAssignment ;
     prov:wasAssociatedWith ex:researcherB .
 
-ex:processingGuide a prov:Entity,
-        prov:Plan .
-
-ex:submittedResponse a schema1:Thing,
-        prov:Entity ;
-    schema1:additionalType ex:SourceData,
-        ex:SubmittedData ;
-    schema1:description "A free-text response submitted by a study participant." ;
-    schema1:name "Submitted response" .
-
 ex:textProcessing a prov:Activity ;
     schema1:actionStatus schema1:CompletedActionStatus ;
     schema1:additionalType ex:Processing,
@@ -74,6 +58,32 @@ ex:themeDevelopment a prov:Activity ;
         ex:codeAssignment ;
     prov:wasAssociatedWith ex:researcherA .
 
+ex:analyticalFramework a prov:Entity,
+        prov:Plan .
+
+ex:codebookV2 a prov:Entity,
+        prov:Plan .
+
+ex:processingGuide a prov:Entity,
+        prov:Plan .
+
+ex:submittedResponse a schema1:Thing,
+        prov:Entity ;
+    schema1:additionalType ex:SourceData,
+        ex:SubmittedData ;
+    schema1:description "A free-text response submitted by a study participant." ;
+    schema1:name "Submitted response" .
+
+ex:themeValidation a prov:Activity ;
+    schema1:actionStatus schema1:CompletedActionStatus ;
+    schema1:additionalType cdifact:DataValidation ;
+    schema1:description "The theme was checked against the coded data, taking the coding uncertainty into account, and accepted." ;
+    schema1:name "Theme validation" ;
+    prov:generated ex:themeValidationResult ;
+    prov:used ex:codingUncertainty,
+        ex:theme01 ;
+    prov:wasAssociatedWith ex:researcherB .
+
 ex:themeValidationMetadata a schema1:Dataset,
         prov:Entity ;
     schema1:additionalType ex:ValidationObject ;
@@ -94,8 +104,7 @@ ex:themeValidationMetadata-record a schema1:Dataset ;
     schema1:about ex:themeValidationMetadata ;
     schema1:additionalType dcat:CatalogRecord .
 
-ex:themeValidationResult a prov:Entity ;
-    prov:wasGeneratedBy ex:themeValidation .
+ex:themeValidationResult a prov:Entity .
 
 ex:codingUncertainty a schema1:Thing,
         prov:Entity ;
@@ -105,8 +114,7 @@ ex:codingUncertainty a schema1:Thing,
             schema1:value 7.8e-01 ] ;
     schema1:additionalType ex:UncertaintyObject ;
     schema1:description "Agreement between the first coding and an independent second coding." ;
-    schema1:name "Coding uncertainty" ;
-    prov:wasGeneratedBy ex:codingAssessment .
+    schema1:name "Coding uncertainty" .
 
 ex:researcherB a schema1:Person,
         prov:Person ;
@@ -120,34 +128,21 @@ ex:responseSegment a schema1:Thing,
         ex:ResponseSegment ;
     schema1:description "A segment of the submitted response, the unit of coding." ;
     schema1:name "Response segment" ;
-    prov:generatedAtTime "2026-11-05T09:10:00+00:00"^^xsd:dateTime ;
-    prov:wasGeneratedBy ex:textProcessing .
+    prov:generatedAtTime "2026-11-05T09:10:00+00:00"^^xsd:dateTime .
 
 ex:theme01 a schema1:Thing,
         prov:Entity ;
     schema1:additionalType ex:Finding,
         ex:Theme ;
     schema1:description "A theme inferred from the code assignments." ;
-    schema1:name "Theme 01" ;
-    prov:wasGeneratedBy ex:themeDevelopment .
-
-ex:themeValidation a prov:Activity ;
-    schema1:actionStatus schema1:CompletedActionStatus ;
-    schema1:additionalType cdifact:DataValidation ;
-    schema1:description "The theme was checked against the coded data, taking the coding uncertainty into account, and accepted." ;
-    schema1:name "Theme validation" ;
-    prov:generated ex:themeValidationResult ;
-    prov:used ex:codingUncertainty,
-        ex:theme01 ;
-    prov:wasAssociatedWith ex:researcherB .
+    schema1:name "Theme 01" .
 
 ex:codeAssignment a schema1:Thing,
         prov:Entity ;
     schema1:additionalType ex:CodeAssignment,
         ex:DerivedData ;
     schema1:description "The codes assigned to the response segment, with the coder's memos." ;
-    schema1:name "Code assignment" ;
-    prov:wasGeneratedBy ex:codingActivity .
+    schema1:name "Code assignment" .
 
 ex:researcherA a schema1:Person,
         prov:Person ;
