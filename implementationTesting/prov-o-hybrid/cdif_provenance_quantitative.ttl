@@ -1,0 +1,257 @@
+@prefix bios: <https://bioschemas.org/> .
+@prefix cdifact: <https://w3id.org/cdif/concepts/provenance/activity/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <https://example.org/cdif-prov/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema1: <http://schema.org/> .
+@prefix wd: <https://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:DerivationAgent a prov:Role .
+
+ex:DerivationSpecificationRole a prov:Role .
+
+ex:Instrument a prov:Role .
+
+ex:MeasuredSample a prov:Role .
+
+ex:Operator a prov:Role .
+
+ex:ProcessingAgent a prov:Role .
+
+ex:ProcessingSpecificationRole a prov:Role .
+
+ex:Reagent a prov:Role .
+
+ex:ResponsibleAnalyst a prov:Role .
+
+ex:SampledFeature a prov:Role .
+
+ex:Sampler a prov:Role .
+
+ex:Tool a prov:Role .
+
+ex:absorbanceProcedure a prov:Entity,
+        prov:Plan ;
+    rdfs:label "Absorbance measurement in a 1 cm cuvette" ;
+    schema1:estimatedCost "12 USD" ;
+    schema1:performTime "PT5M" ;
+    schema1:prepTime "PT20M" ;
+    rdfs:seeAlso <https://example.org/cdif-prov/video/absorbance-procedure.mp4> .
+
+ex:colourReagent01 a schema1:ChemicalSubstance,
+        prov:Entity ;
+    rdfs:label "Colour-forming reagent, 2 mL" ;
+    schema1:additionalType wd:Q2356542 ;
+    prov:invalidatedAtTime "2026-11-05T10:19:00+00:00"^^xsd:dateTime ;
+    prov:wasInvalidatedBy ex:absorbanceMeasurement .
+
+ex:concentrationDeterminationPlan a prov:Entity,
+        prov:Plan ;
+    rdfs:label "Determine analyte concentration from absorbance, with uncertainty and validation" .
+
+ex:concentrationUncertainty a prov:Entity ;
+    schema1:additionalType ex:UncertaintyObject ;
+    prov:wasDerivedFrom ex:concentration ;
+    prov:wasGeneratedBy ex:uncertaintyAssessment .
+
+ex:cuvette01 a schema1:Product,
+        prov:Entity ;
+    rdfs:label "1 cm quartz cuvette" ;
+    schema1:additionalType wd:Q3099911 .
+
+ex:spectrophotometer01 a schema1:Product,
+        prov:Entity ;
+    rdfs:label "UV-Vis spectrophotometer" ;
+    schema1:additionalType wd:Q3099911 .
+
+ex:uncertaintySpec a prov:Entity,
+        prov:Plan ;
+    schema1:additionalType ex:UncertaintySpecification .
+
+ex:validationCriterion a prov:Entity ;
+    schema1:additionalType ex:ValidationCriterion .
+
+ex:validationMetadata a schema1:Dataset ;
+    schema1:about ex:validationResult ;
+    schema1:dateModified "2026-11-05" ;
+    schema1:description "PROV-O master of the laboratory-measurement scenario: the Dagstuhl quantitative scenario, extended with illustrative sampling, instrument, reagent, tool and analyst. This dataset is the metadata; the validation result it is about is the data product." ;
+    schema1:identifier [ a schema1:PropertyValue ;
+            schema1:propertyID "example.org" ;
+            schema1:url "https://example.org/cdif-prov/validationResult" ;
+            schema1:value "https://example.org/cdif-prov/validationResult" ] ;
+    schema1:license "https://creativecommons.org/licenses/by/4.0/" ;
+    schema1:name "Validation of the analyte concentration in water sample 01" ;
+    schema1:subjectOf ex:validationMetadata-record ;
+    schema1:url "https://example.org/cdif-prov/validationResult" .
+
+ex:validationMetadata-record a schema1:Dataset ;
+    dcterms:conformsTo <https://w3id.org/cdif/core/2.0> ;
+    schema1:about ex:validationMetadata ;
+    schema1:additionalType dcat:CatalogRecord .
+
+ex:validationResult a prov:Entity ;
+    schema1:additionalType ex:ValidationObject ;
+    prov:wasDerivedFrom ex:concentration ;
+    prov:wasGeneratedBy ex:validation .
+
+ex:waterSampling01 a prov:Activity ;
+    schema1:additionalType cdifact:Sampling ;
+    prov:endedAtTime "2026-11-04T08:15:00+00:00"^^xsd:dateTime ;
+    prov:qualifiedAssociation [ a prov:Association ;
+            prov:agent ex:analyst01 ;
+            prov:hadRole ex:Sampler ] ;
+    prov:qualifiedUsage [ a prov:Usage ;
+            prov:entity ex:riverReach01 ;
+            prov:hadRole ex:SampledFeature ] ;
+    prov:startedAtTime "2026-11-04T08:10:00+00:00"^^xsd:dateTime .
+
+ex:InputData a prov:Role .
+
+ex:absorbanceSource a prov:Entity ;
+    schema1:about ex:waterSample01 ;
+    schema1:additionalType ex:AcquiredData,
+        ex:SourceData ;
+    prov:generatedAtTime "2026-11-05T10:19:00+00:00"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:absorbanceMeasurement .
+
+ex:blankCorrection a prov:Activity ;
+    dcterms:isPartOf ex:concentrationRun ;
+    schema1:additionalType ex:Correction,
+        ex:Processing,
+        cdifact:DataAdjustmentAndNormalization ;
+    prov:endedAtTime "2026-11-05T10:21:04+00:00"^^xsd:dateTime ;
+    prov:qualifiedAssociation [ a prov:Association ;
+            prov:agent ex:analysisSoftware ;
+            prov:hadPlan ex:blankCorrectionSpec ;
+            prov:hadRole ex:ProcessingAgent ] ;
+    prov:qualifiedUsage [ a prov:Usage ;
+            prov:entity ex:absorbanceSource ;
+            prov:hadRole ex:InputData ],
+        [ a prov:Usage ;
+            prov:entity ex:blankCorrectionSpec ;
+            prov:hadRole ex:ProcessingSpecificationRole ] ;
+    prov:startedAtTime "2026-11-05T10:21:00+00:00"^^xsd:dateTime .
+
+ex:blankCorrectionSpec a prov:Entity,
+        prov:Plan ;
+    schema1:additionalType ex:ProcessingSpecification .
+
+ex:calibrationDerivation a prov:Activity ;
+    dcterms:isPartOf ex:concentrationRun ;
+    schema1:additionalType ex:CalibrationBasedDerivation,
+        ex:Derivation,
+        cdifact:VariableAndUnitDerivation ;
+    prov:endedAtTime "2026-11-05T10:23:18+00:00"^^xsd:dateTime ;
+    prov:qualifiedAssociation [ a prov:Association ;
+            prov:agent ex:analysisSoftware ;
+            prov:hadPlan ex:calibrationRelationship ;
+            prov:hadRole ex:DerivationAgent ] ;
+    prov:qualifiedUsage [ a prov:Usage ;
+            prov:entity ex:correctedAbsorbance ;
+            prov:hadRole ex:InputData ],
+        [ a prov:Usage ;
+            prov:entity ex:calibrationRelationship ;
+            prov:hadRole ex:DerivationSpecificationRole ] ;
+    prov:startedAtTime "2026-11-05T10:23:14+00:00"^^xsd:dateTime .
+
+ex:calibrationRelationship a prov:Entity,
+        prov:Plan ;
+    schema1:additionalType ex:DerivationSpecification .
+
+ex:correctedAbsorbance a prov:Entity ;
+    schema1:additionalType ex:ProcessedData ;
+    prov:generatedAtTime "2026-11-05T10:21:04+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom ex:absorbanceSource ;
+    prov:wasGeneratedBy ex:blankCorrection .
+
+ex:laboratory01 a prov:Location,
+        prov:Organization ;
+    rdfs:label "Analytical laboratory" .
+
+ex:riverReach01 a schema1:Place,
+        prov:Entity ;
+    rdfs:label "River reach the water was taken from" .
+
+ex:uncertaintyAssessment a prov:Activity ;
+    dcterms:isPartOf ex:concentrationRun ;
+    schema1:additionalType ex:Assessment,
+        ex:UncertaintyAssessment,
+        cdifact:Analysis ;
+    prov:used ex:concentration,
+        ex:uncertaintySpec ;
+    prov:wasAssociatedWith ex:analysisSoftware .
+
+ex:validation a prov:Activity ;
+    dcterms:isPartOf ex:concentrationRun ;
+    schema1:additionalType ex:Assessment,
+        ex:Validation,
+        cdifact:DataValidation ;
+    prov:used ex:concentration,
+        ex:concentrationUncertainty,
+        ex:validationCriterion ;
+    prov:wasAssociatedWith ex:analysisSoftware .
+
+ex:absorbanceMeasurement a prov:Activity ;
+    dcterms:isPartOf ex:concentrationRun ;
+    schema1:actionStatus schema1:CompletedActionStatus ;
+    schema1:additionalType cdifact:Measurement ;
+    prov:atLocation ex:laboratory01 ;
+    prov:endedAtTime "2026-11-05T10:19:00+00:00"^^xsd:dateTime ;
+    prov:qualifiedAssociation [ a prov:Association ;
+            prov:agent ex:analyst01 ;
+            prov:hadPlan ex:absorbanceProcedure ;
+            prov:hadRole ex:Operator ] ;
+    prov:qualifiedUsage [ a prov:Usage ;
+            prov:entity ex:waterSample01 ;
+            prov:hadRole ex:MeasuredSample ],
+        [ a prov:Usage ;
+            prov:entity ex:spectrophotometer01 ;
+            prov:hadRole ex:Instrument ],
+        [ a prov:Usage ;
+            prov:entity ex:colourReagent01 ;
+            prov:hadRole ex:Reagent ],
+        [ a prov:Usage ;
+            prov:entity ex:cuvette01 ;
+            prov:hadRole ex:Tool ] ;
+    prov:startedAtTime "2026-11-05T10:18:00+00:00"^^xsd:dateTime .
+
+ex:analyst01 a prov:Person ;
+    schema1:familyName "Lima" ;
+    schema1:givenName "Ana" ;
+    schema1:honorificPrefix "Dr" ;
+    prov:actedOnBehalfOf ex:laboratory01 .
+
+ex:waterSample01 a prov:Entity ;
+    rdfs:label "Filtered water sample" ;
+    schema1:additionalType bios:Sample ;
+    prov:generatedAtTime "2026-11-04T08:15:00+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom ex:riverReach01 ;
+    prov:wasGeneratedBy ex:waterSampling01 .
+
+ex:analysisSoftware a prov:SoftwareAgent .
+
+ex:concentration a prov:Entity ;
+    schema1:about ex:waterSample01 ;
+    schema1:additionalType ex:DerivedData,
+        ex:DerivedQuantity ;
+    prov:generatedAtTime "2026-11-05T10:23:18+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom ex:correctedAbsorbance ;
+    prov:wasGeneratedBy ex:calibrationDerivation .
+
+ex:concentrationRun a prov:Activity ;
+    dcterms:hasPart ex:absorbanceMeasurement,
+        ex:blankCorrection,
+        ex:calibrationDerivation,
+        ex:uncertaintyAssessment,
+        ex:validation ;
+    schema1:actionStatus schema1:CompletedActionStatus ;
+    schema1:additionalType cdifact:Analysis ;
+    prov:qualifiedAssociation [ a prov:Association ;
+            prov:agent ex:analyst01 ;
+            prov:hadPlan ex:concentrationDeterminationPlan ;
+            prov:hadRole ex:ResponsibleAnalyst ] ;
+    prov:startedAtTime "2026-11-05T10:18:00+00:00"^^xsd:dateTime .
+
