@@ -1,0 +1,264 @@
+@prefix bios: <https://bioschemas.org/> .
+@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/> .
+@prefix cdifact: <https://w3id.org/cdif/concepts/provenance/activity/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <https://example.org/cdif-prov/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema: <http://schema.org/> .
+@prefix wd: <https://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:NASA_GSFC a cdi:Organization,
+        cdi:ProcessingAgent ;
+    cdi:Organization-organizationName [ a cdi:OrganizationName ;
+            cdi:ObjectName-name "NASA Goddard Space Flight Center" ] ;
+    cdi:ProcessingAgent_performs_Activity ex:bennuPyGCMSRun .
+
+ex:bennuGCOvenProgram a cdi:Sequence ;
+    cdi:ControlLogic-description "Separate the pyrolysis products on a nonpolar fused silica capillary column with a temperature program from an initial hold, through a ramp, to a final hold." ;
+    cdi:ControlLogic-name [ a cdi:ObjectName ;
+            cdi:ObjectName-name "GC oven program, as run" ] ;
+    cdi:ControlLogic_informs_ProcessingAgent ex:gasChromatograph ;
+    cdi:Sequence_has_SequencePosition [ a cdi:SequencePosition ;
+            cdi:SequencePosition-value 3 ;
+            cdi:SequencePosition_indexes_Activity ex:bennuGCOvenProgram-3 ],
+        [ a cdi:SequencePosition ;
+            cdi:SequencePosition-value 2 ;
+            cdi:SequencePosition_indexes_Activity ex:bennuGCOvenProgram-2 ],
+        [ a cdi:SequencePosition ;
+            cdi:SequencePosition-value 1 ;
+            cdi:SequencePosition_indexes_Activity ex:bennuGCOvenProgram-1 ] .
+
+ex:bennuMSDetectionProcedure a cdi:ControlLogic ;
+    cdi:ControlLogic-description "Simultaneous full scan (m/z 50–500, EI positive) and timed SRM/MRM acquisition, monitoring 38 target compounds through 2–3 diagnostic precursor-to-product ion transitions each." ;
+    cdi:ControlLogic-name [ a cdi:ObjectName ;
+            cdi:ObjectName-name "Dual-mode MS detection, as performed" ] ;
+    cdi:ControlLogic_informs_ProcessingAgent ex:tsqMassSpectrometer .
+
+ex:bennuPyGCMSData a schema:Dataset ;
+    schema:dateModified "2023-11-21" ;
+    schema:description "Raw pyrolysis-GC-MS/MS data (full scan and MRM) for OSIRIS-REx sample OREX-803003-0. The lab-protocol scenario of the provenance-approach comparison (implementationTesting/APPROACHES.md), based on examples/Bennu-py-GC-MSarc.cdifprov.json." ;
+    schema:identifier [ a schema:PropertyValue ;
+            schema:propertyID "RO-Crate metadata file" ;
+            schema:value "examples/ROCRATE/Bennu-py-GC-MSro-crate-metadata.json" ] ;
+    schema:license "https://creativecommons.org/licenses/by/4.0/" ;
+    schema:name "Py-GC-MS/MS data for Bennu sample OREX-803003-0" ;
+    schema:subjectOf ex:bennuPyGCMSData-record ;
+    schema:url "http://www.opengis.net/def/nil/OGC/0/missing" ;
+    prov:wasGeneratedBy ex:bennuPyGCMSRun .
+
+ex:bennuPyGCMSData-record a schema:Dataset ;
+    dcterms:conformsTo <https://w3id.org/cdif/core/2.0> ;
+    schema:about ex:bennuPyGCMSData ;
+    schema:additionalType dcat:CatalogRecord .
+
+ex:bennuPyGCMSProcedure a cdi:Sequence ;
+    cdi:ControlLogic-description "Flash pyrolysis coupled to gas chromatography and tandem mass spectrometry, with simultaneous full scan and timed SRM/MRM acquisition targeting 38 organic compounds; instrument method Mojarro_88min_MRM_4_IOM+FullScan_10_1_Split_py. Each step follows one part of the protocol, and two record their own sub-steps." ;
+    cdi:ControlLogic-name [ a cdi:ObjectName ;
+            cdi:ObjectName-name "Py-GC-MS/MS analysis of OREX-803003-0, as performed" ] ;
+    cdi:ControlLogic_has_InformationFlowDefinition [ a cdi:InformationFlowDefinition ;
+            cdi:InformationFlowDefinition_from_Parameter ex:bennuSamplePrep-out1 ;
+            cdi:InformationFlowDefinition_to_Parameter ex:bennuPyrolysis-in1 ],
+        [ a cdi:InformationFlowDefinition ;
+            cdi:InformationFlowDefinition_from_Parameter ex:bennuGCSeparation-out1 ;
+            cdi:InformationFlowDefinition_to_Parameter ex:bennuMSDetection-in1 ],
+        [ a cdi:InformationFlowDefinition ;
+            cdi:InformationFlowDefinition_from_Parameter ex:bennuPyrolysis-out1 ;
+            cdi:InformationFlowDefinition_to_Parameter ex:bennuGCSeparation-in1 ] ;
+    cdi:ControlLogic_informs_ProcessingAgent ex:NASA_GSFC ;
+    cdi:Sequence_has_SequencePosition [ a cdi:SequencePosition ;
+            cdi:SequencePosition-value 4 ;
+            cdi:SequencePosition_indexes_Activity ex:bennuMSDetection ],
+        [ a cdi:SequencePosition ;
+            cdi:SequencePosition-value 1 ;
+            cdi:SequencePosition_indexes_Activity ex:bennuSamplePrep ],
+        [ a cdi:SequencePosition ;
+            cdi:SequencePosition-value 2 ;
+            cdi:SequencePosition_indexes_Activity ex:bennuPyrolysis ],
+        [ a cdi:SequencePosition ;
+            cdi:SequencePosition-value 3 ;
+            cdi:SequencePosition_indexes_Activity ex:bennuGCSeparation ] .
+
+ex:bennuPyrolysisProcedure a cdi:ControlLogic ;
+    cdi:ControlLogic-description "Flash heat the prepared sample to the target temperature at a controlled rate; carry the volatiles in helium through the heated transfer line to the GC inlet." ;
+    cdi:ControlLogic-name [ a cdi:ObjectName ;
+            cdi:ObjectName-name "Flash pyrolysis, as performed" ] ;
+    cdi:ControlLogic_informs_ProcessingAgent ex:pyrolysisOven .
+
+ex:bennuSamplePrepProcedure a cdi:Sequence ;
+    cdi:ControlLogic-description "Load and weigh the bulk solid sample inside a quartz tube, and place it into the pyrolysis oven." ;
+    cdi:ControlLogic-name [ a cdi:ObjectName ;
+            cdi:ObjectName-name "Sample preparation, as performed" ] ;
+    cdi:ControlLogic_informs_ProcessingAgent ex:pyrolysisOven,
+        ex:quartzTubes ;
+    cdi:Sequence_has_SequencePosition [ a cdi:SequencePosition ;
+            cdi:SequencePosition-value 3 ;
+            cdi:SequencePosition_indexes_Activity ex:bennuSamplePrepProcedure-3 ],
+        [ a cdi:SequencePosition ;
+            cdi:SequencePosition-value 1 ;
+            cdi:SequencePosition_indexes_Activity ex:bennuSamplePrepProcedure-1 ],
+        [ a cdi:SequencePosition ;
+            cdi:SequencePosition-value 2 ;
+            cdi:SequencePosition_indexes_Activity ex:bennuSamplePrepProcedure-2 ] .
+
+ex:gasChromatograph a cdi:Machine,
+        cdi:ProcessingAgent,
+        schema:Product ;
+    cdi:Machine-name [ a cdi:ObjectName ;
+            cdi:ObjectName-name "Gas chromatograph with Rtx-5ms column" ] ;
+    cdi:ProcessingAgent_performs_Activity ex:bennuGCSeparation ;
+    schema:additionalType wd:Q3099911 .
+
+ex:quartzTubes a cdi:Machine,
+        cdi:ProcessingAgent,
+        schema:Product ;
+    cdi:Machine-name [ a cdi:ObjectName ;
+            cdi:ObjectName-name "Quartz sample tubes" ] ;
+    cdi:ProcessingAgent_performs_Activity ex:bennuSamplePrep ;
+    schema:additionalType wd:Q3099911 .
+
+ex:tsqMassSpectrometer a cdi:Machine,
+        cdi:ProcessingAgent,
+        schema:Product ;
+    cdi:Machine-name [ a cdi:ObjectName ;
+            cdi:ObjectName-name "Thermo Scientific TSQ triple-quadrupole mass spectrometer" ] ;
+    cdi:ProcessingAgent_performs_Activity ex:bennuMSDetection ;
+    schema:additionalType wd:Q3099911 .
+
+ex:bennuGCOvenProgram-1 a cdi:Step ;
+    cdi:Activity-name [ a cdi:ObjectName ;
+            cdi:ObjectName-name "Hold at 40 °C for 5 min" ] .
+
+ex:bennuGCOvenProgram-2 a cdi:Step ;
+    cdi:Activity-name [ a cdi:ObjectName ;
+            cdi:ObjectName-name "Ramp to 300 °C at about 3.5 °C/min" ] .
+
+ex:bennuGCOvenProgram-3 a cdi:Step ;
+    cdi:Activity-name [ a cdi:ObjectName ;
+            cdi:ObjectName-name "Hold at 300 °C until 87.79 min" ] .
+
+ex:bennuGCSeparation-in1 a cdi:Parameter ;
+    cdi:Parameter-entityBound [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/bennuPyrolysisProducts"^^xsd:anyURI ] .
+
+ex:bennuGCSeparation-out1 a cdi:Parameter ;
+    cdi:Parameter-entityBound [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/bennuSeparatedEluent"^^xsd:anyURI ] .
+
+ex:bennuMSDetection-in1 a cdi:Parameter ;
+    cdi:Parameter-entityBound [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/bennuSeparatedEluent"^^xsd:anyURI ] .
+
+ex:bennuPyGCMSRun a cdi:Activity,
+        prov:Activity ;
+    cdi:Activity-description "The py-GC-MS/MS analysis session for Bennu asteroid sample OREX-803003-0, session 20231121_GCMS_GSFC_OREX-803003-0_1." ;
+    cdi:Activity-entityProduced [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/20231121_002_OREX-803003-0.cdf"^^xsd:anyURI ] ;
+    cdi:Activity-entityUsed [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/OREX-803003-0"^^xsd:anyURI ] ;
+    cdi:Activity-name [ a cdi:ObjectName ;
+            cdi:ObjectName-name "Py-GC-MS/MS analysis of OREX-803003-0" ] ;
+    cdi:Activity-standardModelMapping [ a cdi:Reference ;
+            cdi:Reference-uri "http://www.w3.org/ns/prov#Activity"^^xsd:anyURI ] ;
+    cdi:Activity_hasInternal_ControlLogic ex:bennuPyGCMSProcedure ;
+    cdi:Activity_has_Step ex:bennuGCSeparation,
+        ex:bennuMSDetection,
+        ex:bennuPyrolysis,
+        ex:bennuSamplePrep ;
+    schema:additionalType bios:LabProcess,
+        cdifact:Measurement .
+
+ex:bennuPyrolysis-in1 a cdi:Parameter ;
+    cdi:Parameter-entityBound [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/bennuPreparedSample"^^xsd:anyURI ] .
+
+ex:bennuPyrolysis-out1 a cdi:Parameter ;
+    cdi:Parameter-entityBound [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/bennuPyrolysisProducts"^^xsd:anyURI ] .
+
+ex:bennuSamplePrep-out1 a cdi:Parameter ;
+    cdi:Parameter-entityBound [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/bennuPreparedSample"^^xsd:anyURI ] .
+
+ex:bennuSamplePrepProcedure-1 a cdi:Step ;
+    cdi:Activity-name [ a cdi:ObjectName ;
+            cdi:ObjectName-name "Load about 1 mg of bulk aggregate into a quartz tube" ] .
+
+ex:bennuSamplePrepProcedure-2 a cdi:Step ;
+    cdi:Activity-name [ a cdi:ObjectName ;
+            cdi:ObjectName-name "Weigh the sample in the tube" ] .
+
+ex:bennuSamplePrepProcedure-3 a cdi:Step ;
+    cdi:Activity-name [ a cdi:ObjectName ;
+            cdi:ObjectName-name "Place the tube into the pyrolysis oven" ] .
+
+ex:pyrolysisOven a cdi:Machine,
+        cdi:ProcessingAgent,
+        schema:Product ;
+    cdi:Machine-name [ a cdi:ObjectName ;
+            cdi:ObjectName-name "Pyrolysis oven" ] ;
+    cdi:ProcessingAgent_performs_Activity ex:bennuPyrolysis,
+        ex:bennuSamplePrep ;
+    schema:additionalType wd:Q3099911 .
+
+ex:bennuGCSeparation a cdi:Step ;
+    cdi:Activity-description "Chromatographic separation on an Rtx-5ms column (30 m × 0.250 mm × 0.50 µm, 5 m guard), with split injection 10:1 at 300 °C and helium carrier at 1.500 mL/min. Run time 87.79 min." ;
+    cdi:Activity-entityProduced [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/bennuSeparatedEluent"^^xsd:anyURI ] ;
+    cdi:Activity-entityUsed [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/helium"^^xsd:anyURI ],
+        [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/bennuPyrolysisProducts"^^xsd:anyURI ] ;
+    cdi:Activity-name [ a cdi:ObjectName ;
+            cdi:ObjectName-name "GC separation on an Rtx-5ms column" ] ;
+    cdi:Activity_hasInternal_ControlLogic ex:bennuGCOvenProgram ;
+    cdi:Step_hasSubStep_Step ex:bennuGCOvenProgram-1,
+        ex:bennuGCOvenProgram-2,
+        ex:bennuGCOvenProgram-3 ;
+    cdi:Step_produces_Parameter ex:bennuGCSeparation-out1 ;
+    cdi:Step_receives_Parameter ex:bennuGCSeparation-in1 ;
+    schema:additionalType cdifact:Measurement .
+
+ex:bennuMSDetection a cdi:Step ;
+    cdi:Activity-description "Simultaneous full scan (m/z 50–500, EI positive, 0.100 s scan time) and timed SRM/MRM (38 compounds, 2–3 transitions each). Ion source and transfer line at 300 °C; detector gain 100,000." ;
+    cdi:Activity-entityProduced [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/20231121_002_OREX-803003-0.cdf"^^xsd:anyURI ] ;
+    cdi:Activity-entityUsed [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/bennuSeparatedEluent"^^xsd:anyURI ] ;
+    cdi:Activity-name [ a cdi:ObjectName ;
+            cdi:ObjectName-name "Dual-mode MS detection (full scan and MRM)" ] ;
+    cdi:Activity_hasInternal_ControlLogic ex:bennuMSDetectionProcedure ;
+    cdi:Step_receives_Parameter ex:bennuMSDetection-in1 ;
+    schema:additionalType cdifact:Measurement .
+
+ex:bennuPyrolysis a cdi:Step ;
+    cdi:Activity-description "Flash-heated at 10 °C/ms to about 600 °C. The volatiles were carried in helium through the heated transfer line (300 °C) to the GC inlet. Bulk samples may contain soluble organic matter, which produces thermal degradation products and rearrangements." ;
+    cdi:Activity-entityProduced [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/bennuPyrolysisProducts"^^xsd:anyURI ] ;
+    cdi:Activity-entityUsed [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/bennuPreparedSample"^^xsd:anyURI ],
+        [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/helium"^^xsd:anyURI ] ;
+    cdi:Activity-name [ a cdi:ObjectName ;
+            cdi:ObjectName-name "Flash pyrolysis at about 600 °C" ] ;
+    cdi:Activity_hasInternal_ControlLogic ex:bennuPyrolysisProcedure ;
+    cdi:Step_produces_Parameter ex:bennuPyrolysis-out1 ;
+    cdi:Step_receives_Parameter ex:bennuPyrolysis-in1 ;
+    schema:additionalType cdifact:Configuration .
+
+ex:bennuSamplePrep a cdi:Step ;
+    cdi:Activity-description "About 1 mg of bulk aggregate from the TAGSAM collection device was loaded and weighed inside a quartz tube, and the tube was placed into the pyrolysis oven interfaced with the GC-MS." ;
+    cdi:Activity-entityProduced [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/bennuPreparedSample"^^xsd:anyURI ] ;
+    cdi:Activity-entityUsed [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/OREX-803003-0"^^xsd:anyURI ] ;
+    cdi:Activity-name [ a cdi:ObjectName ;
+            cdi:ObjectName-name "Load the sample into a quartz tube" ] ;
+    cdi:Activity_hasInternal_ControlLogic ex:bennuSamplePrepProcedure ;
+    cdi:Step_hasSubStep_Step ex:bennuSamplePrepProcedure-1,
+        ex:bennuSamplePrepProcedure-2,
+        ex:bennuSamplePrepProcedure-3 ;
+    cdi:Step_produces_Parameter ex:bennuSamplePrep-out1 ;
+    schema:additionalType cdifact:SampleExtraction .
+

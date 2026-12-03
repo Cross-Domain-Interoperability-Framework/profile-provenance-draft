@@ -1,0 +1,76 @@
+@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/> .
+@prefix cdifact: <https://w3id.org/cdif/concepts/provenance/activity/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <https://example.org/cdif-prov/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema: <http://schema.org/> .
+@prefix wd: <https://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:line07_raw.segy a schema:MediaObject ;
+    schema:description "Raw shot gathers for line 07, SEG-Y revision 1." ;
+    schema:encodingFormat "application/octet-stream" ;
+    schema:name "line07_raw.segy" .
+
+ex:garciaMaria a cdi:Individual,
+        cdi:ProcessingAgent,
+        schema:Person ;
+    cdi:Individual-individualName [ a cdi:IndividualName ;
+            cdi:IndividualName-fullName [ a cdi:InternationalString ;
+                    cdi:InternationalString-languageSpecificString [ a cdi:LanguageString ;
+                            cdi:LanguageString-content "Garcia, Maria" ] ] ] ;
+    cdi:ProcessingAgent_performs_Activity ex:line07Processing ;
+    schema:contactPoint [ a schema:ContactPoint ;
+            schema:email "m.garcia@example.org" ] ;
+    schema:identifier [ a schema:PropertyValue ;
+            schema:propertyID <https://registry.identifiers.org/registry/orcid> ;
+            schema:url "https://orcid.org/0000-0003-1234-5678" ;
+            schema:value "0000-0003-1234-5678" ] ;
+    schema:name "Garcia, Maria" .
+
+ex:line07Migrated a schema:Dataset ;
+    schema:dateModified "2025-06-15" ;
+    schema:description "Stacked and migrated seismic section for line 07. The minimal scenario of the provenance-approach comparison (implementationTesting/APPROACHES.md), based on examples/exampleCdifProvenance.json." ;
+    schema:identifier [ a schema:PropertyValue ;
+            schema:propertyID <https://registry.identifiers.org/registry/doi> ;
+            schema:url "https://doi.org/10.1234/seismic-2025" ;
+            schema:value "doi:10.1234/seismic-2025" ] ;
+    schema:license "https://creativecommons.org/licenses/by/4.0/" ;
+    schema:name "Processed seismic reflection data, line 07" ;
+    schema:subjectOf ex:line07Migrated-record ;
+    schema:url "https://doi.org/10.1234/seismic-2025" ;
+    prov:wasGeneratedBy ex:line07Processing .
+
+ex:line07Migrated-record a schema:Dataset ;
+    dcterms:conformsTo <https://w3id.org/cdif/core/2.0> ;
+    schema:about ex:line07Migrated ;
+    schema:additionalType dcat:CatalogRecord .
+
+ex:reflectionProcessingFlow a cdi:ControlLogic ;
+    cdi:ControlLogic_informs_ProcessingAgent ex:garciaMaria,
+        ex:seisUnix .
+
+ex:seisUnix a cdi:Machine,
+        cdi:ProcessingAgent,
+        schema:SoftwareApplication ;
+    cdi:Machine-name [ a cdi:ObjectName ;
+            cdi:ObjectName-name "Seismic Unix" ] ;
+    cdi:ProcessingAgent_performs_Activity ex:line07Processing ;
+    schema:additionalType wd:Q7397 ;
+    schema:name "Seismic Unix" ;
+    schema:url "https://wiki.seismic-unix.org/" ;
+    schema:version "44R27" .
+
+ex:line07Processing a cdi:Activity,
+        prov:Activity ;
+    cdi:Activity-description "Raw shot gathers from line 07 were processed with a standard reflection flow: deconvolution, stacking and migration." ;
+    cdi:Activity-entityUsed [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/line07_raw.segy"^^xsd:anyURI ] ;
+    cdi:Activity-name [ a cdi:ObjectName ;
+            cdi:ObjectName-name "Seismic data processing, line 07" ] ;
+    cdi:Activity-standardModelMapping [ a cdi:Reference ;
+            cdi:Reference-uri "http://www.w3.org/ns/prov#Activity"^^xsd:anyURI ] ;
+    cdi:Activity_hasInternal_ControlLogic ex:reflectionProcessingFlow ;
+    schema:additionalType cdifact:DataTransformation .
+

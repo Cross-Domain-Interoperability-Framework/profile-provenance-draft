@@ -1,0 +1,170 @@
+@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/> .
+@prefix cdifact: <https://w3id.org/cdif/concepts/provenance/activity/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <https://example.org/cdif-prov/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema: <http://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:researcherB a cdi:Individual,
+        cdi:ProcessingAgent ;
+    cdi:Individual-individualName [ a cdi:IndividualName ;
+            cdi:IndividualName-fullName [ a cdi:InternationalString ;
+                    cdi:InternationalString-languageSpecificString [ a cdi:LanguageString ;
+                            cdi:LanguageString-content "Researcher B" ] ] ] ;
+    cdi:ProcessingAgent_performs_Activity ex:codingAssessment,
+        ex:themeValidation .
+
+ex:analyticalFramework a cdi:ControlLogic ;
+    cdi:ControlLogic_informs_ProcessingAgent ex:researcherA .
+
+ex:codingProcedure a cdi:Sequence ;
+    cdi:ControlLogic-description "Deductive coding of each segment against the codebook." ;
+    cdi:ControlLogic-name [ a cdi:ObjectName ;
+            cdi:ObjectName-name "Qualitative coding, as performed" ] ;
+    cdi:ControlLogic_informs_ProcessingAgent ex:researcherA ;
+    cdi:Sequence_has_SequencePosition [ a cdi:SequencePosition ;
+            cdi:SequencePosition-value 3 ;
+            cdi:SequencePosition_indexes_Activity _:Ne75db1fffdb6447fb52d9fc90a3902e7 ],
+        [ a cdi:SequencePosition ;
+            cdi:SequencePosition-value 2 ;
+            cdi:SequencePosition_indexes_Activity _:Ndb41124ec9064a6d8b0556f8c33c7799 ],
+        [ a cdi:SequencePosition ;
+            cdi:SequencePosition-value 1 ;
+            cdi:SequencePosition_indexes_Activity _:N962805d692f849e4bf385d7c8eb45531 ] .
+
+ex:processingGuide a cdi:ControlLogic ;
+    cdi:ControlLogic_informs_ProcessingAgent ex:researcherA .
+
+ex:themeValidationMetadata a schema:Dataset ;
+    schema:additionalType ex:ValidationObject ;
+    schema:dateModified "2026-11-05" ;
+    schema:description "The outcome of validating theme 01, inferred from coded free-text responses: accepted. The qualitative-assessment scenario of the provenance-approach comparison (implementationTesting/APPROACHES.md), based on examples/cdif_provenance_qualitative.jsonld." ;
+    schema:identifier [ a schema:PropertyValue ;
+            schema:propertyID "example.org" ;
+            schema:url "https://example.org/cdif-prov/themeValidationResult" ;
+            schema:value "https://example.org/cdif-prov/themeValidationResult" ] ;
+    schema:license "https://creativecommons.org/licenses/by/4.0/" ;
+    schema:name "Validation of theme 01" ;
+    schema:subjectOf ex:themeValidationMetadata-record ;
+    schema:url "https://example.org/cdif-prov/themeValidationResult" ;
+    prov:wasGeneratedBy ex:codingActivity,
+        ex:codingAssessment,
+        ex:textProcessing,
+        ex:themeDevelopment,
+        ex:themeValidation .
+
+ex:themeValidationMetadata-record a schema:Dataset ;
+    dcterms:conformsTo <https://w3id.org/cdif/core/2.0> ;
+    schema:about ex:themeValidationMetadata ;
+    schema:additionalType dcat:CatalogRecord .
+
+ex:codingActivity a cdi:Activity,
+        prov:Activity ;
+    cdi:Activity-description "Codes from version 2 of the codebook were assigned to the response segment." ;
+    cdi:Activity-entityProduced [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/codeAssignment"^^xsd:anyURI ] ;
+    cdi:Activity-entityUsed [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/responseSegment"^^xsd:anyURI ] ;
+    cdi:Activity-name [ a cdi:ObjectName ;
+            cdi:ObjectName-name "Qualitative coding" ] ;
+    cdi:Activity-standardModelMapping [ a cdi:Reference ;
+            cdi:Reference-uri "http://www.w3.org/ns/prov#Activity"^^xsd:anyURI ] ;
+    cdi:Activity_hasInternal_ControlLogic ex:codingProcedure ;
+    cdi:Activity_has_Step _:N962805d692f849e4bf385d7c8eb45531,
+        _:Ndb41124ec9064a6d8b0556f8c33c7799,
+        _:Ne75db1fffdb6447fb52d9fc90a3902e7 ;
+    schema:additionalType ex:Derivation,
+        ex:QualitativeCoding,
+        cdifact:DataClassificationAndCoding .
+
+ex:codingAssessment a cdi:Activity,
+        prov:Activity ;
+    cdi:Activity-description "A second researcher coded the segment independently, and the two codings were compared." ;
+    cdi:Activity-entityProduced [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/codingUncertainty"^^xsd:anyURI ] ;
+    cdi:Activity-entityUsed [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/codeAssignment"^^xsd:anyURI ] ;
+    cdi:Activity-name [ a cdi:ObjectName ;
+            cdi:ObjectName-name "Coding uncertainty assessment" ] ;
+    cdi:Activity-standardModelMapping [ a cdi:Reference ;
+            cdi:Reference-uri "http://www.w3.org/ns/prov#Activity"^^xsd:anyURI ] ;
+    schema:additionalType ex:Assessment,
+        ex:UncertaintyAssessment,
+        cdifact:QualityControlData .
+
+ex:textProcessing a cdi:Activity,
+        prov:Activity ;
+    cdi:Activity-description "The submitted response was cleaned and split into segments, following the processing guide." ;
+    cdi:Activity-entityProduced [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/responseSegment"^^xsd:anyURI ] ;
+    cdi:Activity-entityUsed [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/submittedResponse"^^xsd:anyURI ] ;
+    cdi:Activity-name [ a cdi:ObjectName ;
+            cdi:ObjectName-name "Text processing" ] ;
+    cdi:Activity-standardModelMapping [ a cdi:Reference ;
+            cdi:Reference-uri "http://www.w3.org/ns/prov#Activity"^^xsd:anyURI ] ;
+    cdi:Activity_hasInternal_ControlLogic ex:processingGuide ;
+    schema:additionalType ex:Processing,
+        cdifact:DataTransformation .
+
+ex:themeDevelopment a cdi:Activity,
+        prov:Activity ;
+    cdi:Activity-description "The code assignments were synthesized into a theme, following the analytical framework." ;
+    cdi:Activity-entityProduced [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/theme01"^^xsd:anyURI ] ;
+    cdi:Activity-entityUsed [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/codeAssignment"^^xsd:anyURI ] ;
+    cdi:Activity-name [ a cdi:ObjectName ;
+            cdi:ObjectName-name "Theme development" ] ;
+    cdi:Activity-standardModelMapping [ a cdi:Reference ;
+            cdi:Reference-uri "http://www.w3.org/ns/prov#Activity"^^xsd:anyURI ] ;
+    cdi:Activity_hasInternal_ControlLogic ex:analyticalFramework ;
+    schema:additionalType ex:Inference,
+        ex:ThematicSynthesis,
+        cdifact:Analysis .
+
+ex:themeValidation a cdi:Activity,
+        prov:Activity ;
+    cdi:Activity-description "The theme was checked against the coded data, taking the coding uncertainty into account, and accepted." ;
+    cdi:Activity-entityProduced [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/themeValidationResult"^^xsd:anyURI ] ;
+    cdi:Activity-entityUsed [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/theme01"^^xsd:anyURI ],
+        [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/codingUncertainty"^^xsd:anyURI ] ;
+    cdi:Activity-name [ a cdi:ObjectName ;
+            cdi:ObjectName-name "Theme validation" ] ;
+    cdi:Activity-standardModelMapping [ a cdi:Reference ;
+            cdi:Reference-uri "http://www.w3.org/ns/prov#Activity"^^xsd:anyURI ] ;
+    schema:additionalType cdifact:DataValidation .
+
+ex:researcherA a cdi:Individual,
+        cdi:ProcessingAgent ;
+    cdi:Individual-individualName [ a cdi:IndividualName ;
+            cdi:IndividualName-fullName [ a cdi:InternationalString ;
+                    cdi:InternationalString-languageSpecificString [ a cdi:LanguageString ;
+                            cdi:LanguageString-content "Researcher A" ] ] ] ;
+    cdi:ProcessingAgent_performs_Activity ex:codingActivity,
+        ex:textProcessing,
+        ex:themeDevelopment .
+
+_:N9fc91a9ef859483db15e1ef50d9e6d07 a cdi:ObjectName ;
+    cdi:ObjectName-name "Read the segment in the context of the whole response" .
+
+_:Nb3efe4a097e44c3eb1297efd654549c2 a cdi:ObjectName ;
+    cdi:ObjectName-name "Write a memo for each assignment that needed judgement" .
+
+_:Nbc9f071e503044c480fda6b519d152eb a cdi:ObjectName ;
+    cdi:ObjectName-name "Assign every codebook code whose definition the segment meets" .
+
+_:N962805d692f849e4bf385d7c8eb45531 a cdi:Step ;
+    cdi:Activity-name _:N9fc91a9ef859483db15e1ef50d9e6d07 .
+
+_:Ndb41124ec9064a6d8b0556f8c33c7799 a cdi:Step ;
+    cdi:Activity-name _:Nbc9f071e503044c480fda6b519d152eb .
+
+_:Ne75db1fffdb6447fb52d9fc90a3902e7 a cdi:Step ;
+    cdi:Activity-name _:Nb3efe4a097e44c3eb1297efd654549c2 .
+

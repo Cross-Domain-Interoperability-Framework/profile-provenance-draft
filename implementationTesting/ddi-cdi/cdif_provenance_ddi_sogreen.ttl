@@ -1,0 +1,131 @@
+@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/> .
+@prefix cdifact: <https://w3id.org/cdif/concepts/provenance/activity/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema: <http://schema.org/> .
+@prefix wd: <https://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://archive-api.open-meteo.com/v1/archive> a cdi:Machine,
+        cdi:ProcessingAgent,
+        schema:SoftwareApplication ;
+    cdi:Machine-name [ a cdi:ObjectName ;
+            cdi:ObjectName-name "Open-Meteo Historical Weather API" ] ;
+    cdi:ProcessingAgent_performs_Activity <urn:int-esseric:96032b1d-6add-4cb0-8f4c-6e6cb2a03173> ;
+    schema:additionalType wd:Q7397 .
+
+<https://example.org/cdif-prov/sogreenRawDailyWeatherMetadata> a schema:Dataset ;
+    schema:conditionsOfAccess "No license or access conditions are stated in the source DDI-CDI model (sogreen-air-quality-100-locations-BB.jsonld)." ;
+    schema:dateModified "2026-09-22T07:39:01Z" ;
+    schema:description "TEST OUTPUT. One Parquet file per location (100 files, ~47 KB each), daily values in local calendar days from 2024-01-01 to 2026-09-14 (988 days) from the Open-Meteo Historical Weather API, model era5_seamless (ERA5-Land 0.1° for temperature, ERA5 0.25° for wind), wind in m/s. Run record: output_test/weather_run_20260921T200756Z.json. Estimated ~0.5 GB for the ~10k production locations. The SoGreen air-quality workflow, rendered from the DDI-CDI model sogreen-air-quality-100-locations-BB.jsonld and rooted on this dataset." ;
+    schema:distribution <urn:int-esseric:9b46ea10-67eb-4faa-862b-4c38566b0b85-file> ;
+    schema:identifier [ a schema:PropertyValue ;
+            schema:propertyID "int.esseric" ;
+            schema:value "9b46ea10-67eb-4faa-862b-4c38566b0b85" ] ;
+    schema:name "Raw daily weather – ERA5-Seamless (test run)" ;
+    schema:subjectOf <https://example.org/cdif-prov/sogreenRawDailyWeatherMetadata-record> ;
+    prov:wasGeneratedBy <urn:int-esseric:3dcb2a1d-6f90-4a6f-ac6d-40e3d9674330>,
+        <urn:int-esseric:96032b1d-6add-4cb0-8f4c-6e6cb2a03173> .
+
+<https://example.org/cdif-prov/sogreenRawDailyWeatherMetadata-record> a schema:Dataset ;
+    dcterms:conformsTo <https://w3id.org/cdif/core/2.0> ;
+    schema:about <https://example.org/cdif-prov/sogreenRawDailyWeatherMetadata> ;
+    schema:additionalType dcat:CatalogRecord .
+
+<urn:int-esseric:3dcb2a1d-6f90-4a6f-ac6d-40e3d9674330-howto> a cdi:Sequence ;
+    cdi:ControlLogic-name [ a cdi:ObjectName ;
+            cdi:ObjectName-name "Prepare the location file" ] ;
+    cdi:ControlLogic_informs_ProcessingAgent <urn:int-esseric:56b09350-298d-4a37-b764-889df8d91b43>,
+        <urn:int-esseric:e2a3d6c6-4b9d-44d2-afc1-d42be5a34802> ;
+    cdi:Sequence_has_SequencePosition [ a cdi:SequencePosition ;
+            cdi:SequencePosition-value 1 ;
+            cdi:SequencePosition_indexes_Activity _:N762d453d6d4542889e4121077850722a ] .
+
+<urn:int-esseric:96032b1d-6add-4cb0-8f4c-6e6cb2a03173-howto> a cdi:Sequence ;
+    cdi:ControlLogic-name [ a cdi:ObjectName ;
+            cdi:ObjectName-name "Retrieve raw weather data" ] ;
+    cdi:ControlLogic_informs_ProcessingAgent <https://archive-api.open-meteo.com/v1/archive>,
+        <urn:int-esseric:56b09350-298d-4a37-b764-889df8d91b43>,
+        <urn:int-esseric:e2a3d6c6-4b9d-44d2-afc1-d42be5a34802> ;
+    cdi:Sequence_has_SequencePosition [ a cdi:SequencePosition ;
+            cdi:SequencePosition-value 1 ;
+            cdi:SequencePosition_indexes_Activity _:N3a99db3b655648bf9f2a52d01d42c308 ],
+        [ a cdi:SequencePosition ;
+            cdi:SequencePosition-value 2 ;
+            cdi:SequencePosition_indexes_Activity _:N7b20d6c7b0db4ce59a1d7ceec1a69d8b ] .
+
+<urn:int-esseric:9b46ea10-67eb-4faa-862b-4c38566b0b85-file> a schema:DataDownload ;
+    schema:contentUrl "http://www.opengis.net/def/nil/OGC/0/missing" ;
+    schema:encodingFormat "application/vnd.apache.parquet" .
+
+<urn:int-esseric:56b09350-298d-4a37-b764-889df8d91b43> a cdi:Organization,
+        cdi:ProcessingAgent ;
+    cdi:Organization-organizationName [ a cdi:OrganizationName ;
+            cdi:ObjectName-name "Sikt - Norwegian Agency for Shared Services in Education and Research" ] ;
+    cdi:ProcessingAgent_performs_Activity <urn:int-esseric:3dcb2a1d-6f90-4a6f-ac6d-40e3d9674330>,
+        <urn:int-esseric:96032b1d-6add-4cb0-8f4c-6e6cb2a03173> .
+
+<urn:int-esseric:e2a3d6c6-4b9d-44d2-afc1-d42be5a34802> a cdi:Individual,
+        cdi:ProcessingAgent ;
+    cdi:Individual-individualName [ a cdi:IndividualName ;
+            cdi:IndividualName-fullName [ a cdi:InternationalString ;
+                    cdi:InternationalString-languageSpecificString [ a cdi:LanguageString ;
+                            cdi:LanguageString-content "Benjamin Beuster" ] ] ] ;
+    cdi:ProcessingAgent_performs_Activity <urn:int-esseric:3dcb2a1d-6f90-4a6f-ac6d-40e3d9674330>,
+        <urn:int-esseric:96032b1d-6add-4cb0-8f4c-6e6cb2a03173> .
+
+<urn:int-esseric:3dcb2a1d-6f90-4a6f-ac6d-40e3d9674330> a cdi:Activity,
+        prov:Activity ;
+    cdi:Activity-description "Build the id, coordinate and interview-date file the downloads run on. Test run: 100 cases sampled from the CRONOS3 file with synthetic coordinates. Production: geo-impute the postcodes of all 9,677 respondents into id,latitude,longitude,interview_date (D7.1)." ;
+    cdi:Activity-entityProduced [ a cdi:Reference ;
+            cdi:Reference-uri "urn:int-esseric:e9d264d0-e979-43bb-856c-e4c89dde8d44"^^xsd:anyURI ] ;
+    cdi:Activity-entityUsed [ a cdi:Reference ;
+            cdi:Reference-uri "urn:int-esseric:0a2c46eb-f2e4-49ce-919d-13320f7c1bbd"^^xsd:anyURI ] ;
+    cdi:Activity-name [ a cdi:ObjectName ;
+            cdi:ObjectName-name "Prepare the location file" ] ;
+    cdi:Activity-standardModelMapping [ a cdi:Reference ;
+            cdi:Reference-uri "http://www.w3.org/ns/prov#Activity"^^xsd:anyURI ] ;
+    cdi:Activity_hasInternal_ControlLogic <urn:int-esseric:3dcb2a1d-6f90-4a6f-ac6d-40e3d9674330-howto> ;
+    cdi:Activity_has_Step _:N762d453d6d4542889e4121077850722a ;
+    schema:additionalType <http://unece.org/5.5-DeriveNewVariablesAndUnits>,
+        cdifact:VariableAndUnitDerivation .
+
+<urn:int-esseric:96032b1d-6add-4cb0-8f4c-6e6cb2a03173> a cdi:Activity,
+        prov:Activity ;
+    cdi:Activity-description "Download the 8 daily weather variables of D7.3 Table 2 (ERA5-Seamless) at every location from 2024-01-01, optionally the 1991–2020 baseline (planned). One Parquet file per location plus a provenance JSON per run; resumable. Test run on the free tier with --sleep 2; the ~10k production run needs --apikey." ;
+    cdi:Activity-entityProduced [ a cdi:Reference ;
+            cdi:Reference-uri "urn:int-esseric:cf50818c-c272-41d1-898b-9b93e8698c1b"^^xsd:anyURI ] ;
+    cdi:Activity-entityUsed [ a cdi:Reference ;
+            cdi:Reference-uri "urn:int-esseric:e9d264d0-e979-43bb-856c-e4c89dde8d44"^^xsd:anyURI ] ;
+    cdi:Activity-name [ a cdi:ObjectName ;
+            cdi:ObjectName-name "Retrieve raw weather data – Open-Meteo Historical Weather API" ] ;
+    cdi:Activity-standardModelMapping [ a cdi:Reference ;
+            cdi:Reference-uri "http://www.w3.org/ns/prov#Activity"^^xsd:anyURI ] ;
+    cdi:Activity_hasInternal_ControlLogic <urn:int-esseric:96032b1d-6add-4cb0-8f4c-6e6cb2a03173-howto> ;
+    cdi:Activity_has_Step _:N3a99db3b655648bf9f2a52d01d42c308,
+        _:N7b20d6c7b0db4ce59a1d7ceec1a69d8b ;
+    schema:additionalType <http://unece.org/4.3-RunCollection>,
+        cdifact:Access .
+
+_:N009c934adc0c41a8897647330ee5ad60 a cdi:ObjectName ;
+    cdi:ObjectName-name "Download weather baseline 1991–2020 – download_weather_baseline.py (planned)" .
+
+_:Naf44aaefaaa9468980b96c7f6ff5bf85 a cdi:ObjectName ;
+    cdi:ObjectName-name "Sample 100 test locations – make_test_locations.py" .
+
+_:Nc454fe035b0e419b925a956f260b1c0e a cdi:ObjectName ;
+    cdi:ObjectName-name "Download daily weather – download_weather.py" .
+
+_:N3a99db3b655648bf9f2a52d01d42c308 a cdi:Step ;
+    cdi:Activity-description "python download_weather.py --locations files/test_locations_100.csv --output-dir output_test --sleep 2. models=era5_seamless, daily, 2024-01-01 to today−7 days (ERA5 lag; here 2026-09-14), wind_speed_unit=ms, timezone=auto, 20 points per request. 100 written, 0 failed. Long runtime due to free-tier rate-limit pauses. Script: https://gitlab.sikt.no/nsd-no/dataforvaltning/dataprosessering/faggruppe/sogreen-open-meteo/-/blob/6f3b4ce71575c68898d4e23fb52266af5171c698/download_weather.py" ;
+    cdi:Activity-name _:Nc454fe035b0e419b925a956f260b1c0e .
+
+_:N762d453d6d4542889e4121077850722a a cdi:Step ;
+    cdi:Activity-description "python make_test_locations.py (defaults: -n 100 --seed 20260921). Keeps respondents with an interview date in the 11 SoGreen countries, draws a country-stratified sample, assigns a uniform random point inside a land-heavy country bounding box and takes the interview date from w6inwds. Output coordinates are synthetic." ;
+    cdi:Activity-name _:Naf44aaefaaa9468980b96c7f6ff5bf85 .
+
+_:N7b20d6c7b0db4ce59a1d7ceec1a69d8b a cdi:Step ;
+    cdi:Activity-description "python download_weather_baseline.py --locations <file> --apikey $OPENMETEO_KEY. Same variables and model as the daily weather, fixed 1991-01-01 to 2020-12-31, 5 points per request (~800–900 call units per location, so commercial key only). Not run in the test; produces the planned 1991–2020 baseline dataset. Script: https://gitlab.sikt.no/nsd-no/dataforvaltning/dataprosessering/faggruppe/sogreen-open-meteo/-/blob/6f3b4ce71575c68898d4e23fb52266af5171c698/download_weather_baseline.py" ;
+    cdi:Activity-name _:N009c934adc0c41a8897647330ee5ad60 .
+

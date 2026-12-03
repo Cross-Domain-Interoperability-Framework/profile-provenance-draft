@@ -1,0 +1,383 @@
+{
+  "@context": {
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "schema": "http://schema.org/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "cdi:Reference-uri": {"@type": "xsd:anyURI"},
+    "prov": "http://www.w3.org/ns/prov#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "cdifact": "https://w3id.org/cdif/concepts/provenance/activity/",
+    "ex": "https://example.org/cdif-prov/"
+  },
+  "@id": "ex:themeValidationMetadata",
+  "@type": [
+    "schema:Dataset"
+  ],
+  "schema:additionalType": [
+    {"@id": "ex:ValidationObject"}
+  ],
+  "schema:name": "Validation of theme 01",
+  "schema:identifier": {
+    "@type": [
+      "schema:PropertyValue"
+    ],
+    "schema:propertyID": "example.org",
+    "schema:value": "https://example.org/cdif-prov/themeValidationResult",
+    "schema:url": "https://example.org/cdif-prov/themeValidationResult"
+  },
+  "schema:dateModified": "2026-11-05",
+  "schema:license": "https://creativecommons.org/licenses/by/4.0/",
+  "schema:url": "https://example.org/cdif-prov/themeValidationResult",
+  "schema:description": "The outcome of validating theme 01, inferred from coded free-text responses: accepted. The qualitative-assessment scenario of the provenance-approach comparison (implementationTesting/APPROACHES.md), based on examples/cdif_provenance_qualitative.jsonld.",
+  "schema:subjectOf": {
+    "@id": "ex:themeValidationMetadata-record",
+    "@type": [
+      "schema:Dataset"
+    ],
+    "schema:additionalType": [
+      {"@id": "dcat:CatalogRecord"}
+    ],
+    "schema:about": {"@id": "ex:themeValidationMetadata"},
+    "dcterms:conformsTo": [
+      {"@id": "https://w3id.org/cdif/core/2.0"}
+    ]
+  },
+  "prov:wasGeneratedBy": [
+    {
+      "@id": "ex:textProcessing",
+      "@type": [
+        "cdi:Activity",
+        "prov:Activity"
+      ],
+      "schema:additionalType": [
+        {"@id": "cdifact:DataTransformation"},
+        {"@id": "ex:Processing"}
+      ],
+      "cdi:Activity-description": "The submitted response was cleaned and split into segments, following the processing guide.",
+      "cdi:Activity-entityProduced": {
+        "@type": [
+          "cdi:Reference"
+        ],
+        "cdi:Reference-uri": "https://example.org/cdif-prov/responseSegment"
+      },
+      "cdi:Activity-entityUsed": {
+        "@type": [
+          "cdi:Reference"
+        ],
+        "cdi:Reference-uri": "https://example.org/cdif-prov/submittedResponse"
+      },
+      "cdi:Activity-name": {
+        "@type": [
+          "cdi:ObjectName"
+        ],
+        "cdi:ObjectName-name": "Text processing"
+      },
+      "cdi:Activity-standardModelMapping": {
+        "@type": [
+          "cdi:Reference"
+        ],
+        "cdi:Reference-uri": "http://www.w3.org/ns/prov#Activity"
+      },
+      "cdi:Activity_hasInternal_ControlLogic": {
+        "@id": "ex:processingGuide",
+        "@type": [
+          "cdi:ControlLogic"
+        ],
+        "cdi:ControlLogic_informs_ProcessingAgent": {
+          "@id": "ex:researcherA",
+          "@type": [
+            "cdi:Individual",
+            "cdi:ProcessingAgent"
+          ],
+          "cdi:Individual-individualName": {
+            "@type": [
+              "cdi:IndividualName"
+            ],
+            "cdi:IndividualName-fullName": {
+              "@type": [
+                "cdi:InternationalString"
+              ],
+              "cdi:InternationalString-languageSpecificString": {
+                "@type": [
+                  "cdi:LanguageString"
+                ],
+                "cdi:LanguageString-content": "Researcher A"
+              }
+            }
+          },
+          "cdi:ProcessingAgent_performs_Activity": [
+            {
+              "@id": "ex:codingActivity",
+              "@type": [
+                "cdi:Activity",
+                "prov:Activity"
+              ],
+              "schema:additionalType": [
+                {"@id": "cdifact:DataClassificationAndCoding"},
+                {"@id": "ex:Derivation"},
+                {"@id": "ex:QualitativeCoding"}
+              ],
+              "cdi:Activity-description": "Codes from version 2 of the codebook were assigned to the response segment.",
+              "cdi:Activity-entityProduced": {
+                "@type": [
+                  "cdi:Reference"
+                ],
+                "cdi:Reference-uri": "https://example.org/cdif-prov/codeAssignment"
+              },
+              "cdi:Activity-entityUsed": {
+                "@type": [
+                  "cdi:Reference"
+                ],
+                "cdi:Reference-uri": "https://example.org/cdif-prov/responseSegment"
+              },
+              "cdi:Activity-name": {
+                "@type": [
+                  "cdi:ObjectName"
+                ],
+                "cdi:ObjectName-name": "Qualitative coding"
+              },
+              "cdi:Activity-standardModelMapping": {
+                "@type": [
+                  "cdi:Reference"
+                ],
+                "cdi:Reference-uri": "http://www.w3.org/ns/prov#Activity"
+              },
+              "cdi:Activity_hasInternal_ControlLogic": {
+                "@id": "ex:codingProcedure",
+                "@type": [
+                  "cdi:Sequence"
+                ],
+                "cdi:ControlLogic_informs_ProcessingAgent": {"@id": "ex:researcherA"},
+                "cdi:ControlLogic-description": "Deductive coding of each segment against the codebook.",
+                "cdi:ControlLogic-name": {
+                  "@type": [
+                    "cdi:ObjectName"
+                  ],
+                  "cdi:ObjectName-name": "Qualitative coding, as performed"
+                },
+                "cdi:Sequence_has_SequencePosition": [
+                  {
+                    "@type": [
+                      "cdi:SequencePosition"
+                    ],
+                    "cdi:SequencePosition-value": 3,
+                    "cdi:SequencePosition_indexes_Activity": {
+                      "@id": "_:b0",
+                      "@type": [
+                        "cdi:Step"
+                      ],
+                      "cdi:Activity-name": {
+                        "@type": [
+                          "cdi:ObjectName"
+                        ],
+                        "cdi:ObjectName-name": "Write a memo for each assignment that needed judgement"
+                      }
+                    }
+                  },
+                  {
+                    "@type": [
+                      "cdi:SequencePosition"
+                    ],
+                    "cdi:SequencePosition-value": 2,
+                    "cdi:SequencePosition_indexes_Activity": {
+                      "@id": "_:b1",
+                      "@type": [
+                        "cdi:Step"
+                      ],
+                      "cdi:Activity-name": {
+                        "@type": [
+                          "cdi:ObjectName"
+                        ],
+                        "cdi:ObjectName-name": "Assign every codebook code whose definition the segment meets"
+                      }
+                    }
+                  },
+                  {
+                    "@type": [
+                      "cdi:SequencePosition"
+                    ],
+                    "cdi:SequencePosition-value": 1,
+                    "cdi:SequencePosition_indexes_Activity": {
+                      "@id": "_:b2",
+                      "@type": [
+                        "cdi:Step"
+                      ],
+                      "cdi:Activity-name": {
+                        "@type": [
+                          "cdi:ObjectName"
+                        ],
+                        "cdi:ObjectName-name": "Read the segment in the context of the whole response"
+                      }
+                    }
+                  }
+                ]
+              },
+              "cdi:Activity_has_Step": [
+                {"@id": "_:b2"},
+                {"@id": "_:b1"},
+                {"@id": "_:b0"}
+              ]
+            },
+            {"@id": "ex:textProcessing"},
+            {
+              "@id": "ex:themeDevelopment",
+              "@type": [
+                "cdi:Activity",
+                "prov:Activity"
+              ],
+              "schema:additionalType": [
+                {"@id": "cdifact:Analysis"},
+                {"@id": "ex:Inference"},
+                {"@id": "ex:ThematicSynthesis"}
+              ],
+              "cdi:Activity-description": "The code assignments were synthesized into a theme, following the analytical framework.",
+              "cdi:Activity-entityProduced": {
+                "@type": [
+                  "cdi:Reference"
+                ],
+                "cdi:Reference-uri": "https://example.org/cdif-prov/theme01"
+              },
+              "cdi:Activity-entityUsed": {
+                "@type": [
+                  "cdi:Reference"
+                ],
+                "cdi:Reference-uri": "https://example.org/cdif-prov/codeAssignment"
+              },
+              "cdi:Activity-name": {
+                "@type": [
+                  "cdi:ObjectName"
+                ],
+                "cdi:ObjectName-name": "Theme development"
+              },
+              "cdi:Activity-standardModelMapping": {
+                "@type": [
+                  "cdi:Reference"
+                ],
+                "cdi:Reference-uri": "http://www.w3.org/ns/prov#Activity"
+              },
+              "cdi:Activity_hasInternal_ControlLogic": {
+                "@id": "ex:analyticalFramework",
+                "@type": [
+                  "cdi:ControlLogic"
+                ],
+                "cdi:ControlLogic_informs_ProcessingAgent": {"@id": "ex:researcherA"}
+              }
+            }
+          ]
+        }
+      }
+    },
+    {"@id": "ex:codingActivity"},
+    {"@id": "ex:themeDevelopment"},
+    {
+      "@id": "ex:codingAssessment",
+      "@type": [
+        "cdi:Activity",
+        "prov:Activity"
+      ],
+      "schema:additionalType": [
+        {"@id": "cdifact:QualityControlData"},
+        {"@id": "ex:Assessment"},
+        {"@id": "ex:UncertaintyAssessment"}
+      ],
+      "cdi:Activity-description": "A second researcher coded the segment independently, and the two codings were compared.",
+      "cdi:Activity-entityProduced": {
+        "@type": [
+          "cdi:Reference"
+        ],
+        "cdi:Reference-uri": "https://example.org/cdif-prov/codingUncertainty"
+      },
+      "cdi:Activity-entityUsed": {
+        "@type": [
+          "cdi:Reference"
+        ],
+        "cdi:Reference-uri": "https://example.org/cdif-prov/codeAssignment"
+      },
+      "cdi:Activity-name": {
+        "@type": [
+          "cdi:ObjectName"
+        ],
+        "cdi:ObjectName-name": "Coding uncertainty assessment"
+      },
+      "cdi:Activity-standardModelMapping": {
+        "@type": [
+          "cdi:Reference"
+        ],
+        "cdi:Reference-uri": "http://www.w3.org/ns/prov#Activity"
+      }
+    },
+    {
+      "@id": "ex:themeValidation",
+      "@type": [
+        "cdi:Activity",
+        "prov:Activity"
+      ],
+      "schema:additionalType": [
+        {"@id": "cdifact:DataValidation"}
+      ],
+      "cdi:Activity-description": "The theme was checked against the coded data, taking the coding uncertainty into account, and accepted.",
+      "cdi:Activity-entityProduced": {
+        "@type": [
+          "cdi:Reference"
+        ],
+        "cdi:Reference-uri": "https://example.org/cdif-prov/themeValidationResult"
+      },
+      "cdi:Activity-entityUsed": [
+        {
+          "@type": [
+            "cdi:Reference"
+          ],
+          "cdi:Reference-uri": "https://example.org/cdif-prov/theme01"
+        },
+        {
+          "@type": [
+            "cdi:Reference"
+          ],
+          "cdi:Reference-uri": "https://example.org/cdif-prov/codingUncertainty"
+        }
+      ],
+      "cdi:Activity-name": {
+        "@type": [
+          "cdi:ObjectName"
+        ],
+        "cdi:ObjectName-name": "Theme validation"
+      },
+      "cdi:Activity-standardModelMapping": {
+        "@type": [
+          "cdi:Reference"
+        ],
+        "cdi:Reference-uri": "http://www.w3.org/ns/prov#Activity"
+      }
+    }
+  ],
+  "@included": [
+    {
+      "@id": "ex:researcherB",
+      "@type": [
+        "cdi:Individual",
+        "cdi:ProcessingAgent"
+      ],
+      "cdi:Individual-individualName": {
+        "@type": [
+          "cdi:IndividualName"
+        ],
+        "cdi:IndividualName-fullName": {
+          "@type": [
+            "cdi:InternationalString"
+          ],
+          "cdi:InternationalString-languageSpecificString": {
+            "@type": [
+              "cdi:LanguageString"
+            ],
+            "cdi:LanguageString-content": "Researcher B"
+          }
+        }
+      },
+      "cdi:ProcessingAgent_performs_Activity": [
+        {"@id": "ex:codingAssessment"},
+        {"@id": "ex:themeValidation"}
+      ]
+    }
+  ]
+}

@@ -86,7 +86,7 @@ python tools/WRROCToCdifProv.py examples/ROCRATE/<crate>.json -o examples/<name>
 python tools/galaxyROCrateToCDIFActions.py <crate.zip|dir> -o examples/<name>.actions.cdifprov.json -v
 
 # Any RDF (Turtle, flattened JSON-LD) -> compacted tree JSON-LD; exits 1 unless the output is isomorphic
-python tools/rdfToJsonLdTree.py <src.ttl|src.json> <out.jsonld> [--base <iri>] [--root <iri>] [--order-like <ref.jsonld>]
+python tools/rdfToJsonLdTree.py <src.ttl|src.json> <out.jsonld> [--base <iri>] [--root <iri>] [--order-like <ref.jsonld>] [--no-reverse]
 # a prov-o-unqualified tree is written --order-like its prov-o-qualified counterpart, so the pair reads side by side;
 # an ro-crate tree --order-like its cdifprov-schemaorg source (with --base http://rocrate.invalid/crate/)
 
@@ -100,6 +100,10 @@ python tools/rdfToSvg.py <src.ttl|src.json> <out.svg> [--base <iri>] [--rankdir 
 # --unqualify turns a qualified PROV-O Turtle into plain relations
 python tools/cdifProvToProvO.py <cdifProv.json> <out.ttl> [--unqualified]
 python tools/cdifProvToProvO.py --unqualify <qualified.ttl> <out.ttl>
+
+# cdifProv -> DDI-CDI 1.0 in the record's CDIF Core dataset (implementationTesting/ddi-cdi/README.md);
+# its trees take --no-reverse, and are checked with a frame whose prov:wasGeneratedBy is {"@embed": "@always"}
+python tools/cdifProvToDdiCdi.py <cdifProv.json> <out.ttl> [--keep-entities]
 
 # the draft CDIF profile for PROV-O (checks only the CDIF typing; every PROV-O file and view conforms,
 # with the warnings implementationTesting/README.md lists)

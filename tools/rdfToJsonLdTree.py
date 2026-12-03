@@ -7,7 +7,7 @@ tree-shaped JSON-LD, so the provenance approaches in examples/ can be compared i
 CDIF's RDF implementations use.
 
 Usage:
-    python tools/rdfToJsonLdTree.py SRC OUT [--base IRI] [--root IRI] [--order-like REF.jsonld]
+    python tools/rdfToJsonLdTree.py SRC OUT [--base IRI] [--root IRI] [--order-like REF.jsonld] [--no-reverse]
 
     --base  base IRI for relative @ids (e.g. an RO-Crate's "./"); they are written back relative.
     --root  IRI or CURIE of the node to root the tree on, overriding the Dataset rule.
@@ -17,6 +17,8 @@ Usage:
             for prov:generatedAtTime). Keys and values REF does not have keep their place after the one
             before them. A node REF leaves blank (an RO-Crate names its Places) is matched by its
             literals.
+    --no-reverse  never use @reverse: a node the layout below would nest with @reverse goes in the
+            root's @included instead.
 
 Layout:
 - The root is the --root node, else the schema:Dataset when there is one (not a catalog record, which
@@ -58,6 +60,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument('src'); ap.add_argument('out'); ap.add_argument('--base')
 ap.add_argument('--root', help='IRI or CURIE of the node to root the tree on (overrides the Dataset rule)')
 ap.add_argument('--order-like', help='a JSON-LD tree of the same record whose key and value order to follow')
+ap.add_argument('--no-reverse', action='store_true', help='put nodes that would be nested with @reverse in @included')
 a = ap.parse_args()
 text = open(a.src, encoding='utf-8').read()
 is_ttl = a.src.endswith('.ttl')
@@ -273,6 +276,7 @@ if main is not None:
     targets = set(g.objects(main))
     direct = sorted({(s, p) for s, p in g.subject_predicates(main)
                      if s in named and s != main and s not in targets}, key=lambda sp: first_pos(sp[0]))
+    if a.no_reverse: direct = []
     reserved.update(s for s, _ in direct)
     reserved.update(PARTS - {main})     # a part is described under its dataset, a reference elsewhere
     tree = node(main)
@@ -281,7 +285,7 @@ if main is not None:
         if s in done: continue
         rev = tree.setdefault('@reverse', {}); k = qq(p); child = node(s, skip=(p, main))
         rev[k] = child if k not in rev else (rev[k] if isinstance(rev[k], list) else [rev[k]]) + [child]
-    while True:
+    while not a.no_reverse:
         cands = [(first_pos(s), s, p, o) for s, p, o in g if s in named and s not in done
                  and s not in reserved and p != RDF.type and o in desc]
         if not cands: break

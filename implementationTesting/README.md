@@ -19,7 +19,8 @@ and regenerate. All commands below run from the repository root.
 | field sample to data product | [SCENARIO\_field\_sample.md](SCENARIO_field_sample.md) | `cdif_provenance_field_sample.json` | `cdif_provenance_field_sample` | `cdif_provenance_field_sample/` |
 | qualitative assessment | [SCENARIO\_qualitative.md](SCENARIO_qualitative.md) | `cdif_provenance_qualitative.json` | `cdif_provenance_qualitative` | `cdif_provenance_qualitative/` |
 
-The laboratory measurement is also written in DDI-CDI, P-Plan, ProvONE, SOSA/SSN and PROV-JSON.
+Every scenario is also written in DDI-CDI (`ddi-cdi/`). The laboratory measurement is also written in P-Plan,
+ProvONE, SOSA/SSN and PROV-JSON.
 
 ## Records rendered from DDI-CDI models
 
@@ -91,7 +92,8 @@ where the crate gives none, a `schema:conditionsOfAccess` saying so.
 | `prov-o-unqualified/` | none | every `.ttl` (from cdifProv, or from the qualified master), every `.jsonld` tree, the diagrams |
 | `prov-o-hybrid/` | its [README](prov-o-hybrid/README.md) | every `.ttl` (from cdifProv, with `--hybrid`: qualified usage and association, plain generation), every `.jsonld` tree, the diagrams |
 | `ro-crate/` | each `<name>/ro-crate-metadata.json`, written from its cdifProv record; `cdif_provenance_quantitative.cdif-parts.json`, a CDIF rendering of the earlier Process Run Crate | each `<name>.jsonld` tree, the run-rooted tree, the diagrams |
-| `ddi-cdi/`, `provone/` | the `.ttl` | the `.jsonld` tree and the run-rooted tree |
+| `ddi-cdi/` | `cdif_provenance_quantitative.ttl`, the DDI-CDI view of the master, wrapped in the master's CDIF Core dataset; its [README](ddi-cdi/README.md) | every other `.ttl`, from cdifProv (the two `.with-entities.ttl` with `--keep-entities`); every `.jsonld` tree; the master's run-rooted tree |
+| `provone/` | the `.ttl` | the `.jsonld` tree and the run-rooted tree |
 | `p-plan/`, `sosa/` | the `.ttl` (overlays on the master) | the `.jsonld` tree |
 | `prov-json/` | see below | `cdif_provenance_quantitative.json` |
 
@@ -146,6 +148,47 @@ version.
 The converter's Turtle orders blank nodes differently from run to run. The graph is the same, but
 a regenerated `.ttl`, and the trees made from it, show a large textual diff. Compare graphs, not text.
 
+## DDI-CDI from cdifProv
+
+[`tools/cdifProvToDdiCdi.py`](../tools/cdifProvToDdiCdi.py) writes a cdifProv record's provenance in
+the DDI-CDI 1.0 process model, following the hand-written view of the master. The record's CDIF Core
+part (the dataset, its catalog record and what they reach) is copied as it is. The dataset's
+`prov:wasGeneratedBy` holds the activities, each a `cdi:Activity` and, as CDIF Core requires of a
+`prov:wasGeneratedBy` value, a `prov:Activity`. The tool's docstring gives the whole mapping, and
+[`ddi-cdi/README.md`](ddi-cdi/README.md) says what is lost and why:
+
+- **Steps and order:** each plan is the activity's internal control logic, a `cdi:Sequence` that
+  orders the HowTo's steps (`cdi:Step`).
+- **Inputs and outputs:** `cdi:Activity-entityUsed` and `cdi:Activity-entityProduced`, each a
+  `cdi:Reference` holding the entity's IRI.
+- **Agents:** each agent, instrument and piece of software is a `cdi:ProcessingAgent` that performs
+  the activity.
+- **Data flow:** `cdi:Parameter`s joined by `cdi:InformationFlowDefinition`s, where one step makes
+  what a later step uses.
+
+```bash
+python tools/cdifProvToDdiCdi.py implementationTesting/cdifprov-schemaorg/cdif_provenance_workflow.json implementationTesting/ddi-cdi/cdif_provenance_workflow.ttl
+python tools/rdfToJsonLdTree.py implementationTesting/ddi-cdi/cdif_provenance_workflow.ttl implementationTesting/ddi-cdi/cdif_provenance_workflow.jsonld --order-like implementationTesting/cdifprov-schemaorg/cdif_provenance_workflow.json --no-reverse
+```
+
+The same for each scenario; the laboratory measurement writes `cdif_provenance_quantitative.from-cdifprov.ttl`.
+The master's trees take `--no-reverse`, and its run-rooted tree `--root ex:concentrationRun` as well.
+
+- **Agents without @reverse:** DDI-CDI links an agent to an activity only from the agent's side
+  (`cdi:ProcessingAgent_performs_Activity`). To reach the agents forward, the control logic that
+  directs them informs them (`cdi:ControlLogic_informs_ProcessingAgent`). DDI-CDI's own definition
+  says a processing agent "performs an activity at the direction of control logic". An agent of a
+  step informs from the step's own plan, or else from its run's. An activity with no plan has no
+  control logic, so its agents go in the root's `@included`: the field sample's USGS and the
+  qualitative record's second researcher. The master's laboratory is linked to nothing, so it is
+  there too.
+- **What is not carried over:** DDI-CDI has no times, status, roles, parameter values or locations on
+  an activity.
+- **Inputs and outputs are not described:** a `cdi:Reference` holds the IRI as a string, so their
+  descriptions are dropped, as in the master. The climate profile's Discovery claim rested only on
+  its input datasets' `schema:variableMeasured`, so it is dropped with them; the file declares Core
+  and Manifest.
+
 ## JSON-LD trees
 
 [`tools/rdfToJsonLdTree.py`](../tools/rdfToJsonLdTree.py) turns any RDF (Turtle, or flattened
@@ -167,9 +210,10 @@ python tools/rdfToJsonLdTree.py implementationTesting/ro-crate/cdif_provenance_w
   `--order-like` the qualified one. Until 2026-12-03 they had no `schema:Dataset` and took
   `--root ex:validationResult`.
 - **Run-rooted trees** take `--root ex:concentrationRun`: the two masters (`….run-rooted.jsonld`,
-  plain `--order-like` qualified), `cdifprov-schemaorg/`, `ddi-cdi/`, `provone/`, and the crate
+  plain `--order-like` qualified), `cdifprov-schemaorg/`, `ddi-cdi/` (with `--no-reverse`), `provone/`, and the crate
   (`--base` as above, `--order-like cdifprov-schemaorg/cdif_provenance_quantitative.run-rooted.jsonld`).
-- **DDI-CDI, ProvONE, P-Plan, SOSA/SSN** trees take no options.
+- **DDI-CDI** trees take `--no-reverse`; one made from cdifProv also takes `--order-like` its record.
+- **ProvONE, P-Plan, SOSA/SSN** trees take no options.
 - **Parts:** in every tree, a `schema:Dataset`'s parts are described under its `schema:hasPart`, and
   the steps that use or produce a part refer to it by `{@id}` (with its role, in qualified PROV-O).
   A cdifProv record with parts is written the same way; a part whose file is not known has a

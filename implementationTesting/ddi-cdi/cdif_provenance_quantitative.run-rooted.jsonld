@@ -6,10 +6,14 @@
     "schema": "http://schema.org/",
     "cdifact": "https://w3id.org/cdif/concepts/provenance/activity/",
     "wd": "https://www.wikidata.org/entity/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "dcat": "http://www.w3.org/ns/dcat#",
     "cdi:Reference-uri": {"@type": "xsd:anyURI"}
   },
   "@id": "ex:concentrationRun",
   "@type": [
+    "prov:Activity",
     "cdi:Activity"
   ],
   "schema:additionalType": [
@@ -132,26 +136,6 @@
           ],
           "cdi:Reference-uri": "https://example.org/cdif-prov/waterSample01"
         }
-      },
-      "@reverse": {
-        "cdi:ProcessingAgent_performs_Activity": {
-          "@id": "ex:spectrophotometer01",
-          "@type": [
-            "cdi:ProcessingAgent",
-            "cdi:Machine",
-            "schema:Product"
-          ],
-          "schema:additionalType": [
-            {"@id": "wd:Q3099911"}
-          ],
-          "cdi:ProcessingAgent_operatesOn_ProductionEnvironment": {"@id": "ex:laboratoryEnvironment"},
-          "cdi:Machine-name": {
-            "@type": [
-              "cdi:ObjectName"
-            ],
-            "cdi:ObjectName-name": "UV-Vis spectrophotometer"
-          }
-        }
       }
     },
     {
@@ -210,26 +194,6 @@
             "cdi:Reference"
           ],
           "cdi:Reference-uri": "https://example.org/cdif-prov/absorbanceSource"
-        }
-      },
-      "@reverse": {
-        "cdi:ProcessingAgent_performs_Activity": {
-          "@id": "ex:analysisSoftware",
-          "@type": [
-            "cdi:ProcessingAgent",
-            "cdi:Machine"
-          ],
-          "cdi:ProcessingAgent_performs_Activity": [
-            {"@id": "ex:calibrationDerivation"},
-            {"@id": "ex:uncertaintyAssessment"},
-            {"@id": "ex:validation"}
-          ],
-          "cdi:Machine-name": {
-            "@type": [
-              "cdi:ObjectName"
-            ],
-            "cdi:ObjectName-name": "Analysis software"
-          }
         }
       }
     },
@@ -430,6 +394,78 @@
       ],
       "cdi:ObjectName-name": "Run order"
     },
+    "cdi:ControlLogic_informs_ProcessingAgent": [
+      {
+        "@id": "ex:analyst01",
+        "@type": [
+          "cdi:Individual",
+          "cdi:ProcessingAgent"
+        ],
+        "cdi:Individual-individualName": {
+          "@type": [
+            "cdi:IndividualName"
+          ],
+          "cdi:IndividualName-firstGiven": "Ana",
+          "cdi:IndividualName-lastFamily": "Lima",
+          "cdi:IndividualName-prefix": "Dr"
+        },
+        "cdi:ProcessingAgent_performs_Activity": [
+          {"@id": "ex:concentrationRun"},
+          {"@id": "ex:waterSampling01"},
+          {"@id": "ex:absorbanceMeasurement"}
+        ],
+        "cdi:ProcessingAgent_operatesOn_ProductionEnvironment": {
+          "@id": "ex:laboratoryEnvironment",
+          "@type": [
+            "cdi:ProductionEnvironment"
+          ],
+          "cdi:ProductionEnvironment-name": {
+            "@type": [
+              "cdi:ObjectName"
+            ],
+            "cdi:ObjectName-name": "Analytical laboratory"
+          }
+        }
+      },
+      {
+        "@id": "ex:spectrophotometer01",
+        "@type": [
+          "cdi:ProcessingAgent",
+          "cdi:Machine",
+          "schema:Product"
+        ],
+        "schema:additionalType": [
+          {"@id": "wd:Q3099911"}
+        ],
+        "cdi:ProcessingAgent_performs_Activity": {"@id": "ex:absorbanceMeasurement"},
+        "cdi:ProcessingAgent_operatesOn_ProductionEnvironment": {"@id": "ex:laboratoryEnvironment"},
+        "cdi:Machine-name": {
+          "@type": [
+            "cdi:ObjectName"
+          ],
+          "cdi:ObjectName-name": "UV-Vis spectrophotometer"
+        }
+      },
+      {
+        "@id": "ex:analysisSoftware",
+        "@type": [
+          "cdi:ProcessingAgent",
+          "cdi:Machine"
+        ],
+        "cdi:ProcessingAgent_performs_Activity": [
+          {"@id": "ex:blankCorrection"},
+          {"@id": "ex:calibrationDerivation"},
+          {"@id": "ex:uncertaintyAssessment"},
+          {"@id": "ex:validation"}
+        ],
+        "cdi:Machine-name": {
+          "@type": [
+            "cdi:ObjectName"
+          ],
+          "cdi:ObjectName-name": "Analysis software"
+        }
+      }
+    ],
     "cdi:Sequence_has_SequencePosition": [
       {
         "@type": [
@@ -519,40 +555,43 @@
       }
     ]
   },
-  "@reverse": {
-    "cdi:ProcessingAgent_performs_Activity": {
-      "@id": "ex:analyst01",
-      "@type": [
-        "cdi:Individual",
-        "cdi:ProcessingAgent"
-      ],
-      "cdi:Individual-individualName": {
-        "@type": [
-          "cdi:IndividualName"
-        ],
-        "cdi:IndividualName-firstGiven": "Ana",
-        "cdi:IndividualName-lastFamily": "Lima",
-        "cdi:IndividualName-prefix": "Dr"
-      },
-      "cdi:ProcessingAgent_performs_Activity": [
-        {"@id": "ex:waterSampling01"},
-        {"@id": "ex:absorbanceMeasurement"}
-      ],
-      "cdi:ProcessingAgent_operatesOn_ProductionEnvironment": {
-        "@id": "ex:laboratoryEnvironment",
-        "@type": [
-          "cdi:ProductionEnvironment"
-        ],
-        "cdi:ProductionEnvironment-name": {
-          "@type": [
-            "cdi:ObjectName"
-          ],
-          "cdi:ObjectName-name": "Analytical laboratory"
-        }
-      }
-    }
-  },
   "@included": [
+    {
+      "@id": "ex:validationMetadata",
+      "@type": [
+        "schema:Dataset"
+      ],
+      "prov:wasGeneratedBy": [
+        {"@id": "ex:concentrationRun"}
+      ],
+      "schema:name": "Validation of the analyte concentration in water sample 01",
+      "schema:description": "DDI-CDI view of the laboratory-measurement scenario: the Dagstuhl quantitative scenario, extended with illustrative sampling, instrument, reagent, tool and analyst. This dataset is the metadata; the validation result it is about is the data product.",
+      "schema:about": {"@id": "ex:validationResult"},
+      "schema:identifier": {
+        "@type": [
+          "schema:PropertyValue"
+        ],
+        "schema:propertyID": "example.org",
+        "schema:value": "https://example.org/cdif-prov/validationResult",
+        "schema:url": "https://example.org/cdif-prov/validationResult"
+      },
+      "schema:url": "https://example.org/cdif-prov/validationResult",
+      "schema:dateModified": "2026-11-05",
+      "schema:license": "https://creativecommons.org/licenses/by/4.0/",
+      "schema:subjectOf": {
+        "@id": "ex:validationMetadata-record",
+        "@type": [
+          "schema:Dataset"
+        ],
+        "schema:additionalType": [
+          {"@id": "dcat:CatalogRecord"}
+        ],
+        "schema:about": {"@id": "ex:validationMetadata"},
+        "dcterms:conformsTo": [
+          {"@id": "https://w3id.org/cdif/core/2.0"}
+        ]
+      }
+    },
     {
       "@id": "ex:laboratory01",
       "@type": [

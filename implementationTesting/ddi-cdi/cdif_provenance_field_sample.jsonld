@@ -1,0 +1,520 @@
+{
+  "@context": {
+    "schema": "http://schema.org/",
+    "wd": "https://www.wikidata.org/entity/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "cdi:Reference-uri": {"@type": "xsd:anyURI"},
+    "prov": "http://www.w3.org/ns/prov#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "bios": "https://bioschemas.org/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdifact": "https://w3id.org/cdif/concepts/provenance/activity/",
+    "ex": "https://example.org/cdif-prov/"
+  },
+  "@id": "ex:olivineKilaueaIki",
+  "@type": [
+    "schema:Dataset"
+  ],
+  "schema:name": "Olivine major element compositions, Kilauea Iki lava lake",
+  "schema:description": "EPMA major and minor element compositions of olivine from Kilauea Iki drill core KI81-1. The field-sample scenario of the provenance-approach comparison (implementationTesting/APPROACHES.md), based on examples/exampleEPMAProvenance.json.",
+  "schema:identifier": {
+    "@type": [
+      "schema:PropertyValue"
+    ],
+    "schema:propertyID": {"@id": "https://registry.identifiers.org/registry/doi"},
+    "schema:value": "doi:10.1234/olivine-kilauea-2024",
+    "schema:url": "https://doi.org/10.1234/olivine-kilauea-2024"
+  },
+  "schema:dateModified": "2024-08-15",
+  "schema:license": "https://creativecommons.org/licenses/by/4.0/",
+  "schema:url": "https://doi.org/10.1234/olivine-kilauea-2024",
+  "schema:subjectOf": {
+    "@id": "ex:olivineKilaueaIki-record",
+    "@type": [
+      "schema:Dataset"
+    ],
+    "schema:additionalType": [
+      {"@id": "dcat:CatalogRecord"}
+    ],
+    "schema:about": {"@id": "ex:olivineKilaueaIki"},
+    "dcterms:conformsTo": [
+      {"@id": "https://w3id.org/cdif/core/2.0"}
+    ]
+  },
+  "prov:wasGeneratedBy": [
+    {
+      "@id": "ex:KI81Drilling",
+      "@type": [
+        "cdi:Activity",
+        "prov:Activity"
+      ],
+      "schema:additionalType": [
+        {"@id": "cdifact:Sampling"}
+      ],
+      "cdi:Activity-description": "Core drilled through the crust of the Kilauea Iki lava lake (the 1959 eruption's ponded lava), recovering a vertical section of the lake's olivine-bearing basalt, in 1981.",
+      "cdi:Activity-entityUsed": {
+        "@type": [
+          "cdi:Reference"
+        ],
+        "cdi:Reference-uri": "https://example.org/cdif-prov/kilaueaIkiLavaLake"
+      },
+      "cdi:Activity-name": {
+        "@type": [
+          "cdi:ObjectName"
+        ],
+        "cdi:ObjectName-name": "Drilling of core KI81-1, Kilauea Iki lava lake"
+      },
+      "cdi:Activity-standardModelMapping": {
+        "@type": [
+          "cdi:Reference"
+        ],
+        "cdi:Reference-uri": "http://www.w3.org/ns/prov#Activity"
+      },
+      "cdi:Activity-entityProduced": {
+        "@type": [
+          "cdi:Reference"
+        ],
+        "cdi:Reference-uri": "https://example.org/cdif-prov/KI81-1"
+      }
+    },
+    {
+      "@id": "ex:EPMASession",
+      "@type": [
+        "cdi:Activity",
+        "prov:Activity"
+      ],
+      "schema:additionalType": [
+        {"@id": "cdifact:Measurement"},
+        {"@id": "bios:LabProcess"}
+      ],
+      "cdi:Activity-description": "The laboratory session in which olivine grains from drill core KI81-1 were prepared as a polished mount and then analysed by electron microprobe. Its two steps are the sample preparation, which made the mount, and the analysis, which measured it.",
+      "cdi:Activity-entityUsed": {
+        "@type": [
+          "cdi:Reference"
+        ],
+        "cdi:Reference-uri": "https://example.org/cdif-prov/KI81-1"
+      },
+      "cdi:Activity-name": {
+        "@type": [
+          "cdi:ObjectName"
+        ],
+        "cdi:ObjectName-name": "EPMA of olivine from drill core KI81-1"
+      },
+      "cdi:Activity-standardModelMapping": {
+        "@type": [
+          "cdi:Reference"
+        ],
+        "cdi:Reference-uri": "http://www.w3.org/ns/prov#Activity"
+      },
+      "cdi:Activity_hasInternal_ControlLogic": {
+        "@id": "ex:EPMASessionProcedure",
+        "@type": [
+          "cdi:Sequence"
+        ],
+        "cdi:ControlLogic-name": {
+          "@type": [
+            "cdi:ObjectName"
+          ],
+          "cdi:ObjectName-name": "EPMA of olivine from KI81-1, as performed"
+        },
+        "cdi:ControlLogic_informs_ProcessingAgent": {
+          "@id": "ex:chenWei",
+          "@type": [
+            "cdi:ProcessingAgent",
+            "cdi:Individual"
+          ],
+          "cdi:ProcessingAgent_performs_Activity": [
+            {
+              "@id": "ex:EPMASamplePreparation",
+              "@type": [
+                "cdi:Step"
+              ],
+              "schema:additionalType": [
+                {"@id": "cdifact:Configuration"},
+                {"@id": "bios:LabProcess"}
+              ],
+              "cdi:Activity-description": "Olivine grains from drill core KI81-1 were mounted in epoxy, ground, polished, and carbon coated for electron microprobe analysis.",
+              "cdi:Activity-entityUsed": {
+                "@type": [
+                  "cdi:Reference"
+                ],
+                "cdi:Reference-uri": "https://example.org/cdif-prov/KI81-1"
+              },
+              "cdi:Activity-name": {
+                "@type": [
+                  "cdi:ObjectName"
+                ],
+                "cdi:ObjectName-name": "Sample preparation for EPMA"
+              },
+              "cdi:Activity_hasInternal_ControlLogic": {
+                "@type": [
+                  "cdi:Sequence"
+                ],
+                "cdi:ControlLogic-name": {
+                  "@type": [
+                    "cdi:ObjectName"
+                  ],
+                  "cdi:ObjectName-name": "EPMA sample preparation protocol"
+                },
+                "cdi:ControlLogic_informs_ProcessingAgent": [
+                  {"@id": "ex:chenWei"},
+                  {
+                    "@id": "ex:dentonDV502A",
+                    "@type": [
+                      "cdi:ProcessingAgent",
+                      "cdi:Machine",
+                      "schema:Product"
+                    ],
+                    "cdi:ProcessingAgent_performs_Activity": {"@id": "ex:EPMASamplePreparation"},
+                    "cdi:Machine-name": {
+                      "@type": [
+                        "cdi:ObjectName"
+                      ],
+                      "cdi:ObjectName-name": "Denton DV-502A vacuum evaporator"
+                    },
+                    "schema:additionalType": [
+                      {"@id": "wd:Q3099911"}
+                    ]
+                  }
+                ],
+                "cdi:Sequence_has_SequencePosition": [
+                  {
+                    "@type": [
+                      "cdi:SequencePosition"
+                    ],
+                    "cdi:SequencePosition-value": 2,
+                    "cdi:SequencePosition_indexes_Activity": {
+                      "@id": "_:b0",
+                      "@type": [
+                        "cdi:Step"
+                      ],
+                      "cdi:Activity-description": "Mounts ground with SiC paper (240–1200 grit) then polished with diamond suspension (6 µm, 3 µm, 1 µm) to a flat, scratch-free surface.",
+                      "cdi:Activity-name": {
+                        "@type": [
+                          "cdi:ObjectName"
+                        ],
+                        "cdi:ObjectName-name": "Grinding and polishing"
+                      }
+                    }
+                  },
+                  {
+                    "@type": [
+                      "cdi:SequencePosition"
+                    ],
+                    "cdi:SequencePosition-value": 3,
+                    "cdi:SequencePosition_indexes_Activity": {
+                      "@id": "_:b1",
+                      "@type": [
+                        "cdi:Step"
+                      ],
+                      "cdi:Activity-description": "Polished mounts coated with ~20 nm amorphous carbon using a Denton DV-502A vacuum evaporator for electrical conductivity.",
+                      "cdi:Activity-name": {
+                        "@type": [
+                          "cdi:ObjectName"
+                        ],
+                        "cdi:ObjectName-name": "Carbon coating"
+                      }
+                    }
+                  },
+                  {
+                    "@type": [
+                      "cdi:SequencePosition"
+                    ],
+                    "cdi:SequencePosition-value": 1,
+                    "cdi:SequencePosition_indexes_Activity": {
+                      "@id": "_:b2",
+                      "@type": [
+                        "cdi:Step"
+                      ],
+                      "cdi:Activity-description": "Selected olivine grains picked from crushed drill core and mounted in 1-inch epoxy rounds.",
+                      "cdi:Activity-name": {
+                        "@type": [
+                          "cdi:ObjectName"
+                        ],
+                        "cdi:ObjectName-name": "Grain mounting"
+                      }
+                    }
+                  }
+                ]
+              },
+              "cdi:Activity-entityProduced": {
+                "@type": [
+                  "cdi:Reference"
+                ],
+                "cdi:Reference-uri": "https://example.org/cdif-prov/polishedMountA"
+              },
+              "cdi:Step_hasSubStep_Step": [
+                {"@id": "_:b1"},
+                {"@id": "_:b2"},
+                {"@id": "_:b0"}
+              ],
+              "cdi:Step_produces_Parameter": {
+                "@id": "ex:EPMASamplePreparation-out1",
+                "@type": [
+                  "cdi:Parameter"
+                ],
+                "cdi:Parameter-entityBound": {
+                  "@type": [
+                    "cdi:Reference"
+                  ],
+                  "cdi:Reference-uri": "https://example.org/cdif-prov/polishedMountA"
+                }
+              }
+            },
+            {
+              "@id": "ex:EPMAAnalysis",
+              "@type": [
+                "cdi:Step"
+              ],
+              "schema:additionalType": [
+                {"@id": "cdifact:Measurement"},
+                {"@id": "bios:LabProcess"}
+              ],
+              "cdi:Activity-description": "Quantitative WDS electron microprobe analysis of olivine for major and minor elements, at 15 kV and 20 nA: 142 point analyses of oxide concentrations (wt%), with detection limits and analytical totals.",
+              "cdi:Activity-entityUsed": {
+                "@type": [
+                  "cdi:Reference"
+                ],
+                "cdi:Reference-uri": "https://example.org/cdif-prov/polishedMountA"
+              },
+              "cdi:Activity-name": {
+                "@type": [
+                  "cdi:ObjectName"
+                ],
+                "cdi:ObjectName-name": "EPMA major element analysis of olivine"
+              },
+              "cdi:Activity_hasInternal_ControlLogic": {
+                "@id": "ex:EPMAProcedure",
+                "@type": [
+                  "cdi:Sequence"
+                ],
+                "cdi:ControlLogic-name": {
+                  "@type": [
+                    "cdi:ObjectName"
+                  ],
+                  "cdi:ObjectName-name": "JEOL-8530F WDS olivine major elements v1.0, as performed"
+                },
+                "cdi:ControlLogic_informs_ProcessingAgent": [
+                  {"@id": "ex:chenWei"},
+                  {
+                    "@id": "ex:jeolJXA8530F",
+                    "@type": [
+                      "cdi:ProcessingAgent",
+                      "cdi:Machine",
+                      "schema:Product"
+                    ],
+                    "cdi:ProcessingAgent_performs_Activity": {"@id": "ex:EPMAAnalysis"},
+                    "cdi:Machine-name": {
+                      "@type": [
+                        "cdi:ObjectName"
+                      ],
+                      "cdi:ObjectName-name": "JEOL JXA-8530F Plus field emission electron microprobe"
+                    },
+                    "schema:additionalType": [
+                      {"@id": "wd:Q3099911"}
+                    ]
+                  },
+                  {
+                    "@id": "ex:probeForEPMA",
+                    "@type": [
+                      "cdi:ProcessingAgent",
+                      "cdi:Machine",
+                      "schema:SoftwareApplication"
+                    ],
+                    "cdi:ProcessingAgent_performs_Activity": {"@id": "ex:EPMAAnalysis"},
+                    "cdi:Machine-name": {
+                      "@type": [
+                        "cdi:ObjectName"
+                      ],
+                      "cdi:ObjectName-name": "Probe for EPMA"
+                    },
+                    "schema:additionalType": [
+                      {"@id": "wd:Q7397"}
+                    ]
+                  }
+                ],
+                "cdi:Sequence_has_SequencePosition": [
+                  {
+                    "@type": [
+                      "cdi:SequencePosition"
+                    ],
+                    "cdi:SequencePosition-value": 4,
+                    "cdi:SequencePosition_indexes_Activity": {
+                      "@id": "_:b3",
+                      "@type": [
+                        "cdi:Step"
+                      ],
+                      "cdi:Activity-description": "Apply ZAF matrix correction using Probe for EPMA v13.0.6 with LINEMU mass absorption coefficients. Report oxide weight percent with oxygen calculated by stoichiometry.",
+                      "cdi:Activity-name": {
+                        "@type": [
+                          "cdi:ObjectName"
+                        ],
+                        "cdi:ObjectName-name": "Matrix correction and quantification"
+                      }
+                    }
+                  },
+                  {
+                    "@type": [
+                      "cdi:SequencePosition"
+                    ],
+                    "cdi:SequencePosition-value": 1,
+                    "cdi:SequencePosition_indexes_Activity": {
+                      "@id": "_:b4",
+                      "@type": [
+                        "cdi:Step"
+                      ],
+                      "cdi:Activity-description": "Calibrate WDS spectrometers on primary standards: San Carlos olivine (SiO2, MgO, FeO), chromite NMNH 117075 (Cr2O3), rhodonite (MnO), Kakanui hornblende (CaO, TiO2), jadeite (Na2O, Al2O3), synthetic NiO (NiO). Verify calibration on secondary standard San Carlos olivine NMNH 111312/444.",
+                      "cdi:Activity-name": {
+                        "@type": [
+                          "cdi:ObjectName"
+                        ],
+                        "cdi:ObjectName-name": "Instrument calibration"
+                      }
+                    }
+                  },
+                  {
+                    "@type": [
+                      "cdi:SequencePosition"
+                    ],
+                    "cdi:SequencePosition-value": 2,
+                    "cdi:SequencePosition_indexes_Activity": {
+                      "@id": "_:b5",
+                      "@type": [
+                        "cdi:Step"
+                      ],
+                      "cdi:Activity-description": "Set accelerating voltage to 15 kV, beam current to 20 nA measured on Faraday cup, focused beam (~1 µm). Verify beam current stability within 0.5% over 5 minutes.",
+                      "cdi:Activity-name": {
+                        "@type": [
+                          "cdi:ObjectName"
+                        ],
+                        "cdi:ObjectName-name": "Beam condition setup"
+                      }
+                    }
+                  },
+                  {
+                    "@type": [
+                      "cdi:SequencePosition"
+                    ],
+                    "cdi:SequencePosition-value": 3,
+                    "cdi:SequencePosition_indexes_Activity": {
+                      "@id": "_:b6",
+                      "@type": [
+                        "cdi:Step"
+                      ],
+                      "cdi:Activity-description": "Acquire major elements simultaneously on 5 WDS spectrometers: Sp1 TAP (SiO2 Ka 30s, Al2O3 Ka 40s), Sp2 LiFH (FeO Ka 30s, MnO Ka 30s), Sp3 PETJ (CaO Ka 30s, TiO2 Ka 40s, Cr2O3 Ka 30s), Sp4 TAP (MgO Ka 30s), Sp5 LiF (NiO Ka 40s). Backgrounds measured on both sides of each peak.",
+                      "cdi:Activity-name": {
+                        "@type": [
+                          "cdi:ObjectName"
+                        ],
+                        "cdi:ObjectName-name": "WDS acquisition"
+                      }
+                    }
+                  },
+                  {
+                    "@type": [
+                      "cdi:SequencePosition"
+                    ],
+                    "cdi:SequencePosition-value": 5,
+                    "cdi:SequencePosition_indexes_Activity": {
+                      "@id": "_:b7",
+                      "@type": [
+                        "cdi:Step"
+                      ],
+                      "cdi:Activity-description": "Analyze San Carlos olivine NMNH 111312/444 as secondary standard at start, middle, and end of each session. Accept session if all major elements within 1% relative of accepted values. Monitor Faraday cup current every 30 minutes; recalibrate if drift exceeds 1%.",
+                      "cdi:Activity-name": {
+                        "@type": [
+                          "cdi:ObjectName"
+                        ],
+                        "cdi:ObjectName-name": "Quality control"
+                      }
+                    }
+                  }
+                ]
+              },
+              "cdi:Step_hasSubStep_Step": [
+                {"@id": "_:b4"},
+                {"@id": "_:b7"},
+                {"@id": "_:b3"},
+                {"@id": "_:b5"},
+                {"@id": "_:b6"}
+              ],
+              "cdi:Step_receives_Parameter": {
+                "@id": "ex:EPMAAnalysis-in1",
+                "@type": [
+                  "cdi:Parameter"
+                ],
+                "cdi:Parameter-entityBound": {
+                  "@type": [
+                    "cdi:Reference"
+                  ],
+                  "cdi:Reference-uri": "https://example.org/cdif-prov/polishedMountA"
+                }
+              }
+            },
+            {"@id": "ex:EPMASession"}
+          ],
+          "cdi:Individual-individualName": {
+            "@type": [
+              "cdi:IndividualName"
+            ],
+            "cdi:IndividualName-fullName": {
+              "@type": [
+                "cdi:InternationalString"
+              ],
+              "cdi:InternationalString-languageSpecificString": {
+                "@type": [
+                  "cdi:LanguageString"
+                ],
+                "cdi:LanguageString-content": "Chen, Wei"
+              }
+            }
+          }
+        },
+        "cdi:Sequence_has_SequencePosition": [
+          {
+            "@type": [
+              "cdi:SequencePosition"
+            ],
+            "cdi:SequencePosition-value": 1,
+            "cdi:SequencePosition_indexes_Activity": {"@id": "ex:EPMASamplePreparation"}
+          },
+          {
+            "@type": [
+              "cdi:SequencePosition"
+            ],
+            "cdi:SequencePosition-value": 2,
+            "cdi:SequencePosition_indexes_Activity": {"@id": "ex:EPMAAnalysis"}
+          }
+        ],
+        "cdi:ControlLogic_has_InformationFlowDefinition": {
+          "@type": [
+            "cdi:InformationFlowDefinition"
+          ],
+          "cdi:InformationFlowDefinition_from_Parameter": {"@id": "ex:EPMASamplePreparation-out1"},
+          "cdi:InformationFlowDefinition_to_Parameter": {"@id": "ex:EPMAAnalysis-in1"}
+        }
+      },
+      "cdi:Activity_has_Step": [
+        {"@id": "ex:EPMASamplePreparation"},
+        {"@id": "ex:EPMAAnalysis"}
+      ]
+    }
+  ],
+  "@included": [
+    {
+      "@id": "ex:USGS",
+      "@type": [
+        "cdi:Organization",
+        "cdi:ProcessingAgent"
+      ],
+      "cdi:Organization-organizationName": {
+        "@type": [
+          "cdi:OrganizationName"
+        ],
+        "cdi:ObjectName-name": "U.S. Geological Survey"
+      },
+      "cdi:ProcessingAgent_performs_Activity": {"@id": "ex:KI81Drilling"}
+    }
+  ]
+}

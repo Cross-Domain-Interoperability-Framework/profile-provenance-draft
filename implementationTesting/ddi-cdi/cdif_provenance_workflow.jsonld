@@ -1,0 +1,571 @@
+{
+  "@context": {
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "schema": "http://schema.org/",
+    "wd": "https://www.wikidata.org/entity/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "cdi:Reference-uri": {"@type": "xsd:anyURI"},
+    "prov": "http://www.w3.org/ns/prov#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "cdifact": "https://w3id.org/cdif/concepts/provenance/activity/",
+    "ex": "https://example.org/cdif-prov/"
+  },
+  "@id": "ex:fes2FitResults",
+  "@type": [
+    "schema:Dataset"
+  ],
+  "schema:name": "EXAFS fit of FeS2 (pyrite) at room temperature",
+  "schema:description": "Results of fitting the room-temperature Fe K-edge EXAFS of FeS2 with Larch in Galaxy: the fit report and the fit plots. The computational-workflow scenario of the provenance-approach comparison (implementationTesting/APPROACHES.md), based on the Galaxy run in examples/FeS2-Analysis.actions.cdifprov.json.",
+  "schema:identifier": {
+    "@type": [
+      "schema:PropertyValue"
+    ],
+    "schema:propertyID": {"@id": "https://registry.identifiers.org/registry/doi"},
+    "schema:value": "doi:10.0000/example-fes2-exafs",
+    "schema:url": "https://doi.org/10.0000/example-fes2-exafs"
+  },
+  "schema:dateModified": "2024-10-23",
+  "schema:license": "https://creativecommons.org/licenses/by/4.0/",
+  "schema:url": "https://doi.org/10.0000/example-fes2-exafs",
+  "schema:subjectOf": {
+    "@id": "ex:fes2FitResults-record",
+    "@type": [
+      "schema:Dataset"
+    ],
+    "schema:additionalType": [
+      {"@id": "dcat:CatalogRecord"}
+    ],
+    "schema:about": {"@id": "ex:fes2FitResults"},
+    "dcterms:conformsTo": [
+      {"@id": "https://w3id.org/cdif/core/2.0"}
+    ]
+  },
+  "prov:wasGeneratedBy": [
+    {
+      "@id": "ex:fes2Run",
+      "@type": [
+        "cdi:Activity",
+        "prov:Activity"
+      ],
+      "schema:additionalType": [
+        {"@id": "cdifact:Analysis"}
+      ],
+      "cdi:Activity-description": "One invocation of the Galaxy workflow FeS2 Analysis: normalize the measured spectrum, compute and select scattering paths from the crystal structure, and fit them to the spectrum.",
+      "cdi:Activity-entityProduced": [
+        {
+          "@type": [
+            "cdi:Reference"
+          ],
+          "cdi:Reference-uri": "https://example.org/cdif-prov/chikr_FeS2.png"
+        },
+        {
+          "@type": [
+            "cdi:Reference"
+          ],
+          "cdi:Reference-uri": "https://example.org/cdif-prov/fit_report_FeS2.feffit"
+        },
+        {
+          "@type": [
+            "cdi:Reference"
+          ],
+          "cdi:Reference-uri": "https://example.org/cdif-prov/rmr_FeS2.png"
+        }
+      ],
+      "cdi:Activity-entityUsed": [
+        {
+          "@type": [
+            "cdi:Reference"
+          ],
+          "cdi:Reference-uri": "https://example.org/cdif-prov/fes2_rt01_mar02.xmu"
+        },
+        {
+          "@type": [
+            "cdi:Reference"
+          ],
+          "cdi:Reference-uri": "https://example.org/cdif-prov/1564889.cif"
+        }
+      ],
+      "cdi:Activity-name": {
+        "@type": [
+          "cdi:ObjectName"
+        ],
+        "cdi:ObjectName-name": "FeS2 Analysis"
+      },
+      "cdi:Activity-standardModelMapping": {
+        "@type": [
+          "cdi:Reference"
+        ],
+        "cdi:Reference-uri": "http://www.w3.org/ns/prov#Activity"
+      },
+      "cdi:Activity_hasInternal_ControlLogic": {
+        "@id": "ex:fes2Procedure",
+        "@type": [
+          "cdi:Sequence"
+        ],
+        "cdi:ControlLogic-description": "The workflow's four tool steps as this invocation ran them. Steps 1 and 2 are independent; step 3 needs step 2, and step 4 needs steps 1 to 3.",
+        "cdi:ControlLogic-name": {
+          "@type": [
+            "cdi:ObjectName"
+          ],
+          "cdi:ObjectName-name": "FeS2 Analysis, as run"
+        },
+        "cdi:ControlLogic_has_InformationFlowDefinition": [
+          {
+            "@type": [
+              "cdi:InformationFlowDefinition"
+            ],
+            "cdi:InformationFlowDefinition_from_Parameter": {
+              "@id": "ex:fes2Step2-out1",
+              "@type": [
+                "cdi:Parameter"
+              ],
+              "cdi:Parameter-entityBound": {
+                "@type": [
+                  "cdi:Reference"
+                ],
+                "cdi:Reference-uri": "https://example.org/cdif-prov/fes2FeffPaths"
+              }
+            },
+            "cdi:InformationFlowDefinition_to_Parameter": {
+              "@id": "ex:fes2Step4-in2",
+              "@type": [
+                "cdi:Parameter"
+              ],
+              "cdi:Parameter-entityBound": {
+                "@type": [
+                  "cdi:Reference"
+                ],
+                "cdi:Reference-uri": "https://example.org/cdif-prov/fes2FeffPaths"
+              }
+            }
+          },
+          {
+            "@type": [
+              "cdi:InformationFlowDefinition"
+            ],
+            "cdi:InformationFlowDefinition_from_Parameter": {
+              "@id": "ex:fes2Step1-out1",
+              "@type": [
+                "cdi:Parameter"
+              ],
+              "cdi:Parameter-entityBound": {
+                "@type": [
+                  "cdi:Reference"
+                ],
+                "cdi:Reference-uri": "https://example.org/cdif-prov/FeS2_athena.prj"
+              }
+            },
+            "cdi:InformationFlowDefinition_to_Parameter": {
+              "@id": "ex:fes2Step4-in1",
+              "@type": [
+                "cdi:Parameter"
+              ],
+              "cdi:Parameter-entityBound": {
+                "@type": [
+                  "cdi:Reference"
+                ],
+                "cdi:Reference-uri": "https://example.org/cdif-prov/FeS2_athena.prj"
+              }
+            }
+          },
+          {
+            "@type": [
+              "cdi:InformationFlowDefinition"
+            ],
+            "cdi:InformationFlowDefinition_from_Parameter": {
+              "@id": "ex:fes2Step3-out1",
+              "@type": [
+                "cdi:Parameter"
+              ],
+              "cdi:Parameter-entityBound": {
+                "@type": [
+                  "cdi:Reference"
+                ],
+                "cdi:Reference-uri": "https://example.org/cdif-prov/fes2_gds.gds"
+              }
+            },
+            "cdi:InformationFlowDefinition_to_Parameter": {
+              "@id": "ex:fes2Step4-in3",
+              "@type": [
+                "cdi:Parameter"
+              ],
+              "cdi:Parameter-entityBound": {
+                "@type": [
+                  "cdi:Reference"
+                ],
+                "cdi:Reference-uri": "https://example.org/cdif-prov/fes2_gds.gds"
+              }
+            }
+          },
+          {
+            "@type": [
+              "cdi:InformationFlowDefinition"
+            ],
+            "cdi:InformationFlowDefinition_from_Parameter": {
+              "@id": "ex:fes2Step3-out2",
+              "@type": [
+                "cdi:Parameter"
+              ],
+              "cdi:Parameter-entityBound": {
+                "@type": [
+                  "cdi:Reference"
+                ],
+                "cdi:Reference-uri": "https://example.org/cdif-prov/fes2_sp.sp"
+              }
+            },
+            "cdi:InformationFlowDefinition_to_Parameter": {
+              "@id": "ex:fes2Step4-in4",
+              "@type": [
+                "cdi:Parameter"
+              ],
+              "cdi:Parameter-entityBound": {
+                "@type": [
+                  "cdi:Reference"
+                ],
+                "cdi:Reference-uri": "https://example.org/cdif-prov/fes2_sp.sp"
+              }
+            }
+          },
+          {
+            "@type": [
+              "cdi:InformationFlowDefinition"
+            ],
+            "cdi:InformationFlowDefinition_from_Parameter": {"@id": "ex:fes2Step2-out1"},
+            "cdi:InformationFlowDefinition_to_Parameter": {
+              "@id": "ex:fes2Step3-in1",
+              "@type": [
+                "cdi:Parameter"
+              ],
+              "cdi:Parameter-entityBound": {
+                "@type": [
+                  "cdi:Reference"
+                ],
+                "cdi:Reference-uri": "https://example.org/cdif-prov/fes2FeffPaths"
+              }
+            }
+          }
+        ],
+        "cdi:ControlLogic_informs_ProcessingAgent": [
+          {
+            "@id": "ex:analyst02",
+            "@type": [
+              "cdi:Individual",
+              "cdi:ProcessingAgent"
+            ],
+            "cdi:Individual-individualName": {
+              "@type": [
+                "cdi:IndividualName"
+              ],
+              "cdi:IndividualName-fullName": {
+                "@type": [
+                  "cdi:InternationalString"
+                ],
+                "cdi:InternationalString-languageSpecificString": {
+                  "@type": [
+                    "cdi:LanguageString"
+                  ],
+                  "cdi:LanguageString-content": "Sam Rivera"
+                }
+              }
+            },
+            "cdi:ProcessingAgent_performs_Activity": {"@id": "ex:fes2Run"}
+          },
+          {
+            "@id": "ex:galaxyEngine",
+            "@type": [
+              "cdi:ProcessingAgent",
+              "cdi:Machine",
+              "schema:SoftwareApplication"
+            ],
+            "cdi:ProcessingAgent_performs_Activity": {"@id": "ex:fes2Run"},
+            "schema:additionalType": [
+              {"@id": "wd:Q7397"}
+            ],
+            "cdi:Machine-name": {
+              "@type": [
+                "cdi:ObjectName"
+              ],
+              "cdi:ObjectName-name": "Galaxy workflow engine"
+            }
+          },
+          {
+            "@id": "ex:larchArtemis",
+            "@type": [
+              "cdi:ProcessingAgent",
+              "cdi:Machine",
+              "schema:SoftwareApplication"
+            ],
+            "cdi:ProcessingAgent_performs_Activity": {
+              "@id": "ex:fes2Step4",
+              "@type": [
+                "cdi:Step"
+              ],
+              "schema:additionalType": [
+                {"@id": "cdifact:Analysis"}
+              ],
+              "cdi:Activity-entityProduced": [
+                {
+                  "@type": [
+                    "cdi:Reference"
+                  ],
+                  "cdi:Reference-uri": "https://example.org/cdif-prov/fit_report_FeS2.feffit"
+                },
+                {
+                  "@type": [
+                    "cdi:Reference"
+                  ],
+                  "cdi:Reference-uri": "https://example.org/cdif-prov/rmr_FeS2.png"
+                },
+                {
+                  "@type": [
+                    "cdi:Reference"
+                  ],
+                  "cdi:Reference-uri": "https://example.org/cdif-prov/chikr_FeS2.png"
+                }
+              ],
+              "cdi:Activity-entityUsed": [
+                {
+                  "@type": [
+                    "cdi:Reference"
+                  ],
+                  "cdi:Reference-uri": "https://example.org/cdif-prov/FeS2_athena.prj"
+                },
+                {
+                  "@type": [
+                    "cdi:Reference"
+                  ],
+                  "cdi:Reference-uri": "https://example.org/cdif-prov/fes2_gds.gds"
+                },
+                {
+                  "@type": [
+                    "cdi:Reference"
+                  ],
+                  "cdi:Reference-uri": "https://example.org/cdif-prov/fes2_sp.sp"
+                },
+                {
+                  "@type": [
+                    "cdi:Reference"
+                  ],
+                  "cdi:Reference-uri": "https://example.org/cdif-prov/fes2FeffPaths"
+                }
+              ],
+              "cdi:Activity-name": {
+                "@type": [
+                  "cdi:ObjectName"
+                ],
+                "cdi:ObjectName-name": "Fit the paths to the spectrum (Larch Artemis)"
+              },
+              "cdi:Step_receives_Parameter": [
+                {"@id": "ex:fes2Step4-in2"},
+                {"@id": "ex:fes2Step4-in1"},
+                {"@id": "ex:fes2Step4-in3"},
+                {"@id": "ex:fes2Step4-in4"}
+              ]
+            },
+            "schema:additionalType": [
+              {"@id": "wd:Q7397"}
+            ],
+            "cdi:Machine-name": {
+              "@type": [
+                "cdi:ObjectName"
+              ],
+              "cdi:ObjectName-name": "larch_artemis"
+            }
+          },
+          {
+            "@id": "ex:larchAthena",
+            "@type": [
+              "cdi:ProcessingAgent",
+              "cdi:Machine",
+              "schema:SoftwareApplication"
+            ],
+            "cdi:ProcessingAgent_performs_Activity": {
+              "@id": "ex:fes2Step1",
+              "@type": [
+                "cdi:Step"
+              ],
+              "schema:additionalType": [
+                {"@id": "cdifact:DataAdjustmentAndNormalization"}
+              ],
+              "cdi:Activity-entityProduced": [
+                {
+                  "@type": [
+                    "cdi:Reference"
+                  ],
+                  "cdi:Reference-uri": "https://example.org/cdif-prov/FeS2_plot.png"
+                },
+                {
+                  "@type": [
+                    "cdi:Reference"
+                  ],
+                  "cdi:Reference-uri": "https://example.org/cdif-prov/FeS2_athena.prj"
+                }
+              ],
+              "cdi:Activity-entityUsed": {
+                "@type": [
+                  "cdi:Reference"
+                ],
+                "cdi:Reference-uri": "https://example.org/cdif-prov/fes2_rt01_mar02.xmu"
+              },
+              "cdi:Activity-name": {
+                "@type": [
+                  "cdi:ObjectName"
+                ],
+                "cdi:ObjectName-name": "Normalize the absorption spectrum (Larch Athena)"
+              },
+              "cdi:Step_produces_Parameter": {"@id": "ex:fes2Step1-out1"}
+            },
+            "schema:additionalType": [
+              {"@id": "wd:Q7397"}
+            ],
+            "cdi:Machine-name": {
+              "@type": [
+                "cdi:ObjectName"
+              ],
+              "cdi:ObjectName-name": "larch_athena"
+            }
+          },
+          {
+            "@id": "ex:larchFeff",
+            "@type": [
+              "cdi:ProcessingAgent",
+              "cdi:Machine",
+              "schema:SoftwareApplication"
+            ],
+            "cdi:ProcessingAgent_performs_Activity": {
+              "@id": "ex:fes2Step2",
+              "@type": [
+                "cdi:Step"
+              ],
+              "schema:additionalType": [
+                {"@id": "cdifact:Derivation"}
+              ],
+              "cdi:Activity-entityProduced": {
+                "@type": [
+                  "cdi:Reference"
+                ],
+                "cdi:Reference-uri": "https://example.org/cdif-prov/fes2FeffPaths"
+              },
+              "cdi:Activity-entityUsed": {
+                "@type": [
+                  "cdi:Reference"
+                ],
+                "cdi:Reference-uri": "https://example.org/cdif-prov/1564889.cif"
+              },
+              "cdi:Activity-name": {
+                "@type": [
+                  "cdi:ObjectName"
+                ],
+                "cdi:ObjectName-name": "Compute scattering paths from the structure (Larch FEFF)"
+              },
+              "cdi:Step_produces_Parameter": {"@id": "ex:fes2Step2-out1"}
+            },
+            "schema:additionalType": [
+              {"@id": "wd:Q7397"}
+            ],
+            "cdi:Machine-name": {
+              "@type": [
+                "cdi:ObjectName"
+              ],
+              "cdi:ObjectName-name": "larch_feff"
+            }
+          },
+          {
+            "@id": "ex:larchSelectPaths",
+            "@type": [
+              "cdi:ProcessingAgent",
+              "cdi:Machine",
+              "schema:SoftwareApplication"
+            ],
+            "cdi:ProcessingAgent_performs_Activity": {
+              "@id": "ex:fes2Step3",
+              "@type": [
+                "cdi:Step"
+              ],
+              "schema:additionalType": [
+                {"@id": "cdifact:DataExtraction"}
+              ],
+              "cdi:Activity-entityProduced": [
+                {
+                  "@type": [
+                    "cdi:Reference"
+                  ],
+                  "cdi:Reference-uri": "https://example.org/cdif-prov/fes2_sp.sp"
+                },
+                {
+                  "@type": [
+                    "cdi:Reference"
+                  ],
+                  "cdi:Reference-uri": "https://example.org/cdif-prov/fes2_gds.gds"
+                }
+              ],
+              "cdi:Activity-entityUsed": {
+                "@type": [
+                  "cdi:Reference"
+                ],
+                "cdi:Reference-uri": "https://example.org/cdif-prov/fes2FeffPaths"
+              },
+              "cdi:Activity-name": {
+                "@type": [
+                  "cdi:ObjectName"
+                ],
+                "cdi:ObjectName-name": "Select the paths to fit (Larch select paths)"
+              },
+              "cdi:Step_produces_Parameter": [
+                {"@id": "ex:fes2Step3-out1"},
+                {"@id": "ex:fes2Step3-out2"}
+              ],
+              "cdi:Step_receives_Parameter": {"@id": "ex:fes2Step3-in1"}
+            },
+            "schema:additionalType": [
+              {"@id": "wd:Q7397"}
+            ],
+            "cdi:Machine-name": {
+              "@type": [
+                "cdi:ObjectName"
+              ],
+              "cdi:ObjectName-name": "larch_select_paths"
+            }
+          }
+        ],
+        "cdi:Sequence_has_SequencePosition": [
+          {
+            "@type": [
+              "cdi:SequencePosition"
+            ],
+            "cdi:SequencePosition-value": 1,
+            "cdi:SequencePosition_indexes_Activity": {"@id": "ex:fes2Step1"}
+          },
+          {
+            "@type": [
+              "cdi:SequencePosition"
+            ],
+            "cdi:SequencePosition-value": 3,
+            "cdi:SequencePosition_indexes_Activity": {"@id": "ex:fes2Step3"}
+          },
+          {
+            "@type": [
+              "cdi:SequencePosition"
+            ],
+            "cdi:SequencePosition-value": 4,
+            "cdi:SequencePosition_indexes_Activity": {"@id": "ex:fes2Step4"}
+          },
+          {
+            "@type": [
+              "cdi:SequencePosition"
+            ],
+            "cdi:SequencePosition-value": 2,
+            "cdi:SequencePosition_indexes_Activity": {"@id": "ex:fes2Step2"}
+          }
+        ]
+      },
+      "cdi:Activity_has_Step": [
+        {"@id": "ex:fes2Step2"},
+        {"@id": "ex:fes2Step4"},
+        {"@id": "ex:fes2Step1"},
+        {"@id": "ex:fes2Step3"}
+      ]
+    }
+  ]
+}

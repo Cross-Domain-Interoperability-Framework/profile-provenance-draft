@@ -1,0 +1,125 @@
+{
+  "@context": {
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "schema": "http://schema.org/",
+    "wd": "https://www.wikidata.org/entity/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "cdi:Reference-uri": {"@type": "xsd:anyURI"},
+    "prov": "http://www.w3.org/ns/prov#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "cdifact": "https://w3id.org/cdif/concepts/provenance/activity/",
+    "ex": "https://example.org/cdif-prov/"
+  },
+  "@id": "ex:line07Migrated",
+  "@type": [
+    "schema:Dataset"
+  ],
+  "schema:name": "Processed seismic reflection data, line 07",
+  "schema:description": "Stacked and migrated seismic section for line 07. The minimal scenario of the provenance-approach comparison (implementationTesting/APPROACHES.md), based on examples/exampleCdifProvenance.json.",
+  "schema:identifier": {
+    "@type": [
+      "schema:PropertyValue"
+    ],
+    "schema:propertyID": {"@id": "https://registry.identifiers.org/registry/doi"},
+    "schema:value": "doi:10.1234/seismic-2025",
+    "schema:url": "https://doi.org/10.1234/seismic-2025"
+  },
+  "schema:dateModified": "2025-06-15",
+  "schema:license": "https://creativecommons.org/licenses/by/4.0/",
+  "schema:url": "https://doi.org/10.1234/seismic-2025",
+  "schema:subjectOf": {
+    "@id": "ex:line07Migrated-record",
+    "@type": [
+      "schema:Dataset"
+    ],
+    "schema:additionalType": [
+      {"@id": "dcat:CatalogRecord"}
+    ],
+    "schema:about": {"@id": "ex:line07Migrated"},
+    "dcterms:conformsTo": [
+      {"@id": "https://w3id.org/cdif/core/2.0"}
+    ]
+  },
+  "prov:wasGeneratedBy": [
+    {
+      "@id": "ex:line07Processing",
+      "@type": [
+        "cdi:Activity",
+        "prov:Activity"
+      ],
+      "schema:additionalType": [
+        {"@id": "cdifact:DataTransformation"}
+      ],
+      "cdi:Activity-description": "Raw shot gathers from line 07 were processed with a standard reflection flow: deconvolution, stacking and migration.",
+      "cdi:Activity-entityUsed": {
+        "@type": [
+          "cdi:Reference"
+        ],
+        "cdi:Reference-uri": "https://example.org/cdif-prov/line07_raw.segy"
+      },
+      "cdi:Activity-name": {
+        "@type": [
+          "cdi:ObjectName"
+        ],
+        "cdi:ObjectName-name": "Seismic data processing, line 07"
+      },
+      "cdi:Activity-standardModelMapping": {
+        "@type": [
+          "cdi:Reference"
+        ],
+        "cdi:Reference-uri": "http://www.w3.org/ns/prov#Activity"
+      },
+      "cdi:Activity_hasInternal_ControlLogic": {
+        "@id": "ex:reflectionProcessingFlow",
+        "@type": [
+          "cdi:ControlLogic"
+        ],
+        "cdi:ControlLogic_informs_ProcessingAgent": [
+          {
+            "@id": "ex:garciaMaria",
+            "@type": [
+              "cdi:Individual",
+              "cdi:ProcessingAgent"
+            ],
+            "cdi:Individual-individualName": {
+              "@type": [
+                "cdi:IndividualName"
+              ],
+              "cdi:IndividualName-fullName": {
+                "@type": [
+                  "cdi:InternationalString"
+                ],
+                "cdi:InternationalString-languageSpecificString": {
+                  "@type": [
+                    "cdi:LanguageString"
+                  ],
+                  "cdi:LanguageString-content": "Garcia, Maria"
+                }
+              }
+            },
+            "cdi:ProcessingAgent_performs_Activity": {"@id": "ex:line07Processing"}
+          },
+          {
+            "@id": "ex:seisUnix",
+            "@type": [
+              "cdi:ProcessingAgent",
+              "cdi:Machine",
+              "schema:SoftwareApplication"
+            ],
+            "cdi:ProcessingAgent_performs_Activity": {"@id": "ex:line07Processing"},
+            "schema:additionalType": [
+              {"@id": "wd:Q7397"}
+            ],
+            "cdi:Machine-name": {
+              "@type": [
+                "cdi:ObjectName"
+              ],
+              "cdi:ObjectName-name": "Seismic Unix"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

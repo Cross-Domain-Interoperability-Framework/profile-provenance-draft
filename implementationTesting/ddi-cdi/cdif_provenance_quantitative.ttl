@@ -17,6 +17,11 @@
 #     another model, here prov:Activity.
 #   - The CDIF typing (last section) is the master's: each activity's CDIF activity concept,
 #     and the spectrophotometer's Wikidata kind term, as schema:additionalType.
+#   - The record is wrapped in the master's CDIF Core dataset and catalog record (first section),
+#     whose prov:wasGeneratedBy is the run.
+#   - The run's Sequence informs each agent (ControlLogic_informs_ProcessingAgent: "a processing
+#     agent performs an activity at the direction of control logic"), so the agents are reached
+#     from the dataset without @reverse.
 #
 # References carry a URI as a literal (Reference-uri), not an RDF link, so merging this graph with
 # the PROV master does not join the entities by itself: the step IRIs are shared, the entity links
@@ -28,10 +33,35 @@
 @prefix schema:  <http://schema.org/> .
 @prefix cdifact: <https://w3id.org/cdif/concepts/provenance/activity/> .
 @prefix wd:      <https://www.wikidata.org/entity/> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dcat:    <http://www.w3.org/ns/dcat#> .
+
+# --- The record's metadata: the root dataset and its catalog record (CDIF Core) -------------
+# As in the PROV-O master, with prov:wasGeneratedBy the run.
+
+ex:validationMetadata a schema:Dataset ;
+    schema:name "Validation of the analyte concentration in water sample 01" ;
+    schema:description "DDI-CDI view of the laboratory-measurement scenario: the Dagstuhl quantitative scenario, extended with illustrative sampling, instrument, reagent, tool and analyst. This dataset is the metadata; the validation result it is about is the data product." ;
+    schema:about ex:validationResult ;
+    schema:identifier [ a schema:PropertyValue ;
+        schema:propertyID "example.org" ;
+        schema:value "https://example.org/cdif-prov/validationResult" ;
+        schema:url "https://example.org/cdif-prov/validationResult" ] ;
+    schema:dateModified "2026-11-05" ;
+    schema:license "https://creativecommons.org/licenses/by/4.0/" ;
+    schema:url "https://example.org/cdif-prov/validationResult" ;
+    schema:subjectOf ex:validationMetadata-record ;
+    prov:wasGeneratedBy ex:concentrationRun .
+
+ex:validationMetadata-record a schema:Dataset ;
+    schema:additionalType dcat:CatalogRecord ;
+    schema:about ex:validationMetadata ;
+    dcterms:conformsTo <https://w3id.org/cdif/core/2.0> .
 
 # --- The run, its steps and their order -----------------------------------------------------
 
-ex:concentrationRun a cdi:Activity ;
+ex:concentrationRun a cdi:Activity, prov:Activity ;   # prov:Activity: CDIF Core requires it of a prov:wasGeneratedBy value
     cdi:Activity-name [ a cdi:ObjectName ; cdi:ObjectName-name "Concentration determination run" ] ;
     cdi:Activity-description "Determine analyte concentration from absorbance, with uncertainty and validation." ;
     cdi:Activity-standardModelMapping [ a cdi:Reference ; cdi:Reference-uri "http://www.w3.org/ns/prov#Activity"^^xsd:anyURI ] ;
@@ -41,6 +71,7 @@ ex:concentrationRun a cdi:Activity ;
 
 ex:runSequence a cdi:Sequence ;
     cdi:ControlLogic-name [ a cdi:ObjectName ; cdi:ObjectName-name "Run order" ] ;
+    cdi:ControlLogic_informs_ProcessingAgent ex:analyst01, ex:spectrophotometer01, ex:analysisSoftware ;
     cdi:Sequence_has_SequencePosition
         [ a cdi:SequencePosition ; cdi:SequencePosition-value 1 ; cdi:SequencePosition_indexes_Activity ex:waterSampling01 ] ,
         [ a cdi:SequencePosition ; cdi:SequencePosition-value 2 ; cdi:SequencePosition_indexes_Activity ex:absorbanceMeasurement ] ,

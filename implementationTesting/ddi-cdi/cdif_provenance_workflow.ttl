@@ -1,0 +1,233 @@
+@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/> .
+@prefix cdifact: <https://w3id.org/cdif/concepts/provenance/activity/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <https://example.org/cdif-prov/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema: <http://schema.org/> .
+@prefix wd: <https://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:analyst02 a cdi:Individual,
+        cdi:ProcessingAgent ;
+    cdi:Individual-individualName [ a cdi:IndividualName ;
+            cdi:IndividualName-fullName [ a cdi:InternationalString ;
+                    cdi:InternationalString-languageSpecificString [ a cdi:LanguageString ;
+                            cdi:LanguageString-content "Sam Rivera" ] ] ] ;
+    cdi:ProcessingAgent_performs_Activity ex:fes2Run .
+
+ex:fes2FitResults a schema:Dataset ;
+    schema:dateModified "2024-10-23" ;
+    schema:description "Results of fitting the room-temperature Fe K-edge EXAFS of FeS2 with Larch in Galaxy: the fit report and the fit plots. The computational-workflow scenario of the provenance-approach comparison (implementationTesting/APPROACHES.md), based on the Galaxy run in examples/FeS2-Analysis.actions.cdifprov.json." ;
+    schema:identifier [ a schema:PropertyValue ;
+            schema:propertyID <https://registry.identifiers.org/registry/doi> ;
+            schema:url "https://doi.org/10.0000/example-fes2-exafs" ;
+            schema:value "doi:10.0000/example-fes2-exafs" ] ;
+    schema:license "https://creativecommons.org/licenses/by/4.0/" ;
+    schema:name "EXAFS fit of FeS2 (pyrite) at room temperature" ;
+    schema:subjectOf ex:fes2FitResults-record ;
+    schema:url "https://doi.org/10.0000/example-fes2-exafs" ;
+    prov:wasGeneratedBy ex:fes2Run .
+
+ex:fes2FitResults-record a schema:Dataset ;
+    dcterms:conformsTo <https://w3id.org/cdif/core/2.0> ;
+    schema:about ex:fes2FitResults ;
+    schema:additionalType dcat:CatalogRecord .
+
+ex:fes2Procedure a cdi:Sequence ;
+    cdi:ControlLogic-description "The workflow's four tool steps as this invocation ran them. Steps 1 and 2 are independent; step 3 needs step 2, and step 4 needs steps 1 to 3." ;
+    cdi:ControlLogic-name [ a cdi:ObjectName ;
+            cdi:ObjectName-name "FeS2 Analysis, as run" ] ;
+    cdi:ControlLogic_has_InformationFlowDefinition [ a cdi:InformationFlowDefinition ;
+            cdi:InformationFlowDefinition_from_Parameter ex:fes2Step2-out1 ;
+            cdi:InformationFlowDefinition_to_Parameter ex:fes2Step4-in2 ],
+        [ a cdi:InformationFlowDefinition ;
+            cdi:InformationFlowDefinition_from_Parameter ex:fes2Step1-out1 ;
+            cdi:InformationFlowDefinition_to_Parameter ex:fes2Step4-in1 ],
+        [ a cdi:InformationFlowDefinition ;
+            cdi:InformationFlowDefinition_from_Parameter ex:fes2Step3-out1 ;
+            cdi:InformationFlowDefinition_to_Parameter ex:fes2Step4-in3 ],
+        [ a cdi:InformationFlowDefinition ;
+            cdi:InformationFlowDefinition_from_Parameter ex:fes2Step3-out2 ;
+            cdi:InformationFlowDefinition_to_Parameter ex:fes2Step4-in4 ],
+        [ a cdi:InformationFlowDefinition ;
+            cdi:InformationFlowDefinition_from_Parameter ex:fes2Step2-out1 ;
+            cdi:InformationFlowDefinition_to_Parameter ex:fes2Step3-in1 ] ;
+    cdi:ControlLogic_informs_ProcessingAgent ex:analyst02,
+        ex:galaxyEngine,
+        ex:larchArtemis,
+        ex:larchAthena,
+        ex:larchFeff,
+        ex:larchSelectPaths ;
+    cdi:Sequence_has_SequencePosition [ a cdi:SequencePosition ;
+            cdi:SequencePosition-value 1 ;
+            cdi:SequencePosition_indexes_Activity ex:fes2Step1 ],
+        [ a cdi:SequencePosition ;
+            cdi:SequencePosition-value 3 ;
+            cdi:SequencePosition_indexes_Activity ex:fes2Step3 ],
+        [ a cdi:SequencePosition ;
+            cdi:SequencePosition-value 4 ;
+            cdi:SequencePosition_indexes_Activity ex:fes2Step4 ],
+        [ a cdi:SequencePosition ;
+            cdi:SequencePosition-value 2 ;
+            cdi:SequencePosition_indexes_Activity ex:fes2Step2 ] .
+
+ex:galaxyEngine a cdi:Machine,
+        cdi:ProcessingAgent,
+        schema:SoftwareApplication ;
+    cdi:Machine-name [ a cdi:ObjectName ;
+            cdi:ObjectName-name "Galaxy workflow engine" ] ;
+    cdi:ProcessingAgent_performs_Activity ex:fes2Run ;
+    schema:additionalType wd:Q7397 .
+
+ex:larchArtemis a cdi:Machine,
+        cdi:ProcessingAgent,
+        schema:SoftwareApplication ;
+    cdi:Machine-name [ a cdi:ObjectName ;
+            cdi:ObjectName-name "larch_artemis" ] ;
+    cdi:ProcessingAgent_performs_Activity ex:fes2Step4 ;
+    schema:additionalType wd:Q7397 .
+
+ex:larchAthena a cdi:Machine,
+        cdi:ProcessingAgent,
+        schema:SoftwareApplication ;
+    cdi:Machine-name [ a cdi:ObjectName ;
+            cdi:ObjectName-name "larch_athena" ] ;
+    cdi:ProcessingAgent_performs_Activity ex:fes2Step1 ;
+    schema:additionalType wd:Q7397 .
+
+ex:larchFeff a cdi:Machine,
+        cdi:ProcessingAgent,
+        schema:SoftwareApplication ;
+    cdi:Machine-name [ a cdi:ObjectName ;
+            cdi:ObjectName-name "larch_feff" ] ;
+    cdi:ProcessingAgent_performs_Activity ex:fes2Step2 ;
+    schema:additionalType wd:Q7397 .
+
+ex:larchSelectPaths a cdi:Machine,
+        cdi:ProcessingAgent,
+        schema:SoftwareApplication ;
+    cdi:Machine-name [ a cdi:ObjectName ;
+            cdi:ObjectName-name "larch_select_paths" ] ;
+    cdi:ProcessingAgent_performs_Activity ex:fes2Step3 ;
+    schema:additionalType wd:Q7397 .
+
+ex:fes2Step1-out1 a cdi:Parameter ;
+    cdi:Parameter-entityBound [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/FeS2_athena.prj"^^xsd:anyURI ] .
+
+ex:fes2Step3-in1 a cdi:Parameter ;
+    cdi:Parameter-entityBound [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/fes2FeffPaths"^^xsd:anyURI ] .
+
+ex:fes2Step3-out1 a cdi:Parameter ;
+    cdi:Parameter-entityBound [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/fes2_gds.gds"^^xsd:anyURI ] .
+
+ex:fes2Step3-out2 a cdi:Parameter ;
+    cdi:Parameter-entityBound [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/fes2_sp.sp"^^xsd:anyURI ] .
+
+ex:fes2Step4-in1 a cdi:Parameter ;
+    cdi:Parameter-entityBound [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/FeS2_athena.prj"^^xsd:anyURI ] .
+
+ex:fes2Step4-in2 a cdi:Parameter ;
+    cdi:Parameter-entityBound [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/fes2FeffPaths"^^xsd:anyURI ] .
+
+ex:fes2Step4-in3 a cdi:Parameter ;
+    cdi:Parameter-entityBound [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/fes2_gds.gds"^^xsd:anyURI ] .
+
+ex:fes2Step4-in4 a cdi:Parameter ;
+    cdi:Parameter-entityBound [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/fes2_sp.sp"^^xsd:anyURI ] .
+
+ex:fes2Run a cdi:Activity,
+        prov:Activity ;
+    cdi:Activity-description "One invocation of the Galaxy workflow FeS2 Analysis: normalize the measured spectrum, compute and select scattering paths from the crystal structure, and fit them to the spectrum." ;
+    cdi:Activity-entityProduced [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/chikr_FeS2.png"^^xsd:anyURI ],
+        [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/fit_report_FeS2.feffit"^^xsd:anyURI ],
+        [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/rmr_FeS2.png"^^xsd:anyURI ] ;
+    cdi:Activity-entityUsed [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/fes2_rt01_mar02.xmu"^^xsd:anyURI ],
+        [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/1564889.cif"^^xsd:anyURI ] ;
+    cdi:Activity-name [ a cdi:ObjectName ;
+            cdi:ObjectName-name "FeS2 Analysis" ] ;
+    cdi:Activity-standardModelMapping [ a cdi:Reference ;
+            cdi:Reference-uri "http://www.w3.org/ns/prov#Activity"^^xsd:anyURI ] ;
+    cdi:Activity_hasInternal_ControlLogic ex:fes2Procedure ;
+    cdi:Activity_has_Step ex:fes2Step1,
+        ex:fes2Step2,
+        ex:fes2Step3,
+        ex:fes2Step4 ;
+    schema:additionalType cdifact:Analysis .
+
+ex:fes2Step1 a cdi:Step ;
+    cdi:Activity-entityProduced [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/FeS2_plot.png"^^xsd:anyURI ],
+        [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/FeS2_athena.prj"^^xsd:anyURI ] ;
+    cdi:Activity-entityUsed [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/fes2_rt01_mar02.xmu"^^xsd:anyURI ] ;
+    cdi:Activity-name [ a cdi:ObjectName ;
+            cdi:ObjectName-name "Normalize the absorption spectrum (Larch Athena)" ] ;
+    cdi:Step_produces_Parameter ex:fes2Step1-out1 ;
+    schema:additionalType cdifact:DataAdjustmentAndNormalization .
+
+ex:fes2Step2 a cdi:Step ;
+    cdi:Activity-entityProduced [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/fes2FeffPaths"^^xsd:anyURI ] ;
+    cdi:Activity-entityUsed [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/1564889.cif"^^xsd:anyURI ] ;
+    cdi:Activity-name [ a cdi:ObjectName ;
+            cdi:ObjectName-name "Compute scattering paths from the structure (Larch FEFF)" ] ;
+    cdi:Step_produces_Parameter ex:fes2Step2-out1 ;
+    schema:additionalType cdifact:Derivation .
+
+ex:fes2Step2-out1 a cdi:Parameter ;
+    cdi:Parameter-entityBound [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/fes2FeffPaths"^^xsd:anyURI ] .
+
+ex:fes2Step3 a cdi:Step ;
+    cdi:Activity-entityProduced [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/fes2_sp.sp"^^xsd:anyURI ],
+        [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/fes2_gds.gds"^^xsd:anyURI ] ;
+    cdi:Activity-entityUsed [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/fes2FeffPaths"^^xsd:anyURI ] ;
+    cdi:Activity-name [ a cdi:ObjectName ;
+            cdi:ObjectName-name "Select the paths to fit (Larch select paths)" ] ;
+    cdi:Step_produces_Parameter ex:fes2Step3-out1,
+        ex:fes2Step3-out2 ;
+    cdi:Step_receives_Parameter ex:fes2Step3-in1 ;
+    schema:additionalType cdifact:DataExtraction .
+
+ex:fes2Step4 a cdi:Step ;
+    cdi:Activity-entityProduced [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/fit_report_FeS2.feffit"^^xsd:anyURI ],
+        [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/rmr_FeS2.png"^^xsd:anyURI ],
+        [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/chikr_FeS2.png"^^xsd:anyURI ] ;
+    cdi:Activity-entityUsed [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/FeS2_athena.prj"^^xsd:anyURI ],
+        [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/fes2_gds.gds"^^xsd:anyURI ],
+        [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/fes2_sp.sp"^^xsd:anyURI ],
+        [ a cdi:Reference ;
+            cdi:Reference-uri "https://example.org/cdif-prov/fes2FeffPaths"^^xsd:anyURI ] ;
+    cdi:Activity-name [ a cdi:ObjectName ;
+            cdi:ObjectName-name "Fit the paths to the spectrum (Larch Artemis)" ] ;
+    cdi:Step_receives_Parameter ex:fes2Step4-in1,
+        ex:fes2Step4-in2,
+        ex:fes2Step4-in3,
+        ex:fes2Step4-in4 ;
+    schema:additionalType cdifact:Analysis .
+
