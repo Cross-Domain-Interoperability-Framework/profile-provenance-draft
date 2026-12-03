@@ -130,10 +130,14 @@ violation counts unchanged).
   `schema:instrument`; everything else is silently left out of the framed output, so the JSON Schema
   never sees it. Until 2026-11-10 the activity sub-frames for `prov:used`, `schema:agent`,
   `schema:participant`, `schema:actionProcess` and `prov:wasAssociatedWith` did this, and most
-  inputs, Role agents and stepless procedures were never validated. Until 2026-12-03
-  `schema:creator` did too (a creator without affiliation, identifier or contactPoint was dropped);
-  the dataset-level sub-frames for `schema:publisher`, `schema:provider`, `schema:funding`,
-  `schema:distribution`, `schema:variableMeasured` and others still name properties. Keep those sub-frames to
+  inputs, Role agents and stepless procedures were never validated. Until 2026-12-03 the
+  dataset-level sub-frames did too (`schema:creator`, `schema:contributor`, `schema:publisher`,
+  `schema:distribution`, `prov:wasDerivedFrom`, `schema:subjectOf` with its `@type`, ...): a creator
+  without affiliation, identifier or contactPoint was dropped, and so was the dataset's
+  `prov:wasDerivedFrom` link in six PROV-O examples (its object has no name, description or url). All are `{"@embed": "@always"}` now, which `@always` passes on to nested
+  values. Only `prov:wasGeneratedBy` still names properties, to set `prov:used` to `@once`; it lists
+  `schema:instrument`, `schema:object` and `schema:actionProcess`, one of which the schema requires,
+  so it drops no valid activity. Keep sub-frames to
   `@embed` only (`@default` does not stop pyld filtering). `prov:used` is `@once`: with `@always`
   the frame copies each earlier step's whole output into the next step's `prov:used`, where it fails
   the `{@id}` and inline-`prov:Entity` branches. A check: parse the framed output (`-o`) and compare

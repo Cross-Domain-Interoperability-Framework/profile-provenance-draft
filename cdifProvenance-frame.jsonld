@@ -38,273 +38,29 @@
 
     "schema:creator": {"@embed": "@always"},
 
-    "schema:contributor": {
-        "@embed": "@always",
-        "schema:name": {},
-        "schema:description": {},
-        "schema:alternateName": {},
-        "schema:additionalType": {"@embed": "@always"},
-        "schema:sameAs": {"@embed": "@always"},
-        "schema:affiliation": {
-            "@embed": "@always",
-            "schema:identifier": {"@embed": "@always"}
-        },
-        "schema:identifier": {"@embed": "@always"},
-        "schema:contactPoint": {"@embed": "@always"},
-        "schema:roleName": {"@embed": "@always"},
-        "schema:contributor": {"@embed": "@always"}
-    },
+    "schema:contributor": {"@embed": "@always"},
 
-    "schema:publisher": {
-        "@embed": "@always",
-        "schema:identifier": {"@embed": "@always"}
-    },
+    "schema:publisher": {"@embed": "@always"},
 
-    "schema:provider": {
-        "@embed": "@always",
-        "schema:identifier": {"@embed": "@always"}
-    },
+    "schema:provider": {"@embed": "@always"},
 
-    "schema:funding": {
-        "@embed": "@always",
-        "schema:name": {},
-        "schema:description": {},
-        "schema:funder": {
-            "@embed": "@always",
-            "schema:identifier": {"@embed": "@always"}
-        },
-        "schema:identifier": {"@embed": "@always"}
-    },
+    "schema:funding": {"@embed": "@always"},
 
     "schema:measurementTechnique": {"@embed": "@always"},
 
-    "schema:distribution": {
-        "@embed": "@always",
-        "schema:name": {},
-        "schema:contentUrl": {},
-        "schema:description": {},
-        "schema:encodingFormat": {},
-        "spdx:checksum": {"@embed": "@always"},
-        "schema:provider": {
-            "@embed": "@always",
-            "schema:identifier": {"@embed": "@always"}
-        },
-        "dcterms:conformsTo": {"@embed": "@always"},
-        "cdi:characterSet": {},
-        "cdif:fileSize": {},
-        "cdif:fileSizeUofM": {},
-        "cdi:arrayBase": {},
-        "csvw:commentPrefix": {},
-        "csvw:delimiter": {},
-        "cdi:escapeCharacter": {},
-        "csvw:header": {},
-        "cdi:headerIsCaseSensitive": {},
-        "csvw:headerRowCount": {},
-        "cdi:isDelimited": {},
-        "cdi:isFixedWidth": {},
-        "csvw:lineTerminators": {},
-        "csvw:quoteChar": {},
-        "csvw:skipBlankRows": {},
-        "csvw:skipColumns": {},
-        "csvw:skipInitialSpace": {},
-        "csvw:skipRows": {},
-        "csvw:tableDirection": {},
-        "csvw:textDirection": {},
-        "cdi:treatConsecutiveDelimitersAsOne": {},
-        "csvw:trim": {},
-        "cdif:hasPhysicalMapping": {
-            "@embed": "@always",
-            "cdif:index": {},
-            "cdif:locator": {},
-            "cdif:format": {},
-            "cdif:physicalDataType": {},
-            "cdi:length": {},
-            "cdi:nullSequence": {},
-            "cdi:defaultValue": {},
-            "cdi:scale": {},
-            "cdi:decimalPositions": {},
-            "cdi:minimumLength": {},
-            "cdi:maximumLength": {},
-            "cdi:isRequired": {},
-            "cdif:formats_InstanceVariable": {"@embed": "@always"}
-        },
-        "cdi:isStructuredBy": {
-            "@embed": "@always",
-            "schema:name": {},
-            "schema:description": {},
-            "schema:identifier": {"@embed": "@always"},
-            "cdi:has_DataStructureComponent": {"@embed": "@always"}
-        },
-        "schema:potentialAction": {
-            "@embed": "@always",
-            "schema:name": {},
-            "schema:target": {
-                "@embed": "@always",
-                "schema:description": {},
-                "schema:urlTemplate": {},
-                "schema:httpMethod": {},
-                "schema:contentType": {}
-            },
-            "schema:result": {
-                "@embed": "@always",
-                "schema:name": {},
-                "schema:description": {},
-                "schema:contentUrl": {},
-                "schema:encodingFormat": {},
-                "cdi:characterSet": {},
-                "cdif:fileSize": {},
-                "cdif:fileSizeUofM": {},
-                "cdi:isDelimited": {},
-                "cdi:isFixedWidth": {},
-                "csvw:delimiter": {},
-                "csvw:header": {},
-                "csvw:headerRowCount": {},
-                "csvw:quoteChar": {},
-                "dcterms:conformsTo": {"@embed": "@always"},
-                "cdif:hasPhysicalMapping": {
-                    "@embed": "@always",
-                    "cdif:index": {},
-                    "cdif:locator": {},
-                    "cdif:format": {},
-                    "cdif:physicalDataType": {},
-                    "cdi:length": {},
-                    "cdi:nullSequence": {},
-                    "cdi:defaultValue": {},
-                    "cdi:scale": {},
-                    "cdi:decimalPositions": {},
-                    "cdi:minimumLength": {},
-                    "cdi:maximumLength": {},
-                    "cdi:isRequired": {},
-                    "cdif:formats_InstanceVariable": {"@embed": "@always"}
-                },
-                "cdi:isStructuredBy": {
-                    "@embed": "@always",
-                    "schema:name": {},
-                    "schema:identifier": {"@embed": "@always"},
-                    "cdi:has_DataStructureComponent": {"@embed": "@always"}
-                }
-            },
-            "schema:object": {
-                "@embed": "@always",
-                "schema:description": {}
-            },
-            "schema:query-input": {
-                "@embed": "@always",
-                "schema:valueName": {},
-                "schema:description": {},
-                "schema:valueRequired": {},
-                "schema:valuePattern": {}
-            }
-        },
-        "schema:hasPart": {
-            "@embed": "@always",
-            "schema:name": {},
-            "schema:contentUrl": {},
-            "schema:description": {},
-            "schema:encodingFormat": {},
-            "cdif:fileSize": {},
-            "cdif:fileSizeUofM": {},
-            "spdx:checksum": {"@embed": "@always"},
-            "dcterms:conformsTo": {"@embed": "@always"},
-            "cdif:hasPhysicalMapping": {
-                "@embed": "@always",
-                "cdif:formats_InstanceVariable": {"@embed": "@always"}
-            }
-        },
-        "schema:serviceType": {"@embed": "@always"},
-        "schema:termsOfService": {"@embed": "@always"},
-        "schema:documentation": {"@embed": "@always"}
-    },
+    "schema:distribution": {"@embed": "@always"},
 
-    "cdif:hasPrimaryKey": {
-        "@embed": "@always",
-        "cdi:has_DataStructureComponent": {"@embed": "@always"}
-    },
+    "cdif:hasPrimaryKey": {"@embed": "@always"},
 
-    "cdif:statistics": {
-        "@embed": "@always",
-        "cdif:has_Statistics": {
-            "@embed": "@always",
-            "cdi:statistic": {"@embed": "@always"},
-            "cdi:typeOfStatistic": {"@embed": "@always"},
-            "cdi:hasWeight": {"@embed": "@always"},
-            "cdif:appliesTo": {"@embed": "@always"},
-            "cdif:has_CategoryStatistics": {
-                "@embed": "@always",
-                "cdi:for": {"@embed": "@always"},
-                "cdi:statistic": {"@embed": "@always"},
-                "cdi:typeOfStatistic": {"@embed": "@always"},
-                "cdi:hasWeight": {"@embed": "@always"}
-            }
-        },
-        "cdi:statistic": {"@embed": "@always"},
-        "cdi:typeOfStatistic": {"@embed": "@always"},
-        "cdi:hasWeight": {"@embed": "@always"},
-        "cdif:appliesTo": {"@embed": "@always"},
-        "cdif:has_CategoryStatistics": {"@embed": "@always"},
-        "cdif:indexedBy": {"@embed": "@always"},
-        "cdi:for": {"@embed": "@always"}
-    },
+    "cdif:statistics": {"@embed": "@always"},
 
-    "schema:variableMeasured": {
-        "@embed": "@always",
-        "schema:name": {},
-        "schema:description": {},
-        "schema:alternateName": {},
-        "schema:propertyID": {"@embed": "@always"},
-        "schema:measurementTechnique": {"@embed": "@always"},
-        "schema:unitText": {},
-        "schema:unitCode": {"@embed": "@always"},
-        "schema:minValue": {},
-        "schema:maxValue": {},
-        "schema:url": {},
-        "cdif:physicalDataType": {"@embed": "@always"},
-        "cdif:simpleUnitOfMeasure": {"@embed": "@always"},
-        "cdif:uses": {"@embed": "@always"},
-        "cdif:isDescribedBy_StatisticsCollection": {"@embed": "@always"},
-        "cdi:function": {"@embed": "@always"},
-        "cdi:platformType": {"@embed": "@always"},
-        "cdi:source": {"@embed": "@always"},
-        "cdi:hasIntendedDataType": {"@embed": "@always"},
-        "cdi:describedUnitOfMeasure": {"@embed": "@always"}
-    },
+    "schema:variableMeasured": {"@embed": "@always"},
 
-    "schema:spatialCoverage": {
-        "@embed": "@always",
-        "schema:name": {"@embed": "@always"},
-        "schema:identifier": {"@embed": "@always"},
-        "schema:alternateName": {"@embed": "@always"},
-        "schema:additionalType": {"@embed": "@always"},
-        "schema:geo": {"@embed": "@always"},
-        "geosparql:hasGeometry": {
-            "@embed": "@always",
-            "geosparql:asWKT": {"@embed": "@always"},
-            "geosparql:crs": {"@embed": "@always"}
-        }
-    },
+    "schema:spatialCoverage": {"@embed": "@always"},
 
-    "schema:temporalCoverage": {
-        "@embed": "@always",
-        "schema:description": {},
-        "time:intervalStartedBy": {},
-        "time:intervalFinishedBy": {},
-        "time:hasBeginning": {
-            "@embed": "@always",
-            "time:inTimePosition": {"@embed": "@always"},
-            "time:inXSDDate": {}
-        },
-        "time:hasEnd": {
-            "@embed": "@always",
-            "time:inTimePosition": {"@embed": "@always"},
-            "time:inXSDDate": {}
-        }
-    },
+    "schema:temporalCoverage": {"@embed": "@always"},
 
-    "schema:relatedLink": {
-        "@embed": "@always",
-        "schema:linkRelationship": {"@embed": "@always"},
-        "schema:target": {"@embed": "@always"}
-    },
+    "schema:relatedLink": {"@embed": "@always"},
 
     "schema:publishingPrinciples": {"@embed": "@always"},
 
@@ -332,34 +88,9 @@
         "prov:wasInformedBy": {"@embed": "@always"}
     },
 
-    "prov:wasDerivedFrom": {
-        "@embed": "@always",
-        "schema:name": {},
-        "schema:description": {},
-        "schema:url": {}
-    },
+    "prov:wasDerivedFrom": {"@embed": "@always"},
 
-    "dqv:hasQualityMeasurement": {
-        "@embed": "@always",
-        "dqv:isMeasurementOf": {"@embed": "@always"},
-        "dqv:value": {"@embed": "@always"}
-    },
+    "dqv:hasQualityMeasurement": {"@embed": "@always"},
 
-    "schema:subjectOf": {
-        "@embed": "@always",
-        "@type": "schema:Dataset",
-        "schema:about": {"@embed": "@always"},
-        "schema:sdDatePublished": {},
-        "dcterms:conformsTo": {"@embed": "@always"},
-        "schema:maintainer": {
-            "@embed": "@always",
-            "schema:identifier": {"@embed": "@always"},
-            "schema:contactPoint": {"@embed": "@always"},
-            "schema:affiliation": {"@embed": "@always"}
-        },
-        "schema:includedInDataCatalog": {
-            "@embed": "@always",
-            "schema:identifier": {"@embed": "@always"}
-        }
-    }
+    "schema:subjectOf": {"@embed": "@always"}
 }
