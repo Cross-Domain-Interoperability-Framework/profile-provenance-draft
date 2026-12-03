@@ -1,10 +1,11 @@
 # Scenario: from a field sample to a data product
 
 A dataset whose provenance runs back to a sample taken in the field. It is recorded as a chain of
-three activities in `prov:wasGeneratedBy`, each taking the previous one's product as its input:
-the fourth way of recording a procedure, after one activity with a plan by reference (the minimal
-scenario), an inline HowTo of actions (the workflow), and actions with sub-procedures (the lab
-protocol). It is written first in cdifProv and mapped from there; [MAPPING.md](MAPPING.md) has the
+two activities in `prov:wasGeneratedBy`: the drilling, whose core is the input to a laboratory
+session, and the session, whose HowTo has the sample preparation and the analysis as steps. This is
+the fourth way of recording a procedure. The other three are one activity with a plan by reference
+(the minimal scenario), an inline HowTo of actions (the workflow), and actions with sub-procedures
+(the lab protocol). It is written first in cdifProv and mapped from there; [MAPPING.md](MAPPING.md) has the
 construct-by-construct table.
 
 ## The story
@@ -19,16 +20,24 @@ construct-by-construct table.
 
 The record:
 
-- **The chain:** the three activities are chained by `@id`:
+- **The chain:** the activities are chained by `@id`:
   - the lava lake (a `schema:Place`) is the drilling's `schema:object`;
-  - the core is the drilling's `schema:result` and the preparation's `schema:object`;
-  - the polished mount is the preparation's `schema:result` and the analysis's `schema:object`.
-- **The output:** the dataset (the root) is the analysis's output. As in the minimal scenario, it
+  - the core is the drilling's `schema:result`, and it is the `schema:object` of both the session
+    and its preparation step;
+  - the polished mount is the preparation step's `schema:result` and the analysis step's
+    `schema:object`.
+- **The session:** the preparation and the analysis are steps of one EPMA session
+  (`ex:EPMASession`). Each step is a `[schema:HowToStep, schema:Action]` in the `schema:step` of
+  the session's HowTo, with its position. The preparation made the mount that was analysed, not
+  the dataset, so it is a part of the session rather than a second activity that generated the
+  root.
+- **The output:** the dataset (the root) is the session's output. As in the minimal scenario, it
   needs no `schema:result`.
-- **Places:** the drilling and the analysis each have a `schema:location`. The drilling's has
+- **Places:** the drilling and the analysis step each have a `schema:location`. The drilling's has
   coordinates (`schema:geo`).
-- **Agents:** an organization did the drilling, and a person did the laboratory work.
-- **Procedures:** both laboratory activities have an inline HowTo of text-only steps. The
+- **Agents:** an organization did the drilling, and a person did the laboratory work. The person
+  is the session's agent and is named again, by `@id`, as the agent of each step.
+- **Procedures:** both laboratory steps have an inline HowTo of text-only steps. The
   analysis's HowTo names the registered method it followed in `schema:isBasedOn`.
 - **Kinds:** the vacuum evaporator and the microprobe are instruments. Probe for EPMA, the
   quantification program, is software.
@@ -36,7 +45,7 @@ The record:
 ## Where it comes from, and what is illustrative
 
 It is based on [`../examples/exampleEPMAProvenance.json`](../examples/exampleEPMAProvenance.json).
-These are that file's: the dataset, its DOI, the analyst, both laboratory activities with their
+These are that file's: the dataset, its DOI, the analyst, both laboratory steps with their
 times, steps, descriptions and parameter values, the microprobe and the laboratory. That file has
 four problems, changed here:
 
@@ -46,8 +55,8 @@ four problems, changed here:
   `@id`. Here the HowTo is the procedure as performed, with the method in `schema:isBasedOn`, as in
   the other scenarios. The method's documentation URL (`schema:url`) has nowhere to go, because a
   plan is a reference only, so it is dropped.
-- **The analyst's ORCID** is a `schema:PropertyValue`, not a bare string. They are given once, by
-  `@id`, and referenced from the second activity.
+- **The analyst's ORCID** is a `schema:PropertyValue`, not a bare string. They are given once, on
+  the session, and referenced by `@id` from both steps.
 - **The activity types** are CDIF activity-vocabulary terms (`cdifact:Measurement`), in place of
   `schema:CreateAction`.
 
@@ -62,23 +71,31 @@ from Kilauea Iki in 1981):
 
 It has no start or end time; the description gives the year.
 
+**Added:** the session that holds the two laboratory steps. Its name, description and HowTo are
+new. Its times run from the preparation's start to the analysis's end. Until 2026-12-03 the
+preparation and the analysis were two more activities in the chain. That said the preparation
+generated the dataset, when it made the mount.
+
 ## Files
 
 | approach | file | how it was made | checked with |
 |---|---|---|---|
-| **cdifProv** (master) | [cdifprov-schemaorg/cdif\_provenance\_field\_sample.json](cdifprov-schemaorg/cdif_provenance_field_sample.json) | hand-written | `FrameAndValidate.py -v` against cdifProvenance 2.0: passes; conformance consistent (core 2.0, provenance 2.0); 179 triples, all kept by framing; `provenanceRules.shacl` (advanced): conforms, no results; key counts = triple counts |
-| **PROV-O, qualified** | [prov-o-qualified/cdif\_provenance\_field\_sample.ttl](prov-o-qualified/cdif_provenance_field_sample.ttl), [.jsonld](prov-o-qualified/cdif_provenance_field_sample.jsonld) | generated: `python tools/cdifProvToProvO.py <cdifProv> <out.ttl> --generated` | 179 triples: 3 activities, 3 generations (the core by the drilling, the mount by the preparation, the dataset by the analysis), 6 usages, 3 associations (one with the method as its plan), 2 `prov:atLocation`; 2 `prov:generated`, each activity to what it generates; the tree is isomorphic under rdflib and pyld |
-| **PROV-O, plain** | [prov-o-unqualified/cdif\_provenance\_field\_sample.ttl](prov-o-unqualified/cdif_provenance_field_sample.ttl), [.jsonld](prov-o-unqualified/cdif_provenance_field_sample.jsonld) | generated: the same with `--unqualified` | 144 triples; the roles are lost, and the plan is a `prov:used` of its activity; the tree is isomorphic |
-| **RO-Crate 1.1** | [ro-crate/cdif\_provenance\_field\_sample/ro-crate-metadata.json](ro-crate/cdif_provenance_field_sample/ro-crate-metadata.json), [tree](ro-crate/cdif_provenance_field_sample.jsonld) | written from the cdifProv file | 37 entities; 175 triples; the tree is isomorphic. `rocrate-validator` 0.14.0, `-p ro-crate-1.1 -m` (metadata only): every REQUIRED check passes; 5 RECOMMENDED checks fail, listed below |
+| **cdifProv** (master) | [cdifprov-schemaorg/cdif\_provenance\_field\_sample.json](cdifprov-schemaorg/cdif_provenance_field_sample.json) | hand-written | `FrameAndValidate.py -v` against cdifProvenance 2.0: passes; conformance consistent (core 2.0, provenance 2.0); 199 triples, all kept by framing; `provenanceRules.shacl` (advanced): conforms, no results; key counts = triple counts |
+| **PROV-O, qualified** | [prov-o-qualified/cdif\_provenance\_field\_sample.ttl](prov-o-qualified/cdif_provenance_field_sample.ttl), [.jsonld](prov-o-qualified/cdif_provenance_field_sample.jsonld) | generated: `python tools/cdifProvToProvO.py <cdifProv> <out.ttl> --generated` | 198 triples: 4 activities (the drilling, the session, and the session's 2 steps in its `dcterms:hasPart`), 3 generations (the core by the drilling, the mount by the preparation step, the dataset by the session), 7 usages, 4 associations (one with the method as its plan), 2 `prov:atLocation`; 2 `prov:generated`, each activity to what it generates; the tree is isomorphic under rdflib and pyld |
+| **PROV-O, plain** | [prov-o-unqualified/cdif\_provenance\_field\_sample.ttl](prov-o-unqualified/cdif_provenance_field_sample.ttl), [.jsonld](prov-o-unqualified/cdif_provenance_field_sample.jsonld) | generated: the same with `--unqualified` | 158 triples; the roles are lost, and the plan is a `prov:used` of its activity. Each of the 3 generations is stated from its product (`prov:wasGeneratedBy`). The tree runs from the dataset to the session. From the session it runs to the core and the drilling, and to the two steps in `dcterms:hasPart`. The analysis step leads on to the mount it used, and the mount to the preparation step that made it. The tree is isomorphic, with no `@reverse` |
+| **RO-Crate 1.1** | [ro-crate/cdif\_provenance\_field\_sample/ro-crate-metadata.json](ro-crate/cdif_provenance_field_sample/ro-crate-metadata.json), [tree](ro-crate/cdif_provenance_field_sample.jsonld) | written from the cdifProv file | 39 entities; 195 triples; the tree is isomorphic. `rocrate-validator` 0.14.0, `-p ro-crate-1.1 -m` (metadata only): every REQUIRED check passes; 5 RECOMMENDED checks fail, listed below |
 
-The crate is plain RO-Crate 1.1, as in the lab-protocol scenario: two of the three activities are
-physical processes, and Process Run Crate requires every action's instrument to be software.
+The crate is plain RO-Crate 1.1, as in the lab-protocol scenario: the laboratory steps use
+physical instruments, and Process Run Crate requires every action's instrument to be software.
 
 - **Nodes:** every node the cdifProv file holds in place is a separate entity, as RO-Crate
   requires: the places, the coordinates, the steps and the parameter values. A node with no `@id`
   gets one made from its parent's.
 - **The plan:** the method is a `HowTo` entity with no properties.
-- **The output:** the dataset is the analysis's `result`.
+- **The session:** a `CreateAction` whose `HowTo` lists the preparation and the analysis as its
+  steps. Each step is a `[HowToStep, CreateAction]`, and the root's `mentions` lists the drilling,
+  the session and both steps.
+- **The output:** the dataset is the session's `result`.
 
 The 5 RECOMMENDED failures, none filled in with invented values:
 

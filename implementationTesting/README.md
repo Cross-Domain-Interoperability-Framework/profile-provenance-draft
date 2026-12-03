@@ -110,10 +110,12 @@ leads from an activity to what it generated, and a tree has to put the product i
 under `@reverse`. `--generated` adds `prov:generated` from each activity to each result it
 generates. That is the inverse of the `prov:wasGeneratedBy` the qualified generation already
 implies, so it adds no claim, but it lets a tree nest each product under its activity, where the
-product carries its own qualified generation back to that activity. In plain relations the
-product's `prov:wasGeneratedBy` would only repeat the `prov:generated` it is nested under, so it
-is dropped: the link is stated once, from the activity. The root, which no activity states `prov:generated` to, keeps its
-`prov:wasGeneratedBy`. With `--generated`, no tree made from a cdifProv record uses `@reverse`, and no tree has `@included`: plain relations turn each plan's
+product carries its own qualified generation back to that activity. In plain relations the link
+is stated once. A product that another activity uses (an intermediate product, such as the
+field sample's polished mount) keeps its `prov:wasGeneratedBy`. That way the tree walks from the root
+back through each activity, what it used, and the activity that made that. A product nothing else
+uses is stated from the activity (`prov:generated`), and nests under it. The root keeps its
+`prov:wasGeneratedBy`, which names only the last activity in the chain. With `--generated`, no tree made from a cdifProv record uses `@reverse`, and no tree has `@included`: plain relations turn each plan's
 `prov:hadPlan` into a `prov:used` of its activity, so a plain tree nests the plan there too.
 
 The same for each scenario; the laboratory measurement writes `cdif_provenance_quantitative.from-cdifprov.ttl`.

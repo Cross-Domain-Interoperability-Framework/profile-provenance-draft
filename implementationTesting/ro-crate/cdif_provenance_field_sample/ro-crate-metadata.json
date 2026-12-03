@@ -36,6 +36,9 @@
           "@id": "https://example.org/cdif-prov/KI81Drilling"
         },
         {
+          "@id": "https://example.org/cdif-prov/EPMASession"
+        },
+        {
           "@id": "https://example.org/cdif-prov/EPMASamplePreparation"
         },
         {
@@ -189,6 +192,48 @@
       ]
     },
     {
+      "@id": "https://example.org/cdif-prov/EPMASessionProcedure",
+      "@type": "HowTo",
+      "name": "EPMA of olivine from KI81-1, as performed",
+      "step": [
+        {
+          "@id": "https://example.org/cdif-prov/EPMASamplePreparation"
+        },
+        {
+          "@id": "https://example.org/cdif-prov/EPMAAnalysis"
+        }
+      ]
+    },
+    {
+      "@id": "https://example.org/cdif-prov/EPMASession",
+      "@type": "CreateAction",
+      "additionalType": [
+        {
+          "@id": "https://w3id.org/cdif/concepts/provenance/activity/Measurement"
+        },
+        {
+          "@id": "https://bioschemas.org/LabProcess"
+        }
+      ],
+      "name": "EPMA of olivine from drill core KI81-1",
+      "description": "The laboratory session in which olivine grains from drill core KI81-1 were prepared as a polished mount and then analysed by electron microprobe. Its two steps are the sample preparation, which made the mount, and the analysis, which measured it.",
+      "startTime": "2024-06-01",
+      "endTime": "2024-06-10T17:30:00+00:00",
+      "actionStatus": "http://schema.org/CompletedActionStatus",
+      "agent": {
+        "@id": "https://example.org/cdif-prov/chenWei"
+      },
+      "object": {
+        "@id": "https://example.org/cdif-prov/KI81-1"
+      },
+      "result": {
+        "@id": "https://example.org/cdif-prov/olivineKilaueaIki"
+      },
+      "actionProcess": {
+        "@id": "https://example.org/cdif-prov/EPMASessionProcedure"
+      }
+    },
+    {
       "@id": "https://example.org/cdif-prov/EPMASamplePreparation",
       "additionalType": [
         {
@@ -218,7 +263,11 @@
       "actionProcess": {
         "@id": "https://example.org/cdif-prov/EPMASamplePreparation-actionProcess"
       },
-      "@type": "CreateAction"
+      "@type": [
+        "HowToStep",
+        "CreateAction"
+      ],
+      "position": 1
     },
     {
       "@id": "https://example.org/cdif-prov/EPMAAnalysis-location",
@@ -402,10 +451,11 @@
       "actionProcess": {
         "@id": "https://example.org/cdif-prov/EPMAProcedure"
       },
-      "@type": "CreateAction",
-      "result": {
-        "@id": "https://example.org/cdif-prov/olivineKilaueaIki"
-      }
+      "@type": [
+        "HowToStep",
+        "CreateAction"
+      ],
+      "position": 2
     },
     {
       "@id": "https://registry.onegeochemistry.org/methods/jeol-8530f-olivine-v1",

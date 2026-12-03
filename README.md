@@ -59,7 +59,7 @@ python tools/galaxyROCrateToCDIFActions.py crate-directory/ -o output.actions.cd
 ```
 
 - **[tools/usedResources.py](tools/usedResources.py)** — Moves what an activity used out of role-keyed `prov:used` wrappers, into `schema:instrument` (instruments, software and reagents, each with a Wikidata kind term) and `schema:object` (inputs). Both converters end with it, and `python tools/usedResources.py <file>…` migrates an existing document in place.
-- **[tools/cdifProvToProvO.py](tools/cdifProvToProvO.py)** — Converts a cdifProv record to PROV-O Turtle, qualified or, with `--unqualified`, as plain relations. `--generated` also states `prov:generated` from each activity to what it generates, so a JSON-LD tree can nest each product under its activity. The mapping is [implementationTesting/MAPPING.md](implementationTesting/MAPPING.md).
+- **[tools/cdifProvToProvO.py](tools/cdifProvToProvO.py)** — Converts a cdifProv record to PROV-O Turtle, qualified or, with `--unqualified`, as plain relations. `--generated` also states `prov:generated` from each activity to what it generates, so a JSON-LD tree can nest each product under its activity. In plain relations an intermediate product (one another activity uses) keeps `prov:wasGeneratedBy` instead, so the tree walks back through the chain. The mapping is [implementationTesting/MAPPING.md](implementationTesting/MAPPING.md).
 - **[tools/rdfToJsonLdTree.py](tools/rdfToJsonLdTree.py)** — Turns any RDF (Turtle, or flattened JSON-LD) into one compacted JSON-LD tree, rooted on the record's dataset or on `--root`. It exits 1 unless the tree is isomorphic to its source.
 - **[tools/rdfToSvg.py](tools/rdfToSvg.py)** — Draws any RDF as an SVG node-link diagram with Graphviz (`dot` on the PATH). With `--rooted` or `--root`, the diagram is laid out from the record's root.
 - **[tools/buildVocabularyFiles.py](tools/buildVocabularyFiles.py)** — Writes the Turtle copy of a SKOS vocabulary and one JSON-LD and Turtle file per concept (see Semantic Resources).
@@ -191,7 +191,11 @@ The pull requests merged into `main` have the details.
   and SVG diagrams (`tools/rdfToSvg.py`). Two more records come from DDI-CDI workflow models.
 - **PROV-O conventions** — the run, not its last step, generates the results it lists; a run lists
   its steps in `dcterms:hasPart`; and every cdifProv record's PROV-O is written with `--generated`, so
-  its trees nest each product under its activity, with no `@reverse` (2026-11-29).
+  its trees nest each product under its activity, with no `@reverse` (2026-11-29). In plain
+  relations an intermediate product keeps `prov:wasGeneratedBy`, so a chain reads from the dataset
+  back through each activity. Before, the field-sample tree reached the sample preparation only by
+  `@reverse` through its operator. The field sample's preparation and analysis are now steps of
+  one EPMA session: the preparation made the mount that was analysed, not the dataset (2026-12-03).
 - **Diagrams (2026-11-30)** — one diagram per record, `<name>.svg`, laid out from the record's root.
 - **Records meet CDIF Core (2026-11-29)** — the cdifProv records in `implementationTesting/` were
   given the properties CDIF Core requires. Where a record's root `@id` was also its data product's,

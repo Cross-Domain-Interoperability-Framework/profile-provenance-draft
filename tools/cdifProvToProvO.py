@@ -43,8 +43,10 @@ The mapping (implementationTesting/MAPPING.md has the table):
 form and drops the qualification node: Usage -> prov:used, Association -> prov:wasAssociatedWith,
 Generation -> prov:wasGeneratedBy + prov:generatedAtTime, and the same for Derivation, Invalidation,
 Attribution, Communication, Start, End and Delegation. Where the activity states prov:generated
-(--generated), the entity's prov:wasGeneratedBy back to it is dropped: the plain form states that
-link once, from the activity. An association's plan becomes a prov:used of
+(--generated), the plain form states that link once: from the entity (prov:wasGeneratedBy) when
+another activity uses the entity, an intermediate product, so a JSON-LD tree walks from the record's
+product back through each activity and what it used; otherwise from the activity (prov:generated),
+so an output nothing else uses nests under its activity. An association's plan becomes a prov:used of
 the activity, which its rdf:type prov:Plan tells apart from the other things used. Roles are lost
 (prov:hadRole is a property of a qualification node only), so what a used thing is for is told by
 its own rdf:type or schema:additionalType; roles nothing refers to any more are dropped.
@@ -261,8 +263,13 @@ def unqualify(g):
         if s in drop or p in PLAIN:
             continue
         o.add((s, p, v))
+    # the same link, stated once: from the entity when another activity uses it (an intermediate
+    # product, so a tree walks from the product back through the chain), else from the activity
     for a, e in list(o.subject_objects(PROV.generated)):
-        o.remove((e, PROV.wasGeneratedBy, a))  # the same link, stated once, from the activity
+        if (None, PROV.used, e) in o:
+            o.remove((a, PROV.generated, e)); o.add((e, PROV.wasGeneratedBy, a))
+        else:
+            o.remove((e, PROV.wasGeneratedBy, a))
     for r in set(o.subjects(RDF.type, PROV.Role)):
         if (None, PROV.hadRole, r) not in o and len(set(o.predicate_objects(r))) == 1:
             o.remove((r, None, None))

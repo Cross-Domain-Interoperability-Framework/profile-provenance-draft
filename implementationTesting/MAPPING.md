@@ -17,7 +17,8 @@ A process with several stages can be recorded in two ways, which a record may co
 
 - **Chained activities:** several activities in `prov:wasGeneratedBy`, linked by `@id` (one's
   `schema:result` is a later one's `schema:object`). The order follows from those links. This is
-  the field-sample scenario; the qualitative scenario's activities branch and join.
+  the field-sample scenario, whose drilling leads to a laboratory session that has steps; the
+  qualitative scenario's activities branch and join.
 - **One activity with steps:** the activity's `schema:actionProcess` is an inline HowTo whose
   `schema:step`s are typed `[schema:HowToStep, schema:Action]` and ordered by `schema:position`.
   This is the workflow and lab-protocol scenarios.
@@ -48,7 +49,7 @@ the results it lists, and a step only the results its activity does not list.
 | plan: HowTo `schema:isBasedOn` | `prov:hadPlan` on the agent's association; a `prov:Plan` | `prov:used`; the plan keeps `rdf:type prov:Plan` | the workflow: `instrument` of the run's `CreateAction`, and the root's `mainEntity` | workflow |
 | plan: an `{@id}` `schema:actionProcess` | `prov:hadPlan` on the agent's association; a `prov:Plan` with no other statements | `prov:used`; the plan keeps `rdf:type prov:Plan` | `actionProcess` on the `CreateAction`, a term the crate's `@context` adds (it is not in the RO-Crate 1.1 context); the plan is a contextual `HowTo` | minimal |
 | inline `schema:actionProcess` HowTo | no counterpart (its name and description are lost, and so are a procedure's `url`, `prepTime`, `performTime` and `estimatedCost`) | none | the workflow `ComputationalWorkflow`, also typed `HowTo` (workflow); a `HowTo` entity, the run's `actionProcess`, with `isBasedOn` the plan (lab protocol) | workflow, lab protocol |
-| HowTo step `[schema:HowToStep, schema:Action]`, ordered by `schema:position`; a `schema:Action`, not a `prov:Activity` (the alternative to chained activities) | `prov:Activity`, in the activity's `dcterms:hasPart`; `schema:position` copied | same | workflow: a `HowToStep` of the workflow (`position`, `workExample` → its tool), a `ControlAction` (instrument → the step, object → the step's run) and a `CreateAction` (the step's run). Lab protocol: one entity typed `[HowToStep, CreateAction]` | workflow, lab protocol |
+| HowTo step `[schema:HowToStep, schema:Action]`, ordered by `schema:position`; a `schema:Action`, not a `prov:Activity` (the alternative to chained activities) | `prov:Activity`, in the activity's `dcterms:hasPart`; `schema:position` copied | same | workflow: a `HowToStep` of the workflow (`position`, `workExample` → its tool), a `ControlAction` (instrument → the step, object → the step's run) and a `CreateAction` (the step's run). Lab protocol and field sample: one entity typed `[HowToStep, CreateAction]` | workflow, lab protocol, field sample |
 | a step's own `schema:actionProcess` HowTo (a sub-procedure) | its `schema:isBasedOn` is the step's `prov:hadPlan`; the HowTo itself has no counterpart. A step with no agent of its own is associated with its activity's agent | the step's `prov:used` | a `HowTo` entity, the step's `actionProcess` | lab protocol |
 | text-only `schema:HowToStep` (no `schema:Action`) | lost | lost | a `HowToStep` in its HowTo's `step` | lab protocol |
 | `schema:object` (an input) | `prov:qualifiedUsage [prov:entity; prov:hadRole ex:InputData]` | `prov:used` | `object` | workflow |
@@ -57,7 +58,7 @@ the results it lists, and a step only the results its activity does not list.
 | `schema:instrument`, instrument kind (Q3099911) | `prov:qualifiedUsage [prov:hadRole ex:Instrument]` | `prov:used` | `instrument`, a `Product`; the crate is plain RO-Crate 1.1, because Process Run Crate requires a software instrument | lab protocol |
 | `schema:instrument`, reagent kind (Q2356542) | `prov:qualifiedUsage [prov:hadRole ex:Reagent]` | `prov:used` | `object` (consumed) | lab protocol |
 | the run's engine (`schema:instrument` of the run) | `prov:qualifiedUsage [prov:hadRole ex:Software]` | `prov:used` | `instrument` of an `OrganizeAction` whose `result` is the run | workflow |
-| `schema:result` of a step | `prov:qualifiedGeneration [prov:activity` = step`]` | `prov:wasGeneratedBy`; with `--generated`, the step's `prov:generated` in place of `prov:wasGeneratedBy` (the same link, stated once) | `result` of the step's `CreateAction` | workflow |
+| `schema:result` of a step | `prov:qualifiedGeneration [prov:activity` = step`]` | `prov:wasGeneratedBy`; with `--generated`, the same link stated once: as `prov:wasGeneratedBy` when another activity uses the result, otherwise as the step's `prov:generated` | `result` of the step's `CreateAction` | workflow |
 | `schema:result` of the activity, when a step also lists it | the activity's `prov:qualifiedGeneration`; the step's is dropped (an entity gets one generation), the step being in the activity's `dcterms:hasPart`. So the run, not its last step, generates the dataset | same | `result` of the run's `CreateAction`, and of the step's | workflow, lab measurement, lab protocol |
 | `schema:additionalProperty` (a parameter value) | copied, as a `schema:PropertyValue` (PROV has no parameters) | copied | a `PropertyValue` in the step `CreateAction`'s `object`; its `propertyID` names the protocol's formal parameter where there is one (lab protocol) | workflow, lab protocol |
 | names, descriptions, versions, identifiers, `encodingFormat` | copied | copied | the same schema.org terms | workflow |

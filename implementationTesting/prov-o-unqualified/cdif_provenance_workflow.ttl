@@ -6,6 +6,13 @@
 @prefix schema1: <http://schema.org/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
+ex:FeS2_athena.prj a schema1:MediaObject,
+        prov:Entity ;
+    schema1:description "Athena project with the normalized spectrum." ;
+    schema1:encodingFormat "application/octet-stream" ;
+    schema1:name "FeS2_athena" ;
+    prov:wasGeneratedBy ex:fes2Step1 .
+
 ex:FeS2_plot.png a schema1:MediaObject,
         prov:Entity ;
     schema1:description "Plot of the normalized spectrum." ;
@@ -66,156 +73,49 @@ ex:fes2Run a prov:Activity ;
         ex:galaxyEngine ;
     prov:wasAssociatedWith ex:analyst02 .
 
-ex:fes2Step1 a prov:Activity ;
-    schema1:actionStatus schema1:CompletedActionStatus ;
-    schema1:additionalProperty [ a schema1:PropertyValue ;
-            schema1:name "pre-edge range start" ;
-            schema1:propertyID "processing.pre_edge.pre1" ;
-            schema1:unitText "eV" ;
-            schema1:value -117 ],
-        [ a schema1:PropertyValue ;
-            schema1:name "normalization range end" ;
-            schema1:propertyID "processing.pre_edge.norm2" ;
-            schema1:unitText "eV" ;
-            schema1:value 850 ],
-        [ a schema1:PropertyValue ;
-            schema1:name "normalization polynomial order" ;
-            schema1:propertyID "processing.pre_edge.nnorm" ;
-            schema1:value 3 ],
-        [ a schema1:PropertyValue ;
-            schema1:name "input format" ;
-            schema1:propertyID "merge_inputs.format.format" ;
-            schema1:value "plaintext" ],
-        [ a schema1:PropertyValue ;
-            schema1:name "normalization range start" ;
-            schema1:propertyID "processing.pre_edge.norm1" ;
-            schema1:unitText "eV" ;
-            schema1:value 150 ],
-        [ a schema1:PropertyValue ;
-            schema1:name "rebin" ;
-            schema1:propertyID "processing.rebin" ;
-            schema1:value 0 ],
-        [ a schema1:PropertyValue ;
-            schema1:name "pre-edge range end" ;
-            schema1:propertyID "processing.pre_edge.pre2" ;
-            schema1:unitText "eV" ;
-            schema1:value -30 ] ;
-    schema1:additionalType cdifact:DataAdjustmentAndNormalization ;
-    schema1:name "Normalize the absorption spectrum (Larch Athena)" ;
-    schema1:position 1 ;
-    prov:endedAtTime "2024-10-23T14:10:04.994552"^^xsd:dateTime ;
-    prov:generated ex:FeS2_athena.prj,
-        ex:FeS2_plot.png ;
-    prov:startedAtTime "2024-10-23T14:09:56.823447"^^xsd:dateTime ;
-    prov:used ex:fes2_rt01_mar02.xmu,
-        ex:larchAthena .
-
-ex:fes2Step2 a prov:Activity ;
-    schema1:actionStatus schema1:CompletedActionStatus ;
-    schema1:additionalProperty [ a schema1:PropertyValue ;
-            schema1:name "input format" ;
-            schema1:propertyID "format.format" ;
-            schema1:value "cif" ],
-        [ a schema1:PropertyValue ;
-            schema1:name "absorbing atom index" ;
-            schema1:propertyID "format.absorbing_atom" ;
-            schema1:value 0 ],
-        [ a schema1:PropertyValue ;
-            schema1:name "cluster radius" ;
-            schema1:propertyID "format.radius" ;
-            schema1:unitText "Å" ;
-            schema1:value 4 ] ;
-    schema1:additionalType cdifact:Derivation ;
-    schema1:name "Compute scattering paths from the structure (Larch FEFF)" ;
-    schema1:position 2 ;
-    prov:endedAtTime "2024-10-23T14:10:05.023876"^^xsd:dateTime ;
-    prov:generated ex:fes2FeffPaths ;
-    prov:startedAtTime "2024-10-23T14:09:56.910615"^^xsd:dateTime ;
-    prov:used ex:1564889.cif,
-        ex:larchFeff .
-
-ex:fes2Step3 a prov:Activity ;
-    schema1:actionStatus schema1:CompletedActionStatus ;
-    schema1:additionalProperty [ a schema1:PropertyValue ;
-            schema1:name "initial sigma2" ;
-            schema1:propertyID "feff_outputs[0].selection.paths[*].sigma2.value" ;
-            schema1:unitText "Å²" ;
-            schema1:value 3e-03 ],
-        [ a schema1:PropertyValue ;
-            schema1:name "initial E0" ;
-            schema1:propertyID "feff_outputs[0].selection.paths[*].e0.value" ;
-            schema1:unitText "eV" ;
-            schema1:value 0 ],
-        [ a schema1:PropertyValue ;
-            schema1:name "selection" ;
-            schema1:propertyID "feff_outputs[0].selection.selection" ;
-            schema1:value "manual" ],
-        [ a schema1:PropertyValue ;
-            schema1:name "paths selected" ;
-            schema1:propertyID "feff_outputs[0].selection.paths" ;
-            schema1:value 3 ],
-        [ a schema1:PropertyValue ;
-            schema1:name "initial deltaR" ;
-            schema1:propertyID "feff_outputs[0].selection.paths[*].deltar.value" ;
-            schema1:unitText "Å" ;
-            schema1:value 0 ],
-        [ a schema1:PropertyValue ;
-            schema1:name "initial S02" ;
-            schema1:propertyID "feff_outputs[0].selection.paths[*].s02.value" ;
-            schema1:value 1 ] ;
-    schema1:additionalType cdifact:DataExtraction ;
-    schema1:name "Select the paths to fit (Larch select paths)" ;
-    schema1:position 3 ;
-    prov:endedAtTime "2024-10-23T14:10:09.006182"^^xsd:dateTime ;
-    prov:generated ex:fes2_gds.gds,
-        ex:fes2_sp.sp ;
-    prov:startedAtTime "2024-10-23T14:09:57.007640"^^xsd:dateTime ;
-    prov:used ex:fes2FeffPaths,
-        ex:larchSelectPaths .
-
 ex:fes2Step4 a prov:Activity ;
     schema1:actionStatus schema1:CompletedActionStatus ;
     schema1:additionalProperty [ a schema1:PropertyValue ;
-            schema1:name "R range start" ;
-            schema1:propertyID "fit_vars.rmin" ;
-            schema1:unitText "Å" ;
-            schema1:value 0 ],
-        [ a schema1:PropertyValue ;
             schema1:name "R range end" ;
             schema1:propertyID "fit_vars.rmax" ;
             schema1:unitText "Å" ;
             schema1:value 10 ],
-        [ a schema1:PropertyValue ;
-            schema1:name "k range end" ;
-            schema1:propertyID "fit_vars.kmax" ;
-            schema1:unitText "Å⁻¹" ;
-            schema1:value 20 ],
-        [ a schema1:PropertyValue ;
-            schema1:name "k weight" ;
-            schema1:propertyID "fit_vars.kweight" ;
-            schema1:value 2 ],
-        [ a schema1:PropertyValue ;
-            schema1:name "execution" ;
-            schema1:propertyID "execution.execution" ;
-            schema1:value "parallel" ],
         [ a schema1:PropertyValue ;
             schema1:name "window width dk" ;
             schema1:propertyID "fit_vars.dk" ;
             schema1:unitText "Å⁻¹" ;
             schema1:value 4 ],
         [ a schema1:PropertyValue ;
-            schema1:name "window" ;
-            schema1:propertyID "fit_vars.window" ;
-            schema1:value "kaiser" ],
-        [ a schema1:PropertyValue ;
-            schema1:name "k range start" ;
-            schema1:propertyID "fit_vars.kmin" ;
-            schema1:unitText "Å⁻¹" ;
+            schema1:name "R range start" ;
+            schema1:propertyID "fit_vars.rmin" ;
+            schema1:unitText "Å" ;
             schema1:value 0 ],
         [ a schema1:PropertyValue ;
             schema1:name "fit space" ;
             schema1:propertyID "fit_vars.fitspace" ;
-            schema1:value "r" ] ;
+            schema1:value "r" ],
+        [ a schema1:PropertyValue ;
+            schema1:name "execution" ;
+            schema1:propertyID "execution.execution" ;
+            schema1:value "parallel" ],
+        [ a schema1:PropertyValue ;
+            schema1:name "window" ;
+            schema1:propertyID "fit_vars.window" ;
+            schema1:value "kaiser" ],
+        [ a schema1:PropertyValue ;
+            schema1:name "k weight" ;
+            schema1:propertyID "fit_vars.kweight" ;
+            schema1:value 2 ],
+        [ a schema1:PropertyValue ;
+            schema1:name "k range end" ;
+            schema1:propertyID "fit_vars.kmax" ;
+            schema1:unitText "Å⁻¹" ;
+            schema1:value 20 ],
+        [ a schema1:PropertyValue ;
+            schema1:name "k range start" ;
+            schema1:propertyID "fit_vars.kmin" ;
+            schema1:unitText "Å⁻¹" ;
+            schema1:value 0 ] ;
     schema1:additionalType cdifact:Analysis ;
     schema1:name "Fit the paths to the spectrum (Larch Artemis)" ;
     schema1:position 4 ;
@@ -229,6 +129,20 @@ ex:fes2Step4 a prov:Activity ;
 
 ex:fes2Workflow a prov:Entity,
         prov:Plan .
+
+ex:fes2_gds.gds a schema1:MediaObject,
+        prov:Entity ;
+    schema1:description "Fit variables (guess, def, set) for the selected paths." ;
+    schema1:encodingFormat "text/csv" ;
+    schema1:name "fes2_gds" ;
+    prov:wasGeneratedBy ex:fes2Step3 .
+
+ex:fes2_sp.sp a schema1:MediaObject,
+        prov:Entity ;
+    schema1:description "The selected scattering paths and their starting parameters." ;
+    schema1:encodingFormat "text/csv" ;
+    schema1:name "fes2_sp" ;
+    prov:wasGeneratedBy ex:fes2Step3 .
 
 ex:fit_report_FeS2.feffit a schema1:MediaObject,
         prov:Entity ;
@@ -283,17 +197,78 @@ ex:1564889.cif a schema1:MediaObject,
     schema1:encodingFormat "chemical/x-cif" ;
     schema1:name "1564889.cif" .
 
-ex:FeS2_athena.prj a schema1:MediaObject,
+ex:fes2FeffPaths a schema1:MediaObject,
         prov:Entity ;
-    schema1:description "Athena project with the normalized spectrum." ;
-    schema1:encodingFormat "application/octet-stream" ;
-    schema1:name "FeS2_athena" .
+    schema1:description "FEFF scattering-path calculation for Fe in FeS2." ;
+    schema1:encodingFormat "application/zip" ;
+    schema1:name "FEFF output" ;
+    prov:wasGeneratedBy ex:fes2Step2 .
 
-ex:fes2_gds.gds a schema1:MediaObject,
-        prov:Entity ;
-    schema1:description "Fit variables (guess, def, set) for the selected paths." ;
-    schema1:encodingFormat "text/csv" ;
-    schema1:name "fes2_gds" .
+ex:fes2Step1 a prov:Activity ;
+    schema1:actionStatus schema1:CompletedActionStatus ;
+    schema1:additionalProperty [ a schema1:PropertyValue ;
+            schema1:name "pre-edge range start" ;
+            schema1:propertyID "processing.pre_edge.pre1" ;
+            schema1:unitText "eV" ;
+            schema1:value -117 ],
+        [ a schema1:PropertyValue ;
+            schema1:name "normalization range end" ;
+            schema1:propertyID "processing.pre_edge.norm2" ;
+            schema1:unitText "eV" ;
+            schema1:value 850 ],
+        [ a schema1:PropertyValue ;
+            schema1:name "normalization polynomial order" ;
+            schema1:propertyID "processing.pre_edge.nnorm" ;
+            schema1:value 3 ],
+        [ a schema1:PropertyValue ;
+            schema1:name "normalization range start" ;
+            schema1:propertyID "processing.pre_edge.norm1" ;
+            schema1:unitText "eV" ;
+            schema1:value 150 ],
+        [ a schema1:PropertyValue ;
+            schema1:name "pre-edge range end" ;
+            schema1:propertyID "processing.pre_edge.pre2" ;
+            schema1:unitText "eV" ;
+            schema1:value -30 ],
+        [ a schema1:PropertyValue ;
+            schema1:name "input format" ;
+            schema1:propertyID "merge_inputs.format.format" ;
+            schema1:value "plaintext" ],
+        [ a schema1:PropertyValue ;
+            schema1:name "rebin" ;
+            schema1:propertyID "processing.rebin" ;
+            schema1:value 0 ] ;
+    schema1:additionalType cdifact:DataAdjustmentAndNormalization ;
+    schema1:name "Normalize the absorption spectrum (Larch Athena)" ;
+    schema1:position 1 ;
+    prov:endedAtTime "2024-10-23T14:10:04.994552"^^xsd:dateTime ;
+    prov:generated ex:FeS2_plot.png ;
+    prov:startedAtTime "2024-10-23T14:09:56.823447"^^xsd:dateTime ;
+    prov:used ex:fes2_rt01_mar02.xmu,
+        ex:larchAthena .
+
+ex:fes2Step2 a prov:Activity ;
+    schema1:actionStatus schema1:CompletedActionStatus ;
+    schema1:additionalProperty [ a schema1:PropertyValue ;
+            schema1:name "cluster radius" ;
+            schema1:propertyID "format.radius" ;
+            schema1:unitText "Å" ;
+            schema1:value 4 ],
+        [ a schema1:PropertyValue ;
+            schema1:name "absorbing atom index" ;
+            schema1:propertyID "format.absorbing_atom" ;
+            schema1:value 0 ],
+        [ a schema1:PropertyValue ;
+            schema1:name "input format" ;
+            schema1:propertyID "format.format" ;
+            schema1:value "cif" ] ;
+    schema1:additionalType cdifact:Derivation ;
+    schema1:name "Compute scattering paths from the structure (Larch FEFF)" ;
+    schema1:position 2 ;
+    prov:endedAtTime "2024-10-23T14:10:05.023876"^^xsd:dateTime ;
+    prov:startedAtTime "2024-10-23T14:09:56.910615"^^xsd:dateTime ;
+    prov:used ex:1564889.cif,
+        ex:larchFeff .
 
 ex:fes2_rt01_mar02.xmu a schema1:MediaObject,
         prov:Entity ;
@@ -301,15 +276,40 @@ ex:fes2_rt01_mar02.xmu a schema1:MediaObject,
     schema1:encodingFormat "text/plain" ;
     schema1:name "fes2_rt01_mar02.xmu" .
 
-ex:fes2_sp.sp a schema1:MediaObject,
-        prov:Entity ;
-    schema1:description "The selected scattering paths and their starting parameters." ;
-    schema1:encodingFormat "text/csv" ;
-    schema1:name "fes2_sp" .
-
-ex:fes2FeffPaths a schema1:MediaObject,
-        prov:Entity ;
-    schema1:description "FEFF scattering-path calculation for Fe in FeS2." ;
-    schema1:encodingFormat "application/zip" ;
-    schema1:name "FEFF output" .
+ex:fes2Step3 a prov:Activity ;
+    schema1:actionStatus schema1:CompletedActionStatus ;
+    schema1:additionalProperty [ a schema1:PropertyValue ;
+            schema1:name "initial sigma2" ;
+            schema1:propertyID "feff_outputs[0].selection.paths[*].sigma2.value" ;
+            schema1:unitText "Å²" ;
+            schema1:value 3e-03 ],
+        [ a schema1:PropertyValue ;
+            schema1:name "initial deltaR" ;
+            schema1:propertyID "feff_outputs[0].selection.paths[*].deltar.value" ;
+            schema1:unitText "Å" ;
+            schema1:value 0 ],
+        [ a schema1:PropertyValue ;
+            schema1:name "paths selected" ;
+            schema1:propertyID "feff_outputs[0].selection.paths" ;
+            schema1:value 3 ],
+        [ a schema1:PropertyValue ;
+            schema1:name "selection" ;
+            schema1:propertyID "feff_outputs[0].selection.selection" ;
+            schema1:value "manual" ],
+        [ a schema1:PropertyValue ;
+            schema1:name "initial E0" ;
+            schema1:propertyID "feff_outputs[0].selection.paths[*].e0.value" ;
+            schema1:unitText "eV" ;
+            schema1:value 0 ],
+        [ a schema1:PropertyValue ;
+            schema1:name "initial S02" ;
+            schema1:propertyID "feff_outputs[0].selection.paths[*].s02.value" ;
+            schema1:value 1 ] ;
+    schema1:additionalType cdifact:DataExtraction ;
+    schema1:name "Select the paths to fit (Larch select paths)" ;
+    schema1:position 3 ;
+    prov:endedAtTime "2024-10-23T14:10:09.006182"^^xsd:dateTime ;
+    prov:startedAtTime "2024-10-23T14:09:57.007640"^^xsd:dateTime ;
+    prov:used ex:fes2FeffPaths,
+        ex:larchSelectPaths .
 

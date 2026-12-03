@@ -6,20 +6,6 @@
 @prefix schema1: <http://schema.org/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<urn:int-esseric:3dcb2a1d-6f90-4a6f-ac6d-40e3d9674330> a prov:Activity ;
-    schema1:actionStatus schema1:CompletedActionStatus ;
-    schema1:additionalType <http://unece.org/5.5-DeriveNewVariablesAndUnits>,
-        cdifact:VariableAndUnitDerivation ;
-    schema1:description "Build the id, coordinate and interview-date file the downloads run on. Test run: 100 cases sampled from the CRONOS3 file with synthetic coordinates. Production: geo-impute the postcodes of all 9,677 respondents into id,latitude,longitude,interview_date (D7.1)." ;
-    schema1:name "Prepare the location file" ;
-    prov:endedAtTime "2026-09-21T20:20:00+00:00"^^xsd:dateTime ;
-    prov:generated <urn:int-esseric:e9d264d0-e979-43bb-856c-e4c89dde8d44> ;
-    prov:startedAtTime "2026-09-21T20:20:00+00:00"^^xsd:dateTime ;
-    prov:used <https://gitlab.sikt.no/nsd-no/dataforvaltning/dataprosessering/faggruppe/sogreen-open-meteo/-/blob/6f3b4ce71575c68898d4e23fb52266af5171c698/make_test_locations.py>,
-        <urn:int-esseric:0a2c46eb-f2e4-49ce-919d-13320f7c1bbd> ;
-    prov:wasAssociatedWith <urn:int-esseric:56b09350-298d-4a37-b764-889df8d91b43>,
-        <urn:int-esseric:e2a3d6c6-4b9d-44d2-afc1-d42be5a34802> .
-
 <https://archive-api.open-meteo.com/v1/archive> a schema1:SoftwareApplication,
         prov:Entity ;
     schema1:additionalType <https://www.wikidata.org/entity/Q7397> ;
@@ -53,6 +39,19 @@ ex:sogreenRawDailyWeatherMetadata-record a schema1:Dataset ;
     schema1:description "Restricted (non-public) CRONOS3 wave 6 file with the SoGreen module, merged with the respondents' postcodes: 9,677 respondents in 11 countries, 150 columns. Only the columns used by this workflow are documented here. Source of ids and interview dates for the test locations; input to the geo-imputation for the production run." ;
     schema1:name "CRONOS3 SoGreen respondents with postcodes" .
 
+<urn:int-esseric:3dcb2a1d-6f90-4a6f-ac6d-40e3d9674330> a prov:Activity ;
+    schema1:actionStatus schema1:CompletedActionStatus ;
+    schema1:additionalType <http://unece.org/5.5-DeriveNewVariablesAndUnits>,
+        cdifact:VariableAndUnitDerivation ;
+    schema1:description "Build the id, coordinate and interview-date file the downloads run on. Test run: 100 cases sampled from the CRONOS3 file with synthetic coordinates. Production: geo-impute the postcodes of all 9,677 respondents into id,latitude,longitude,interview_date (D7.1)." ;
+    schema1:name "Prepare the location file" ;
+    prov:endedAtTime "2026-09-21T20:20:00+00:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-09-21T20:20:00+00:00"^^xsd:dateTime ;
+    prov:used <https://gitlab.sikt.no/nsd-no/dataforvaltning/dataprosessering/faggruppe/sogreen-open-meteo/-/blob/6f3b4ce71575c68898d4e23fb52266af5171c698/make_test_locations.py>,
+        <urn:int-esseric:0a2c46eb-f2e4-49ce-919d-13320f7c1bbd> ;
+    prov:wasAssociatedWith <urn:int-esseric:56b09350-298d-4a37-b764-889df8d91b43>,
+        <urn:int-esseric:e2a3d6c6-4b9d-44d2-afc1-d42be5a34802> .
+
 <urn:int-esseric:96032b1d-6add-4cb0-8f4c-6e6cb2a03173> a prov:Activity ;
     schema1:actionStatus schema1:CompletedActionStatus ;
     schema1:additionalType <http://unece.org/4.3-RunCollection>,
@@ -82,6 +81,12 @@ ex:sogreenRawDailyWeatherMetadata-record a schema1:Dataset ;
     schema1:name "Raw daily weather baseline 1991–2020 – ERA5-Seamless (planned)" ;
     schema1:url "http://www.opengis.net/def/nil/OGC/0/missing" .
 
+<urn:int-esseric:e9d264d0-e979-43bb-856c-e4c89dde8d44> a schema1:Dataset,
+        prov:Entity ;
+    schema1:description "TEST INPUT. 100 CRONOS3 ids sampled by country (at least one per country, rest proportional) with their real interview date and a random coordinate inside the country's bounding box. The coordinates are synthetic stand-ins for the D7.1 geo-imputed points and must not be read as respondent locations. Postcodes are not carried over." ;
+    schema1:name "Test locations – 100 synthetic points" ;
+    prov:wasGeneratedBy <urn:int-esseric:3dcb2a1d-6f90-4a6f-ac6d-40e3d9674330> .
+
 <urn:int-esseric:56b09350-298d-4a37-b764-889df8d91b43> a schema1:Organization,
         prov:Organization ;
     schema1:name "Sikt - Norwegian Agency for Shared Services in Education and Research" ;
@@ -96,9 +101,4 @@ ex:sogreenRawDailyWeatherMetadata-record a schema1:Dataset ;
             schema1:url "https://orcid.org/0000-0002-1117-4124" ;
             schema1:value "0000-0002-1117-4124" ] ;
     schema1:name "Benjamin Beuster" .
-
-<urn:int-esseric:e9d264d0-e979-43bb-856c-e4c89dde8d44> a schema1:Dataset,
-        prov:Entity ;
-    schema1:description "TEST INPUT. 100 CRONOS3 ids sampled by country (at least one per country, rest proportional) with their real interview date and a random coordinate inside the country's bounding box. The coordinates are synthetic stand-ins for the D7.1 geo-imputed points and must not be read as respondent locations. Postcodes are not carried over." ;
-    schema1:name "Test locations – 100 synthetic points" .
 

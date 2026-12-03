@@ -10,31 +10,32 @@
 ex:EPMAAnalysis a prov:Activity ;
     schema:actionStatus schema:CompletedActionStatus ;
     schema:additionalProperty [ a schema:PropertyValue ;
-            schema:name "Matrix correction model" ;
-            schema:propertyID "matrix correction model" ;
-            schema:value "ZAF (LINEMU MACs)" ],
-        [ a schema:PropertyValue ;
-            schema:name "Accelerating voltage" ;
-            schema:propertyID "accelerating voltage" ;
-            schema:unitText "kV" ;
-            schema:value 15 ],
+            schema:name "Beam diameter" ;
+            schema:propertyID "beam diameter" ;
+            schema:value "focused (~1 µm)" ],
         [ a schema:PropertyValue ;
             schema:name "Beam current" ;
             schema:propertyID "beam current" ;
             schema:unitText "nA" ;
             schema:value 20 ],
         [ a schema:PropertyValue ;
-            schema:name "Beam diameter" ;
-            schema:propertyID "beam diameter" ;
-            schema:value "focused (~1 µm)" ],
-        [ a schema:PropertyValue ;
             schema:name "Number of analyses" ;
             schema:propertyID "number of analyses" ;
-            schema:value 142 ] ;
+            schema:value 142 ],
+        [ a schema:PropertyValue ;
+            schema:name "Accelerating voltage" ;
+            schema:propertyID "accelerating voltage" ;
+            schema:unitText "kV" ;
+            schema:value 15 ],
+        [ a schema:PropertyValue ;
+            schema:name "Matrix correction model" ;
+            schema:propertyID "matrix correction model" ;
+            schema:value "ZAF (LINEMU MACs)" ] ;
     schema:additionalType bios:LabProcess,
         cdifact:Measurement ;
     schema:description "Quantitative WDS electron microprobe analysis of olivine for major and minor elements, at 15 kV and 20 nA: 142 point analyses of oxide concentrations (wt%), with detection limits and analytical totals." ;
     schema:name "EPMA major element analysis of olivine" ;
+    schema:position 2 ;
     prov:atLocation [ a schema:Place,
                 prov:Location ;
             schema:name "Electron Microprobe Laboratory, Department of Earth Sciences, Example University" ] ;
@@ -43,30 +44,28 @@ ex:EPMAAnalysis a prov:Activity ;
             prov:agent ex:chenWei ;
             prov:hadPlan <https://registry.onegeochemistry.org/methods/jeol-8530f-olivine-v1> ] ;
     prov:qualifiedUsage [ a prov:Usage ;
+            prov:entity ex:probeForEPMA ;
+            prov:hadRole ex:Software ],
+        [ a prov:Usage ;
             prov:entity ex:polishedMountA ;
             prov:hadRole ex:InputData ],
         [ a prov:Usage ;
             prov:entity ex:jeolJXA8530F ;
-            prov:hadRole ex:Instrument ],
-        [ a prov:Usage ;
-            prov:entity ex:probeForEPMA ;
-            prov:hadRole ex:Software ] ;
+            prov:hadRole ex:Instrument ] ;
     prov:startedAtTime "2024-06-10T08:00:00+00:00"^^xsd:dateTime .
 
-ex:EPMASamplePreparation a prov:Activity ;
+ex:EPMASession a prov:Activity ;
+    dcterms:hasPart ex:EPMAAnalysis,
+        ex:EPMASamplePreparation ;
     schema:actionStatus schema:CompletedActionStatus ;
     schema:additionalType bios:LabProcess,
-        cdifact:Configuration ;
-    schema:description "Olivine grains from drill core KI81-1 were mounted in epoxy, ground, polished, and carbon coated for electron microprobe analysis." ;
-    schema:name "Sample preparation for EPMA" ;
-    prov:endedAtTime "2024-06-03T00:00:00"^^xsd:dateTime ;
-    prov:generated ex:polishedMountA ;
+        cdifact:Measurement ;
+    schema:description "The laboratory session in which olivine grains from drill core KI81-1 were prepared as a polished mount and then analysed by electron microprobe. Its two steps are the sample preparation, which made the mount, and the analysis, which measured it." ;
+    schema:name "EPMA of olivine from drill core KI81-1" ;
+    prov:endedAtTime "2024-06-10T17:30:00+00:00"^^xsd:dateTime ;
     prov:qualifiedAssociation [ a prov:Association ;
             prov:agent ex:chenWei ] ;
     prov:qualifiedUsage [ a prov:Usage ;
-            prov:entity ex:dentonDV502A ;
-            prov:hadRole ex:Instrument ],
-        [ a prov:Usage ;
             prov:entity ex:KI81-1 ;
             prov:hadRole ex:InputData ] ;
     prov:startedAtTime "2024-06-01T00:00:00"^^xsd:dateTime .
@@ -129,7 +128,7 @@ ex:olivineKilaueaIki a schema:Dataset,
     schema:subjectOf ex:olivineKilaueaIki-record ;
     schema:url "https://doi.org/10.1234/olivine-kilauea-2024" ;
     prov:qualifiedGeneration [ a prov:Generation ;
-            prov:activity ex:EPMAAnalysis ] .
+            prov:activity ex:EPMASession ] .
 
 ex:olivineKilaueaIki-record a schema:Dataset ;
     dcterms:conformsTo <https://w3id.org/cdif/core/2.0>,
@@ -147,7 +146,34 @@ ex:probeForEPMA a schema:SoftwareApplication,
 <https://registry.onegeochemistry.org/methods/jeol-8530f-olivine-v1> a prov:Entity,
         prov:Plan .
 
+ex:EPMASamplePreparation a prov:Activity ;
+    schema:actionStatus schema:CompletedActionStatus ;
+    schema:additionalType bios:LabProcess,
+        cdifact:Configuration ;
+    schema:description "Olivine grains from drill core KI81-1 were mounted in epoxy, ground, polished, and carbon coated for electron microprobe analysis." ;
+    schema:name "Sample preparation for EPMA" ;
+    schema:position 1 ;
+    prov:endedAtTime "2024-06-03T00:00:00"^^xsd:dateTime ;
+    prov:generated ex:polishedMountA ;
+    prov:qualifiedAssociation [ a prov:Association ;
+            prov:agent ex:chenWei ] ;
+    prov:qualifiedUsage [ a prov:Usage ;
+            prov:entity ex:dentonDV502A ;
+            prov:hadRole ex:Instrument ],
+        [ a prov:Usage ;
+            prov:entity ex:KI81-1 ;
+            prov:hadRole ex:InputData ] ;
+    prov:startedAtTime "2024-06-01T00:00:00"^^xsd:dateTime .
+
 ex:Instrument a prov:Role .
+
+ex:polishedMountA a schema:Thing,
+        prov:Entity ;
+    schema:additionalType bios:Sample ;
+    schema:description "Hand-picked olivine grains (Fo85-88) from KI81-1 in a 1-inch epoxy round." ;
+    schema:name "Polished and carbon-coated epoxy mount A" ;
+    prov:qualifiedGeneration [ a prov:Generation ;
+            prov:activity ex:EPMASamplePreparation ] .
 
 ex:KI81-1 a schema:Thing,
         prov:Entity ;
@@ -167,14 +193,6 @@ ex:chenWei a schema:Person,
             schema:url "https://orcid.org/0000-0002-5555-6666" ;
             schema:value "0000-0002-5555-6666" ] ;
     schema:name "Chen, Wei" .
-
-ex:polishedMountA a schema:Thing,
-        prov:Entity ;
-    schema:additionalType bios:Sample ;
-    schema:description "Hand-picked olivine grains (Fo85-88) from KI81-1 in a 1-inch epoxy round." ;
-    schema:name "Polished and carbon-coated epoxy mount A" ;
-    prov:qualifiedGeneration [ a prov:Generation ;
-            prov:activity ex:EPMASamplePreparation ] .
 
 ex:InputData a prov:Role .
 

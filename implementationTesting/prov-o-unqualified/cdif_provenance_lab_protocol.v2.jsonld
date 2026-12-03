@@ -107,18 +107,6 @@
             },
             {"@id": "ex:OREX-803003-0"},
             {
-              "@id": "ex:quartzTubes",
-              "@type": [
-                "prov:Entity",
-                "schema:Product"
-              ],
-              "schema:description": "Quartz tubes used for loading and weighing solid samples for pyrolysis.",
-              "schema:name": "Quartz sample tubes",
-              "schema:additionalType": [
-                {"@id": "https://www.wikidata.org/entity/Q3099911"}
-              ]
-            },
-            {
               "@id": "ex:pyrolysisOven",
               "@type": [
                 "prov:Entity",
@@ -129,20 +117,20 @@
               "schema:additionalType": [
                 {"@id": "https://www.wikidata.org/entity/Q3099911"}
               ]
+            },
+            {
+              "@id": "ex:quartzTubes",
+              "@type": [
+                "prov:Entity",
+                "schema:Product"
+              ],
+              "schema:description": "Quartz tubes used for loading and weighing solid samples for pyrolysis.",
+              "schema:name": "Quartz sample tubes",
+              "schema:additionalType": [
+                {"@id": "https://www.wikidata.org/entity/Q3099911"}
+              ]
             }
-          ],
-          "prov:generated": {
-            "@id": "ex:bennuPreparedSample",
-            "@type": [
-              "prov:Entity",
-              "schema:Thing"
-            ],
-            "schema:description": "About 1 mg of Bennu aggregate, loaded and weighed in a quartz tube, ready for pyrolysis.",
-            "schema:name": "Prepared sample in quartz tube",
-            "schema:additionalType": [
-              {"@id": "bios:Sample"}
-            ]
-          }
+          ]
         },
         {
           "@id": "ex:bennuPyrolysis",
@@ -157,19 +145,19 @@
               "@type": [
                 "schema:PropertyValue"
               ],
-              "schema:name": "Target temperature",
-              "schema:propertyID": {"@id": "ex:param_pyrolysisTemp"},
-              "schema:value": 600,
-              "schema:unitText": "°C"
+              "schema:name": "Heating rate",
+              "schema:propertyID": {"@id": "ex:param_pyrolysisRate"},
+              "schema:value": 10,
+              "schema:unitText": "°C/ms"
             },
             {
               "@type": [
                 "schema:PropertyValue"
               ],
-              "schema:name": "Heating rate",
-              "schema:propertyID": {"@id": "ex:param_pyrolysisRate"},
-              "schema:value": 10,
-              "schema:unitText": "°C/ms"
+              "schema:name": "Target temperature",
+              "schema:propertyID": {"@id": "ex:param_pyrolysisTemp"},
+              "schema:value": 600,
+              "schema:unitText": "°C"
             },
             {
               "@type": [
@@ -194,7 +182,6 @@
                 "prov:Plan"
               ]
             },
-            {"@id": "ex:bennuPreparedSample"},
             {
               "@id": "ex:helium",
               "@type": [
@@ -207,20 +194,23 @@
                 {"@id": "https://www.wikidata.org/entity/Q2356542"}
               ]
             },
-            {"@id": "ex:pyrolysisOven"}
-          ],
-          "prov:generated": {
-            "@id": "ex:bennuPyrolysisProducts",
-            "@type": [
-              "prov:Entity",
-              "schema:Thing"
-            ],
-            "schema:description": "Thermally extracted volatiles from flash pyrolysis, carried in helium through the heated transfer line at 300 °C to the GC inlet.",
-            "schema:name": "Pyrolysis volatiles in helium carrier stream",
-            "schema:additionalType": [
-              {"@id": "bios:Sample"}
-            ]
-          }
+            {"@id": "ex:pyrolysisOven"},
+            {
+              "@id": "ex:bennuPreparedSample",
+              "@type": [
+                "prov:Entity",
+                "schema:Thing"
+              ],
+              "schema:description": "About 1 mg of Bennu aggregate, loaded and weighed in a quartz tube, ready for pyrolysis.",
+              "schema:name": "Prepared sample in quartz tube",
+              "prov:wasGeneratedBy": [
+                {"@id": "ex:bennuSamplePrep"}
+              ],
+              "schema:additionalType": [
+                {"@id": "bios:Sample"}
+              ]
+            }
+          ]
         },
         {
           "@id": "ex:bennuGCSeparation",
@@ -279,7 +269,6 @@
                 "prov:Plan"
               ]
             },
-            {"@id": "ex:bennuPyrolysisProducts"},
             {"@id": "ex:helium"},
             {
               "@id": "ex:gasChromatograph",
@@ -292,20 +281,23 @@
               "schema:additionalType": [
                 {"@id": "https://www.wikidata.org/entity/Q3099911"}
               ]
+            },
+            {
+              "@id": "ex:bennuPyrolysisProducts",
+              "@type": [
+                "prov:Entity",
+                "schema:Thing"
+              ],
+              "schema:description": "Thermally extracted volatiles from flash pyrolysis, carried in helium through the heated transfer line at 300 °C to the GC inlet.",
+              "schema:name": "Pyrolysis volatiles in helium carrier stream",
+              "prov:wasGeneratedBy": [
+                {"@id": "ex:bennuPyrolysis"}
+              ],
+              "schema:additionalType": [
+                {"@id": "bios:Sample"}
+              ]
             }
-          ],
-          "prov:generated": {
-            "@id": "ex:bennuSeparatedEluent",
-            "@type": [
-              "prov:Entity",
-              "schema:Thing"
-            ],
-            "schema:description": "Time-resolved stream of separated compounds eluting from the GC column into the mass spectrometer.",
-            "schema:name": "Chromatographically separated eluent",
-            "schema:additionalType": [
-              {"@id": "bios:Sample"}
-            ]
-          }
+          ]
         },
         {
           "@id": "ex:bennuMSDetection",
@@ -320,9 +312,9 @@
               "@type": [
                 "schema:PropertyValue"
               ],
-              "schema:name": "Full scan range",
-              "schema:propertyID": {"@id": "ex:param_scanRange"},
-              "schema:value": "m/z 50–500"
+              "schema:name": "Ionization mode",
+              "schema:propertyID": {"@id": "ex:param_ionizationMode"},
+              "schema:value": "electron ionization (EI), positive polarity"
             },
             {
               "@type": [
@@ -337,18 +329,9 @@
               "@type": [
                 "schema:PropertyValue"
               ],
-              "schema:name": "Full scan time",
-              "schema:propertyID": "full scan time",
-              "schema:value": 0.1,
-              "schema:unitText": "s"
-            },
-            {
-              "@type": [
-                "schema:PropertyValue"
-              ],
-              "schema:name": "Ionization mode",
-              "schema:propertyID": {"@id": "ex:param_ionizationMode"},
-              "schema:value": "electron ionization (EI), positive polarity"
+              "schema:name": "Full scan range",
+              "schema:propertyID": {"@id": "ex:param_scanRange"},
+              "schema:value": "m/z 50–500"
             },
             {
               "@type": [
@@ -357,6 +340,15 @@
               "schema:name": "MRM target compounds",
               "schema:propertyID": {"@id": "ex:param_mrmCompoundCount"},
               "schema:value": 38
+            },
+            {
+              "@type": [
+                "schema:PropertyValue"
+              ],
+              "schema:name": "Full scan time",
+              "schema:propertyID": "full scan time",
+              "schema:value": 0.1,
+              "schema:unitText": "s"
             }
           ],
           "schema:additionalType": [
@@ -372,7 +364,21 @@
                 "prov:Plan"
               ]
             },
-            {"@id": "ex:bennuSeparatedEluent"},
+            {
+              "@id": "ex:bennuSeparatedEluent",
+              "@type": [
+                "prov:Entity",
+                "schema:Thing"
+              ],
+              "schema:description": "Time-resolved stream of separated compounds eluting from the GC column into the mass spectrometer.",
+              "schema:name": "Chromatographically separated eluent",
+              "prov:wasGeneratedBy": [
+                {"@id": "ex:bennuGCSeparation"}
+              ],
+              "schema:additionalType": [
+                {"@id": "bios:Sample"}
+              ]
+            },
             {
               "@id": "ex:tsqMassSpectrometer",
               "@type": [
