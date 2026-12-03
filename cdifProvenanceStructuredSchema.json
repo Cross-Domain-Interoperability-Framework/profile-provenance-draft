@@ -819,20 +819,29 @@
                               "type": "string"
                             },
                             "minItems": 1,
-                            "description": "MUST be sf: (<http://www.opengis.net/ont/sf#>) SimpleFeature geometry type. See https://opengeospatial.github.io/ogc-geosparql/geosparql11/sf_geometries.ttl"
+                            "description": "Optional; should be an sf: (<http://www.opengis.net/ont/sf#>) SimpleFeature geometry type -- nothing checks it (review IG-1.2-simpleFeature). See https://opengeospatial.github.io/ogc-geosparql/geosparql11/sf_geometries.ttl"
                           },
                           "geosparql:asWKT": {
                             "type": "object",
                             "properties": {
                               "@type": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                },
-                                "contains": {
-                                  "const": "geosparql:wktLiteral"
-                                },
-                                "minItems": 1
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "const": "geosparql:wktLiteral"
+                                  },
+                                  {
+                                    "type": "array",
+                                    "description": "deprecated, invalid JSON-LD; use the string form",
+                                    "items": {
+                                      "type": "string"
+                                    },
+                                    "contains": {
+                                      "const": "geosparql:wktLiteral"
+                                    },
+                                    "minItems": 1
+                                  }
+                                ]
                               },
                               "@value": {
                                 "type": "string",
@@ -1083,7 +1092,7 @@
       ]
     },
     "Identifier": {
-      "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. The JSON Schema implementation permits the property value\nto be EITHER a plain string (interpreted as the bare identifier value) OR a\nfull schema:PropertyValue object (with explicit @type, propertyID, value).\nConsumers should accept either form.\n",
+      "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. This block is the schema:PropertyValue object: @type and\nschema:value or schema:url are required. A plain string is accepted only where\nthe using schema adds its own string branch, as cdifCore does for the\nDataset's schema:identifier (review IG-1.5-schemaIdentifier).\n",
       "type": "object",
       "properties": {
         "@type": {
