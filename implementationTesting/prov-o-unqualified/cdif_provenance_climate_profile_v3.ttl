@@ -13,7 +13,7 @@ ex:climateProfileMetadata a schema1:Collection,
         schema1:Dataset,
         prov:Entity ;
     schema1:conditionsOfAccess "No license or access conditions are stated in the source DDI-CDI model (climate-profile-BB.jsonld)." ;
-    schema1:contributor <urn:int-esseric:08959deb-ba4d-461f-9be9-87ca2eb61cdb>,
+    schema1:creator <urn:int-esseric:08959deb-ba4d-461f-9be9-87ca2eb61cdb>,
         <urn:int-esseric:25ed6904-282d-466d-a8b7-995031504343> ;
     schema1:dateModified "2026-11-27" ;
     schema1:description "The output datasets of the climate-profile workflow, each with its file as a distribution, rendered from the DDI-CDI model climate-profile-BB.jsonld. The model gives no file for the four final outputs (the spatial-mean time series and the CSV, TXT and NetCDF exports), so their distribution's contentUrl is the OGC nil value http://www.opengis.net/def/nil/OGC/0/missing. The workflow that produces them is the schema:actionProcess of the generating activity; the model gives no activity that produces or uses wind_speed_2026_2030." ;
@@ -56,8 +56,7 @@ ex:climateProfileWorkflow a prov:Activity ;
     schema1:name "Climate Profile workflow" .
 
 <urn:int-esseric:08959deb-ba4d-461f-9be9-87ca2eb61cdb> a schema1:Person ;
-    schema1:name "Thanasis Sfetsos" ;
-    schema1:roleName "Creator" .
+    schema1:name "Thanasis Sfetsos" .
 
 <urn:int-esseric:1c7ba25f-61b5-4be4-96ff-633a38b9d507-file> a schema1:DataDownload ;
     schema1:contentUrl "http://www.opengis.net/def/nil/OGC/0/missing" ;
@@ -130,8 +129,7 @@ Converting into a table with a variable per column""" ;
     schema1:name "start_year" .
 
 <urn:int-esseric:25ed6904-282d-466d-a8b7-995031504343> a schema1:Person ;
-    schema1:name "Nandia Politi" ;
-    schema1:roleName "Creator" .
+    schema1:name "Nandia Politi" .
 
 <urn:int-esseric:263bd85c-0263-4cb7-8451-8c66a414d580> a prov:Activity ;
     dcterms:hasPart <urn:int-esseric:610f06b7-e0ca-4654-bd4c-d58a8be070fa>,

@@ -14,22 +14,20 @@
     "schema:Collection"
   ],
   "schema:conditionsOfAccess": "No license or access conditions are stated in the source DDI-CDI model (climate-profile-BB.jsonld).",
-  "schema:contributor": [
+  "schema:creator": [
     {
       "@id": "urn:int-esseric:08959deb-ba4d-461f-9be9-87ca2eb61cdb",
       "@type": [
         "schema:Person"
       ],
-      "schema:name": "Thanasis Sfetsos",
-      "schema:roleName": "Creator"
+      "schema:name": "Thanasis Sfetsos"
     },
     {
       "@id": "urn:int-esseric:25ed6904-282d-466d-a8b7-995031504343",
       "@type": [
         "schema:Person"
       ],
-      "schema:name": "Nandia Politi",
-      "schema:roleName": "Creator"
+      "schema:name": "Nandia Politi"
     }
   ],
   "schema:dateModified": "2026-11-27",
@@ -689,13 +687,6 @@
                 "@type": [
                   "prov:Usage"
                 ],
-                "prov:entity": {"@id": "https://github.com/CA4EOSC/climate-profile-service/blob/main/copernikus_down.ipynb"},
-                "prov:hadRole": {"@id": "ex:Software"}
-              },
-              {
-                "@type": [
-                  "prov:Usage"
-                ],
                 "prov:entity": {"@id": "urn:int-esseric:7f1974c3-e0cd-4059-9f9e-c728aea4e649"},
                 "prov:hadRole": {"@id": "ex:InputData"}
               },
@@ -705,6 +696,13 @@
                 ],
                 "prov:entity": {"@id": "urn:int-esseric:3db57574-77fd-4e6e-a7bf-f835236c1dae"},
                 "prov:hadRole": {"@id": "ex:InputData"}
+              },
+              {
+                "@type": [
+                  "prov:Usage"
+                ],
+                "prov:entity": {"@id": "https://github.com/CA4EOSC/climate-profile-service/blob/main/copernikus_down.ipynb"},
+                "prov:hadRole": {"@id": "ex:Software"}
               }
             ]
           },
@@ -752,6 +750,20 @@
                 "@type": [
                   "prov:Usage"
                 ],
+                "prov:entity": {"@id": "urn:int-esseric:3db57574-77fd-4e6e-a7bf-f835236c1dae"},
+                "prov:hadRole": {"@id": "ex:InputData"}
+              },
+              {
+                "@type": [
+                  "prov:Usage"
+                ],
+                "prov:entity": {"@id": "urn:int-esseric:e9dcba37-9694-4cb4-b45c-b17bf1052bc9"},
+                "prov:hadRole": {"@id": "ex:InputData"}
+              },
+              {
+                "@type": [
+                  "prov:Usage"
+                ],
                 "prov:entity": {
                   "@id": "urn:int-esseric:1f0408b2-4734-44a5-8160-902d07e4a5a6",
                   "@type": [
@@ -784,46 +796,11 @@
                 ],
                 "prov:entity": {"@id": "https://github.com/CA4EOSC/climate-profile-service/blob/main/copernikus_down.ipynb"},
                 "prov:hadRole": {"@id": "ex:Software"}
-              },
-              {
-                "@type": [
-                  "prov:Usage"
-                ],
-                "prov:entity": {"@id": "urn:int-esseric:e9dcba37-9694-4cb4-b45c-b17bf1052bc9"},
-                "prov:hadRole": {"@id": "ex:InputData"}
-              },
-              {
-                "@type": [
-                  "prov:Usage"
-                ],
-                "prov:entity": {"@id": "urn:int-esseric:3db57574-77fd-4e6e-a7bf-f835236c1dae"},
-                "prov:hadRole": {"@id": "ex:InputData"}
               }
             ]
           },
           "schema:position": 3,
           "prov:qualifiedUsage": [
-            {
-              "@type": [
-                "prov:Usage"
-              ],
-              "prov:entity": {"@id": "urn:int-esseric:f4cccd74-9d10-4411-9698-8196e8b3c83f"},
-              "prov:hadRole": {"@id": "ex:InputData"}
-            },
-            {
-              "@type": [
-                "prov:Usage"
-              ],
-              "prov:entity": {"@id": "urn:int-esseric:999a6f60-abef-4bf0-9c28-a2d0d2ee199b"},
-              "prov:hadRole": {"@id": "ex:InputData"}
-            },
-            {
-              "@type": [
-                "prov:Usage"
-              ],
-              "prov:entity": {"@id": "urn:int-esseric:b608d6a2-505c-4fea-8f81-0d4139cf13ac"},
-              "prov:hadRole": {"@id": "ex:InputData"}
-            },
             {
               "@type": [
                 "prov:Usage"
@@ -842,7 +819,14 @@
               "@type": [
                 "prov:Usage"
               ],
-              "prov:entity": {"@id": "urn:int-esseric:5292d260-7edb-4fce-be40-a266b37706b9"},
+              "prov:entity": {"@id": "urn:int-esseric:999a6f60-abef-4bf0-9c28-a2d0d2ee199b"},
+              "prov:hadRole": {"@id": "ex:InputData"}
+            },
+            {
+              "@type": [
+                "prov:Usage"
+              ],
+              "prov:entity": {"@id": "urn:int-esseric:f4cccd74-9d10-4411-9698-8196e8b3c83f"},
               "prov:hadRole": {"@id": "ex:InputData"}
             },
             {
@@ -850,6 +834,20 @@
                 "prov:Usage"
               ],
               "prov:entity": {"@id": "urn:int-esseric:8c2bffef-5b2d-4cc6-8074-2f7a7ef7dea8"},
+              "prov:hadRole": {"@id": "ex:InputData"}
+            },
+            {
+              "@type": [
+                "prov:Usage"
+              ],
+              "prov:entity": {"@id": "urn:int-esseric:b608d6a2-505c-4fea-8f81-0d4139cf13ac"},
+              "prov:hadRole": {"@id": "ex:InputData"}
+            },
+            {
+              "@type": [
+                "prov:Usage"
+              ],
+              "prov:entity": {"@id": "urn:int-esseric:5292d260-7edb-4fce-be40-a266b37706b9"},
               "prov:hadRole": {"@id": "ex:InputData"}
             }
           ],
@@ -894,14 +892,7 @@
                 "@type": [
                   "prov:Usage"
                 ],
-                "prov:entity": {
-                  "@id": "urn:int-esseric:b44de2bc-d250-4150-9e35-6343f75c4398",
-                  "@type": [
-                    "schema:Dataset",
-                    "prov:Entity"
-                  ],
-                  "schema:name": "Historical Annual Climate Dataset"
-                },
+                "prov:entity": {"@id": "urn:int-esseric:1f0408b2-4734-44a5-8160-902d07e4a5a6"},
                 "prov:hadRole": {"@id": "ex:InputData"}
               },
               {
@@ -915,7 +906,14 @@
                 "@type": [
                   "prov:Usage"
                 ],
-                "prov:entity": {"@id": "urn:int-esseric:1f0408b2-4734-44a5-8160-902d07e4a5a6"},
+                "prov:entity": {
+                  "@id": "urn:int-esseric:b44de2bc-d250-4150-9e35-6343f75c4398",
+                  "@type": [
+                    "schema:Dataset",
+                    "prov:Entity"
+                  ],
+                  "schema:name": "Historical Annual Climate Dataset"
+                },
                 "prov:hadRole": {"@id": "ex:InputData"}
               },
               {

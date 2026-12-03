@@ -40,6 +40,9 @@ crate: each step that is a `schema:Action` is a `[HowToStep, CreateAction]` in t
 `mentions`, and each blank HowTo, step, contact point and identifier gets an `@id` from its
 parent's (`<parent>-howto`, `<howto>-step-<position>`). Sogreen's plan, a Python script, is a
 `SoftwareSourceCode`; the climate profile's external input (the CDS dataset page) is a `Dataset`.
+The climate-profile model names Nandia Politi and Thanasis Sfetsos only as the creators
+(`catalogDetails.creator`) of its `ProcessingAgent`, which no activity links to; the record takes
+them as the collection's `schema:creator`, the people who processed the data, in the model's order.
 Their trees and diagrams take `--root` (the diagrams in place of `--rooted`), because every
 entity in them is a `schema:Dataset`: `--root https://example.org/cdif-prov/sogreenRawDailyWeatherMetadata`
 (sogreen) and `--root https://example.org/cdif-prov/climateProfileMetadata` (climate
