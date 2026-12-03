@@ -1,0 +1,273 @@
+@prefix bios: <https://bioschemas.org/> .
+@prefix cdifact: <https://w3id.org/cdif/concepts/provenance/activity/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <https://example.org/cdif-prov/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema1: <http://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:20231121_002_OREX-803003-0.cdf a schema1:MediaObject,
+        prov:Entity ;
+    schema1:description "Raw analytical data (full scan and MRM) in Common Data Format, from Chromeleon sequence 20231929_Bennu_01.seq." ;
+    schema1:encodingFormat "application/x-netcdf" ;
+    schema1:name "20231121_002_OREX-803003-0.cdf" .
+
+ex:GCSeparation_Protocol a prov:Entity,
+        prov:Plan .
+
+ex:MSDetection_Protocol a prov:Entity,
+        prov:Plan .
+
+ex:PyGCMS_Protocol a prov:Entity,
+        prov:Plan .
+
+ex:Pyrolysis_Protocol a prov:Entity,
+        prov:Plan .
+
+ex:SamplePrep_Protocol a prov:Entity,
+        prov:Plan .
+
+ex:bennuMSDetection a prov:Activity ;
+    schema1:actionStatus schema1:CompletedActionStatus ;
+    schema1:additionalProperty [ a schema1:PropertyValue ;
+            schema1:name "Ion source temperature" ;
+            schema1:propertyID "ion source temperature" ;
+            schema1:unitText "°C" ;
+            schema1:value 300 ],
+        [ a schema1:PropertyValue ;
+            schema1:name "MRM target compounds" ;
+            schema1:propertyID ex:param_mrmCompoundCount ;
+            schema1:value 38 ],
+        [ a schema1:PropertyValue ;
+            schema1:name "Full scan range" ;
+            schema1:propertyID ex:param_scanRange ;
+            schema1:value "m/z 50–500" ],
+        [ a schema1:PropertyValue ;
+            schema1:name "Ionization mode" ;
+            schema1:propertyID ex:param_ionizationMode ;
+            schema1:value "electron ionization (EI), positive polarity" ],
+        [ a schema1:PropertyValue ;
+            schema1:name "Full scan time" ;
+            schema1:propertyID "full scan time" ;
+            schema1:unitText "s" ;
+            schema1:value 1e-01 ] ;
+    schema1:additionalType cdifact:Measurement ;
+    schema1:description "Simultaneous full scan (m/z 50–500, EI positive, 0.100 s scan time) and timed SRM/MRM (38 compounds, 2–3 transitions each). Ion source and transfer line at 300 °C; detector gain 100,000." ;
+    schema1:name "Dual-mode MS detection (full scan and MRM)" ;
+    schema1:position 4 ;
+    prov:qualifiedAssociation [ a prov:Association ;
+            prov:agent ex:NASA_GSFC ;
+            prov:hadPlan ex:MSDetection_Protocol ] ;
+    prov:qualifiedUsage [ a prov:Usage ;
+            prov:entity ex:tsqMassSpectrometer ;
+            prov:hadRole ex:Instrument ],
+        [ a prov:Usage ;
+            prov:entity ex:bennuSeparatedEluent ;
+            prov:hadRole ex:InputData ] .
+
+ex:bennuPreparedSample a schema1:Thing,
+        prov:Entity ;
+    schema1:additionalType bios:Sample ;
+    schema1:description "About 1 mg of Bennu aggregate, loaded and weighed in a quartz tube, ready for pyrolysis." ;
+    schema1:name "Prepared sample in quartz tube" ;
+    prov:wasGeneratedBy ex:bennuSamplePrep .
+
+ex:bennuPyGCMSMetadata a schema1:Dataset,
+        prov:Entity ;
+    schema1:dateModified "2023-11-21" ;
+    schema1:description "Raw pyrolysis-GC-MS/MS data (full scan and MRM) for OSIRIS-REx sample OREX-803003-0. The lab-protocol scenario of the provenance-approach comparison (implementationTesting/APPROACHES.md), based on examples/Bennu-py-GC-MSarc.cdifprov.json. Version 2: the root @id names this metadata; the data product, the Common Data Format file the analysis run generates (its schema:result), is the root's schema:identifier." ;
+    schema1:identifier [ a schema1:PropertyValue ;
+            schema1:propertyID "example.org" ;
+            schema1:url "https://example.org/cdif-prov/20231121_002_OREX-803003-0.cdf" ;
+            schema1:value "https://example.org/cdif-prov/20231121_002_OREX-803003-0.cdf" ] ;
+    schema1:license "https://creativecommons.org/licenses/by/4.0/" ;
+    schema1:name "Py-GC-MS/MS data for Bennu sample OREX-803003-0" ;
+    schema1:subjectOf ex:bennuPyGCMSMetadata-record ;
+    schema1:url "http://www.opengis.net/def/nil/OGC/0/missing" ;
+    prov:wasGeneratedBy ex:bennuPyGCMSRun .
+
+ex:bennuPyGCMSMetadata-record a schema1:Dataset ;
+    dcterms:conformsTo <https://w3id.org/cdif/core/2.0> ;
+    schema1:about ex:bennuPyGCMSMetadata ;
+    schema1:additionalType dcat:CatalogRecord .
+
+ex:bennuPyGCMSRun a prov:Activity ;
+    dcterms:hasPart ex:bennuGCSeparation,
+        ex:bennuMSDetection,
+        ex:bennuPyrolysis,
+        ex:bennuSamplePrep ;
+    schema1:actionStatus schema1:CompletedActionStatus ;
+    schema1:additionalType bios:LabProcess,
+        cdifact:Measurement ;
+    schema1:description "The py-GC-MS/MS analysis session for Bennu asteroid sample OREX-803003-0, session 20231121_GCMS_GSFC_OREX-803003-0_1." ;
+    schema1:name "Py-GC-MS/MS analysis of OREX-803003-0" ;
+    prov:endedAtTime "2023-11-21T23:59:59+00:00"^^xsd:dateTime ;
+    prov:generated ex:20231121_002_OREX-803003-0.cdf ;
+    prov:qualifiedAssociation [ a prov:Association ;
+            prov:agent ex:NASA_GSFC ;
+            prov:hadPlan ex:PyGCMS_Protocol ] ;
+    prov:qualifiedUsage [ a prov:Usage ;
+            prov:entity ex:OREX-803003-0 ;
+            prov:hadRole ex:InputData ] ;
+    prov:startedAtTime "2023-11-21T00:00:00+00:00"^^xsd:dateTime .
+
+ex:bennuPyrolysisProducts a schema1:Thing,
+        prov:Entity ;
+    schema1:additionalType bios:Sample ;
+    schema1:description "Thermally extracted volatiles from flash pyrolysis, carried in helium through the heated transfer line at 300 °C to the GC inlet." ;
+    schema1:name "Pyrolysis volatiles in helium carrier stream" ;
+    prov:wasGeneratedBy ex:bennuPyrolysis .
+
+ex:bennuSeparatedEluent a schema1:Thing,
+        prov:Entity ;
+    schema1:additionalType bios:Sample ;
+    schema1:description "Time-resolved stream of separated compounds eluting from the GC column into the mass spectrometer." ;
+    schema1:name "Chromatographically separated eluent" ;
+    prov:wasGeneratedBy ex:bennuGCSeparation .
+
+ex:gasChromatograph a schema1:Product,
+        prov:Entity ;
+    schema1:additionalType <https://www.wikidata.org/entity/Q3099911> ;
+    schema1:description "GC with an Rtx-5ms (5% diphenyl / 95% dimethyl polysiloxane) fused silica capillary column, 30 m × 0.250 mm × 0.50 µm, with a 5 m × 0.250 mm guard column." ;
+    schema1:name "Gas chromatograph with Rtx-5ms column" .
+
+ex:quartzTubes a schema1:Product,
+        prov:Entity ;
+    schema1:additionalType <https://www.wikidata.org/entity/Q3099911> ;
+    schema1:description "Quartz tubes used for loading and weighing solid samples for pyrolysis." ;
+    schema1:name "Quartz sample tubes" .
+
+ex:tsqMassSpectrometer a schema1:Product,
+        prov:Entity ;
+    schema1:additionalType <https://www.wikidata.org/entity/Q3099911> ;
+    schema1:description "TSQ triple-quadrupole MS, operated in EI mode, positive polarity, with simultaneous full scan and timed SRM/MRM." ;
+    schema1:name "Thermo Scientific TSQ triple-quadrupole mass spectrometer" ;
+    schema1:serialNumber "TSQ96CI2301004" ;
+    schema1:url "https://www.thermofisher.com/" .
+
+ex:OREX-803003-0 a schema1:Thing,
+        prov:Entity ;
+    schema1:additionalType bios:Sample ;
+    schema1:description "About 1 mg aggregate of material from asteroid Bennu, collected by the OSIRIS-REx Touch-and-Go Sample Acquisition Mechanism (TAGSAM)." ;
+    schema1:identifier "OREX-803003-0" ;
+    schema1:name "Bennu asteroid sample OREX-803003-0" .
+
+ex:Reagent a prov:Role .
+
+ex:bennuGCSeparation a prov:Activity ;
+    schema1:actionStatus schema1:CompletedActionStatus ;
+    schema1:additionalProperty [ a schema1:PropertyValue ;
+            schema1:name "Inlet temperature" ;
+            schema1:propertyID ex:param_inletTemp ;
+            schema1:unitText "°C" ;
+            schema1:value 300 ],
+        [ a schema1:PropertyValue ;
+            schema1:name "Carrier gas flow" ;
+            schema1:propertyID ex:param_carrierGasFlow ;
+            schema1:unitText "mL/min" ;
+            schema1:value 1.5e+00 ],
+        [ a schema1:PropertyValue ;
+            schema1:name "Split ratio" ;
+            schema1:propertyID ex:param_splitRatio ;
+            schema1:value "10:1" ],
+        [ a schema1:PropertyValue ;
+            schema1:name "Column" ;
+            schema1:propertyID ex:param_columnType ;
+            schema1:value "Rtx-5ms, 30 m × 0.250 mm × 0.50 µm + 5 m guard" ] ;
+    schema1:additionalType cdifact:Measurement ;
+    schema1:description "Chromatographic separation on an Rtx-5ms column (30 m × 0.250 mm × 0.50 µm, 5 m guard), with split injection 10:1 at 300 °C and helium carrier at 1.500 mL/min. Run time 87.79 min." ;
+    schema1:name "GC separation on an Rtx-5ms column" ;
+    schema1:position 3 ;
+    prov:qualifiedAssociation [ a prov:Association ;
+            prov:agent ex:NASA_GSFC ;
+            prov:hadPlan ex:GCSeparation_Protocol ] ;
+    prov:qualifiedUsage [ a prov:Usage ;
+            prov:entity ex:gasChromatograph ;
+            prov:hadRole ex:Instrument ],
+        [ a prov:Usage ;
+            prov:entity ex:bennuPyrolysisProducts ;
+            prov:hadRole ex:InputData ],
+        [ a prov:Usage ;
+            prov:entity ex:helium ;
+            prov:hadRole ex:Reagent ] .
+
+ex:bennuPyrolysis a prov:Activity ;
+    schema1:actionStatus schema1:CompletedActionStatus ;
+    schema1:additionalProperty [ a schema1:PropertyValue ;
+            schema1:name "Transfer line temperature" ;
+            schema1:propertyID ex:param_transferLineTemp ;
+            schema1:unitText "°C" ;
+            schema1:value 300 ],
+        [ a schema1:PropertyValue ;
+            schema1:name "Target temperature" ;
+            schema1:propertyID ex:param_pyrolysisTemp ;
+            schema1:unitText "°C" ;
+            schema1:value 600 ],
+        [ a schema1:PropertyValue ;
+            schema1:name "Heating rate" ;
+            schema1:propertyID ex:param_pyrolysisRate ;
+            schema1:unitText "°C/ms" ;
+            schema1:value 10 ] ;
+    schema1:additionalType cdifact:Configuration ;
+    schema1:description "Flash-heated at 10 °C/ms to about 600 °C. The volatiles were carried in helium through the heated transfer line (300 °C) to the GC inlet. Bulk samples may contain soluble organic matter, which produces thermal degradation products and rearrangements." ;
+    schema1:name "Flash pyrolysis at about 600 °C" ;
+    schema1:position 2 ;
+    prov:qualifiedAssociation [ a prov:Association ;
+            prov:agent ex:NASA_GSFC ;
+            prov:hadPlan ex:Pyrolysis_Protocol ] ;
+    prov:qualifiedUsage [ a prov:Usage ;
+            prov:entity ex:helium ;
+            prov:hadRole ex:Reagent ],
+        [ a prov:Usage ;
+            prov:entity ex:bennuPreparedSample ;
+            prov:hadRole ex:InputData ],
+        [ a prov:Usage ;
+            prov:entity ex:pyrolysisOven ;
+            prov:hadRole ex:Instrument ] .
+
+ex:bennuSamplePrep a prov:Activity ;
+    schema1:actionStatus schema1:CompletedActionStatus ;
+    schema1:additionalProperty [ a schema1:PropertyValue ;
+            schema1:name "Sample mass" ;
+            schema1:propertyID ex:param_sampleMass ;
+            schema1:unitText "mg" ;
+            schema1:value 1 ] ;
+    schema1:additionalType cdifact:SampleExtraction ;
+    schema1:description "About 1 mg of bulk aggregate from the TAGSAM collection device was loaded and weighed inside a quartz tube, and the tube was placed into the pyrolysis oven interfaced with the GC-MS." ;
+    schema1:name "Load the sample into a quartz tube" ;
+    schema1:position 1 ;
+    prov:qualifiedAssociation [ a prov:Association ;
+            prov:agent ex:NASA_GSFC ;
+            prov:hadPlan ex:SamplePrep_Protocol ] ;
+    prov:qualifiedUsage [ a prov:Usage ;
+            prov:entity ex:OREX-803003-0 ;
+            prov:hadRole ex:InputData ],
+        [ a prov:Usage ;
+            prov:entity ex:pyrolysisOven ;
+            prov:hadRole ex:Instrument ],
+        [ a prov:Usage ;
+            prov:entity ex:quartzTubes ;
+            prov:hadRole ex:Instrument ] .
+
+ex:helium a schema1:ChemicalSubstance,
+        prov:Entity ;
+    schema1:additionalType <https://www.wikidata.org/entity/Q2356542> ;
+    schema1:description "Carrier gas for the pyrolysis products and the GC." ;
+    schema1:name "Helium" .
+
+ex:pyrolysisOven a schema1:Product,
+        prov:Entity ;
+    schema1:additionalType <https://www.wikidata.org/entity/Q3099911> ;
+    schema1:description "Pyrolysis front-end interface coupled to the GC-MS. Flash heats at 10 °C/ms to temperatures up to 1300 °C." ;
+    schema1:name "Pyrolysis oven" .
+
+ex:InputData a prov:Role .
+
+ex:Instrument a prov:Role .
+
+ex:NASA_GSFC a schema1:Organization,
+        prov:Organization ;
+    schema1:name "NASA Goddard Space Flight Center" ;
+    schema1:url "https://www.nasa.gov/goddard" .
+

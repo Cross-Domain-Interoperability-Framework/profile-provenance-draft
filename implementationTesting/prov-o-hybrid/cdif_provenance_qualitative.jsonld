@@ -1,0 +1,368 @@
+{
+  "@context": {
+    "cdifact": "https://w3id.org/cdif/concepts/provenance/activity/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "ex": "https://example.org/cdif-prov/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "schema": "http://schema.org/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "prov:endedAtTime": {"@type": "xsd:dateTime"},
+    "prov:startedAtTime": {"@type": "xsd:dateTime"}
+  },
+  "@id": "ex:themeValidationMetadata",
+  "@type": [
+    "prov:Entity",
+    "schema:Dataset"
+  ],
+  "schema:name": "Validation of theme 01",
+  "schema:additionalType": [
+    {"@id": "ex:ValidationObject"}
+  ],
+  "schema:description": "The outcome of validating theme 01, inferred from coded free-text responses: accepted. The qualitative-assessment scenario of the provenance-approach comparison (implementationTesting/APPROACHES.md), based on examples/cdif_provenance_qualitative.jsonld.",
+  "schema:dateModified": "2026-11-05",
+  "schema:identifier": {
+    "@type": [
+      "schema:PropertyValue"
+    ],
+    "schema:propertyID": "example.org",
+    "schema:value": "https://example.org/cdif-prov/themeValidationResult",
+    "schema:url": "https://example.org/cdif-prov/themeValidationResult"
+  },
+  "schema:url": "https://example.org/cdif-prov/themeValidationResult",
+  "schema:license": "https://creativecommons.org/licenses/by/4.0/",
+  "schema:subjectOf": {
+    "@id": "ex:themeValidationMetadata-record",
+    "@type": [
+      "schema:Dataset"
+    ],
+    "schema:additionalType": [
+      {"@id": "dcat:CatalogRecord"}
+    ],
+    "dcterms:conformsTo": [
+      {"@id": "https://w3id.org/cdif/core/2.0"}
+    ],
+    "schema:about": {"@id": "ex:themeValidationMetadata"}
+  },
+  "prov:wasGeneratedBy": [
+    {
+      "@id": "ex:themeValidation",
+      "@type": [
+        "prov:Activity"
+      ],
+      "prov:qualifiedAssociation": {
+        "@type": [
+          "prov:Association"
+        ],
+        "prov:agent": {
+          "@id": "ex:researcherB",
+          "@type": [
+            "schema:Person",
+            "prov:Person"
+          ],
+          "schema:name": "Researcher B",
+          "schema:contactPoint": {
+            "@type": [
+              "schema:ContactPoint"
+            ],
+            "schema:email": "researcher.b@example.org"
+          }
+        },
+        "prov:hadRole": {
+          "@id": "ex:Validator",
+          "@type": [
+            "prov:Role"
+          ]
+        }
+      },
+      "prov:qualifiedUsage": [
+        {
+          "@type": [
+            "prov:Usage"
+          ],
+          "prov:hadRole": {
+            "@id": "ex:InputData",
+            "@type": [
+              "prov:Role"
+            ]
+          },
+          "prov:entity": {
+            "@id": "ex:codingUncertainty",
+            "@type": [
+              "prov:Entity",
+              "schema:Thing"
+            ],
+            "schema:additionalProperty": [
+              {
+                "@type": [
+                  "schema:PropertyValue"
+                ],
+                "schema:name": "Inter-coder agreement (Cohen's kappa)",
+                "schema:propertyID": "Cohen's kappa",
+                "schema:value": 0.78
+              }
+            ],
+            "schema:name": "Coding uncertainty",
+            "schema:additionalType": [
+              {"@id": "ex:UncertaintyObject"}
+            ],
+            "schema:description": "Agreement between the first coding and an independent second coding.",
+            "prov:wasGeneratedBy": [
+              {
+                "@id": "ex:codingAssessment",
+                "@type": [
+                  "prov:Activity"
+                ],
+                "prov:qualifiedAssociation": {
+                  "@type": [
+                    "prov:Association"
+                  ],
+                  "prov:agent": {"@id": "ex:researcherB"},
+                  "prov:hadRole": {
+                    "@id": "ex:Assessor",
+                    "@type": [
+                      "prov:Role"
+                    ]
+                  }
+                },
+                "prov:qualifiedUsage": {
+                  "@type": [
+                    "prov:Usage"
+                  ],
+                  "prov:hadRole": {"@id": "ex:InputData"},
+                  "prov:entity": {
+                    "@id": "ex:codeAssignment",
+                    "@type": [
+                      "prov:Entity",
+                      "schema:Thing"
+                    ],
+                    "schema:name": "Code assignment",
+                    "schema:additionalType": [
+                      {"@id": "ex:CodeAssignment"},
+                      {"@id": "ex:DerivedData"}
+                    ],
+                    "schema:description": "The codes assigned to the response segment, with the coder's memos.",
+                    "prov:wasGeneratedBy": [
+                      {
+                        "@id": "ex:codingActivity",
+                        "@type": [
+                          "prov:Activity"
+                        ],
+                        "prov:qualifiedAssociation": {
+                          "@type": [
+                            "prov:Association"
+                          ],
+                          "prov:agent": {
+                            "@id": "ex:researcherA",
+                            "@type": [
+                              "schema:Person",
+                              "prov:Person"
+                            ],
+                            "schema:name": "Researcher A",
+                            "schema:contactPoint": {
+                              "@type": [
+                                "schema:ContactPoint"
+                              ],
+                              "schema:email": "researcher.a@example.org"
+                            }
+                          },
+                          "prov:hadPlan": {
+                            "@id": "ex:codebookV2",
+                            "@type": [
+                              "prov:Entity",
+                              "prov:Plan"
+                            ]
+                          },
+                          "prov:hadRole": {
+                            "@id": "ex:Coder",
+                            "@type": [
+                              "prov:Role"
+                            ]
+                          }
+                        },
+                        "prov:qualifiedUsage": {
+                          "@type": [
+                            "prov:Usage"
+                          ],
+                          "prov:hadRole": {"@id": "ex:InputData"},
+                          "prov:entity": {
+                            "@id": "ex:responseSegment",
+                            "@type": [
+                              "prov:Entity",
+                              "schema:Thing"
+                            ],
+                            "schema:name": "Response segment",
+                            "schema:additionalType": [
+                              {"@id": "ex:ProcessedData"},
+                              {"@id": "ex:ResponseSegment"}
+                            ],
+                            "schema:description": "A segment of the submitted response, the unit of coding.",
+                            "prov:wasGeneratedBy": [
+                              {
+                                "@id": "ex:textProcessing",
+                                "@type": [
+                                  "prov:Activity"
+                                ],
+                                "prov:qualifiedAssociation": {
+                                  "@type": [
+                                    "prov:Association"
+                                  ],
+                                  "prov:agent": {"@id": "ex:researcherA"},
+                                  "prov:hadPlan": {
+                                    "@id": "ex:processingGuide",
+                                    "@type": [
+                                      "prov:Entity",
+                                      "prov:Plan"
+                                    ]
+                                  },
+                                  "prov:hadRole": {
+                                    "@id": "ex:DataProcessor",
+                                    "@type": [
+                                      "prov:Role"
+                                    ]
+                                  }
+                                },
+                                "prov:qualifiedUsage": {
+                                  "@type": [
+                                    "prov:Usage"
+                                  ],
+                                  "prov:hadRole": {"@id": "ex:InputData"},
+                                  "prov:entity": {
+                                    "@id": "ex:submittedResponse",
+                                    "@type": [
+                                      "prov:Entity",
+                                      "schema:Thing"
+                                    ],
+                                    "schema:name": "Submitted response",
+                                    "schema:additionalType": [
+                                      {"@id": "ex:SourceData"},
+                                      {"@id": "ex:SubmittedData"}
+                                    ],
+                                    "schema:description": "A free-text response submitted by a study participant."
+                                  }
+                                },
+                                "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
+                                "schema:name": "Text processing",
+                                "schema:additionalType": [
+                                  {"@id": "ex:Processing"},
+                                  {"@id": "cdifact:DataTransformation"}
+                                ],
+                                "schema:description": "The submitted response was cleaned and split into segments, following the processing guide.",
+                                "prov:endedAtTime": "2026-11-05T09:10:00+00:00",
+                                "prov:startedAtTime": "2026-11-05T09:00:00+00:00"
+                              }
+                            ]
+                          }
+                        },
+                        "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
+                        "schema:additionalProperty": [
+                          {
+                            "@type": [
+                              "schema:PropertyValue"
+                            ],
+                            "schema:name": "Coding unit",
+                            "schema:propertyID": "coding unit",
+                            "schema:value": "response segment"
+                          }
+                        ],
+                        "schema:name": "Qualitative coding",
+                        "schema:additionalType": [
+                          {"@id": "ex:Derivation"},
+                          {"@id": "ex:QualitativeCoding"},
+                          {"@id": "cdifact:DataClassificationAndCoding"}
+                        ],
+                        "schema:description": "Codes from version 2 of the codebook were assigned to the response segment."
+                      }
+                    ]
+                  }
+                },
+                "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
+                "schema:name": "Coding uncertainty assessment",
+                "schema:additionalType": [
+                  {"@id": "ex:Assessment"},
+                  {"@id": "ex:UncertaintyAssessment"},
+                  {"@id": "cdifact:QualityControlData"}
+                ],
+                "schema:description": "A second researcher coded the segment independently, and the two codings were compared."
+              }
+            ]
+          }
+        },
+        {
+          "@type": [
+            "prov:Usage"
+          ],
+          "prov:hadRole": {"@id": "ex:InputData"},
+          "prov:entity": {
+            "@id": "ex:theme01",
+            "@type": [
+              "prov:Entity",
+              "schema:Thing"
+            ],
+            "schema:name": "Theme 01",
+            "schema:additionalType": [
+              {"@id": "ex:Finding"},
+              {"@id": "ex:Theme"}
+            ],
+            "schema:description": "A theme inferred from the code assignments.",
+            "prov:wasGeneratedBy": [
+              {
+                "@id": "ex:themeDevelopment",
+                "@type": [
+                  "prov:Activity"
+                ],
+                "prov:qualifiedAssociation": {
+                  "@type": [
+                    "prov:Association"
+                  ],
+                  "prov:agent": {"@id": "ex:researcherA"},
+                  "prov:hadPlan": {
+                    "@id": "ex:analyticalFramework",
+                    "@type": [
+                      "prov:Entity",
+                      "prov:Plan"
+                    ]
+                  },
+                  "prov:hadRole": {
+                    "@id": "ex:Analyst",
+                    "@type": [
+                      "prov:Role"
+                    ]
+                  }
+                },
+                "prov:qualifiedUsage": {
+                  "@type": [
+                    "prov:Usage"
+                  ],
+                  "prov:hadRole": {"@id": "ex:InputData"},
+                  "prov:entity": {"@id": "ex:codeAssignment"}
+                },
+                "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
+                "schema:name": "Theme development",
+                "schema:additionalType": [
+                  {"@id": "ex:Inference"},
+                  {"@id": "ex:ThematicSynthesis"},
+                  {"@id": "cdifact:Analysis"}
+                ],
+                "schema:description": "The code assignments were synthesized into a theme, following the analytical framework."
+              }
+            ]
+          }
+        }
+      ],
+      "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
+      "schema:name": "Theme validation",
+      "schema:additionalType": [
+        {"@id": "cdifact:DataValidation"}
+      ],
+      "schema:description": "The theme was checked against the coded data, taking the coding uncertainty into account, and accepted.",
+      "prov:generated": {
+        "@id": "ex:themeValidationResult",
+        "@type": [
+          "prov:Entity",
+          "schema:Dataset"
+        ]
+      }
+    }
+  ]
+}

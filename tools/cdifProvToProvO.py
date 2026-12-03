@@ -6,6 +6,8 @@ Usage:
     python tools/cdifProvToProvO.py SRC.json OUT.ttl --unqualified   # PROV-O, plain relations
     python tools/cdifProvToProvO.py SRC.json OUT.ttl --generated     # also activity prov:generated result
     python tools/cdifProvToProvO.py --unqualify SRC.ttl OUT.ttl      # qualified PROV-O -> plain
+    python tools/cdifProvToProvO.py SRC.json OUT.ttl --hybrid        # qualified usage and association,
+                                                                     # plain generation (and the rest)
 
 The mapping (implementationTesting/MAPPING.md has the table):
 
@@ -51,6 +53,12 @@ so an output nothing else uses nests under its activity. An association's plan b
 the activity, which its rdf:type prov:Plan tells apart from the other things used. Roles are lost
 (prov:hadRole is a property of a qualification node only), so what a used thing is for is told by
 its own rdf:type or schema:additionalType; roles nothing refers to any more are dropped.
+
+--hybrid (with SRC.json, or with --unqualify on a qualified Turtle) does the same for every relation
+except usage and association, which stay qualified: an activity links to what it used and to its
+agents through prov:qualifiedUsage and prov:qualifiedAssociation, keeping each one's prov:hadRole
+and the association's prov:hadPlan, while generation is plain. A generation is stated as in the
+plain form, an entity counting as used when a qualified usage names it.
 """
 import argparse
 import re
@@ -250,12 +258,17 @@ PLAIN = {  # qualified property: (class, plain property, object property, time -
 }
 
 
-def unqualify(g):
+HYBRID_KEEP = {PROV.qualifiedUsage, PROV.qualifiedAssociation}  # left qualified by --hybrid
+
+
+def unqualify(g, keep=frozenset()):
+    """Replace each qualified relation by its plain form, except the qualified properties in keep."""
     o = rdflib.Graph()
     for p, ns in g.namespaces():
         o.bind(p, ns, override=True)
+    plain_map = {qp: v for qp, v in PLAIN.items() if qp not in keep}
     drop = set()
-    for qp, (plain, obj, tprop) in PLAIN.items():
+    for qp, (plain, obj, tprop) in plain_map.items():
         for s, q in g.subject_objects(qp):
             drop.add(q)
             for v in g.objects(q, obj):
@@ -266,13 +279,15 @@ def unqualify(g):
             for plan in g.objects(q, PROV.hadPlan):
                 o.add((s, PROV.used, plan))
     for s, p, v in g:
-        if s in drop or p in PLAIN:
+        if s in drop or p in plain_map:
             continue
         o.add((s, p, v))
+    used = set(o.objects(None, PROV.used)) | {
+        e for u in o.objects(None, PROV.qualifiedUsage) for e in o.objects(u, PROV.entity)}
     # the same link, stated once: from the entity when another activity uses it (an intermediate
     # product, so a tree walks from the product back through the chain), else from the activity
     for a, e in list(o.subject_objects(PROV.generated)):
-        if (None, PROV.used, e) in o:
+        if e in used:
             o.remove((a, PROV.generated, e)); o.add((e, PROV.wasGeneratedBy, a))
         else:
             o.remove((e, PROV.wasGeneratedBy, a))
@@ -287,15 +302,18 @@ def main(argv=None):
     ap.add_argument("src"); ap.add_argument("out")
     ap.add_argument("--unqualified", action="store_true", help="write plain relations")
     ap.add_argument("--unqualify", action="store_true", help="SRC is qualified PROV-O Turtle")
+    ap.add_argument("--hybrid", action="store_true",
+                    help="plain relations, except qualified usage and association")
     ap.add_argument("--generated", action="store_true",
                     help="also state prov:generated from each activity to each result it generates")
     a = ap.parse_args(argv)
+    keep = HYBRID_KEEP if a.hybrid else frozenset()
     if a.unqualify:
-        out = unqualify(rdflib.Graph().parse(a.src, format="turtle"))
+        out = unqualify(rdflib.Graph().parse(a.src, format="turtle"), keep)
     else:
         out = Mapper(rdflib.Graph().parse(a.src, format="json-ld"), generated=a.generated).run()
-        if a.unqualified:
-            out = unqualify(out)
+        if a.unqualified or a.hybrid:
+            out = unqualify(out, keep)
     out.serialize(a.out, format="turtle", encoding="utf-8")
     print(f"{a.out}: {len(out)} triples", file=sys.stderr)
 

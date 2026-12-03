@@ -1,0 +1,186 @@
+@prefix cdifact: <https://w3id.org/cdif/concepts/provenance/activity/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <https://example.org/cdif-prov/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema1: <http://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:Analyst a prov:Role .
+
+ex:Assessor a prov:Role .
+
+ex:Coder a prov:Role .
+
+ex:DataProcessor a prov:Role .
+
+ex:Validator a prov:Role .
+
+ex:analyticalFramework a prov:Entity,
+        prov:Plan .
+
+ex:codebookV2 a prov:Entity,
+        prov:Plan .
+
+ex:codingActivity a prov:Activity ;
+    schema1:actionStatus schema1:CompletedActionStatus ;
+    schema1:additionalProperty [ a schema1:PropertyValue ;
+            schema1:name "Coding unit" ;
+            schema1:propertyID "coding unit" ;
+            schema1:value "response segment" ] ;
+    schema1:additionalType ex:Derivation,
+        ex:QualitativeCoding,
+        cdifact:DataClassificationAndCoding ;
+    schema1:description "Codes from version 2 of the codebook were assigned to the response segment." ;
+    schema1:name "Qualitative coding" ;
+    prov:qualifiedAssociation [ a prov:Association ;
+            prov:agent ex:researcherA ;
+            prov:hadPlan ex:codebookV2 ;
+            prov:hadRole ex:Coder ] ;
+    prov:qualifiedUsage [ a prov:Usage ;
+            prov:entity ex:responseSegment ;
+            prov:hadRole ex:InputData ] .
+
+ex:codingAssessment a prov:Activity ;
+    schema1:actionStatus schema1:CompletedActionStatus ;
+    schema1:additionalType ex:Assessment,
+        ex:UncertaintyAssessment,
+        cdifact:QualityControlData ;
+    schema1:description "A second researcher coded the segment independently, and the two codings were compared." ;
+    schema1:name "Coding uncertainty assessment" ;
+    prov:qualifiedAssociation [ a prov:Association ;
+            prov:agent ex:researcherB ;
+            prov:hadRole ex:Assessor ] ;
+    prov:qualifiedUsage [ a prov:Usage ;
+            prov:entity ex:codeAssignment ;
+            prov:hadRole ex:InputData ] .
+
+ex:codingUncertainty a schema1:Thing,
+        prov:Entity ;
+    schema1:additionalProperty [ a schema1:PropertyValue ;
+            schema1:name "Inter-coder agreement (Cohen's kappa)" ;
+            schema1:propertyID "Cohen's kappa" ;
+            schema1:value 7.8e-01 ] ;
+    schema1:additionalType ex:UncertaintyObject ;
+    schema1:description "Agreement between the first coding and an independent second coding." ;
+    schema1:name "Coding uncertainty" ;
+    prov:wasGeneratedBy ex:codingAssessment .
+
+ex:processingGuide a prov:Entity,
+        prov:Plan .
+
+ex:responseSegment a schema1:Thing,
+        prov:Entity ;
+    schema1:additionalType ex:ProcessedData,
+        ex:ResponseSegment ;
+    schema1:description "A segment of the submitted response, the unit of coding." ;
+    schema1:name "Response segment" ;
+    prov:wasGeneratedBy ex:textProcessing .
+
+ex:submittedResponse a schema1:Thing,
+        prov:Entity ;
+    schema1:additionalType ex:SourceData,
+        ex:SubmittedData ;
+    schema1:description "A free-text response submitted by a study participant." ;
+    schema1:name "Submitted response" .
+
+ex:textProcessing a prov:Activity ;
+    schema1:actionStatus schema1:CompletedActionStatus ;
+    schema1:additionalType ex:Processing,
+        cdifact:DataTransformation ;
+    schema1:description "The submitted response was cleaned and split into segments, following the processing guide." ;
+    schema1:name "Text processing" ;
+    prov:endedAtTime "2026-11-05T09:10:00+00:00"^^xsd:dateTime ;
+    prov:qualifiedAssociation [ a prov:Association ;
+            prov:agent ex:researcherA ;
+            prov:hadPlan ex:processingGuide ;
+            prov:hadRole ex:DataProcessor ] ;
+    prov:qualifiedUsage [ a prov:Usage ;
+            prov:entity ex:submittedResponse ;
+            prov:hadRole ex:InputData ] ;
+    prov:startedAtTime "2026-11-05T09:00:00+00:00"^^xsd:dateTime .
+
+ex:theme01 a schema1:Thing,
+        prov:Entity ;
+    schema1:additionalType ex:Finding,
+        ex:Theme ;
+    schema1:description "A theme inferred from the code assignments." ;
+    schema1:name "Theme 01" ;
+    prov:wasGeneratedBy ex:themeDevelopment .
+
+ex:themeDevelopment a prov:Activity ;
+    schema1:actionStatus schema1:CompletedActionStatus ;
+    schema1:additionalType ex:Inference,
+        ex:ThematicSynthesis,
+        cdifact:Analysis ;
+    schema1:description "The code assignments were synthesized into a theme, following the analytical framework." ;
+    schema1:name "Theme development" ;
+    prov:qualifiedAssociation [ a prov:Association ;
+            prov:agent ex:researcherA ;
+            prov:hadPlan ex:analyticalFramework ;
+            prov:hadRole ex:Analyst ] ;
+    prov:qualifiedUsage [ a prov:Usage ;
+            prov:entity ex:codeAssignment ;
+            prov:hadRole ex:InputData ] .
+
+ex:themeValidation a prov:Activity ;
+    schema1:actionStatus schema1:CompletedActionStatus ;
+    schema1:additionalType cdifact:DataValidation ;
+    schema1:description "The theme was checked against the coded data, taking the coding uncertainty into account, and accepted." ;
+    schema1:name "Theme validation" ;
+    prov:generated ex:themeValidationResult ;
+    prov:qualifiedAssociation [ a prov:Association ;
+            prov:agent ex:researcherB ;
+            prov:hadRole ex:Validator ] ;
+    prov:qualifiedUsage [ a prov:Usage ;
+            prov:entity ex:codingUncertainty ;
+            prov:hadRole ex:InputData ],
+        [ a prov:Usage ;
+            prov:entity ex:theme01 ;
+            prov:hadRole ex:InputData ] .
+
+ex:themeValidationMetadata a schema1:Dataset,
+        prov:Entity ;
+    schema1:additionalType ex:ValidationObject ;
+    schema1:dateModified "2026-11-05" ;
+    schema1:description "The outcome of validating theme 01, inferred from coded free-text responses: accepted. The qualitative-assessment scenario of the provenance-approach comparison (implementationTesting/APPROACHES.md), based on examples/cdif_provenance_qualitative.jsonld." ;
+    schema1:identifier [ a schema1:PropertyValue ;
+            schema1:propertyID "example.org" ;
+            schema1:url "https://example.org/cdif-prov/themeValidationResult" ;
+            schema1:value "https://example.org/cdif-prov/themeValidationResult" ] ;
+    schema1:license "https://creativecommons.org/licenses/by/4.0/" ;
+    schema1:name "Validation of theme 01" ;
+    schema1:subjectOf ex:themeValidationMetadata-record ;
+    schema1:url "https://example.org/cdif-prov/themeValidationResult" ;
+    prov:wasGeneratedBy ex:themeValidation .
+
+ex:themeValidationMetadata-record a schema1:Dataset ;
+    dcterms:conformsTo <https://w3id.org/cdif/core/2.0> ;
+    schema1:about ex:themeValidationMetadata ;
+    schema1:additionalType dcat:CatalogRecord .
+
+ex:themeValidationResult a schema1:Dataset,
+        prov:Entity .
+
+ex:codeAssignment a schema1:Thing,
+        prov:Entity ;
+    schema1:additionalType ex:CodeAssignment,
+        ex:DerivedData ;
+    schema1:description "The codes assigned to the response segment, with the coder's memos." ;
+    schema1:name "Code assignment" ;
+    prov:wasGeneratedBy ex:codingActivity .
+
+ex:researcherB a schema1:Person,
+        prov:Person ;
+    schema1:contactPoint [ a schema1:ContactPoint ;
+            schema1:email "researcher.b@example.org" ] ;
+    schema1:name "Researcher B" .
+
+ex:researcherA a schema1:Person,
+        prov:Person ;
+    schema1:contactPoint [ a schema1:ContactPoint ;
+            schema1:email "researcher.a@example.org" ] ;
+    schema1:name "Researcher A" .
+
+ex:InputData a prov:Role .
+

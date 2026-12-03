@@ -89,6 +89,7 @@ where the crate gives none, a `schema:conditionsOfAccess` saying so.
 | `cdifprov-schemaorg/` | every `cdif_provenance_<name>.json` (the cdifProv records, the source of nearly everything else); `…quantitative.before-schemaorg-validator.json` is a superseded snapshot | `…quantitative.run-rooted.jsonld`; the diagrams |
 | `prov-o-qualified/` | `cdif_provenance_quantitative.ttl`, the master of the laboratory measurement (the Dagstuhl Turtle plus additions marked `# + illustrative`) | every other `.ttl`, from cdifProv; every `.jsonld` tree; the diagrams |
 | `prov-o-unqualified/` | none | every `.ttl` (from cdifProv, or from the qualified master), every `.jsonld` tree, the diagrams |
+| `prov-o-hybrid/` | its [README](prov-o-hybrid/README.md) | every `.ttl` (from cdifProv, with `--hybrid`: qualified usage and association, plain generation), every `.jsonld` tree, the diagrams |
 | `ro-crate/` | each `<name>/ro-crate-metadata.json`, written from its cdifProv record; `cdif_provenance_quantitative.cdif-parts.json`, a CDIF rendering of the earlier Process Run Crate | each `<name>.jsonld` tree, the run-rooted tree, the diagrams |
 | `ddi-cdi/`, `provone/` | the `.ttl` | the `.jsonld` tree and the run-rooted tree |
 | `p-plan/`, `sosa/` | the `.ttl` (overlays on the master) | the `.jsonld` tree |
