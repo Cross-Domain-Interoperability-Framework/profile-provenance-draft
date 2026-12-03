@@ -43,7 +43,8 @@ Authored here:
   documents. The superseded 2026-03 comparison is `archive/ProvenanceOptions.md`;
 - `implementationTesting/cdifProvORules.shacl`, the draft CDIF default profile for PROV-O: SHACL that
   checks only the CDIF typing (activity concepts in `schema:additionalType`, no concept as `rdf:type`,
-  one Wikidata kind term, plans used, generations named), so it passes qualified PROV-O too;
+  one Wikidata kind term with its schema.org class, plans used, generations named, agents a person
+  or organization and not software, entities typed), so it passes qualified PROV-O too;
 - `vocabularies/PROV_Classes.ttl`, the Dagstuhl provenance classes;
 - `vocabularies/CDIF_Activities.json`, the CDIF provenance activity vocabulary
   (`https://w3id.org/cdif/concepts/provenance/activity/`, plus seven GSBPM 5.2 concepts under
@@ -100,7 +101,8 @@ python tools/rdfToSvg.py <src.ttl|src.json> <out.svg> [--base <iri>] [--rankdir 
 python tools/cdifProvToProvO.py <cdifProv.json> <out.ttl> [--unqualified]
 python tools/cdifProvToProvO.py --unqualify <qualified.ttl> <out.ttl>
 
-# the draft CDIF profile for PROV-O (checks only the CDIF typing; every PROV-O file and view conforms)
+# the draft CDIF profile for PROV-O (checks only the CDIF typing; every PROV-O file and view conforms,
+# with the warnings implementationTesting/README.md lists)
 pyshacl -s implementationTesting/cdifProvORules.shacl -f human <prov-o.ttl>
 ```
 

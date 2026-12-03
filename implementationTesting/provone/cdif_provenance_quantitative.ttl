@@ -156,7 +156,9 @@ ex:validationResult a provone:Data ;
 
 # --- CDIF typing ---------------------------------------------------------------------------
 # As in the master: each activity's concept from the CDIF provenance activity vocabulary, and
-# each instrument's or reagent's Wikidata kind term, as schema:additionalType.
+# each instrument's or reagent's Wikidata kind term, as schema:additionalType, with the
+# schema.org class that kind term goes with.
+# The agents take the master's PROV agent classes.
 ex:concentrationRun schema:additionalType cdifact:Analysis .
 ex:waterSampling01 schema:additionalType cdifact:Sampling .
 ex:absorbanceMeasurement schema:additionalType cdifact:Measurement .
@@ -164,6 +166,8 @@ ex:blankCorrection schema:additionalType cdifact:DataAdjustmentAndNormalization 
 ex:calibrationDerivation schema:additionalType cdifact:VariableAndUnitDerivation .
 ex:uncertaintyAssessment schema:additionalType cdifact:Analysis .
 ex:validation schema:additionalType cdifact:DataValidation .
-ex:spectrophotometer01 schema:additionalType wd:Q3099911 .
-ex:colourReagent01 schema:additionalType wd:Q2356542 .
-ex:cuvette01 schema:additionalType wd:Q3099911 .
+ex:spectrophotometer01 a schema:Product ; schema:additionalType wd:Q3099911 .
+ex:colourReagent01 a schema:ChemicalSubstance ; schema:additionalType wd:Q2356542 .
+ex:cuvette01 a schema:Product ; schema:additionalType wd:Q3099911 .
+ex:analyst01 a prov:Person .
+ex:analysisSoftware a prov:SoftwareAgent .

@@ -211,17 +211,29 @@ PROV-O, or to any RDF provenance whose nodes carry the same typing:
 - a CDIF concept is not an `rdf:type` (Violation), nor a `prov:type` (Warning);
 - a thing has at most one Wikidata kind term: instrument, software or reagent (Violation);
 - a plan is used by an activity (Warning);
-- an entity with a generation time names its generating activity, from either side (Warning).
+- an entity with a generation time names its generating activity, from either side (Warning);
+- an agent is typed as a person or an organization, PROV or schema.org (Violation), and is not
+  software (Warning): CDIF records software that runs a step as something the step used;
+- an entity has a class beyond `prov:Entity` and `schema:Thing`, or a `schema:additionalType`
+  (Warning);
+- a Wikidata kind term goes with its schema.org class: instrument with `schema:Product`, software
+  with `schema:SoftwareApplication`, reagent with `schema:ChemicalSubstance`, `schema:Product` or
+  `schema:DefinedTerm` (Violation).
 
 ```bash
 pyshacl -s implementationTesting/cdifProvORules.shacl -f human implementationTesting/prov-o-unqualified/cdif_provenance_workflow.ttl
 ```
 
-Every PROV-O file here conforms with no results, qualified or plain, and so does each view
-(DDI-CDI, ProvONE, P-Plan, SOSA), alone or merged with the master. Activities are found by
+Every PROV-O file here conforms, qualified or plain, and so does each view (DDI-CDI, ProvONE,
+P-Plan, SOSA), alone or merged with the master. The warnings left are true: the master's
+`ex:analysisSoftware` is a `prov:SoftwareAgent` (as in the Dagstuhl source); five entities in
+four cdifProv records say nothing about what they are (three are bare `{@id}` references, and
+`ex:waterSample01` is only a `schema:Thing`); and a view on its own lacks the entity types the
+master gives. Activities are found by
 `rdf:type prov:Activity` or by a PROV-O property, so a ProvONE execution is checked. A DDI-CDI step,
 a P-Plan activity on its own, or a SOSA observation is not, unless RDFS inference over its ontology
-types it `prov:Activity`. Entity and agent types are not checked: CDIF has no vocabulary for them yet.
+types it `prov:Activity`. Entities and agents are checked against CDIF's conventions only: CDIF
+has no vocabulary of generic entity or agent types yet.
 
 ## Checks
 
@@ -231,8 +243,8 @@ There is no test suite. After a change:
   passes, and `pyshacl -s provenanceRules.shacl -df json-ld -f human <file>` shows no new results.
 - **Generated PROV-O:** regenerating from cdifProv gives a graph isomorphic to the committed one
   (`rdflib.compare.isomorphic`), unless the converter or the record changed on purpose.
-- **PROV-O profile:** `pyshacl -s implementationTesting/cdifProvORules.shacl` reports nothing on any
-  PROV-O file or view.
+- **PROV-O profile:** `pyshacl -s implementationTesting/cdifProvORules.shacl` finds no violation in
+  any PROV-O file or view, and no warnings beyond those listed above.
 - **Trees:** `rdfToJsonLdTree.py` prints `isomorphic rdflib True pyld True`, or exits 1.
 - **Diagrams:** `rdfToSvg.py` output depends only on the graph and the options, so an unchanged
   graph redraws byte for byte.

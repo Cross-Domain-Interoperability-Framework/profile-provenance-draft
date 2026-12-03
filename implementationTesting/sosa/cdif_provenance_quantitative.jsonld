@@ -48,7 +48,8 @@
       "sosa:madeBySensor": {
         "@id": "ex:spectrophotometer01",
         "@type": [
-          "sosa:Sensor"
+          "sosa:Sensor",
+          "schema:Product"
         ],
         "sosa:observes": {"@id": "ex:absorbance"},
         "sosa:isHostedBy": {

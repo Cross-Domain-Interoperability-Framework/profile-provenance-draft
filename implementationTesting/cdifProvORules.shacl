@@ -15,9 +15,17 @@
 #   - A plan is used by an activity (prov:used, or prov:hadPlan in qualified PROV-O).
 #   - An entity with a generation time has a generating activity, stated from either side
 #     (prov:wasGeneratedBy, or the activity's prov:generated).
+#   - An agent is a person or an organization (prov:Person, prov:Organization, prov:SoftwareAgent,
+#     schema:Person or schema:Organization), and software is not an agent: CDIF records software
+#     that runs a step as something the step used (agents.md), so a software agent is a warning.
+#   - An entity says what it is: a class beyond prov:Entity and schema:Thing (schema:Dataset,
+#     schema:Product, prov:Plan, ...), or a schema:additionalType (a warning when it has neither).
+#   - A Wikidata kind term goes with its schema.org class, as in a cdifProv schema:instrument item:
+#     instrument with schema:Product, software with schema:SoftwareApplication, reagent with
+#     schema:ChemicalSubstance, schema:Product or schema:DefinedTerm.
 #
-# Not checked yet: entity and agent types. CDIF has no vocabulary of generic entities or agents;
-# the Dagstuhl classes in vocabularies/PROV_Classes.ttl are a draft.
+# Entities and agents are checked against these conventions only: CDIF has no vocabulary of
+# generic entity or agent types (the Dagstuhl classes in vocabularies/PROV_Classes.ttl are a draft).
 #
 # The activity concept is checked by its namespace, not looked up in the vocabulary, so a concept
 # the vocabulary lacks passes. Use:
@@ -87,3 +95,71 @@ cdifpo:GeneratedByShape a sh:NodeShape ;
         sh:minCount 1 ;
         sh:severity sh:Warning ;
         sh:message "An entity with a generation time should name the activity that generated it." ] .
+
+# --- Agents -----------------------------------------------------------------------------------
+# Agents are found by the PROV-O properties whose range is prov:Agent, and by the agent classes.
+
+cdifpo:AgentKindShape a sh:NodeShape ;
+    sh:targetClass prov:Agent, prov:Person, prov:Organization, prov:SoftwareAgent ;
+    sh:targetObjectsOf prov:wasAssociatedWith, prov:wasAttributedTo, prov:actedOnBehalfOf, prov:agent ;
+    sh:targetSubjectsOf prov:actedOnBehalfOf ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:qualifiedValueShape [ sh:in ( prov:Person prov:Organization prov:SoftwareAgent schema:Person schema:Organization ) ] ;
+        sh:qualifiedMinCount 1 ;
+        sh:severity sh:Violation ;
+        sh:message "An agent is typed as a person or an organization: prov:Person, prov:Organization, schema:Person or schema:Organization (or prov:SoftwareAgent)." ] ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:not [ sh:in ( prov:SoftwareAgent schema:SoftwareApplication schema:SoftwareSourceCode ) ] ;
+        sh:severity sh:Warning ;
+        sh:message "Software is not an agent in CDIF: record it as something the activity used (prov:used, with the software kind term wd:Q7397), and the person who ran it as the agent." ] ;
+    sh:property [
+        sh:path schema:additionalType ;
+        sh:not [ sh:in ( wd:Q7397 ) ] ;
+        sh:severity sh:Warning ;
+        sh:message "Software is not an agent in CDIF: record it as something the activity used (prov:used), and the person who ran it as the agent." ] .
+
+# --- Entities ---------------------------------------------------------------------------------
+# Entities are found by the PROV-O properties whose domain or range is prov:Entity.
+
+cdifpo:EntityTypedShape a sh:NodeShape ;
+    sh:targetObjectsOf prov:used, prov:generated, prov:wasDerivedFrom, prov:entity ;
+    sh:targetSubjectsOf prov:wasGeneratedBy, prov:wasDerivedFrom, prov:wasInvalidatedBy,
+        prov:qualifiedGeneration, prov:qualifiedDerivation, prov:qualifiedInvalidation ;
+    sh:or (
+        [ sh:path rdf:type ;
+          sh:qualifiedValueShape [ sh:not [ sh:in ( prov:Entity schema:Thing ) ] ] ;
+          sh:qualifiedMinCount 1 ]
+        [ sh:path schema:additionalType ; sh:minCount 1 ] ) ;
+    sh:severity sh:Warning ;
+    sh:message "An entity should say what it is: a class beyond prov:Entity and schema:Thing (schema:Dataset, schema:Product, prov:Plan, ...) or a schema:additionalType." .
+
+# A Wikidata kind term goes with its schema.org class. Each shape is read: either the node does not
+# have the kind term, or it has the class.
+
+cdifpo:InstrumentKindShape a sh:NodeShape ;
+    sh:targetSubjectsOf schema:additionalType ;
+    sh:or (
+        [ sh:not [ sh:path schema:additionalType ; sh:hasValue wd:Q3099911 ] ]
+        [ sh:path rdf:type ; sh:hasValue schema:Product ] ) ;
+    sh:severity sh:Violation ;
+    sh:message "A thing with the instrument kind term (wd:Q3099911) is a schema:Product." .
+
+cdifpo:SoftwareKindShape a sh:NodeShape ;
+    sh:targetSubjectsOf schema:additionalType ;
+    sh:or (
+        [ sh:not [ sh:path schema:additionalType ; sh:hasValue wd:Q7397 ] ]
+        [ sh:path rdf:type ; sh:hasValue schema:SoftwareApplication ] ) ;
+    sh:severity sh:Violation ;
+    sh:message "A thing with the software kind term (wd:Q7397) is a schema:SoftwareApplication." .
+
+cdifpo:ReagentKindShape a sh:NodeShape ;
+    sh:targetSubjectsOf schema:additionalType ;
+    sh:or (
+        [ sh:not [ sh:path schema:additionalType ; sh:hasValue wd:Q2356542 ] ]
+        [ sh:path rdf:type ;
+          sh:qualifiedValueShape [ sh:in ( schema:ChemicalSubstance schema:Product schema:DefinedTerm ) ] ;
+          sh:qualifiedMinCount 1 ] ) ;
+    sh:severity sh:Violation ;
+    sh:message "A thing with the reagent kind term (wd:Q2356542) is a schema:ChemicalSubstance, schema:Product or schema:DefinedTerm." .

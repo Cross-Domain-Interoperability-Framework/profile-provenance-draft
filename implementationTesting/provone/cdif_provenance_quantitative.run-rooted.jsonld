@@ -21,7 +21,8 @@
     "prov:agent": {
       "@id": "ex:analyst01",
       "@type": [
-        "provone:User"
+        "provone:User",
+        "prov:Person"
       ]
     },
     "prov:hadPlan": {
@@ -83,6 +84,9 @@
               ],
               "provone:hasDefaultParam": {
                 "@id": "ex:spectrophotometer01",
+                "@type": [
+                  "schema:Product"
+                ],
                 "schema:additionalType": [
                   {"@id": "wd:Q3099911"}
                 ]
@@ -353,6 +357,9 @@
             "provone:hadInPort": {"@id": "ex:abReagentIn"},
             "prov:entity": {
               "@id": "ex:colourReagent01",
+              "@type": [
+                "schema:ChemicalSubstance"
+              ],
               "schema:additionalType": [
                 {"@id": "wd:Q2356542"}
               ]
@@ -365,6 +372,9 @@
             "provone:hadInPort": {"@id": "ex:abToolIn"},
             "prov:entity": {
               "@id": "ex:cuvette01",
+              "@type": [
+                "schema:Product"
+              ],
               "schema:additionalType": [
                 {"@id": "wd:Q3099911"}
               ]
@@ -384,7 +394,12 @@
           "@type": [
             "prov:Association"
           ],
-          "prov:agent": {"@id": "ex:analysisSoftware"},
+          "prov:agent": {
+            "@id": "ex:analysisSoftware",
+            "@type": [
+              "prov:SoftwareAgent"
+            ]
+          },
           "prov:hadPlan": {"@id": "ex:blankCorrectionProgram"}
         },
         "prov:qualifiedUsage": [

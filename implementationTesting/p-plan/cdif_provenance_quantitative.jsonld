@@ -252,7 +252,8 @@
     {
       "@id": "ex:spectrophotometer01",
       "@type": [
-        "p:Entity"
+        "p:Entity",
+        "schema:Product"
       ],
       "p:correspondsToVariable": {"@id": "ex:instrumentVar"},
       "schema:additionalType": [
@@ -262,7 +263,8 @@
     {
       "@id": "ex:colourReagent01",
       "@type": [
-        "p:Entity"
+        "p:Entity",
+        "schema:ChemicalSubstance"
       ],
       "p:correspondsToVariable": {"@id": "ex:reagentVar"},
       "schema:additionalType": [
@@ -272,7 +274,8 @@
     {
       "@id": "ex:cuvette01",
       "@type": [
-        "p:Entity"
+        "p:Entity",
+        "schema:Product"
       ],
       "p:correspondsToVariable": {"@id": "ex:toolVar"},
       "schema:additionalType": [

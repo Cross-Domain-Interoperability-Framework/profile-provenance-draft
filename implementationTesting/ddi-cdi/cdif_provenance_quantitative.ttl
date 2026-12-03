@@ -151,7 +151,8 @@ ex:laboratory01 a cdi:Organization ;
 
 # --- CDIF typing ---------------------------------------------------------------------------
 # As in the master: each activity's concept from the CDIF provenance activity vocabulary, and
-# each instrument's or reagent's Wikidata kind term, as schema:additionalType.
+# each instrument's or reagent's Wikidata kind term, as schema:additionalType, with the
+# schema.org class that kind term goes with.
 # DDI-CDI has no slot for such a concept (Activity-standardModelMapping names a class in another
 # model, here prov:Activity). The reagent and cuvette appear only as Reference URIs, which are
 # literals, so they cannot be typed here.
@@ -162,4 +163,4 @@ ex:blankCorrection schema:additionalType cdifact:DataAdjustmentAndNormalization 
 ex:calibrationDerivation schema:additionalType cdifact:VariableAndUnitDerivation .
 ex:uncertaintyAssessment schema:additionalType cdifact:Analysis .
 ex:validation schema:additionalType cdifact:DataValidation .
-ex:spectrophotometer01 schema:additionalType wd:Q3099911 .
+ex:spectrophotometer01 a schema:Product ; schema:additionalType wd:Q3099911 .

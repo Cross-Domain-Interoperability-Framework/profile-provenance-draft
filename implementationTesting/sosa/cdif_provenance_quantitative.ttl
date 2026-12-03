@@ -101,8 +101,9 @@ ex:concentration a sosa:Result .
 
 # --- CDIF typing ---------------------------------------------------------------------------
 # As in the master: each activity's concept from the CDIF provenance activity vocabulary, and
-# each instrument's or reagent's Wikidata kind term, as schema:additionalType.
+# each instrument's or reagent's Wikidata kind term, as schema:additionalType, with the
+# schema.org class that kind term goes with.
 ex:waterSampling01 schema:additionalType cdifact:Sampling .
 ex:absorbanceMeasurement schema:additionalType cdifact:Measurement .
 ex:calibrationDerivation schema:additionalType cdifact:VariableAndUnitDerivation .
-ex:spectrophotometer01 schema:additionalType wd:Q3099911 .
+ex:spectrophotometer01 a schema:Product ; schema:additionalType wd:Q3099911 .

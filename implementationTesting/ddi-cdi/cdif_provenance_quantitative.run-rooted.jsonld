@@ -138,7 +138,8 @@
           "@id": "ex:spectrophotometer01",
           "@type": [
             "cdi:ProcessingAgent",
-            "cdi:Machine"
+            "cdi:Machine",
+            "schema:Product"
           ],
           "schema:additionalType": [
             {"@id": "wd:Q3099911"}
