@@ -87,7 +87,7 @@ where the crate gives none, a `schema:conditionsOfAccess` saying so.
 | folder | hand-written | generated |
 |-|-|-|
 | `cdifprov-schemaorg/` | every `cdif_provenance_<name>.json` (the cdifProv records, the source of nearly everything else); `…quantitative.before-schemaorg-validator.json` is a superseded snapshot | `…quantitative.run-rooted.jsonld`; the diagrams |
-| `prov-o-qualified/` | `cdif_provenance_quantitative.ttl`, the master of the laboratory measurement (the Dagstuhl Turtle plus additions marked `# + illustrative`) | every other `.ttl`, from cdifProv; every `.jsonld` tree; the diagrams |
+| `prov-o-qualified/` | `cdif_provenance_quantitative.ttl`, the master of the laboratory measurement (the Dagstuhl Turtle plus additions marked `# + illustrative`, and its CDIF Core metadata marked `# + CDIF Core`) | every other `.ttl`, from cdifProv; every `.jsonld` tree; the diagrams |
 | `prov-o-unqualified/` | none | every `.ttl` (from cdifProv, or from the qualified master), every `.jsonld` tree, the diagrams |
 | `prov-o-hybrid/` | its [README](prov-o-hybrid/README.md) | every `.ttl` (from cdifProv, with `--hybrid`: qualified usage and association, plain generation), every `.jsonld` tree, the diagrams |
 | `ro-crate/` | each `<name>/ro-crate-metadata.json`, written from its cdifProv record; `cdif_provenance_quantitative.cdif-parts.json`, a CDIF rendering of the earlier Process Run Crate | each `<name>.jsonld` tree, the run-rooted tree, the diagrams |
@@ -162,8 +162,10 @@ python tools/rdfToJsonLdTree.py implementationTesting/prov-o-unqualified/cdif_pr
 python tools/rdfToJsonLdTree.py implementationTesting/ro-crate/cdif_provenance_workflow/ro-crate-metadata.json implementationTesting/ro-crate/cdif_provenance_workflow.jsonld --base http://rocrate.invalid/crate/ --order-like implementationTesting/cdifprov-schemaorg/cdif_provenance_workflow.json
 ```
 
-- **The masters** (`prov-o-*/cdif_provenance_quantitative.jsonld`) have no `schema:Dataset` and take
-  `--root ex:validationResult`; the plain one also `--order-like` the qualified one.
+- **The masters** (`prov-o-*/cdif_provenance_quantitative.jsonld`) are rooted on their
+  `schema:Dataset`, `ex:validationMetadata`, so they take no `--root`; the plain one takes
+  `--order-like` the qualified one. Until 2026-12-03 they had no `schema:Dataset` and took
+  `--root ex:validationResult`.
 - **Run-rooted trees** take `--root ex:concentrationRun`: the two masters (`….run-rooted.jsonld`,
   plain `--order-like` qualified), `cdifprov-schemaorg/`, `ddi-cdi/`, `provone/`, and the crate
   (`--base` as above, `--order-like cdifprov-schemaorg/cdif_provenance_quantitative.run-rooted.jsonld`).
@@ -190,7 +192,7 @@ python tools/rdfToSvg.py implementationTesting/prov-o-qualified/cdif_provenance_
 - **Which records:** every cdifProv record (from its `.json`) and every PROV-O `.ttl`.
   The cdifProv run-rooted tree is the same graph as its record, and the superseded snapshot is not
   drawn.
-- **The masters** take `--root ex:validationResult` in place of `--rooted`.
+- **The masters** are drawn `--rooted`, from `ex:validationMetadata`, like every other record.
 - **RO-Crates** are drawn from `ro-crate-metadata.json` with
   `--base http://rocrate.invalid/crate/ --prefix ex=https://example.org/cdif-prov/ --rooted`. The
   run-rooted crate tree is the same graph as the quantitative crate, drawn again as

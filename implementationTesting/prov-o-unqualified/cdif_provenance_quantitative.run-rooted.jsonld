@@ -9,6 +9,7 @@
     "cdifact": "https://w3id.org/cdif/concepts/provenance/activity/",
     "wd": "https://www.wikidata.org/entity/",
     "bios": "https://bioschemas.org/",
+    "dcat": "http://www.w3.org/ns/dcat#",
     "prov:endedAtTime": {"@type": "xsd:dateTime"},
     "prov:generatedAtTime": {"@type": "xsd:dateTime"},
     "prov:invalidatedAtTime": {"@type": "xsd:dateTime"},
@@ -59,6 +60,7 @@
       "schema:additionalType": [
         {"@id": "cdifact:Measurement"}
       ],
+      "dcterms:isPartOf": {"@id": "ex:concentrationRun"},
       "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
       "prov:startedAtTime": "2026-11-05T10:18:00+00:00",
       "prov:endedAtTime": "2026-11-05T10:19:00+00:00",
@@ -160,6 +162,7 @@
         {"@id": "ex:Correction"},
         {"@id": "cdifact:DataAdjustmentAndNormalization"}
       ],
+      "dcterms:isPartOf": {"@id": "ex:concentrationRun"},
       "prov:startedAtTime": "2026-11-05T10:21:00+00:00",
       "prov:endedAtTime": "2026-11-05T10:21:04+00:00",
       "prov:used": [
@@ -206,6 +209,7 @@
         {"@id": "ex:CalibrationBasedDerivation"},
         {"@id": "cdifact:VariableAndUnitDerivation"}
       ],
+      "dcterms:isPartOf": {"@id": "ex:concentrationRun"},
       "prov:startedAtTime": "2026-11-05T10:23:14+00:00",
       "prov:endedAtTime": "2026-11-05T10:23:18+00:00",
       "prov:used": [
@@ -246,6 +250,7 @@
         {"@id": "ex:UncertaintyAssessment"},
         {"@id": "cdifact:Analysis"}
       ],
+      "dcterms:isPartOf": {"@id": "ex:concentrationRun"},
       "prov:used": [
         {
           "@id": "ex:uncertaintySpec",
@@ -283,7 +288,41 @@
               ],
               "prov:wasGeneratedBy": [
                 {"@id": "ex:validation"}
-              ]
+              ],
+              "@reverse": {
+                "schema:about": {
+                  "@id": "ex:validationMetadata",
+                  "@type": [
+                    "schema:Dataset"
+                  ],
+                  "schema:name": "Validation of the analyte concentration in water sample 01",
+                  "schema:description": "PROV-O master of the laboratory-measurement scenario: the Dagstuhl quantitative scenario, extended with illustrative sampling, instrument, reagent, tool and analyst. This dataset is the metadata; the validation result it is about is the data product.",
+                  "schema:identifier": {
+                    "@type": [
+                      "schema:PropertyValue"
+                    ],
+                    "schema:propertyID": "example.org",
+                    "schema:value": "https://example.org/cdif-prov/validationResult",
+                    "schema:url": "https://example.org/cdif-prov/validationResult"
+                  },
+                  "schema:url": "https://example.org/cdif-prov/validationResult",
+                  "schema:dateModified": "2026-11-05",
+                  "schema:license": "https://creativecommons.org/licenses/by/4.0/",
+                  "schema:subjectOf": {
+                    "@id": "ex:validationMetadata-record",
+                    "@type": [
+                      "schema:Dataset"
+                    ],
+                    "schema:additionalType": [
+                      {"@id": "dcat:CatalogRecord"}
+                    ],
+                    "schema:about": {"@id": "ex:validationMetadata"},
+                    "dcterms:conformsTo": [
+                      {"@id": "https://w3id.org/cdif/core/2.0"}
+                    ]
+                  }
+                }
+              }
             }
           }
         }
@@ -300,6 +339,7 @@
         {"@id": "ex:Validation"},
         {"@id": "cdifact:DataValidation"}
       ],
+      "dcterms:isPartOf": {"@id": "ex:concentrationRun"},
       "prov:used": [
         {
           "@id": "ex:validationCriterion",

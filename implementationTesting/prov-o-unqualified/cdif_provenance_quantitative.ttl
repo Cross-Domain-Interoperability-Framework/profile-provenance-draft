@@ -1,5 +1,6 @@
 @prefix bios: <https://bioschemas.org/> .
 @prefix cdifact: <https://w3id.org/cdif/concepts/provenance/activity/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix ex: <https://example.org/cdif-prov/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
@@ -7,23 +8,6 @@
 @prefix schema1: <http://schema.org/> .
 @prefix wd: <https://www.wikidata.org/entity/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-
-ex:concentrationRun a prov:Activity ;
-    dcterms:hasPart ex:absorbanceMeasurement,
-        ex:blankCorrection,
-        ex:calibrationDerivation,
-        ex:uncertaintyAssessment,
-        ex:validation ;
-    schema1:actionStatus schema1:CompletedActionStatus ;
-    schema1:additionalType cdifact:Analysis ;
-    prov:startedAtTime "2026-11-05T10:18:00+00:00"^^xsd:dateTime ;
-    prov:used ex:concentrationDeterminationPlan ;
-    prov:wasAssociatedWith ex:analyst01 .
-
-ex:validationResult a prov:Entity ;
-    schema1:additionalType ex:ValidationObject ;
-    prov:wasDerivedFrom ex:concentration ;
-    prov:wasGeneratedBy ex:validation .
 
 ex:absorbanceProcedure a prov:Entity,
         prov:Plan ;
@@ -74,6 +58,29 @@ ex:uncertaintySpec a prov:Entity,
 ex:validationCriterion a prov:Entity ;
     schema1:additionalType ex:ValidationCriterion .
 
+ex:validationMetadata a schema1:Dataset ;
+    schema1:about ex:validationResult ;
+    schema1:dateModified "2026-11-05" ;
+    schema1:description "PROV-O master of the laboratory-measurement scenario: the Dagstuhl quantitative scenario, extended with illustrative sampling, instrument, reagent, tool and analyst. This dataset is the metadata; the validation result it is about is the data product." ;
+    schema1:identifier [ a schema1:PropertyValue ;
+            schema1:propertyID "example.org" ;
+            schema1:url "https://example.org/cdif-prov/validationResult" ;
+            schema1:value "https://example.org/cdif-prov/validationResult" ] ;
+    schema1:license "https://creativecommons.org/licenses/by/4.0/" ;
+    schema1:name "Validation of the analyte concentration in water sample 01" ;
+    schema1:subjectOf ex:validationMetadata-record ;
+    schema1:url "https://example.org/cdif-prov/validationResult" .
+
+ex:validationMetadata-record a schema1:Dataset ;
+    dcterms:conformsTo <https://w3id.org/cdif/core/2.0> ;
+    schema1:about ex:validationMetadata ;
+    schema1:additionalType dcat:CatalogRecord .
+
+ex:validationResult a prov:Entity ;
+    schema1:additionalType ex:ValidationObject ;
+    prov:wasDerivedFrom ex:concentration ;
+    prov:wasGeneratedBy ex:validation .
+
 ex:waterSampling01 a prov:Activity ;
     schema1:additionalType cdifact:Sampling ;
     prov:endedAtTime "2026-11-04T08:15:00+00:00"^^xsd:dateTime ;
@@ -89,6 +96,7 @@ ex:absorbanceSource a prov:Entity ;
     prov:wasGeneratedBy ex:absorbanceMeasurement .
 
 ex:blankCorrection a prov:Activity ;
+    dcterms:isPartOf ex:concentrationRun ;
     schema1:additionalType ex:Correction,
         ex:Processing,
         cdifact:DataAdjustmentAndNormalization ;
@@ -99,6 +107,7 @@ ex:blankCorrection a prov:Activity ;
     prov:wasAssociatedWith ex:analysisSoftware .
 
 ex:calibrationDerivation a prov:Activity ;
+    dcterms:isPartOf ex:concentrationRun ;
     schema1:additionalType ex:CalibrationBasedDerivation,
         ex:Derivation,
         cdifact:VariableAndUnitDerivation ;
@@ -123,6 +132,7 @@ ex:riverReach01 a schema1:Place,
     rdfs:label "River reach the water was taken from" .
 
 ex:uncertaintyAssessment a prov:Activity ;
+    dcterms:isPartOf ex:concentrationRun ;
     schema1:additionalType ex:Assessment,
         ex:UncertaintyAssessment,
         cdifact:Analysis ;
@@ -131,6 +141,7 @@ ex:uncertaintyAssessment a prov:Activity ;
     prov:wasAssociatedWith ex:analysisSoftware .
 
 ex:validation a prov:Activity ;
+    dcterms:isPartOf ex:concentrationRun ;
     schema1:additionalType ex:Assessment,
         ex:Validation,
         cdifact:DataValidation ;
@@ -140,6 +151,7 @@ ex:validation a prov:Activity ;
     prov:wasAssociatedWith ex:analysisSoftware .
 
 ex:absorbanceMeasurement a prov:Activity ;
+    dcterms:isPartOf ex:concentrationRun ;
     schema1:actionStatus schema1:CompletedActionStatus ;
     schema1:additionalType cdifact:Measurement ;
     prov:atLocation ex:laboratory01 ;
@@ -174,4 +186,16 @@ ex:concentration a prov:Entity ;
     prov:generatedAtTime "2026-11-05T10:23:18+00:00"^^xsd:dateTime ;
     prov:wasDerivedFrom ex:correctedAbsorbance ;
     prov:wasGeneratedBy ex:calibrationDerivation .
+
+ex:concentrationRun a prov:Activity ;
+    dcterms:hasPart ex:absorbanceMeasurement,
+        ex:blankCorrection,
+        ex:calibrationDerivation,
+        ex:uncertaintyAssessment,
+        ex:validation ;
+    schema1:actionStatus schema1:CompletedActionStatus ;
+    schema1:additionalType cdifact:Analysis ;
+    prov:startedAtTime "2026-11-05T10:18:00+00:00"^^xsd:dateTime ;
+    prov:used ex:concentrationDeterminationPlan ;
+    prov:wasAssociatedWith ex:analyst01 .
 

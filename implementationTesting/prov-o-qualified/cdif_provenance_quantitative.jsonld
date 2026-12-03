@@ -9,144 +9,283 @@
     "cdifact": "https://w3id.org/cdif/concepts/provenance/activity/",
     "wd": "https://www.wikidata.org/entity/",
     "bios": "https://bioschemas.org/",
+    "dcat": "http://www.w3.org/ns/dcat#",
     "prov:atTime": {"@type": "xsd:dateTime"},
     "prov:endedAtTime": {"@type": "xsd:dateTime"},
     "prov:startedAtTime": {"@type": "xsd:dateTime"}
   },
-  "@id": "ex:validationResult",
+  "@id": "ex:validationMetadata",
   "@type": [
-    "prov:Entity"
+    "schema:Dataset"
   ],
-  "schema:additionalType": [
-    {"@id": "ex:ValidationObject"}
-  ],
-  "prov:wasGeneratedBy": [
-    {
-      "@id": "ex:validation",
-      "@type": [
-        "prov:Activity"
-      ],
-      "schema:additionalType": [
-        {"@id": "ex:Assessment"},
-        {"@id": "ex:Validation"},
-        {"@id": "cdifact:DataValidation"}
-      ],
-      "prov:used": [
-        {
-          "@id": "ex:validationCriterion",
+  "schema:about": {
+    "@id": "ex:validationResult",
+    "@type": [
+      "prov:Entity"
+    ],
+    "schema:additionalType": [
+      {"@id": "ex:ValidationObject"}
+    ],
+    "prov:wasGeneratedBy": [
+      {
+        "@id": "ex:validation",
+        "@type": [
+          "prov:Activity"
+        ],
+        "schema:additionalType": [
+          {"@id": "ex:Assessment"},
+          {"@id": "ex:Validation"},
+          {"@id": "cdifact:DataValidation"}
+        ],
+        "dcterms:isPartOf": {
+          "@id": "ex:concentrationRun",
           "@type": [
-            "prov:Entity"
+            "prov:Activity"
           ],
           "schema:additionalType": [
-            {"@id": "ex:ValidationCriterion"}
-          ]
-        },
-        {
-          "@id": "ex:concentration",
-          "@type": [
-            "prov:Entity"
+            {"@id": "cdifact:Analysis"}
           ],
-          "schema:additionalType": [
-            {"@id": "ex:DerivedData"},
-            {"@id": "ex:DerivedQuantity"}
-          ],
-          "schema:about": {
-            "@id": "ex:waterSample01",
+          "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
+          "prov:startedAtTime": "2026-11-05T10:18:00Z",
+          "prov:qualifiedAssociation": {
             "@type": [
-              "prov:Entity"
+              "prov:Association"
             ],
-            "schema:additionalType": [
-              {"@id": "bios:Sample"}
-            ],
-            "rdfs:label": "Filtered water sample",
-            "prov:qualifiedGeneration": {
+            "prov:hadRole": {
+              "@id": "ex:ResponsibleAnalyst",
               "@type": [
-                "prov:Generation"
+                "prov:Role"
+              ]
+            },
+            "prov:agent": {
+              "@id": "ex:analyst01",
+              "@type": [
+                "prov:Person"
               ],
-              "prov:activity": {
-                "@id": "ex:waterSampling01",
+              "schema:givenName": "Ana",
+              "schema:familyName": "Lima",
+              "schema:honorificPrefix": "Dr",
+              "prov:actedOnBehalfOf": {
+                "@id": "ex:laboratory01",
                 "@type": [
-                  "prov:Activity"
+                  "prov:Organization",
+                  "prov:Location"
                 ],
-                "schema:additionalType": [
-                  {"@id": "cdifact:Sampling"}
-                ],
-                "prov:startedAtTime": "2026-11-04T08:10:00Z",
-                "prov:endedAtTime": "2026-11-04T08:15:00Z",
-                "prov:qualifiedUsage": {
+                "rdfs:label": "Analytical laboratory"
+              }
+            },
+            "prov:hadPlan": {
+              "@id": "ex:concentrationDeterminationPlan",
+              "@type": [
+                "prov:Entity",
+                "prov:Plan"
+              ],
+              "rdfs:label": "Determine analyte concentration from absorbance, with uncertainty and validation"
+            }
+          },
+          "dcterms:hasPart": [
+            {
+              "@id": "ex:absorbanceMeasurement",
+              "@type": [
+                "prov:Activity"
+              ],
+              "schema:additionalType": [
+                {"@id": "cdifact:Measurement"}
+              ],
+              "dcterms:isPartOf": {"@id": "ex:concentrationRun"},
+              "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
+              "prov:startedAtTime": "2026-11-05T10:18:00Z",
+              "prov:endedAtTime": "2026-11-05T10:19:00Z",
+              "prov:qualifiedUsage": [
+                {
                   "@type": [
                     "prov:Usage"
                   ],
                   "prov:hadRole": {
-                    "@id": "ex:SampledFeature",
+                    "@id": "ex:MeasuredSample",
                     "@type": [
                       "prov:Role"
                     ]
                   },
                   "prov:entity": {
-                    "@id": "ex:riverReach01",
+                    "@id": "ex:waterSample01",
                     "@type": [
-                      "prov:Entity",
-                      "schema:Place"
+                      "prov:Entity"
                     ],
-                    "rdfs:label": "River reach the water was taken from"
+                    "schema:additionalType": [
+                      {"@id": "bios:Sample"}
+                    ],
+                    "rdfs:label": "Filtered water sample",
+                    "prov:qualifiedGeneration": {
+                      "@type": [
+                        "prov:Generation"
+                      ],
+                      "prov:activity": {
+                        "@id": "ex:waterSampling01",
+                        "@type": [
+                          "prov:Activity"
+                        ],
+                        "schema:additionalType": [
+                          {"@id": "cdifact:Sampling"}
+                        ],
+                        "prov:startedAtTime": "2026-11-04T08:10:00Z",
+                        "prov:endedAtTime": "2026-11-04T08:15:00Z",
+                        "prov:qualifiedUsage": {
+                          "@type": [
+                            "prov:Usage"
+                          ],
+                          "prov:hadRole": {
+                            "@id": "ex:SampledFeature",
+                            "@type": [
+                              "prov:Role"
+                            ]
+                          },
+                          "prov:entity": {
+                            "@id": "ex:riverReach01",
+                            "@type": [
+                              "prov:Entity",
+                              "schema:Place"
+                            ],
+                            "rdfs:label": "River reach the water was taken from"
+                          }
+                        },
+                        "prov:qualifiedAssociation": {
+                          "@type": [
+                            "prov:Association"
+                          ],
+                          "prov:hadRole": {
+                            "@id": "ex:Sampler",
+                            "@type": [
+                              "prov:Role"
+                            ]
+                          },
+                          "prov:agent": {"@id": "ex:analyst01"}
+                        }
+                      },
+                      "prov:atTime": "2026-11-04T08:15:00Z"
+                    },
+                    "prov:qualifiedDerivation": {
+                      "@type": [
+                        "prov:Derivation"
+                      ],
+                      "prov:entity": {"@id": "ex:riverReach01"},
+                      "prov:hadActivity": {"@id": "ex:waterSampling01"}
+                    }
                   }
                 },
-                "prov:qualifiedAssociation": {
+                {
                   "@type": [
-                    "prov:Association"
+                    "prov:Usage"
                   ],
                   "prov:hadRole": {
-                    "@id": "ex:Sampler",
+                    "@id": "ex:Instrument",
                     "@type": [
                       "prov:Role"
                     ]
                   },
-                  "prov:agent": {
-                    "@id": "ex:analyst01",
+                  "prov:entity": {
+                    "@id": "ex:spectrophotometer01",
                     "@type": [
-                      "prov:Person"
+                      "prov:Entity",
+                      "schema:Product"
                     ],
-                    "schema:givenName": "Ana",
-                    "schema:familyName": "Lima",
-                    "schema:honorificPrefix": "Dr",
-                    "prov:actedOnBehalfOf": {
-                      "@id": "ex:laboratory01",
+                    "schema:additionalType": [
+                      {"@id": "wd:Q3099911"}
+                    ],
+                    "rdfs:label": "UV-Vis spectrophotometer"
+                  }
+                },
+                {
+                  "@type": [
+                    "prov:Usage"
+                  ],
+                  "prov:hadRole": {
+                    "@id": "ex:Reagent",
+                    "@type": [
+                      "prov:Role"
+                    ]
+                  },
+                  "prov:entity": {
+                    "@id": "ex:colourReagent01",
+                    "@type": [
+                      "prov:Entity",
+                      "schema:ChemicalSubstance"
+                    ],
+                    "schema:additionalType": [
+                      {"@id": "wd:Q2356542"}
+                    ],
+                    "rdfs:label": "Colour-forming reagent, 2 mL",
+                    "prov:qualifiedInvalidation": {
                       "@type": [
-                        "prov:Organization",
-                        "prov:Location"
+                        "prov:Invalidation"
                       ],
-                      "rdfs:label": "Analytical laboratory"
+                      "prov:activity": {"@id": "ex:absorbanceMeasurement"},
+                      "prov:atTime": "2026-11-05T10:19:00Z"
                     }
                   }
+                },
+                {
+                  "@type": [
+                    "prov:Usage"
+                  ],
+                  "prov:hadRole": {
+                    "@id": "ex:Tool",
+                    "@type": [
+                      "prov:Role"
+                    ]
+                  },
+                  "prov:entity": {
+                    "@id": "ex:cuvette01",
+                    "@type": [
+                      "prov:Entity",
+                      "schema:Product"
+                    ],
+                    "schema:additionalType": [
+                      {"@id": "wd:Q3099911"}
+                    ],
+                    "rdfs:label": "1 cm quartz cuvette"
+                  }
+                }
+              ],
+              "prov:qualifiedAssociation": {
+                "@type": [
+                  "prov:Association"
+                ],
+                "prov:hadRole": {
+                  "@id": "ex:Operator",
+                  "@type": [
+                    "prov:Role"
+                  ]
+                },
+                "prov:agent": {"@id": "ex:analyst01"},
+                "prov:hadPlan": {
+                  "@id": "ex:absorbanceProcedure",
+                  "@type": [
+                    "prov:Entity",
+                    "prov:Plan"
+                  ],
+                  "schema:prepTime": "PT20M",
+                  "rdfs:label": "Absorbance measurement in a 1 cm cuvette",
+                  "schema:performTime": "PT5M",
+                  "schema:estimatedCost": "12 USD",
+                  "rdfs:seeAlso": {"@id": "ex:video/absorbance-procedure.mp4"}
                 }
               },
-              "prov:atTime": "2026-11-04T08:15:00Z"
+              "prov:atLocation": {"@id": "ex:laboratory01"}
             },
-            "prov:qualifiedDerivation": {
-              "@type": [
-                "prov:Derivation"
-              ],
-              "prov:entity": {"@id": "ex:riverReach01"},
-              "prov:hadActivity": {"@id": "ex:waterSampling01"}
-            }
-          },
-          "prov:qualifiedGeneration": {
-            "@type": [
-              "prov:Generation"
-            ],
-            "prov:activity": {
-              "@id": "ex:calibrationDerivation",
+            {
+              "@id": "ex:blankCorrection",
               "@type": [
                 "prov:Activity"
               ],
               "schema:additionalType": [
-                {"@id": "ex:Derivation"},
-                {"@id": "ex:CalibrationBasedDerivation"},
-                {"@id": "cdifact:VariableAndUnitDerivation"}
+                {"@id": "ex:Processing"},
+                {"@id": "ex:Correction"},
+                {"@id": "cdifact:DataAdjustmentAndNormalization"}
               ],
-              "prov:startedAtTime": "2026-11-05T10:23:14Z",
-              "prov:endedAtTime": "2026-11-05T10:23:18Z",
+              "dcterms:isPartOf": {"@id": "ex:concentrationRun"},
+              "prov:startedAtTime": "2026-11-05T10:21:00Z",
+              "prov:endedAtTime": "2026-11-05T10:21:04Z",
               "prov:qualifiedUsage": [
                 {
                   "@type": [
@@ -159,6 +298,85 @@
                     ]
                   },
                   "prov:entity": {
+                    "@id": "ex:absorbanceSource",
+                    "@type": [
+                      "prov:Entity"
+                    ],
+                    "schema:additionalType": [
+                      {"@id": "ex:SourceData"},
+                      {"@id": "ex:AcquiredData"}
+                    ],
+                    "schema:about": {"@id": "ex:waterSample01"},
+                    "prov:qualifiedGeneration": {
+                      "@type": [
+                        "prov:Generation"
+                      ],
+                      "prov:activity": {"@id": "ex:absorbanceMeasurement"},
+                      "prov:atTime": "2026-11-05T10:19:00Z"
+                    }
+                  }
+                },
+                {
+                  "@type": [
+                    "prov:Usage"
+                  ],
+                  "prov:hadRole": {
+                    "@id": "ex:ProcessingSpecificationRole",
+                    "@type": [
+                      "prov:Role"
+                    ]
+                  },
+                  "prov:entity": {
+                    "@id": "ex:blankCorrectionSpec",
+                    "@type": [
+                      "prov:Entity",
+                      "prov:Plan"
+                    ],
+                    "schema:additionalType": [
+                      {"@id": "ex:ProcessingSpecification"}
+                    ]
+                  }
+                }
+              ],
+              "prov:qualifiedAssociation": {
+                "@type": [
+                  "prov:Association"
+                ],
+                "prov:hadRole": {
+                  "@id": "ex:ProcessingAgent",
+                  "@type": [
+                    "prov:Role"
+                  ]
+                },
+                "prov:agent": {
+                  "@id": "ex:analysisSoftware",
+                  "@type": [
+                    "prov:SoftwareAgent"
+                  ]
+                },
+                "prov:hadPlan": {"@id": "ex:blankCorrectionSpec"}
+              }
+            },
+            {
+              "@id": "ex:calibrationDerivation",
+              "@type": [
+                "prov:Activity"
+              ],
+              "schema:additionalType": [
+                {"@id": "ex:Derivation"},
+                {"@id": "ex:CalibrationBasedDerivation"},
+                {"@id": "cdifact:VariableAndUnitDerivation"}
+              ],
+              "dcterms:isPartOf": {"@id": "ex:concentrationRun"},
+              "prov:startedAtTime": "2026-11-05T10:23:14Z",
+              "prov:endedAtTime": "2026-11-05T10:23:18Z",
+              "prov:qualifiedUsage": [
+                {
+                  "@type": [
+                    "prov:Usage"
+                  ],
+                  "prov:hadRole": {"@id": "ex:InputData"},
+                  "prov:entity": {
                     "@id": "ex:correctedAbsorbance",
                     "@type": [
                       "prov:Entity"
@@ -170,207 +388,7 @@
                       "@type": [
                         "prov:Generation"
                       ],
-                      "prov:activity": {
-                        "@id": "ex:blankCorrection",
-                        "@type": [
-                          "prov:Activity"
-                        ],
-                        "schema:additionalType": [
-                          {"@id": "ex:Processing"},
-                          {"@id": "ex:Correction"},
-                          {"@id": "cdifact:DataAdjustmentAndNormalization"}
-                        ],
-                        "prov:startedAtTime": "2026-11-05T10:21:00Z",
-                        "prov:endedAtTime": "2026-11-05T10:21:04Z",
-                        "prov:qualifiedUsage": [
-                          {
-                            "@type": [
-                              "prov:Usage"
-                            ],
-                            "prov:hadRole": {"@id": "ex:InputData"},
-                            "prov:entity": {
-                              "@id": "ex:absorbanceSource",
-                              "@type": [
-                                "prov:Entity"
-                              ],
-                              "schema:additionalType": [
-                                {"@id": "ex:SourceData"},
-                                {"@id": "ex:AcquiredData"}
-                              ],
-                              "schema:about": {"@id": "ex:waterSample01"},
-                              "prov:qualifiedGeneration": {
-                                "@type": [
-                                  "prov:Generation"
-                                ],
-                                "prov:activity": {
-                                  "@id": "ex:absorbanceMeasurement",
-                                  "@type": [
-                                    "prov:Activity"
-                                  ],
-                                  "schema:additionalType": [
-                                    {"@id": "cdifact:Measurement"}
-                                  ],
-                                  "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
-                                  "prov:startedAtTime": "2026-11-05T10:18:00Z",
-                                  "prov:endedAtTime": "2026-11-05T10:19:00Z",
-                                  "prov:qualifiedUsage": [
-                                    {
-                                      "@type": [
-                                        "prov:Usage"
-                                      ],
-                                      "prov:hadRole": {
-                                        "@id": "ex:MeasuredSample",
-                                        "@type": [
-                                          "prov:Role"
-                                        ]
-                                      },
-                                      "prov:entity": {"@id": "ex:waterSample01"}
-                                    },
-                                    {
-                                      "@type": [
-                                        "prov:Usage"
-                                      ],
-                                      "prov:hadRole": {
-                                        "@id": "ex:Instrument",
-                                        "@type": [
-                                          "prov:Role"
-                                        ]
-                                      },
-                                      "prov:entity": {
-                                        "@id": "ex:spectrophotometer01",
-                                        "@type": [
-                                          "prov:Entity",
-                                          "schema:Product"
-                                        ],
-                                        "schema:additionalType": [
-                                          {"@id": "wd:Q3099911"}
-                                        ],
-                                        "rdfs:label": "UV-Vis spectrophotometer"
-                                      }
-                                    },
-                                    {
-                                      "@type": [
-                                        "prov:Usage"
-                                      ],
-                                      "prov:hadRole": {
-                                        "@id": "ex:Reagent",
-                                        "@type": [
-                                          "prov:Role"
-                                        ]
-                                      },
-                                      "prov:entity": {
-                                        "@id": "ex:colourReagent01",
-                                        "@type": [
-                                          "prov:Entity",
-                                          "schema:ChemicalSubstance"
-                                        ],
-                                        "schema:additionalType": [
-                                          {"@id": "wd:Q2356542"}
-                                        ],
-                                        "rdfs:label": "Colour-forming reagent, 2 mL",
-                                        "prov:qualifiedInvalidation": {
-                                          "@type": [
-                                            "prov:Invalidation"
-                                          ],
-                                          "prov:activity": {"@id": "ex:absorbanceMeasurement"},
-                                          "prov:atTime": "2026-11-05T10:19:00Z"
-                                        }
-                                      }
-                                    },
-                                    {
-                                      "@type": [
-                                        "prov:Usage"
-                                      ],
-                                      "prov:hadRole": {
-                                        "@id": "ex:Tool",
-                                        "@type": [
-                                          "prov:Role"
-                                        ]
-                                      },
-                                      "prov:entity": {
-                                        "@id": "ex:cuvette01",
-                                        "@type": [
-                                          "prov:Entity",
-                                          "schema:Product"
-                                        ],
-                                        "schema:additionalType": [
-                                          {"@id": "wd:Q3099911"}
-                                        ],
-                                        "rdfs:label": "1 cm quartz cuvette"
-                                      }
-                                    }
-                                  ],
-                                  "prov:qualifiedAssociation": {
-                                    "@type": [
-                                      "prov:Association"
-                                    ],
-                                    "prov:hadRole": {
-                                      "@id": "ex:Operator",
-                                      "@type": [
-                                        "prov:Role"
-                                      ]
-                                    },
-                                    "prov:agent": {"@id": "ex:analyst01"},
-                                    "prov:hadPlan": {
-                                      "@id": "ex:absorbanceProcedure",
-                                      "@type": [
-                                        "prov:Entity",
-                                        "prov:Plan"
-                                      ],
-                                      "schema:prepTime": "PT20M",
-                                      "rdfs:label": "Absorbance measurement in a 1 cm cuvette",
-                                      "schema:performTime": "PT5M",
-                                      "schema:estimatedCost": "12 USD",
-                                      "rdfs:seeAlso": {"@id": "ex:video/absorbance-procedure.mp4"}
-                                    }
-                                  },
-                                  "prov:atLocation": {"@id": "ex:laboratory01"}
-                                },
-                                "prov:atTime": "2026-11-05T10:19:00Z"
-                              }
-                            }
-                          },
-                          {
-                            "@type": [
-                              "prov:Usage"
-                            ],
-                            "prov:hadRole": {
-                              "@id": "ex:ProcessingSpecificationRole",
-                              "@type": [
-                                "prov:Role"
-                              ]
-                            },
-                            "prov:entity": {
-                              "@id": "ex:blankCorrectionSpec",
-                              "@type": [
-                                "prov:Entity",
-                                "prov:Plan"
-                              ],
-                              "schema:additionalType": [
-                                {"@id": "ex:ProcessingSpecification"}
-                              ]
-                            }
-                          }
-                        ],
-                        "prov:qualifiedAssociation": {
-                          "@type": [
-                            "prov:Association"
-                          ],
-                          "prov:hadRole": {
-                            "@id": "ex:ProcessingAgent",
-                            "@type": [
-                              "prov:Role"
-                            ]
-                          },
-                          "prov:agent": {
-                            "@id": "ex:analysisSoftware",
-                            "@type": [
-                              "prov:SoftwareAgent"
-                            ]
-                          },
-                          "prov:hadPlan": {"@id": "ex:blankCorrectionSpec"}
-                        }
-                      },
+                      "prov:activity": {"@id": "ex:blankCorrection"},
                       "prov:atTime": "2026-11-05T10:21:04Z"
                     },
                     "prov:qualifiedDerivation": {
@@ -418,25 +436,6 @@
                 "prov:hadPlan": {"@id": "ex:calibrationRelationship"}
               }
             },
-            "prov:atTime": "2026-11-05T10:23:18Z"
-          },
-          "prov:qualifiedDerivation": {
-            "@type": [
-              "prov:Derivation"
-            ],
-            "prov:entity": {"@id": "ex:correctedAbsorbance"},
-            "prov:hadActivity": {"@id": "ex:calibrationDerivation"}
-          }
-        },
-        {
-          "@id": "ex:concentrationUncertainty",
-          "@type": [
-            "prov:Entity"
-          ],
-          "schema:additionalType": [
-            {"@id": "ex:UncertaintyObject"}
-          ],
-          "prov:wasGeneratedBy": [
             {
               "@id": "ex:uncertaintyAssessment",
               "@type": [
@@ -447,6 +446,7 @@
                 {"@id": "ex:UncertaintyAssessment"},
                 {"@id": "cdifact:Analysis"}
               ],
+              "dcterms:isPartOf": {"@id": "ex:concentrationRun"},
               "prov:used": [
                 {
                   "@id": "ex:uncertaintySpec",
@@ -458,55 +458,91 @@
                     {"@id": "ex:UncertaintySpecification"}
                   ]
                 },
-                {"@id": "ex:concentration"}
+                {
+                  "@id": "ex:concentration",
+                  "@type": [
+                    "prov:Entity"
+                  ],
+                  "schema:additionalType": [
+                    {"@id": "ex:DerivedData"},
+                    {"@id": "ex:DerivedQuantity"}
+                  ],
+                  "schema:about": {"@id": "ex:waterSample01"},
+                  "prov:qualifiedGeneration": {
+                    "@type": [
+                      "prov:Generation"
+                    ],
+                    "prov:activity": {"@id": "ex:calibrationDerivation"},
+                    "prov:atTime": "2026-11-05T10:23:18Z"
+                  },
+                  "prov:qualifiedDerivation": {
+                    "@type": [
+                      "prov:Derivation"
+                    ],
+                    "prov:entity": {"@id": "ex:correctedAbsorbance"},
+                    "prov:hadActivity": {"@id": "ex:calibrationDerivation"}
+                  }
+                }
               ],
               "prov:wasAssociatedWith": {"@id": "ex:analysisSoftware"}
-            }
-          ],
-          "prov:wasDerivedFrom": {"@id": "ex:concentration"}
-        }
-      ],
-      "prov:wasAssociatedWith": {"@id": "ex:analysisSoftware"},
-      "@reverse": {
-        "dcterms:hasPart": {
-          "@id": "ex:concentrationRun",
-          "@type": [
-            "prov:Activity"
-          ],
-          "schema:additionalType": [
-            {"@id": "cdifact:Analysis"}
-          ],
-          "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
-          "prov:startedAtTime": "2026-11-05T10:18:00Z",
-          "prov:qualifiedAssociation": {
-            "@type": [
-              "prov:Association"
-            ],
-            "prov:hadRole": {
-              "@id": "ex:ResponsibleAnalyst",
-              "@type": [
-                "prov:Role"
-              ]
             },
-            "prov:agent": {"@id": "ex:analyst01"},
-            "prov:hadPlan": {
-              "@id": "ex:concentrationDeterminationPlan",
-              "@type": [
-                "prov:Entity",
-                "prov:Plan"
-              ],
-              "rdfs:label": "Determine analyte concentration from absorbance, with uncertainty and validation"
-            }
-          },
-          "dcterms:hasPart": [
-            {"@id": "ex:absorbanceMeasurement"},
-            {"@id": "ex:blankCorrection"},
-            {"@id": "ex:calibrationDerivation"},
-            {"@id": "ex:uncertaintyAssessment"}
+            {"@id": "ex:validation"}
           ]
-        }
+        },
+        "prov:used": [
+          {
+            "@id": "ex:validationCriterion",
+            "@type": [
+              "prov:Entity"
+            ],
+            "schema:additionalType": [
+              {"@id": "ex:ValidationCriterion"}
+            ]
+          },
+          {"@id": "ex:concentration"},
+          {
+            "@id": "ex:concentrationUncertainty",
+            "@type": [
+              "prov:Entity"
+            ],
+            "schema:additionalType": [
+              {"@id": "ex:UncertaintyObject"}
+            ],
+            "prov:wasGeneratedBy": [
+              {"@id": "ex:uncertaintyAssessment"}
+            ],
+            "prov:wasDerivedFrom": {"@id": "ex:concentration"}
+          }
+        ],
+        "prov:wasAssociatedWith": {"@id": "ex:analysisSoftware"}
       }
-    }
-  ],
-  "prov:wasDerivedFrom": {"@id": "ex:concentration"}
+    ],
+    "prov:wasDerivedFrom": {"@id": "ex:concentration"}
+  },
+  "schema:name": "Validation of the analyte concentration in water sample 01",
+  "schema:description": "PROV-O master of the laboratory-measurement scenario: the Dagstuhl quantitative scenario, extended with illustrative sampling, instrument, reagent, tool and analyst. This dataset is the metadata; the validation result it is about is the data product.",
+  "schema:identifier": {
+    "@type": [
+      "schema:PropertyValue"
+    ],
+    "schema:propertyID": "example.org",
+    "schema:value": "https://example.org/cdif-prov/validationResult",
+    "schema:url": "https://example.org/cdif-prov/validationResult"
+  },
+  "schema:url": "https://example.org/cdif-prov/validationResult",
+  "schema:dateModified": "2026-11-05",
+  "schema:license": "https://creativecommons.org/licenses/by/4.0/",
+  "schema:subjectOf": {
+    "@id": "ex:validationMetadata-record",
+    "@type": [
+      "schema:Dataset"
+    ],
+    "schema:additionalType": [
+      {"@id": "dcat:CatalogRecord"}
+    ],
+    "schema:about": {"@id": "ex:validationMetadata"},
+    "dcterms:conformsTo": [
+      {"@id": "https://w3id.org/cdif/core/2.0"}
+    ]
+  }
 }

@@ -75,8 +75,8 @@ approaches do not carry them. See [cdifProv against the draft profile](#cdifprov
 
 |approach|file|how it was made|checked with|
 |-|-|-|-|
-|**PROV-O, qualified** (master)|[prov-o-qualified/cdif\_provenance\_quantitative.ttl](prov-o-qualified/cdif_provenance_quantitative.ttl)|hand-written: the Dagstuhl Turtle unchanged, plus the extensions|every term and domain/range against PROV-O; contains all 51 named triples and 10 blank nodes of the Dagstuhl source|
-|PROV-O, qualified, JSON-LD|[prov-o-qualified/cdif\_provenance\_quantitative.jsonld](prov-o-qualified/cdif_provenance_quantitative.jsonld)|generated from the master; one nested tree rooted at the final output, like `cdif\_provenance\_core.jsonld`|rdflib and pyld both give a graph isomorphic to the master (202 triples)|
+|**PROV-O, qualified** (master)|[prov-o-qualified/cdif\_provenance\_quantitative.ttl](prov-o-qualified/cdif_provenance_quantitative.ttl)|hand-written: the Dagstuhl Turtle unchanged, plus the extensions, and since 2026-12-03 its CDIF Core metadata: a `schema:Dataset` root, `ex:validationMetadata`, `schema:about` the final output, with its catalog record|every term and domain/range against PROV-O; contains all 51 named triples and 10 blank nodes of the Dagstuhl source|
+|PROV-O, qualified, JSON-LD|[prov-o-qualified/cdif\_provenance\_quantitative.jsonld](prov-o-qualified/cdif_provenance_quantitative.jsonld)|generated from the master; one nested tree rooted at the dataset, `ex:validationMetadata`, which is about the final output|rdflib and pyld both give a graph isomorphic to the master (239 triples)|
 |**PROV-O, plain relations**|[prov-o-unqualified/cdif\_provenance\_quantitative.ttl](prov-o-unqualified/cdif_provenance_quantitative.ttl)|generated: each qualified relation replaced by its plain form (`used`, `wasAssociatedWith`, `wasGeneratedBy` + `generatedAtTime`, `wasDerivedFrom`, `wasInvalidatedBy` + `invalidatedAtTime`)|terms; the loss is listed below|
 |**PROV-JSON**|[prov-json/cdif\_provenance\_quantitative.json](prov-json/cdif_provenance_quantitative.json)|generated with the `prov` Python package (3.3.0), then three fixes, see findings|read back with `prov` and compared: identical to the master except the `prov:Role` declarations|
 |**schema.org / cdifProv**|[cdifprov-schemaorg/cdif\_provenance\_quantitative.json](cdifprov-schemaorg/cdif_provenance_quantitative.json)|hand-written in this repo's conventions, corrected to pass validator.schema.org, then restructured onto the scenario conventions (2026-11-19, [SCENARIO\_lab\_measurement.md](SCENARIO_lab_measurement.md))|validator.schema.org, before the restructuring, see findings; `FrameAndValidate.py -v` against cdifProvenance 2.0 passes, with all 404 triples framed; `provenanceRules.shacl` conforms with no results; key count = triple count|
@@ -98,8 +98,8 @@ tree-shaped JSON-LD copy beside its source:
 
 |approach|JSON-LD tree|roots|
 |-|-|-|
-|PROV-O, qualified|[prov-o-qualified/cdif\_provenance\_quantitative.jsonld](prov-o-qualified/cdif_provenance_quantitative.jsonld)|1: `ex:validationResult`|
-|PROV-O, plain relations|[prov-o-unqualified/cdif\_provenance\_quantitative.jsonld](prov-o-unqualified/cdif_provenance_quantitative.jsonld)|1: `ex:validationResult`; the two plans are `prov:used` by their activities, in place of `hadPlan`|
+|PROV-O, qualified|[prov-o-qualified/cdif\_provenance\_quantitative.jsonld](prov-o-qualified/cdif_provenance_quantitative.jsonld)|1: `ex:validationMetadata`, the dataset, about `ex:validationResult`|
+|PROV-O, plain relations|[prov-o-unqualified/cdif\_provenance\_quantitative.jsonld](prov-o-unqualified/cdif_provenance_quantitative.jsonld)|1: `ex:validationMetadata`, as qualified; the two plans are `prov:used` by their activities, in place of `hadPlan`|
 |RO-Crate|[ro-crate/cdif\_provenance\_quantitative.jsonld](ro-crate/cdif_provenance_quantitative.jsonld)|1: the crate's root `schema:Dataset` (`./`), with the metadata descriptor nested under `@reverse`|
 |DDI-CDI|[ddi-cdi/cdif\_provenance\_quantitative.jsonld](ddi-cdi/cdif_provenance_quantitative.jsonld)|4: the agents (`ProcessingAgent\_performs\_Activity` points from agent to activity)|
 |P-Plan|[p-plan/cdif\_provenance\_quantitative.jsonld](p-plan/cdif_provenance_quantitative.jsonld)|20: each activity and entity of the run, with its step or variable, and the plan, nested inside|
@@ -109,10 +109,13 @@ tree-shaped JSON-LD copy beside its source:
 Each is generated from its source with [`tools/rdfToJsonLdTree.py`](../tools/rdfToJsonLdTree.py)
 (`python tools/rdfToJsonLdTree.py SRC OUT`; the RO-Crate also takes `--base http://rocrate.invalid/crate/`
 for its relative `@id`s; each plain PROV-O tree takes `--order-like` its qualified counterpart, so the two list keys and values in the same order, a qualified relation standing for its plain form, and each RO-Crate tree `--order-like` its cdifProv source in `cdifprov-schemaorg/`), which checks that rdflib and pyld both read the output back as a graph
-isomorphic to the source. The two master trees take `--root ex:validationResult`: since the run
-lists its steps (`dcterms:hasPart`, 2026-11-23) nothing points at it either, so without the option
-it would be a second root; with it, the run is nested under the validation step with `@reverse`. A node is described in full where it is first reached and is an `{"@id"}` reference after that;
-the root is the `schema:Dataset` when there is one, as in CDIF records (anything pointing at it that is not otherwise reached is nested under it with `@reverse`); otherwise roots are the nodes nothing else points at, largest tree first, in `@graph` when there are several. Only the RO-Crate has a Dataset; the PROV-O master's root `ex:validationResult` is untyped as to schema.org.
+isomorphic to the source. The two master trees are rooted on their dataset, `ex:validationMetadata`, which is
+`schema:about` the final output. The run lists its steps (`dcterms:hasPart`, 2026-11-23), and
+each step names the run in `dcterms:isPartOf`, so the tree reaches the run forward from the
+validation step, with no `@reverse`; framing on the dataset reaches it too, and keeps every
+triple. Until 2026-12-03 the masters had no dataset and their trees took
+`--root ex:validationResult`, with the run nested under the validation step by `@reverse`. A node is described in full where it is first reached and is an `{"@id"}` reference after that;
+the root is the `schema:Dataset` when there is one, as in CDIF records (anything pointing at it that is not otherwise reached is nested under it with `@reverse`); otherwise roots are the nodes nothing else points at, largest tree first, in `@graph` when there are several. Only the RO-Crate and the PROV-O master have a Dataset; the master's, `ex:validationMetadata`, was added on 2026-12-03 so that it meets CDIF Core.
 The number of roots is itself a comparison: the overlays point outward from the run's
 activities, entities or agents, so they do not form one record. Prefixes are the source's;
 datatyped literals keep their datatype (coerced in `@context`).
@@ -178,8 +181,8 @@ toward the root is laid out from the root's side, its arrowhead unchanged. Witho
 longest chain of arrows sets the layout, so a node that points into the record, such as its catalog
 record (`schema:about`), can come before the dataset; until 2026-11-29 each diagram was also drawn
 that way, beside a `.rooted.svg`, and only the rooted layout is kept. The two hand-written `quantitative.ttl`
-files have no `schema:Dataset`, so they are drawn with `--root ex:validationResult`, the final
-output, as their trees are. For example, the workflow:
+files are drawn from their dataset, `ex:validationMetadata`, as their trees are. Until 2026-12-03
+they had no `schema:Dataset` and were drawn from `ex:validationResult`, the final output. For example, the workflow:
 [qualified](prov-o-qualified/cdif_provenance_workflow.svg) starts at `ex:fes2FitResults`,
 then its generation by `ex:fes2Run`, then the run's steps.
 
