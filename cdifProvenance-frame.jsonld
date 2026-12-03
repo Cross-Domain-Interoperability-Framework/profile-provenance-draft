@@ -36,15 +36,7 @@
     "schema:license": {"@embed": "@always"},
     "schema:conditionsOfAccess": {"@embed": "@always"},
 
-    "schema:creator": {
-        "@embed": "@always",
-        "schema:affiliation": {
-            "@embed": "@always",
-            "schema:identifier": {"@embed": "@always"}
-        },
-        "schema:identifier": {"@embed": "@always"},
-        "schema:contactPoint": {"@embed": "@always"}
-    },
+    "schema:creator": {"@embed": "@always"},
 
     "schema:contributor": {
         "@embed": "@always",
