@@ -1,0 +1,89 @@
+# CDIF default provenance profile for PROV-O: SHACL shapes. DRAFT.
+#
+# The profile is plain (unqualified) PROV-O, with the CDIF typing added to it. These shapes check
+# only that typing, not PROV-O itself, so they apply just as well to qualified PROV-O, or to any
+# other RDF provenance (ProvONE, P-Plan, a Galaxy run) whose nodes carry the same typing:
+#
+#   - Each activity has a concept from the CDIF provenance activity vocabulary
+#     (https://w3id.org/cdif/concepts/provenance/activity/, and the CDIF GSBPM 5.2 concepts under
+#     https://w3id.org/cdif/concepts/GSBPM-5.2/activity/) in schema:additionalType.
+#   - A CDIF concept is never an rdf:type: rdf:type holds only classes whose definitions say what
+#     properties a node has.
+#   - A used thing that has a Wikidata kind term (instrument Q3099911, software Q7397, reagent
+#     Q2356542) has one. Plain PROV-O has no roles (prov:hadRole lives only on qualification nodes),
+#     so the kind term is what tells an instrument, software or reagent apart from an input.
+#   - A plan is used by an activity (prov:used, or prov:hadPlan in qualified PROV-O).
+#   - An entity with a generation time has a generating activity, stated from either side
+#     (prov:wasGeneratedBy, or the activity's prov:generated).
+#
+# Not checked yet: entity and agent types. CDIF has no vocabulary of generic entities or agents;
+# the Dagstuhl classes in vocabularies/PROV_Classes.ttl are a draft.
+#
+# The activity concept is checked by its namespace, not looked up in the vocabulary, so a concept
+# the vocabulary lacks passes. Use:
+#   pyshacl -s implementationTesting/cdifProvORules.shacl -f human <provenance.ttl>
+# Activities are found by rdf:type prov:Activity and by the PROV-O properties whose domain or range
+# is prov:Activity, so an activity typed only with a subclass is found too when it has one of those
+# properties (a ProvONE execution has its qualified usages). One with none of them, such as a P-Plan
+# p:Activity on its own, a SOSA observation or a DDI-CDI step, is not checked unless RDFS inference
+# over its ontology types it prov:Activity (pyshacl -i rdfs -e <ontology>).
+
+@prefix cdifpo: <https://w3id.org/cdif/provenance/prov-o/shapes#> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix schema: <http://schema.org/> .
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix wd:     <https://www.wikidata.org/entity/> .
+
+cdifpo:ActivityConceptShape a sh:NodeShape ;
+    sh:targetClass prov:Activity ;
+    sh:targetSubjectsOf prov:used, prov:wasAssociatedWith, prov:generated, prov:invalidated,
+        prov:startedAtTime, prov:endedAtTime, prov:wasInformedBy, prov:wasStartedBy, prov:wasEndedBy,
+        prov:qualifiedUsage, prov:qualifiedAssociation ;
+    sh:targetObjectsOf prov:wasGeneratedBy, prov:wasInvalidatedBy, prov:wasInformedBy ;
+    sh:property [
+        sh:path schema:additionalType ;
+        sh:qualifiedValueShape [
+            sh:nodeKind sh:IRI ;
+            sh:pattern "^https://w3id\\.org/cdif/concepts/(provenance|GSBPM-5\\.2)/activity/[^/]+$" ] ;
+        sh:qualifiedMinCount 1 ;
+        sh:severity sh:Violation ;
+        sh:message "An activity needs a concept from the CDIF provenance activity vocabulary in schema:additionalType." ] .
+
+cdifpo:ConceptNotClassShape a sh:NodeShape ;
+    sh:targetSubjectsOf rdf:type, prov:type ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:not [ sh:pattern "^https://w3id\\.org/cdif/concepts/" ] ;
+        sh:severity sh:Violation ;
+        sh:message "A CDIF concept is not a class: give it in schema:additionalType, not rdf:type." ] ;
+    sh:property [
+        sh:path prov:type ;
+        sh:not [ sh:pattern "^https://w3id\\.org/cdif/concepts/" ] ;
+        sh:severity sh:Warning ;
+        sh:message "Give a CDIF concept in schema:additionalType, which CDIF consumers read, not prov:type." ] .
+
+cdifpo:OneKindShape a sh:NodeShape ;
+    sh:targetSubjectsOf schema:additionalType ;
+    sh:property [
+        sh:path schema:additionalType ;
+        sh:qualifiedValueShape [ sh:in ( wd:Q3099911 wd:Q7397 wd:Q2356542 ) ] ;
+        sh:qualifiedMaxCount 1 ;
+        sh:severity sh:Violation ;
+        sh:message "A used thing has at most one Wikidata kind term: instrument (Q3099911), software (Q7397) or reagent (Q2356542)." ] .
+
+cdifpo:PlanUsedShape a sh:NodeShape ;
+    sh:targetClass prov:Plan ;
+    sh:property [
+        sh:path [ sh:alternativePath ( [ sh:inversePath prov:used ] [ sh:inversePath prov:hadPlan ] ) ] ;
+        sh:minCount 1 ;
+        sh:severity sh:Warning ;
+        sh:message "Nothing links to this plan: an activity should prov:used it (or prov:hadPlan it in qualified PROV-O)." ] .
+
+cdifpo:GeneratedByShape a sh:NodeShape ;
+    sh:targetSubjectsOf prov:generatedAtTime ;
+    sh:property [
+        sh:path [ sh:alternativePath ( prov:wasGeneratedBy [ sh:inversePath prov:generated ] ) ] ;
+        sh:minCount 1 ;
+        sh:severity sh:Warning ;
+        sh:message "An entity with a generation time should name the activity that generated it." ] .

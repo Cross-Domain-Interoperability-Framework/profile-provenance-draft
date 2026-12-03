@@ -7,7 +7,6 @@
     "prov": "http://www.w3.org/ns/prov#",
     "schema": "http://schema.org/",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
-    "prov:atTime": {"@type": "xsd:dateTime"},
     "prov:endedAtTime": {"@type": "xsd:dateTime"},
     "prov:startedAtTime": {"@type": "xsd:dateTime"}
   },
@@ -109,51 +108,62 @@
             ]
           },
           "prov:entity": {
-            "@id": "ex:codingUncertainty",
+            "@id": "ex:theme01",
             "@type": [
               "prov:Entity",
               "schema:Thing"
             ],
-            "schema:additionalProperty": [
-              {
-                "@type": [
-                  "schema:PropertyValue"
-                ],
-                "schema:name": "Inter-coder agreement (Cohen's kappa)",
-                "schema:propertyID": "Cohen's kappa",
-                "schema:value": 0.78
-              }
-            ],
-            "schema:name": "Coding uncertainty",
+            "schema:name": "Theme 01",
             "schema:additionalType": [
-              {"@id": "ex:UncertaintyObject"}
+              {"@id": "ex:Finding"},
+              {"@id": "ex:Theme"}
             ],
-            "schema:description": "Agreement between the first coding and an independent second coding.",
+            "schema:description": "A theme inferred from the code assignments.",
             "prov:qualifiedGeneration": {
               "@type": [
                 "prov:Generation"
               ],
               "prov:activity": {
-                "@id": "ex:codingAssessment",
+                "@id": "ex:themeDevelopment",
                 "@type": [
                   "prov:Activity"
                 ],
                 "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
-                "schema:name": "Coding uncertainty assessment",
+                "schema:name": "Theme development",
                 "schema:additionalType": [
-                  {"@id": "ex:Assessment"},
-                  {"@id": "ex:UncertaintyAssessment"},
-                  {"@id": "cdifact:QualityControlData"}
+                  {"@id": "ex:Inference"},
+                  {"@id": "ex:ThematicSynthesis"},
+                  {"@id": "cdifact:Analysis"}
                 ],
-                "schema:description": "A second researcher coded the segment independently, and the two codings were compared.",
-                "prov:generated": {"@id": "ex:codingUncertainty"},
+                "schema:description": "The code assignments were synthesized into a theme, following the analytical framework.",
+                "prov:generated": {"@id": "ex:theme01"},
                 "prov:qualifiedAssociation": {
                   "@type": [
                     "prov:Association"
                   ],
-                  "prov:agent": {"@id": "ex:researcherB"},
+                  "prov:agent": {
+                    "@id": "ex:researcherA",
+                    "@type": [
+                      "schema:Person",
+                      "prov:Person"
+                    ],
+                    "schema:name": "Researcher A",
+                    "schema:contactPoint": {
+                      "@type": [
+                        "schema:ContactPoint"
+                      ],
+                      "schema:email": "researcher.a@example.org"
+                    }
+                  },
+                  "prov:hadPlan": {
+                    "@id": "ex:analyticalFramework",
+                    "@type": [
+                      "prov:Entity",
+                      "prov:Plan"
+                    ]
+                  },
                   "prov:hadRole": {
-                    "@id": "ex:Assessor",
+                    "@id": "ex:Analyst",
                     "@type": [
                       "prov:Role"
                     ]
@@ -208,20 +218,7 @@
                           "@type": [
                             "prov:Association"
                           ],
-                          "prov:agent": {
-                            "@id": "ex:researcherA",
-                            "@type": [
-                              "schema:Person",
-                              "prov:Person"
-                            ],
-                            "schema:name": "Researcher A",
-                            "schema:contactPoint": {
-                              "@type": [
-                                "schema:ContactPoint"
-                              ],
-                              "schema:email": "researcher.a@example.org"
-                            }
-                          },
+                          "prov:agent": {"@id": "ex:researcherA"},
                           "prov:hadPlan": {
                             "@id": "ex:codebookV2",
                             "@type": [
@@ -310,8 +307,7 @@
                                 },
                                 "prov:endedAtTime": "2026-11-05T09:10:00+00:00",
                                 "prov:startedAtTime": "2026-11-05T09:00:00+00:00"
-                              },
-                              "prov:atTime": "2026-11-05T09:10:00+00:00"
+                              }
                             }
                           }
                         }
@@ -329,49 +325,51 @@
           ],
           "prov:hadRole": {"@id": "ex:InputData"},
           "prov:entity": {
-            "@id": "ex:theme01",
+            "@id": "ex:codingUncertainty",
             "@type": [
               "prov:Entity",
               "schema:Thing"
             ],
-            "schema:name": "Theme 01",
-            "schema:additionalType": [
-              {"@id": "ex:Finding"},
-              {"@id": "ex:Theme"}
+            "schema:additionalProperty": [
+              {
+                "@type": [
+                  "schema:PropertyValue"
+                ],
+                "schema:name": "Inter-coder agreement (Cohen's kappa)",
+                "schema:propertyID": "Cohen's kappa",
+                "schema:value": 0.78
+              }
             ],
-            "schema:description": "A theme inferred from the code assignments.",
+            "schema:name": "Coding uncertainty",
+            "schema:additionalType": [
+              {"@id": "ex:UncertaintyObject"}
+            ],
+            "schema:description": "Agreement between the first coding and an independent second coding.",
             "prov:qualifiedGeneration": {
               "@type": [
                 "prov:Generation"
               ],
               "prov:activity": {
-                "@id": "ex:themeDevelopment",
+                "@id": "ex:codingAssessment",
                 "@type": [
                   "prov:Activity"
                 ],
                 "schema:actionStatus": {"@id": "schema:CompletedActionStatus"},
-                "schema:name": "Theme development",
+                "schema:name": "Coding uncertainty assessment",
                 "schema:additionalType": [
-                  {"@id": "ex:Inference"},
-                  {"@id": "ex:ThematicSynthesis"},
-                  {"@id": "cdifact:Analysis"}
+                  {"@id": "ex:Assessment"},
+                  {"@id": "ex:UncertaintyAssessment"},
+                  {"@id": "cdifact:QualityControlData"}
                 ],
-                "schema:description": "The code assignments were synthesized into a theme, following the analytical framework.",
-                "prov:generated": {"@id": "ex:theme01"},
+                "schema:description": "A second researcher coded the segment independently, and the two codings were compared.",
+                "prov:generated": {"@id": "ex:codingUncertainty"},
                 "prov:qualifiedAssociation": {
                   "@type": [
                     "prov:Association"
                   ],
-                  "prov:agent": {"@id": "ex:researcherA"},
-                  "prov:hadPlan": {
-                    "@id": "ex:analyticalFramework",
-                    "@type": [
-                      "prov:Entity",
-                      "prov:Plan"
-                    ]
-                  },
+                  "prov:agent": {"@id": "ex:researcherB"},
                   "prov:hadRole": {
-                    "@id": "ex:Analyst",
+                    "@id": "ex:Assessor",
                     "@type": [
                       "prov:Role"
                     ]

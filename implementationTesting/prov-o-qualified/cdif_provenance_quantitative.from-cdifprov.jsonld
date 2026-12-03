@@ -7,7 +7,6 @@
     "prov": "http://www.w3.org/ns/prov#",
     "schema": "http://schema.org/",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
-    "prov:atTime": {"@type": "xsd:dateTime"},
     "prov:endedAtTime": {"@type": "xsd:dateTime"},
     "prov:startedAtTime": {"@type": "xsd:dateTime"}
   },
@@ -193,8 +192,7 @@
                 }
               },
               "prov:generated": {"@id": "ex:waterSample01"}
-            },
-            "prov:atTime": "2026-11-04T08:15:00+00:00"
+            }
           }
         },
         "prov:hadRole": {"@id": "ex:InputData"}
@@ -246,6 +244,29 @@
                 "prov:Usage"
               ],
               "prov:entity": {
+                "@id": "ex:calibrationStandards01",
+                "@type": [
+                  "prov:Entity",
+                  "schema:ChemicalSubstance",
+                  "schema:Thing"
+                ],
+                "schema:additionalType": [
+                  {"@id": "https://www.wikidata.org/entity/Q2356542"}
+                ],
+                "schema:name": "Certified calibration standards, 0-2 mg/L, lot CS-0042"
+              },
+              "prov:hadRole": {
+                "@id": "ex:Reagent",
+                "@type": [
+                  "prov:Role"
+                ]
+              }
+            },
+            {
+              "@type": [
+                "prov:Usage"
+              ],
+              "prov:entity": {
                 "@id": "ex:spectrophotometer01",
                 "@type": [
                   "prov:Entity",
@@ -269,18 +290,18 @@
                     "@type": [
                       "schema:PropertyValue"
                     ],
-                    "schema:name": "Spectral bandwidth",
-                    "schema:propertyID": "spectral bandwidth",
-                    "schema:value": 2,
+                    "schema:name": "Measurement wavelength",
+                    "schema:propertyID": "measurement wavelength",
+                    "schema:value": 540,
                     "schema:unitText": "nm"
                   },
                   {
                     "@type": [
                       "schema:PropertyValue"
                     ],
-                    "schema:name": "Measurement wavelength",
-                    "schema:propertyID": "measurement wavelength",
-                    "schema:value": 540,
+                    "schema:name": "Spectral bandwidth",
+                    "schema:propertyID": "spectral bandwidth",
+                    "schema:value": 2,
                     "schema:unitText": "nm"
                   }
                 ],
@@ -303,13 +324,13 @@
                     "@type": [
                       "schema:Thing"
                     ],
-                    "schema:name": "Grating monochromator"
+                    "schema:name": "Silicon photodiode detector"
                   },
                   {
                     "@type": [
                       "schema:Thing"
                     ],
-                    "schema:name": "Silicon photodiode detector"
+                    "schema:name": "Grating monochromator"
                   }
                 ],
                 "schema:manufacturer": {
@@ -332,29 +353,6 @@
                   "prov:Role"
                 ]
               }
-            },
-            {
-              "@type": [
-                "prov:Usage"
-              ],
-              "prov:entity": {
-                "@id": "ex:calibrationStandards01",
-                "@type": [
-                  "prov:Entity",
-                  "schema:ChemicalSubstance",
-                  "schema:Thing"
-                ],
-                "schema:additionalType": [
-                  {"@id": "https://www.wikidata.org/entity/Q2356542"}
-                ],
-                "schema:name": "Certified calibration standards, 0-2 mg/L, lot CS-0042"
-              },
-              "prov:hadRole": {
-                "@id": "ex:Reagent",
-                "@type": [
-                  "prov:Role"
-                ]
-              }
             }
           ],
           "prov:startedAtTime": "2026-11-05T09:40:00+00:00",
@@ -372,8 +370,7 @@
               "@type": [
                 "prov:Generation"
               ],
-              "prov:activity": {"@id": "ex:instrumentCalibration01"},
-              "prov:atTime": "2026-11-05T10:05:00+00:00"
+              "prov:activity": {"@id": "ex:instrumentCalibration01"}
             },
             "schema:encodingFormat": "text/csv"
           }
@@ -423,6 +420,18 @@
               "@type": [
                 "prov:Association"
               ],
+              "prov:agent": {"@id": "ex:laboratory01"},
+              "prov:hadRole": {
+                "@id": "ex:HostingInstitution",
+                "@type": [
+                  "prov:Role"
+                ]
+              }
+            },
+            {
+              "@type": [
+                "prov:Association"
+              ],
               "prov:agent": {"@id": "ex:analyst01"},
               "prov:hadRole": {"@id": "ex:DataCollector"},
               "prov:hadPlan": {
@@ -432,21 +441,27 @@
                   "prov:Plan"
                 ]
               }
-            },
-            {
-              "@type": [
-                "prov:Association"
-              ],
-              "prov:agent": {"@id": "ex:laboratory01"},
-              "prov:hadRole": {
-                "@id": "ex:HostingInstitution",
-                "@type": [
-                  "prov:Role"
-                ]
-              }
             }
           ],
           "prov:qualifiedUsage": [
+            {
+              "@type": [
+                "prov:Usage"
+              ],
+              "prov:entity": {
+                "@id": "ex:colourReagent01",
+                "@type": [
+                  "prov:Entity",
+                  "schema:ChemicalSubstance",
+                  "schema:Thing"
+                ],
+                "schema:additionalType": [
+                  {"@id": "https://www.wikidata.org/entity/Q2356542"}
+                ],
+                "schema:name": "Colour-forming reagent, 2 mL"
+              },
+              "prov:hadRole": {"@id": "ex:Reagent"}
+            },
             {
               "@type": [
                 "prov:Usage"
@@ -478,24 +493,6 @@
               ],
               "prov:entity": {"@id": "ex:waterSample01"},
               "prov:hadRole": {"@id": "ex:InputData"}
-            },
-            {
-              "@type": [
-                "prov:Usage"
-              ],
-              "prov:entity": {
-                "@id": "ex:colourReagent01",
-                "@type": [
-                  "prov:Entity",
-                  "schema:ChemicalSubstance",
-                  "schema:Thing"
-                ],
-                "schema:additionalType": [
-                  {"@id": "https://www.wikidata.org/entity/Q2356542"}
-                ],
-                "schema:name": "Colour-forming reagent, 2 mL"
-              },
-              "prov:hadRole": {"@id": "ex:Reagent"}
             }
           ],
           "prov:startedAtTime": "2026-11-05T10:18:00+00:00",
@@ -532,8 +529,7 @@
               "@type": [
                 "prov:Generation"
               ],
-              "prov:activity": {"@id": "ex:absorbanceMeasurement"},
-              "prov:atTime": "2026-11-05T10:19:00+00:00"
+              "prov:activity": {"@id": "ex:absorbanceMeasurement"}
             },
             "schema:about": {"@id": "ex:waterSample01"},
             "schema:encodingFormat": "text/csv"
@@ -595,6 +591,13 @@
               "@type": [
                 "prov:Usage"
               ],
+              "prov:entity": {"@id": "ex:absorbanceSource"},
+              "prov:hadRole": {"@id": "ex:InputData"}
+            },
+            {
+              "@type": [
+                "prov:Usage"
+              ],
               "prov:entity": {
                 "@id": "ex:analysisSoftware",
                 "@type": [
@@ -615,13 +618,6 @@
                   "prov:Role"
                 ]
               }
-            },
-            {
-              "@type": [
-                "prov:Usage"
-              ],
-              "prov:entity": {"@id": "ex:absorbanceSource"},
-              "prov:hadRole": {"@id": "ex:InputData"}
             }
           ],
           "prov:startedAtTime": "2026-11-05T10:21:00+00:00",
@@ -638,8 +634,7 @@
               "@type": [
                 "prov:Generation"
               ],
-              "prov:activity": {"@id": "ex:blankCorrection"},
-              "prov:atTime": "2026-11-05T10:21:04+00:00"
+              "prov:activity": {"@id": "ex:blankCorrection"}
             },
             "schema:encodingFormat": "text/csv"
           }
@@ -675,8 +670,8 @@
               "@type": [
                 "prov:Usage"
               ],
-              "prov:entity": {"@id": "ex:analysisSoftware"},
-              "prov:hadRole": {"@id": "ex:Software"}
+              "prov:entity": {"@id": "ex:correctedAbsorbance"},
+              "prov:hadRole": {"@id": "ex:InputData"}
             },
             {
               "@type": [
@@ -689,8 +684,8 @@
               "@type": [
                 "prov:Usage"
               ],
-              "prov:entity": {"@id": "ex:correctedAbsorbance"},
-              "prov:hadRole": {"@id": "ex:InputData"}
+              "prov:entity": {"@id": "ex:analysisSoftware"},
+              "prov:hadRole": {"@id": "ex:Software"}
             }
           ],
           "prov:startedAtTime": "2026-11-05T10:23:14+00:00",
@@ -707,8 +702,7 @@
               "@type": [
                 "prov:Generation"
               ],
-              "prov:activity": {"@id": "ex:calibrationDerivation"},
-              "prov:atTime": "2026-11-05T10:23:18+00:00"
+              "prov:activity": {"@id": "ex:calibrationDerivation"}
             },
             "schema:about": {"@id": "ex:waterSample01"},
             "schema:encodingFormat": "text/csv"
@@ -718,18 +712,9 @@
               "@type": [
                 "schema:PropertyValue"
               ],
-              "schema:name": "Limit of detection",
-              "schema:propertyID": "limit of detection",
-              "schema:value": 0.02,
-              "schema:unitText": "mg/L"
-            },
-            {
-              "@type": [
-                "schema:PropertyValue"
-              ],
-              "schema:name": "Treatment of values below the limit of detection",
-              "schema:propertyID": "treatment of values below the limit of detection",
-              "schema:value": "Reported as '<0.02'; no value substituted."
+              "schema:name": "Calibration intercept",
+              "schema:propertyID": "calibration intercept",
+              "schema:value": 0.003
             },
             {
               "@type": [
@@ -744,9 +729,18 @@
               "@type": [
                 "schema:PropertyValue"
               ],
-              "schema:name": "Calibration intercept",
-              "schema:propertyID": "calibration intercept",
-              "schema:value": 0.003
+              "schema:name": "Treatment of values below the limit of detection",
+              "schema:propertyID": "treatment of values below the limit of detection",
+              "schema:value": "Reported as '<0.02'; no value substituted."
+            },
+            {
+              "@type": [
+                "schema:PropertyValue"
+              ],
+              "schema:name": "Limit of detection",
+              "schema:propertyID": "limit of detection",
+              "schema:value": 0.02,
+              "schema:unitText": "mg/L"
             }
           ]
         },
@@ -780,15 +774,15 @@
               "@type": [
                 "prov:Usage"
               ],
-              "prov:entity": {"@id": "ex:analysisSoftware"},
-              "prov:hadRole": {"@id": "ex:Software"}
+              "prov:entity": {"@id": "ex:concentration"},
+              "prov:hadRole": {"@id": "ex:InputData"}
             },
             {
               "@type": [
                 "prov:Usage"
               ],
-              "prov:entity": {"@id": "ex:concentration"},
-              "prov:hadRole": {"@id": "ex:InputData"}
+              "prov:entity": {"@id": "ex:analysisSoftware"},
+              "prov:hadRole": {"@id": "ex:Software"}
             }
           ],
           "schema:description": "Combined standard uncertainty of the concentration from calibration, repeatability and volume contributions.",

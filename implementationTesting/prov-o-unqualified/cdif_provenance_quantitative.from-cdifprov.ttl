@@ -27,15 +27,15 @@ ex:waterSampling01 a prov:Activity ;
 ex:absorbanceMeasurement a prov:Activity ;
     schema1:actionStatus schema1:CompletedActionStatus ;
     schema1:additionalProperty [ a schema1:PropertyValue ;
-            schema1:name "Colour development time" ;
-            schema1:propertyID "colour development time" ;
-            schema1:unitText "min" ;
-            schema1:value 10 ],
-        [ a schema1:PropertyValue ;
             schema1:name "Cuvette path length" ;
             schema1:propertyID "cuvette path length" ;
             schema1:unitText "cm" ;
-            schema1:value 1 ] ;
+            schema1:value 1 ],
+        [ a schema1:PropertyValue ;
+            schema1:name "Colour development time" ;
+            schema1:propertyID "colour development time" ;
+            schema1:unitText "min" ;
+            schema1:value 10 ] ;
     schema1:additionalType cdifact:Measurement ;
     schema1:description "Colour reagent added to an aliquot of the sample; absorbance read at 540 nm against a reagent blank." ;
     schema1:identifier "MEAS-2026-11-05-002" ;
@@ -98,6 +98,11 @@ ex:calibrationDerivation a prov:Activity ;
             schema1:propertyID "treatment of values below the limit of detection" ;
             schema1:value "Reported as '<0.02'; no value substituted." ],
         [ a schema1:PropertyValue ;
+            schema1:name "Limit of detection" ;
+            schema1:propertyID "limit of detection" ;
+            schema1:unitText "mg/L" ;
+            schema1:value 2e-02 ],
+        [ a schema1:PropertyValue ;
             schema1:name "Calibration intercept" ;
             schema1:propertyID "calibration intercept" ;
             schema1:value 3e-03 ],
@@ -105,12 +110,7 @@ ex:calibrationDerivation a prov:Activity ;
             schema1:name "Calibration slope" ;
             schema1:propertyID "calibration slope" ;
             schema1:unitText "L/mg" ;
-            schema1:value 4.12e-01 ],
-        [ a schema1:PropertyValue ;
-            schema1:name "Limit of detection" ;
-            schema1:propertyID "limit of detection" ;
-            schema1:unitText "mg/L" ;
-            schema1:value 2e-02 ] ;
+            schema1:value 4.12e-01 ] ;
     schema1:additionalType cdifact:VariableAndUnitDerivation ;
     schema1:description "Concentration computed from corrected absorbance with the calibration curve." ;
     schema1:name "Calibration-based derivation" ;
@@ -249,16 +249,14 @@ ex:absorbanceSource a schema1:CreativeWork,
     schema1:description "Raw absorbance readings of the sample and the reagent blank." ;
     schema1:encodingFormat "text/csv" ;
     schema1:name "Absorbance data" ;
-    schema1:url "https://example.org/cdif-prov/data/absorbance.csv" ;
-    prov:generatedAtTime "2026-11-05T10:19:00+00:00"^^xsd:dateTime .
+    schema1:url "https://example.org/cdif-prov/data/absorbance.csv" .
 
 ex:calibrationCurve a schema1:CreativeWork,
         prov:Entity ;
     schema1:description "Linear fit of absorbance against standard concentration." ;
     schema1:encodingFormat "text/csv" ;
     schema1:name "Calibration curve" ;
-    schema1:url "https://example.org/cdif-prov/data/calibration-curve.csv" ;
-    prov:generatedAtTime "2026-11-05T10:05:00+00:00"^^xsd:dateTime .
+    schema1:url "https://example.org/cdif-prov/data/calibration-curve.csv" .
 
 ex:concentrationUncertainty a schema1:CreativeWork,
         prov:Entity ;
@@ -270,32 +268,31 @@ ex:correctedAbsorbance a schema1:CreativeWork,
         prov:Entity ;
     schema1:encodingFormat "text/csv" ;
     schema1:name "Blank-corrected absorbance" ;
-    schema1:url "https://example.org/cdif-prov/data/corrected-absorbance.csv" ;
-    prov:generatedAtTime "2026-11-05T10:21:04+00:00"^^xsd:dateTime .
+    schema1:url "https://example.org/cdif-prov/data/corrected-absorbance.csv" .
 
 ex:spectrophotometer01 a schema1:Product,
         schema1:Thing,
         prov:Entity ;
     schema1:additionalProperty [ a schema1:PropertyValue ;
-            schema1:name "Measurement wavelength" ;
-            schema1:propertyID "measurement wavelength" ;
-            schema1:unitText "nm" ;
-            schema1:value 540 ],
-        [ a schema1:PropertyValue ;
             schema1:name "Spectral bandwidth" ;
             schema1:propertyID "spectral bandwidth" ;
             schema1:unitText "nm" ;
-            schema1:value 2 ] ;
+            schema1:value 2 ],
+        [ a schema1:PropertyValue ;
+            schema1:name "Measurement wavelength" ;
+            schema1:propertyID "measurement wavelength" ;
+            schema1:unitText "nm" ;
+            schema1:value 540 ] ;
     schema1:additionalType <https://www.wikidata.org/entity/Q3099911> ;
     schema1:category [ a schema1:DefinedTerm ;
             schema1:name "UV-Vis spectrophotometer" ] ;
     schema1:description "Double-beam UV-Vis spectrophotometer, 190-1100 nm." ;
     schema1:hasPart [ a schema1:Thing ;
+            schema1:name "Deuterium and tungsten lamps" ],
+        [ a schema1:Thing ;
             schema1:name "Grating monochromator" ],
         [ a schema1:Thing ;
-            schema1:name "Silicon photodiode detector" ],
-        [ a schema1:Thing ;
-            schema1:name "Deuterium and tungsten lamps" ] ;
+            schema1:name "Silicon photodiode detector" ] ;
     schema1:identifier [ a schema1:PropertyValue ;
             schema1:propertyID "manufacturer serial number" ;
             schema1:value "SN-000123" ] ;
@@ -311,8 +308,7 @@ ex:concentration a schema1:CreativeWork,
     schema1:about ex:waterSample01 ;
     schema1:encodingFormat "text/csv" ;
     schema1:name "Analyte concentration" ;
-    schema1:url "https://example.org/cdif-prov/data/concentration.csv" ;
-    prov:generatedAtTime "2026-11-05T10:23:18+00:00"^^xsd:dateTime .
+    schema1:url "https://example.org/cdif-prov/data/concentration.csv" .
 
 ex:laboratory01 a schema1:Organization,
         prov:Organization ;
@@ -332,8 +328,7 @@ ex:analysisSoftware a schema1:SoftwareApplication,
 ex:waterSample01 a schema1:Thing,
         prov:Entity ;
     schema1:description "500 mL surface water, filtered at 0.45 µm, kept at 4 °C until analysis." ;
-    schema1:name "Filtered water sample" ;
-    prov:generatedAtTime "2026-11-04T08:15:00+00:00"^^xsd:dateTime .
+    schema1:name "Filtered water sample" .
 
 ex:analyst01 a schema1:Person,
         prov:Person ;

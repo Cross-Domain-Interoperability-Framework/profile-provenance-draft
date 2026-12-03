@@ -8,7 +8,6 @@
     "prov": "http://www.w3.org/ns/prov#",
     "schema": "http://schema.org/",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
-    "prov:atTime": {"@type": "xsd:dateTime"},
     "prov:endedAtTime": {"@type": "xsd:dateTime"},
     "prov:startedAtTime": {"@type": "xsd:dateTime"}
   },
@@ -93,8 +92,7 @@
           "@type": [
             "prov:Generation"
           ],
-          "prov:activity": {"@id": "ex:bennuPyGCMSRun"},
-          "prov:atTime": "2023-11-21T23:59:59+00:00"
+          "prov:activity": {"@id": "ex:bennuPyGCMSRun"}
         }
       },
       "dcterms:hasPart": [
@@ -139,6 +137,13 @@
               "@type": [
                 "prov:Usage"
               ],
+              "prov:entity": {"@id": "ex:OREX-803003-0"},
+              "prov:hadRole": {"@id": "ex:InputData"}
+            },
+            {
+              "@type": [
+                "prov:Usage"
+              ],
               "prov:entity": {
                 "@id": "ex:quartzTubes",
                 "@type": [
@@ -175,13 +180,6 @@
                 ]
               },
               "prov:hadRole": {"@id": "ex:Instrument"}
-            },
-            {
-              "@type": [
-                "prov:Usage"
-              ],
-              "prov:entity": {"@id": "ex:OREX-803003-0"},
-              "prov:hadRole": {"@id": "ex:InputData"}
             }
           ],
           "prov:generated": {
@@ -216,15 +214,6 @@
               "@type": [
                 "schema:PropertyValue"
               ],
-              "schema:name": "Transfer line temperature",
-              "schema:propertyID": {"@id": "ex:param_transferLineTemp"},
-              "schema:unitText": "°C",
-              "schema:value": 300
-            },
-            {
-              "@type": [
-                "schema:PropertyValue"
-              ],
               "schema:name": "Target temperature",
               "schema:propertyID": {"@id": "ex:param_pyrolysisTemp"},
               "schema:unitText": "°C",
@@ -238,6 +227,15 @@
               "schema:propertyID": {"@id": "ex:param_pyrolysisRate"},
               "schema:unitText": "°C/ms",
               "schema:value": 10
+            },
+            {
+              "@type": [
+                "schema:PropertyValue"
+              ],
+              "schema:name": "Transfer line temperature",
+              "schema:propertyID": {"@id": "ex:param_transferLineTemp"},
+              "schema:unitText": "°C",
+              "schema:value": 300
             }
           ],
           "schema:additionalType": [
@@ -262,20 +260,6 @@
               "@type": [
                 "prov:Usage"
               ],
-              "prov:entity": {"@id": "ex:pyrolysisOven"},
-              "prov:hadRole": {"@id": "ex:Instrument"}
-            },
-            {
-              "@type": [
-                "prov:Usage"
-              ],
-              "prov:entity": {"@id": "ex:bennuPreparedSample"},
-              "prov:hadRole": {"@id": "ex:InputData"}
-            },
-            {
-              "@type": [
-                "prov:Usage"
-              ],
               "prov:entity": {
                 "@id": "ex:helium",
                 "@type": [
@@ -294,6 +278,20 @@
                   "prov:Role"
                 ]
               }
+            },
+            {
+              "@type": [
+                "prov:Usage"
+              ],
+              "prov:entity": {"@id": "ex:bennuPreparedSample"},
+              "prov:hadRole": {"@id": "ex:InputData"}
+            },
+            {
+              "@type": [
+                "prov:Usage"
+              ],
+              "prov:entity": {"@id": "ex:pyrolysisOven"},
+              "prov:hadRole": {"@id": "ex:Instrument"}
             }
           ],
           "prov:generated": {
@@ -328,15 +326,6 @@
               "@type": [
                 "schema:PropertyValue"
               ],
-              "schema:name": "Carrier gas flow",
-              "schema:propertyID": {"@id": "ex:param_carrierGasFlow"},
-              "schema:unitText": "mL/min",
-              "schema:value": 1.5
-            },
-            {
-              "@type": [
-                "schema:PropertyValue"
-              ],
               "schema:name": "Inlet temperature",
               "schema:propertyID": {"@id": "ex:param_inletTemp"},
               "schema:unitText": "°C",
@@ -349,6 +338,15 @@
               "schema:name": "Column",
               "schema:propertyID": {"@id": "ex:param_columnType"},
               "schema:value": "Rtx-5ms, 30 m × 0.250 mm × 0.50 µm + 5 m guard"
+            },
+            {
+              "@type": [
+                "schema:PropertyValue"
+              ],
+              "schema:name": "Carrier gas flow",
+              "schema:propertyID": {"@id": "ex:param_carrierGasFlow"},
+              "schema:unitText": "mL/min",
+              "schema:value": 1.5
             },
             {
               "@type": [
@@ -381,6 +379,20 @@
               "@type": [
                 "prov:Usage"
               ],
+              "prov:entity": {"@id": "ex:bennuPyrolysisProducts"},
+              "prov:hadRole": {"@id": "ex:InputData"}
+            },
+            {
+              "@type": [
+                "prov:Usage"
+              ],
+              "prov:entity": {"@id": "ex:helium"},
+              "prov:hadRole": {"@id": "ex:Reagent"}
+            },
+            {
+              "@type": [
+                "prov:Usage"
+              ],
               "prov:entity": {
                 "@id": "ex:gasChromatograph",
                 "@type": [
@@ -394,20 +406,6 @@
                 ]
               },
               "prov:hadRole": {"@id": "ex:Instrument"}
-            },
-            {
-              "@type": [
-                "prov:Usage"
-              ],
-              "prov:entity": {"@id": "ex:bennuPyrolysisProducts"},
-              "prov:hadRole": {"@id": "ex:InputData"}
-            },
-            {
-              "@type": [
-                "prov:Usage"
-              ],
-              "prov:entity": {"@id": "ex:helium"},
-              "prov:hadRole": {"@id": "ex:Reagent"}
             }
           ],
           "prov:generated": {
@@ -460,6 +458,14 @@
               "@type": [
                 "schema:PropertyValue"
               ],
+              "schema:name": "Ionization mode",
+              "schema:propertyID": {"@id": "ex:param_ionizationMode"},
+              "schema:value": "electron ionization (EI), positive polarity"
+            },
+            {
+              "@type": [
+                "schema:PropertyValue"
+              ],
               "schema:name": "MRM target compounds",
               "schema:propertyID": {"@id": "ex:param_mrmCompoundCount"},
               "schema:value": 38
@@ -471,14 +477,6 @@
               "schema:name": "Full scan range",
               "schema:propertyID": {"@id": "ex:param_scanRange"},
               "schema:value": "m/z 50–500"
-            },
-            {
-              "@type": [
-                "schema:PropertyValue"
-              ],
-              "schema:name": "Ionization mode",
-              "schema:propertyID": {"@id": "ex:param_ionizationMode"},
-              "schema:value": "electron ionization (EI), positive polarity"
             }
           ],
           "schema:additionalType": [
@@ -531,8 +529,7 @@
       ],
       "prov:endedAtTime": "2023-11-21T23:59:59+00:00",
       "prov:startedAtTime": "2023-11-21T00:00:00+00:00"
-    },
-    "prov:atTime": "2023-11-21T23:59:59+00:00"
+    }
   },
   "schema:dateModified": "2023-11-21",
   "schema:identifier": {

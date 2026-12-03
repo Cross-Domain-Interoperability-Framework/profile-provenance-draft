@@ -9,7 +9,6 @@
     "schema": "http://schema.org/",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
     "prov:endedAtTime": {"@type": "xsd:dateTime"},
-    "prov:generatedAtTime": {"@type": "xsd:dateTime"},
     "prov:startedAtTime": {"@type": "xsd:dateTime"}
   },
   "@id": "ex:olivineKilaueaIki",
@@ -56,15 +55,6 @@
           "@type": [
             "schema:PropertyValue"
           ],
-          "schema:name": "Accelerating voltage",
-          "schema:propertyID": "accelerating voltage",
-          "schema:unitText": "kV",
-          "schema:value": 15
-        },
-        {
-          "@type": [
-            "schema:PropertyValue"
-          ],
           "schema:name": "Matrix correction model",
           "schema:propertyID": "matrix correction model",
           "schema:value": "ZAF (LINEMU MACs)"
@@ -73,10 +63,19 @@
           "@type": [
             "schema:PropertyValue"
           ],
+          "schema:name": "Accelerating voltage",
+          "schema:propertyID": "accelerating voltage",
+          "schema:value": 15,
+          "schema:unitText": "kV"
+        },
+        {
+          "@type": [
+            "schema:PropertyValue"
+          ],
           "schema:name": "Beam current",
           "schema:propertyID": "beam current",
-          "schema:unitText": "nA",
-          "schema:value": 20
+          "schema:value": 20,
+          "schema:unitText": "nA"
         },
         {
           "@type": [
@@ -146,6 +145,18 @@
             "prov:endedAtTime": "2024-06-03T00:00:00",
             "prov:used": [
               {
+                "@id": "ex:dentonDV502A",
+                "@type": [
+                  "schema:Product",
+                  "prov:Entity"
+                ],
+                "schema:name": "Denton DV-502A vacuum evaporator",
+                "schema:additionalType": [
+                  {"@id": "https://www.wikidata.org/entity/Q3099911"}
+                ],
+                "schema:description": "Used to coat the polished mounts with carbon."
+              },
+              {
                 "@id": "ex:KI81-1",
                 "@type": [
                   "prov:Entity",
@@ -205,18 +216,6 @@
                     ]
                   }
                 }
-              },
-              {
-                "@id": "ex:dentonDV502A",
-                "@type": [
-                  "schema:Product",
-                  "prov:Entity"
-                ],
-                "schema:name": "Denton DV-502A vacuum evaporator",
-                "schema:additionalType": [
-                  {"@id": "https://www.wikidata.org/entity/Q3099911"}
-                ],
-                "schema:description": "Used to coat the polished mounts with carbon."
               }
             ],
             "prov:startedAtTime": "2024-06-01T00:00:00",
@@ -225,6 +224,18 @@
         }
       },
       "prov:used": [
+        {
+          "@id": "ex:polishedMountA",
+          "@type": [
+            "prov:Entity",
+            "schema:Thing"
+          ],
+          "schema:name": "Polished and carbon-coated epoxy mount A",
+          "schema:additionalType": [
+            {"@id": "bios:Sample"}
+          ],
+          "schema:description": "Hand-picked olivine grains (Fo85-88) from KI81-1 in a 1-inch epoxy round."
+        },
         {
           "@id": "ex:jeolJXA8530F",
           "@type": [
@@ -267,23 +278,9 @@
             "prov:Entity",
             "prov:Plan"
           ]
-        },
-        {
-          "@id": "ex:polishedMountA",
-          "@type": [
-            "prov:Entity",
-            "schema:Thing"
-          ],
-          "schema:name": "Polished and carbon-coated epoxy mount A",
-          "schema:additionalType": [
-            {"@id": "bios:Sample"}
-          ],
-          "schema:description": "Hand-picked olivine grains (Fo85-88) from KI81-1 in a 1-inch epoxy round.",
-          "prov:generatedAtTime": "2024-06-03T00:00:00"
         }
       ],
       "prov:startedAtTime": "2024-06-10T08:00:00+00:00"
     }
-  ],
-  "prov:generatedAtTime": "2024-06-10T17:30:00+00:00"
+  ]
 }

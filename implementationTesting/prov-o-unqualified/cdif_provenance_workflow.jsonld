@@ -8,7 +8,6 @@
     "schema": "http://schema.org/",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
     "prov:endedAtTime": {"@type": "xsd:dateTime"},
-    "prov:generatedAtTime": {"@type": "xsd:dateTime"},
     "prov:startedAtTime": {"@type": "xsd:dateTime"}
   },
   "@id": "ex:fes2FitResults",
@@ -33,6 +32,16 @@
       "prov:endedAtTime": "2024-10-23T14:10:18.969215",
       "prov:used": [
         {
+          "@id": "ex:fes2_rt01_mar02.xmu",
+          "@type": [
+            "schema:MediaObject",
+            "prov:Entity"
+          ],
+          "schema:description": "Fe K-edge absorption spectrum of FeS2 at room temperature: energy and mu(E) columns.",
+          "schema:encodingFormat": "text/plain",
+          "schema:name": "fes2_rt01_mar02.xmu"
+        },
+        {
           "@id": "ex:galaxyEngine",
           "@type": [
             "prov:Entity",
@@ -44,16 +53,6 @@
             {"@id": "https://www.wikidata.org/entity/Q7397"}
           ],
           "schema:version": "24.1"
-        },
-        {
-          "@id": "ex:fes2_rt01_mar02.xmu",
-          "@type": [
-            "schema:MediaObject",
-            "prov:Entity"
-          ],
-          "schema:description": "Fe K-edge absorption spectrum of FeS2 at room temperature: energy and mu(E) columns.",
-          "schema:encodingFormat": "text/plain",
-          "schema:name": "fes2_rt01_mar02.xmu"
         },
         {
           "@id": "ex:1564889.cif",
@@ -83,8 +82,7 @@
           ],
           "schema:description": "Fit in k and R space.",
           "schema:encodingFormat": "image/png",
-          "schema:name": "chikr_FeS2",
-          "prov:generatedAtTime": "2024-10-23T14:10:18.969215"
+          "schema:name": "chikr_FeS2"
         },
         {
           "@id": "ex:fit_report_FeS2.feffit",
@@ -94,8 +92,7 @@
           ],
           "schema:description": "Fit report: fitted parameters, uncertainties and statistics.",
           "schema:encodingFormat": "text/plain",
-          "schema:name": "fit_report_FeS2",
-          "prov:generatedAtTime": "2024-10-23T14:10:18.969215"
+          "schema:name": "fit_report_FeS2"
         },
         {
           "@id": "ex:rmr_FeS2.png",
@@ -105,8 +102,7 @@
           ],
           "schema:description": "Fit in R space.",
           "schema:encodingFormat": "image/png",
-          "schema:name": "rmr_FeS2",
-          "prov:generatedAtTime": "2024-10-23T14:10:18.969215"
+          "schema:name": "rmr_FeS2"
         }
       ],
       "dcterms:hasPart": [
@@ -125,9 +121,9 @@
               "@type": [
                 "schema:PropertyValue"
               ],
-              "schema:name": "pre-edge range end",
-              "schema:propertyID": "processing.pre_edge.pre2",
-              "schema:value": -30,
+              "schema:name": "normalization range end",
+              "schema:propertyID": "processing.pre_edge.norm2",
+              "schema:value": 850,
               "schema:unitText": "eV"
             },
             {
@@ -137,23 +133,6 @@
               "schema:name": "normalization polynomial order",
               "schema:propertyID": "processing.pre_edge.nnorm",
               "schema:value": 3
-            },
-            {
-              "@type": [
-                "schema:PropertyValue"
-              ],
-              "schema:name": "input format",
-              "schema:propertyID": "merge_inputs.format.format",
-              "schema:value": "plaintext"
-            },
-            {
-              "@type": [
-                "schema:PropertyValue"
-              ],
-              "schema:name": "pre-edge range start",
-              "schema:propertyID": "processing.pre_edge.pre1",
-              "schema:value": -117,
-              "schema:unitText": "eV"
             },
             {
               "@type": [
@@ -176,9 +155,26 @@
               "@type": [
                 "schema:PropertyValue"
               ],
-              "schema:name": "normalization range end",
-              "schema:propertyID": "processing.pre_edge.norm2",
-              "schema:value": 850,
+              "schema:name": "input format",
+              "schema:propertyID": "merge_inputs.format.format",
+              "schema:value": "plaintext"
+            },
+            {
+              "@type": [
+                "schema:PropertyValue"
+              ],
+              "schema:name": "pre-edge range start",
+              "schema:propertyID": "processing.pre_edge.pre1",
+              "schema:value": -117,
+              "schema:unitText": "eV"
+            },
+            {
+              "@type": [
+                "schema:PropertyValue"
+              ],
+              "schema:name": "pre-edge range end",
+              "schema:propertyID": "processing.pre_edge.pre2",
+              "schema:value": -30,
               "schema:unitText": "eV"
             }
           ],
@@ -210,8 +206,7 @@
               ],
               "schema:description": "Plot of the normalized spectrum.",
               "schema:encodingFormat": "image/png",
-              "schema:name": "FeS2_plot",
-              "prov:generatedAtTime": "2024-10-23T14:10:04.994552"
+              "schema:name": "FeS2_plot"
             },
             {
               "@id": "ex:FeS2_athena.prj",
@@ -221,8 +216,7 @@
               ],
               "schema:description": "Athena project with the normalized spectrum.",
               "schema:encodingFormat": "application/octet-stream",
-              "schema:name": "FeS2_athena",
-              "prov:generatedAtTime": "2024-10-23T14:10:04.994552"
+              "schema:name": "FeS2_athena"
             }
           ]
         },
@@ -241,9 +235,10 @@
               "@type": [
                 "schema:PropertyValue"
               ],
-              "schema:name": "absorbing atom index",
-              "schema:propertyID": "format.absorbing_atom",
-              "schema:value": 0
+              "schema:name": "cluster radius",
+              "schema:propertyID": "format.radius",
+              "schema:value": 4,
+              "schema:unitText": "Å"
             },
             {
               "@type": [
@@ -257,10 +252,9 @@
               "@type": [
                 "schema:PropertyValue"
               ],
-              "schema:name": "cluster radius",
-              "schema:propertyID": "format.radius",
-              "schema:value": 4,
-              "schema:unitText": "Å"
+              "schema:name": "absorbing atom index",
+              "schema:propertyID": "format.absorbing_atom",
+              "schema:value": 0
             }
           ],
           "schema:position": 2,
@@ -290,8 +284,7 @@
             ],
             "schema:description": "FEFF scattering-path calculation for Fe in FeS2.",
             "schema:encodingFormat": "application/zip",
-            "schema:name": "FEFF output",
-            "prov:generatedAtTime": "2024-10-23T14:10:05.023876"
+            "schema:name": "FEFF output"
           }
         },
         {
@@ -309,23 +302,6 @@
               "@type": [
                 "schema:PropertyValue"
               ],
-              "schema:name": "paths selected",
-              "schema:propertyID": "feff_outputs[0].selection.paths",
-              "schema:value": 3
-            },
-            {
-              "@type": [
-                "schema:PropertyValue"
-              ],
-              "schema:name": "initial sigma2",
-              "schema:propertyID": "feff_outputs[0].selection.paths[*].sigma2.value",
-              "schema:value": 0.003,
-              "schema:unitText": "Å²"
-            },
-            {
-              "@type": [
-                "schema:PropertyValue"
-              ],
               "schema:name": "selection",
               "schema:propertyID": "feff_outputs[0].selection.selection",
               "schema:value": "manual"
@@ -338,6 +314,23 @@
               "schema:propertyID": "feff_outputs[0].selection.paths[*].deltar.value",
               "schema:value": 0,
               "schema:unitText": "Å"
+            },
+            {
+              "@type": [
+                "schema:PropertyValue"
+              ],
+              "schema:name": "paths selected",
+              "schema:propertyID": "feff_outputs[0].selection.paths",
+              "schema:value": 3
+            },
+            {
+              "@type": [
+                "schema:PropertyValue"
+              ],
+              "schema:name": "initial sigma2",
+              "schema:propertyID": "feff_outputs[0].selection.paths[*].sigma2.value",
+              "schema:value": 0.003,
+              "schema:unitText": "Å²"
             },
             {
               "@type": [
@@ -385,8 +378,7 @@
               ],
               "schema:description": "The selected scattering paths and their starting parameters.",
               "schema:encodingFormat": "text/csv",
-              "schema:name": "fes2_sp",
-              "prov:generatedAtTime": "2024-10-23T14:10:09.006182"
+              "schema:name": "fes2_sp"
             },
             {
               "@id": "ex:fes2_gds.gds",
@@ -396,8 +388,7 @@
               ],
               "schema:description": "Fit variables (guess, def, set) for the selected paths.",
               "schema:encodingFormat": "text/csv",
-              "schema:name": "fes2_gds",
-              "prov:generatedAtTime": "2024-10-23T14:10:09.006182"
+              "schema:name": "fes2_gds"
             }
           ]
         },
@@ -416,9 +407,42 @@
               "@type": [
                 "schema:PropertyValue"
               ],
-              "schema:name": "k range start",
-              "schema:propertyID": "fit_vars.kmin",
+              "schema:name": "R range start",
+              "schema:propertyID": "fit_vars.rmin",
               "schema:value": 0,
+              "schema:unitText": "Å"
+            },
+            {
+              "@type": [
+                "schema:PropertyValue"
+              ],
+              "schema:name": "window",
+              "schema:propertyID": "fit_vars.window",
+              "schema:value": "kaiser"
+            },
+            {
+              "@type": [
+                "schema:PropertyValue"
+              ],
+              "schema:name": "execution",
+              "schema:propertyID": "execution.execution",
+              "schema:value": "parallel"
+            },
+            {
+              "@type": [
+                "schema:PropertyValue"
+              ],
+              "schema:name": "k weight",
+              "schema:propertyID": "fit_vars.kweight",
+              "schema:value": 2
+            },
+            {
+              "@type": [
+                "schema:PropertyValue"
+              ],
+              "schema:name": "window width dk",
+              "schema:propertyID": "fit_vars.dk",
+              "schema:value": 4,
               "schema:unitText": "Å⁻¹"
             },
             {
@@ -442,25 +466,9 @@
               "@type": [
                 "schema:PropertyValue"
               ],
-              "schema:name": "window",
-              "schema:propertyID": "fit_vars.window",
-              "schema:value": "kaiser"
-            },
-            {
-              "@type": [
-                "schema:PropertyValue"
-              ],
-              "schema:name": "execution",
-              "schema:propertyID": "execution.execution",
-              "schema:value": "parallel"
-            },
-            {
-              "@type": [
-                "schema:PropertyValue"
-              ],
-              "schema:name": "window width dk",
-              "schema:propertyID": "fit_vars.dk",
-              "schema:value": 4,
+              "schema:name": "k range start",
+              "schema:propertyID": "fit_vars.kmin",
+              "schema:value": 0,
               "schema:unitText": "Å⁻¹"
             },
             {
@@ -471,32 +479,15 @@
               "schema:propertyID": "fit_vars.rmax",
               "schema:value": 10,
               "schema:unitText": "Å"
-            },
-            {
-              "@type": [
-                "schema:PropertyValue"
-              ],
-              "schema:name": "R range start",
-              "schema:propertyID": "fit_vars.rmin",
-              "schema:value": 0,
-              "schema:unitText": "Å"
-            },
-            {
-              "@type": [
-                "schema:PropertyValue"
-              ],
-              "schema:name": "k weight",
-              "schema:propertyID": "fit_vars.kweight",
-              "schema:value": 2
             }
           ],
           "schema:position": 4,
           "prov:endedAtTime": "2024-10-23T14:10:18.969215",
           "prov:used": [
-            {"@id": "ex:fes2_sp.sp"},
             {"@id": "ex:fes2FeffPaths"},
-            {"@id": "ex:fes2_gds.gds"},
+            {"@id": "ex:fes2_sp.sp"},
             {"@id": "ex:FeS2_athena.prj"},
+            {"@id": "ex:fes2_gds.gds"},
             {
               "@id": "ex:larchArtemis",
               "@type": [
@@ -532,7 +523,6 @@
       }
     }
   ],
-  "prov:generatedAtTime": "2024-10-23T14:10:18.969215",
   "schema:identifier": {
     "@type": [
       "schema:PropertyValue"

@@ -150,8 +150,7 @@ ex:responseSegment a schema:Thing,
     schema:description "A segment of the submitted response, the unit of coding." ;
     schema:name "Response segment" ;
     prov:qualifiedGeneration [ a prov:Generation ;
-            prov:activity ex:textProcessing ;
-            prov:atTime "2026-11-05T09:10:00+00:00"^^xsd:dateTime ] .
+            prov:activity ex:textProcessing ] .
 
 ex:theme01 a schema:Thing,
         prov:Entity ;
@@ -172,10 +171,10 @@ ex:themeValidation a prov:Activity ;
             prov:agent ex:researcherB ;
             prov:hadRole ex:Validator ] ;
     prov:qualifiedUsage [ a prov:Usage ;
-            prov:entity ex:codingUncertainty ;
+            prov:entity ex:theme01 ;
             prov:hadRole ex:InputData ],
         [ a prov:Usage ;
-            prov:entity ex:theme01 ;
+            prov:entity ex:codingUncertainty ;
             prov:hadRole ex:InputData ] .
 
 ex:codeAssignment a schema:Thing,

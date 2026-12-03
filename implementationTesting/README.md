@@ -109,8 +109,7 @@ generates. That is the inverse of the `prov:wasGeneratedBy` the qualified genera
 implies, so it adds no claim, but it lets a tree nest each product under its activity, where the
 product carries its own qualified generation back to that activity. In plain relations the
 product's `prov:wasGeneratedBy` would only repeat the `prov:generated` it is nested under, so it
-is dropped: the link is stated once, from the activity, and the product keeps its
-`prov:generatedAtTime`. The root, which no activity states `prov:generated` to, keeps its
+is dropped: the link is stated once, from the activity. The root, which no activity states `prov:generated` to, keeps its
 `prov:wasGeneratedBy`. With `--generated`, no tree made from a cdifProv record uses `@reverse`, and no tree has `@included`: plain relations turn each plan's
 `prov:hadPlan` into a `prov:used` of its activity, so a plain tree nests the plan there too.
 
@@ -202,6 +201,28 @@ package (3.3.0) and then fixed by hand, because `prov`'s RDF reader drops agents
 findings in [APPROACHES.md](APPROACHES.md)). Changes to the master since then have been made in it
 by hand: keep it in step with the master.
 
+## The PROV-O profile: SHACL
+
+[`cdifProvORules.shacl`](cdifProvORules.shacl) is a draft of a CDIF default provenance profile:
+plain PROV-O with CDIF typing added. It checks only the typing, so it applies equally to qualified
+PROV-O, or to any RDF provenance whose nodes carry the same typing:
+
+- each activity has a CDIF activity concept in `schema:additionalType` (Violation);
+- a CDIF concept is not an `rdf:type` (Violation), nor a `prov:type` (Warning);
+- a thing has at most one Wikidata kind term: instrument, software or reagent (Violation);
+- a plan is used by an activity (Warning);
+- an entity with a generation time names its generating activity, from either side (Warning).
+
+```bash
+pyshacl -s implementationTesting/cdifProvORules.shacl -f human implementationTesting/prov-o-unqualified/cdif_provenance_workflow.ttl
+```
+
+Every PROV-O file here conforms with no results, qualified or plain, and so does each view
+(DDI-CDI, ProvONE, P-Plan, SOSA), alone or merged with the master. Activities are found by
+`rdf:type prov:Activity` or by a PROV-O property, so a ProvONE execution is checked. A DDI-CDI step,
+a P-Plan activity on its own, or a SOSA observation is not, unless RDFS inference over its ontology
+types it `prov:Activity`. Entity and agent types are not checked: CDIF has no vocabulary for them yet.
+
 ## Checks
 
 There is no test suite. After a change:
@@ -210,6 +231,8 @@ There is no test suite. After a change:
   passes, and `pyshacl -s provenanceRules.shacl -df json-ld -f human <file>` shows no new results.
 - **Generated PROV-O:** regenerating from cdifProv gives a graph isomorphic to the committed one
   (`rdflib.compare.isomorphic`), unless the converter or the record changed on purpose.
+- **PROV-O profile:** `pyshacl -s implementationTesting/cdifProvORules.shacl` reports nothing on any
+  PROV-O file or view.
 - **Trees:** `rdfToJsonLdTree.py` prints `isomorphic rdflib True pyld True`, or exits 1.
 - **Diagrams:** `rdfToSvg.py` output depends only on the graph and the options, so an unchanged
   graph redraws byte for byte.

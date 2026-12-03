@@ -10,14 +10,14 @@
 ex:EPMAAnalysis a prov:Activity ;
     schema:actionStatus schema:CompletedActionStatus ;
     schema:additionalProperty [ a schema:PropertyValue ;
+            schema:name "Matrix correction model" ;
+            schema:propertyID "matrix correction model" ;
+            schema:value "ZAF (LINEMU MACs)" ],
+        [ a schema:PropertyValue ;
             schema:name "Accelerating voltage" ;
             schema:propertyID "accelerating voltage" ;
             schema:unitText "kV" ;
             schema:value 15 ],
-        [ a schema:PropertyValue ;
-            schema:name "Matrix correction model" ;
-            schema:propertyID "matrix correction model" ;
-            schema:value "ZAF (LINEMU MACs)" ],
         [ a schema:PropertyValue ;
             schema:name "Beam current" ;
             schema:propertyID "beam current" ;
@@ -43,14 +43,14 @@ ex:EPMAAnalysis a prov:Activity ;
             prov:agent ex:chenWei ;
             prov:hadPlan <https://registry.onegeochemistry.org/methods/jeol-8530f-olivine-v1> ] ;
     prov:qualifiedUsage [ a prov:Usage ;
+            prov:entity ex:polishedMountA ;
+            prov:hadRole ex:InputData ],
+        [ a prov:Usage ;
             prov:entity ex:jeolJXA8530F ;
             prov:hadRole ex:Instrument ],
         [ a prov:Usage ;
             prov:entity ex:probeForEPMA ;
-            prov:hadRole ex:Software ],
-        [ a prov:Usage ;
-            prov:entity ex:polishedMountA ;
-            prov:hadRole ex:InputData ] ;
+            prov:hadRole ex:Software ] ;
     prov:startedAtTime "2024-06-10T08:00:00+00:00"^^xsd:dateTime .
 
 ex:EPMASamplePreparation a prov:Activity ;
@@ -64,11 +64,11 @@ ex:EPMASamplePreparation a prov:Activity ;
     prov:qualifiedAssociation [ a prov:Association ;
             prov:agent ex:chenWei ] ;
     prov:qualifiedUsage [ a prov:Usage ;
-            prov:entity ex:KI81-1 ;
-            prov:hadRole ex:InputData ],
-        [ a prov:Usage ;
             prov:entity ex:dentonDV502A ;
-            prov:hadRole ex:Instrument ] ;
+            prov:hadRole ex:Instrument ],
+        [ a prov:Usage ;
+            prov:entity ex:KI81-1 ;
+            prov:hadRole ex:InputData ] ;
     prov:startedAtTime "2024-06-01T00:00:00"^^xsd:dateTime .
 
 ex:KI81Drilling a prov:Activity ;
@@ -129,8 +129,7 @@ ex:olivineKilaueaIki a schema:Dataset,
     schema:subjectOf ex:olivineKilaueaIki-record ;
     schema:url "https://doi.org/10.1234/olivine-kilauea-2024" ;
     prov:qualifiedGeneration [ a prov:Generation ;
-            prov:activity ex:EPMAAnalysis ;
-            prov:atTime "2024-06-10T17:30:00+00:00"^^xsd:dateTime ] .
+            prov:activity ex:EPMAAnalysis ] .
 
 ex:olivineKilaueaIki-record a schema:Dataset ;
     dcterms:conformsTo <https://w3id.org/cdif/core/2.0>,
@@ -175,8 +174,7 @@ ex:polishedMountA a schema:Thing,
     schema:description "Hand-picked olivine grains (Fo85-88) from KI81-1 in a 1-inch epoxy round." ;
     schema:name "Polished and carbon-coated epoxy mount A" ;
     prov:qualifiedGeneration [ a prov:Generation ;
-            prov:activity ex:EPMASamplePreparation ;
-            prov:atTime "2024-06-03T00:00:00"^^xsd:dateTime ] .
+            prov:activity ex:EPMASamplePreparation ] .
 
 ex:InputData a prov:Role .
 

@@ -8,7 +8,6 @@
     "schema": "http://schema.org/",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
     "prov:endedAtTime": {"@type": "xsd:dateTime"},
-    "prov:generatedAtTime": {"@type": "xsd:dateTime"},
     "prov:startedAtTime": {"@type": "xsd:dateTime"}
   },
   "@id": "ex:sogreenRawDailyWeatherMetadata",
@@ -80,7 +79,6 @@
           "schema:propertyID": "int.esseric",
           "schema:value": "cf50818c-c272-41d1-898b-9b93e8698c1b"
         },
-        "prov:generatedAtTime": "2026-09-22T07:39:01+00:00",
         "schema:url": "http://www.opengis.net/def/nil/OGC/0/missing"
       },
       "prov:wasAssociatedWith": [
@@ -161,8 +159,7 @@
             "schema:Dataset"
           ],
           "schema:description": "TEST INPUT. 100 CRONOS3 ids sampled by country (at least one per country, rest proportional) with their real interview date and a random coordinate inside the country's bounding box. The coordinates are synthetic stand-ins for the D7.1 geo-imputed points and must not be read as respondent locations. Postcodes are not carried over.",
-          "schema:name": "Test locations – 100 synthetic points",
-          "prov:generatedAtTime": "2026-09-21T20:20:00+00:00"
+          "schema:name": "Test locations – 100 synthetic points"
         },
         {
           "@id": "https://archive-api.open-meteo.com/v1/archive",
@@ -179,6 +176,5 @@
       ],
       "prov:startedAtTime": "2026-09-21T20:07:56+00:00"
     }
-  ],
-  "prov:generatedAtTime": "2026-09-22T07:39:01+00:00"
+  ]
 }

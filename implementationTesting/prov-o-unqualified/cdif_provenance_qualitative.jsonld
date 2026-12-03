@@ -8,7 +8,6 @@
     "schema": "http://schema.org/",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
     "prov:endedAtTime": {"@type": "xsd:dateTime"},
-    "prov:generatedAtTime": {"@type": "xsd:dateTime"},
     "prov:startedAtTime": {"@type": "xsd:dateTime"}
   },
   "@id": "ex:themeValidationMetadata",
@@ -148,8 +147,7 @@
                           {"@id": "ex:ProcessedData"},
                           {"@id": "ex:ResponseSegment"}
                         ],
-                        "schema:description": "A segment of the submitted response, the unit of coding.",
-                        "prov:generatedAtTime": "2026-11-05T09:10:00+00:00"
+                        "schema:description": "A segment of the submitted response, the unit of coding."
                       }
                     ]
                   }
@@ -160,28 +158,6 @@
         }
       },
       "prov:used": [
-        {
-          "@id": "ex:codingUncertainty",
-          "@type": [
-            "prov:Entity",
-            "schema:Thing"
-          ],
-          "schema:additionalProperty": [
-            {
-              "@type": [
-                "schema:PropertyValue"
-              ],
-              "schema:name": "Inter-coder agreement (Cohen's kappa)",
-              "schema:propertyID": "Cohen's kappa",
-              "schema:value": 0.78
-            }
-          ],
-          "schema:name": "Coding uncertainty",
-          "schema:additionalType": [
-            {"@id": "ex:UncertaintyObject"}
-          ],
-          "schema:description": "Agreement between the first coding and an independent second coding."
-        },
         {
           "@id": "ex:theme01",
           "@type": [
@@ -274,6 +250,28 @@
               ]
             }
           }
+        },
+        {
+          "@id": "ex:codingUncertainty",
+          "@type": [
+            "prov:Entity",
+            "schema:Thing"
+          ],
+          "schema:additionalProperty": [
+            {
+              "@type": [
+                "schema:PropertyValue"
+              ],
+              "schema:name": "Inter-coder agreement (Cohen's kappa)",
+              "schema:propertyID": "Cohen's kappa",
+              "schema:value": 0.78
+            }
+          ],
+          "schema:name": "Coding uncertainty",
+          "schema:additionalType": [
+            {"@id": "ex:UncertaintyObject"}
+          ],
+          "schema:description": "Agreement between the first coding and an independent second coding."
         }
       ]
     }

@@ -41,6 +41,9 @@ Authored here:
 - the docs: `README.md` and `agents.md` at the root, and in `docs/` the current vocabulary comparison
   (`docs/ProvenanceOptions-2026-10.md`), design proposals (`docs/PROPOSAL_*.md`) and the Word source
   documents. The superseded 2026-03 comparison is `archive/ProvenanceOptions.md`;
+- `implementationTesting/cdifProvORules.shacl`, the draft CDIF default profile for PROV-O: SHACL that
+  checks only the CDIF typing (activity concepts in `schema:additionalType`, no concept as `rdf:type`,
+  one Wikidata kind term, plans used, generations named), so it passes qualified PROV-O too;
 - `vocabularies/PROV_Classes.ttl`, the Dagstuhl provenance classes;
 - `vocabularies/CDIF_Activities.json`, the CDIF provenance activity vocabulary
   (`https://w3id.org/cdif/concepts/provenance/activity/`, plus seven GSBPM 5.2 concepts under
@@ -96,6 +99,9 @@ python tools/rdfToSvg.py <src.ttl|src.json> <out.svg> [--base <iri>] [--rankdir 
 # --unqualify turns a qualified PROV-O Turtle into plain relations
 python tools/cdifProvToProvO.py <cdifProv.json> <out.ttl> [--unqualified]
 python tools/cdifProvToProvO.py --unqualify <qualified.ttl> <out.ttl>
+
+# the draft CDIF profile for PROV-O (checks only the CDIF typing; every PROV-O file and view conforms)
+pyshacl -s implementationTesting/cdifProvORules.shacl -f human <prov-o.ttl>
 ```
 
 There is no test suite; "the tests" are FrameAndValidate `-v` plus pyshacl over every file in

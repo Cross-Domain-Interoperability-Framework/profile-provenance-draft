@@ -26,8 +26,7 @@ ex:sogreenRawDailyWeatherMetadata a schema:Dataset,
     schema:name "Raw daily weather – ERA5-Seamless (test run)" ;
     schema:subjectOf ex:sogreenRawDailyWeatherMetadata-record ;
     prov:qualifiedGeneration [ a prov:Generation ;
-            prov:activity <urn:int-esseric:96032b1d-6add-4cb0-8f4c-6e6cb2a03173> ;
-            prov:atTime "2026-09-22T07:39:01+00:00"^^xsd:dateTime ] .
+            prov:activity <urn:int-esseric:96032b1d-6add-4cb0-8f4c-6e6cb2a03173> ] .
 
 ex:sogreenRawDailyWeatherMetadata-record a schema:Dataset ;
     dcterms:conformsTo <https://w3id.org/cdif/core/2.0>,
@@ -76,8 +75,7 @@ ex:sogreenRawDailyWeatherMetadata-record a schema:Dataset ;
     schema:name "Raw daily weather baseline 1991–2020 – ERA5-Seamless (planned)" ;
     schema:url "http://www.opengis.net/def/nil/OGC/0/missing" ;
     prov:qualifiedGeneration [ a prov:Generation ;
-            prov:activity <urn:int-esseric:96032b1d-6add-4cb0-8f4c-6e6cb2a03173> ;
-            prov:atTime "2026-09-22T07:39:01+00:00"^^xsd:dateTime ] .
+            prov:activity <urn:int-esseric:96032b1d-6add-4cb0-8f4c-6e6cb2a03173> ] .
 
 ex:InputData a prov:Role .
 
@@ -121,6 +119,5 @@ ex:InputData a prov:Role .
     schema:description "TEST INPUT. 100 CRONOS3 ids sampled by country (at least one per country, rest proportional) with their real interview date and a random coordinate inside the country's bounding box. The coordinates are synthetic stand-ins for the D7.1 geo-imputed points and must not be read as respondent locations. Postcodes are not carried over." ;
     schema:name "Test locations – 100 synthetic points" ;
     prov:qualifiedGeneration [ a prov:Generation ;
-            prov:activity <urn:int-esseric:3dcb2a1d-6f90-4a6f-ac6d-40e3d9674330> ;
-            prov:atTime "2026-09-21T20:20:00+00:00"^^xsd:dateTime ] .
+            prov:activity <urn:int-esseric:3dcb2a1d-6f90-4a6f-ac6d-40e3d9674330> ] .
 

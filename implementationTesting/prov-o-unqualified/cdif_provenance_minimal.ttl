@@ -28,7 +28,6 @@ ex:line07Migrated a schema1:Dataset,
     schema1:name "Processed seismic reflection data, line 07" ;
     schema1:subjectOf ex:line07Migrated-record ;
     schema1:url "https://doi.org/10.1234/seismic-2025" ;
-    prov:generatedAtTime "2025-03-20T00:00:00+00:00"^^xsd:dateTime ;
     prov:wasGeneratedBy ex:line07Processing .
 
 ex:line07Migrated-record a schema1:Dataset ;

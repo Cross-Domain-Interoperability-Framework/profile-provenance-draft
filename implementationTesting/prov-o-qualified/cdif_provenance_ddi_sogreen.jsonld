@@ -7,7 +7,6 @@
     "prov": "http://www.w3.org/ns/prov#",
     "schema": "http://schema.org/",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
-    "prov:atTime": {"@type": "xsd:dateTime"},
     "prov:endedAtTime": {"@type": "xsd:dateTime"},
     "prov:startedAtTime": {"@type": "xsd:dateTime"}
   },
@@ -87,8 +86,7 @@
           "@type": [
             "prov:Generation"
           ],
-          "prov:activity": {"@id": "urn:int-esseric:96032b1d-6add-4cb0-8f4c-6e6cb2a03173"},
-          "prov:atTime": "2026-09-22T07:39:01+00:00"
+          "prov:activity": {"@id": "urn:int-esseric:96032b1d-6add-4cb0-8f4c-6e6cb2a03173"}
         },
         "schema:url": "http://www.opengis.net/def/nil/OGC/0/missing"
       },
@@ -208,8 +206,7 @@
                   }
                 },
                 "prov:startedAtTime": "2026-09-21T20:20:00+00:00"
-              },
-              "prov:atTime": "2026-09-21T20:20:00+00:00"
+              }
             }
           },
           "prov:hadRole": {"@id": "ex:InputData"}
@@ -239,7 +236,6 @@
         }
       ],
       "prov:startedAtTime": "2026-09-21T20:07:56+00:00"
-    },
-    "prov:atTime": "2026-09-22T07:39:01+00:00"
+    }
   }
 }

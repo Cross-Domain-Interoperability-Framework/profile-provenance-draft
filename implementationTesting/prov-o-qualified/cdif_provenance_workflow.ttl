@@ -12,8 +12,7 @@ ex:FeS2_plot.png a schema:MediaObject,
     schema:encodingFormat "image/png" ;
     schema:name "FeS2_plot" ;
     prov:qualifiedGeneration [ a prov:Generation ;
-            prov:activity ex:fes2Step1 ;
-            prov:atTime "2024-10-23T14:10:04.994552"^^xsd:dateTime ] .
+            prov:activity ex:fes2Step1 ] .
 
 ex:analyst02 a schema:Person,
         prov:Person ;
@@ -29,8 +28,7 @@ ex:chikr_FeS2.png a schema:MediaObject,
     schema:encodingFormat "image/png" ;
     schema:name "chikr_FeS2" ;
     prov:qualifiedGeneration [ a prov:Generation ;
-            prov:activity ex:fes2Run ;
-            prov:atTime "2024-10-23T14:10:18.969215"^^xsd:dateTime ] .
+            prov:activity ex:fes2Run ] .
 
 ex:fes2FitResults a schema:Dataset,
         prov:Entity ;
@@ -45,8 +43,7 @@ ex:fes2FitResults a schema:Dataset,
     schema:subjectOf ex:fes2FitResults-record ;
     schema:url "https://doi.org/10.0000/example-fes2-exafs" ;
     prov:qualifiedGeneration [ a prov:Generation ;
-            prov:activity ex:fes2Run ;
-            prov:atTime "2024-10-23T14:10:18.969215"^^xsd:dateTime ] .
+            prov:activity ex:fes2Run ] .
 
 ex:fes2FitResults-record a schema:Dataset ;
     dcterms:conformsTo <https://w3id.org/cdif/core/2.0>,
@@ -57,10 +54,27 @@ ex:fes2FitResults-record a schema:Dataset ;
 ex:fes2Step4 a prov:Activity ;
     schema:actionStatus schema:CompletedActionStatus ;
     schema:additionalProperty [ a schema:PropertyValue ;
-            schema:name "k range start" ;
-            schema:propertyID "fit_vars.kmin" ;
-            schema:unitText "Å⁻¹" ;
+            schema:name "R range start" ;
+            schema:propertyID "fit_vars.rmin" ;
+            schema:unitText "Å" ;
             schema:value 0 ],
+        [ a schema:PropertyValue ;
+            schema:name "window" ;
+            schema:propertyID "fit_vars.window" ;
+            schema:value "kaiser" ],
+        [ a schema:PropertyValue ;
+            schema:name "execution" ;
+            schema:propertyID "execution.execution" ;
+            schema:value "parallel" ],
+        [ a schema:PropertyValue ;
+            schema:name "k weight" ;
+            schema:propertyID "fit_vars.kweight" ;
+            schema:value 2 ],
+        [ a schema:PropertyValue ;
+            schema:name "window width dk" ;
+            schema:propertyID "fit_vars.dk" ;
+            schema:unitText "Å⁻¹" ;
+            schema:value 4 ],
         [ a schema:PropertyValue ;
             schema:name "fit space" ;
             schema:propertyID "fit_vars.fitspace" ;
@@ -71,47 +85,30 @@ ex:fes2Step4 a prov:Activity ;
             schema:unitText "Å⁻¹" ;
             schema:value 20 ],
         [ a schema:PropertyValue ;
-            schema:name "window" ;
-            schema:propertyID "fit_vars.window" ;
-            schema:value "kaiser" ],
-        [ a schema:PropertyValue ;
-            schema:name "execution" ;
-            schema:propertyID "execution.execution" ;
-            schema:value "parallel" ],
-        [ a schema:PropertyValue ;
-            schema:name "window width dk" ;
-            schema:propertyID "fit_vars.dk" ;
+            schema:name "k range start" ;
+            schema:propertyID "fit_vars.kmin" ;
             schema:unitText "Å⁻¹" ;
-            schema:value 4 ],
+            schema:value 0 ],
         [ a schema:PropertyValue ;
             schema:name "R range end" ;
             schema:propertyID "fit_vars.rmax" ;
             schema:unitText "Å" ;
-            schema:value 10 ],
-        [ a schema:PropertyValue ;
-            schema:name "R range start" ;
-            schema:propertyID "fit_vars.rmin" ;
-            schema:unitText "Å" ;
-            schema:value 0 ],
-        [ a schema:PropertyValue ;
-            schema:name "k weight" ;
-            schema:propertyID "fit_vars.kweight" ;
-            schema:value 2 ] ;
+            schema:value 10 ] ;
     schema:additionalType cdifact:Analysis ;
     schema:name "Fit the paths to the spectrum (Larch Artemis)" ;
     schema:position 4 ;
     prov:endedAtTime "2024-10-23T14:10:18.969215"^^xsd:dateTime ;
     prov:qualifiedUsage [ a prov:Usage ;
-            prov:entity ex:fes2_sp.sp ;
-            prov:hadRole ex:InputData ],
-        [ a prov:Usage ;
             prov:entity ex:fes2FeffPaths ;
             prov:hadRole ex:InputData ],
         [ a prov:Usage ;
-            prov:entity ex:fes2_gds.gds ;
+            prov:entity ex:fes2_sp.sp ;
             prov:hadRole ex:InputData ],
         [ a prov:Usage ;
             prov:entity ex:FeS2_athena.prj ;
+            prov:hadRole ex:InputData ],
+        [ a prov:Usage ;
+            prov:entity ex:fes2_gds.gds ;
             prov:hadRole ex:InputData ],
         [ a prov:Usage ;
             prov:entity ex:larchArtemis ;
@@ -127,8 +124,7 @@ ex:fit_report_FeS2.feffit a schema:MediaObject,
     schema:encodingFormat "text/plain" ;
     schema:name "fit_report_FeS2" ;
     prov:qualifiedGeneration [ a prov:Generation ;
-            prov:activity ex:fes2Run ;
-            prov:atTime "2024-10-23T14:10:18.969215"^^xsd:dateTime ] .
+            prov:activity ex:fes2Run ] .
 
 ex:galaxyEngine a schema:SoftwareApplication,
         prov:Entity ;
@@ -171,8 +167,7 @@ ex:rmr_FeS2.png a schema:MediaObject,
     schema:encodingFormat "image/png" ;
     schema:name "rmr_FeS2" ;
     prov:qualifiedGeneration [ a prov:Generation ;
-            prov:activity ex:fes2Run ;
-            prov:atTime "2024-10-23T14:10:18.969215"^^xsd:dateTime ] .
+            prov:activity ex:fes2Run ] .
 
 ex:1564889.cif a schema:MediaObject,
         prov:Entity ;
@@ -186,24 +181,23 @@ ex:FeS2_athena.prj a schema:MediaObject,
     schema:encodingFormat "application/octet-stream" ;
     schema:name "FeS2_athena" ;
     prov:qualifiedGeneration [ a prov:Generation ;
-            prov:activity ex:fes2Step1 ;
-            prov:atTime "2024-10-23T14:10:04.994552"^^xsd:dateTime ] .
+            prov:activity ex:fes2Step1 ] .
 
 ex:fes2Step2 a prov:Activity ;
     schema:actionStatus schema:CompletedActionStatus ;
     schema:additionalProperty [ a schema:PropertyValue ;
-            schema:name "absorbing atom index" ;
-            schema:propertyID "format.absorbing_atom" ;
-            schema:value 0 ],
+            schema:name "cluster radius" ;
+            schema:propertyID "format.radius" ;
+            schema:unitText "Å" ;
+            schema:value 4 ],
         [ a schema:PropertyValue ;
             schema:name "input format" ;
             schema:propertyID "format.format" ;
             schema:value "cif" ],
         [ a schema:PropertyValue ;
-            schema:name "cluster radius" ;
-            schema:propertyID "format.radius" ;
-            schema:unitText "Å" ;
-            schema:value 4 ] ;
+            schema:name "absorbing atom index" ;
+            schema:propertyID "format.absorbing_atom" ;
+            schema:value 0 ] ;
     schema:additionalType cdifact:Derivation ;
     schema:name "Compute scattering paths from the structure (Larch FEFF)" ;
     schema:position 2 ;
@@ -223,8 +217,7 @@ ex:fes2_gds.gds a schema:MediaObject,
     schema:encodingFormat "text/csv" ;
     schema:name "fes2_gds" ;
     prov:qualifiedGeneration [ a prov:Generation ;
-            prov:activity ex:fes2Step3 ;
-            prov:atTime "2024-10-23T14:10:09.006182"^^xsd:dateTime ] .
+            prov:activity ex:fes2Step3 ] .
 
 ex:fes2_rt01_mar02.xmu a schema:MediaObject,
         prov:Entity ;
@@ -238,8 +231,7 @@ ex:fes2_sp.sp a schema:MediaObject,
     schema:encodingFormat "text/csv" ;
     schema:name "fes2_sp" ;
     prov:qualifiedGeneration [ a prov:Generation ;
-            prov:activity ex:fes2Step3 ;
-            prov:atTime "2024-10-23T14:10:09.006182"^^xsd:dateTime ] .
+            prov:activity ex:fes2Step3 ] .
 
 ex:fes2FeffPaths a schema:MediaObject,
         prov:Entity ;
@@ -247,29 +239,19 @@ ex:fes2FeffPaths a schema:MediaObject,
     schema:encodingFormat "application/zip" ;
     schema:name "FEFF output" ;
     prov:qualifiedGeneration [ a prov:Generation ;
-            prov:activity ex:fes2Step2 ;
-            prov:atTime "2024-10-23T14:10:05.023876"^^xsd:dateTime ] .
+            prov:activity ex:fes2Step2 ] .
 
 ex:fes2Step1 a prov:Activity ;
     schema:actionStatus schema:CompletedActionStatus ;
     schema:additionalProperty [ a schema:PropertyValue ;
-            schema:name "pre-edge range end" ;
-            schema:propertyID "processing.pre_edge.pre2" ;
+            schema:name "normalization range end" ;
+            schema:propertyID "processing.pre_edge.norm2" ;
             schema:unitText "eV" ;
-            schema:value -30 ],
+            schema:value 850 ],
         [ a schema:PropertyValue ;
             schema:name "normalization polynomial order" ;
             schema:propertyID "processing.pre_edge.nnorm" ;
             schema:value 3 ],
-        [ a schema:PropertyValue ;
-            schema:name "input format" ;
-            schema:propertyID "merge_inputs.format.format" ;
-            schema:value "plaintext" ],
-        [ a schema:PropertyValue ;
-            schema:name "pre-edge range start" ;
-            schema:propertyID "processing.pre_edge.pre1" ;
-            schema:unitText "eV" ;
-            schema:value -117 ],
         [ a schema:PropertyValue ;
             schema:name "rebin" ;
             schema:propertyID "processing.rebin" ;
@@ -280,10 +262,19 @@ ex:fes2Step1 a prov:Activity ;
             schema:unitText "eV" ;
             schema:value 150 ],
         [ a schema:PropertyValue ;
-            schema:name "normalization range end" ;
-            schema:propertyID "processing.pre_edge.norm2" ;
+            schema:name "input format" ;
+            schema:propertyID "merge_inputs.format.format" ;
+            schema:value "plaintext" ],
+        [ a schema:PropertyValue ;
+            schema:name "pre-edge range start" ;
+            schema:propertyID "processing.pre_edge.pre1" ;
             schema:unitText "eV" ;
-            schema:value 850 ] ;
+            schema:value -117 ],
+        [ a schema:PropertyValue ;
+            schema:name "pre-edge range end" ;
+            schema:propertyID "processing.pre_edge.pre2" ;
+            schema:unitText "eV" ;
+            schema:value -30 ] ;
     schema:additionalType cdifact:DataAdjustmentAndNormalization ;
     schema:name "Normalize the absorption spectrum (Larch Athena)" ;
     schema:position 1 ;
@@ -301,15 +292,6 @@ ex:fes2Step1 a prov:Activity ;
 ex:fes2Step3 a prov:Activity ;
     schema:actionStatus schema:CompletedActionStatus ;
     schema:additionalProperty [ a schema:PropertyValue ;
-            schema:name "paths selected" ;
-            schema:propertyID "feff_outputs[0].selection.paths" ;
-            schema:value 3 ],
-        [ a schema:PropertyValue ;
-            schema:name "initial sigma2" ;
-            schema:propertyID "feff_outputs[0].selection.paths[*].sigma2.value" ;
-            schema:unitText "Å²" ;
-            schema:value 3e-03 ],
-        [ a schema:PropertyValue ;
             schema:name "selection" ;
             schema:propertyID "feff_outputs[0].selection.selection" ;
             schema:value "manual" ],
@@ -318,6 +300,15 @@ ex:fes2Step3 a prov:Activity ;
             schema:propertyID "feff_outputs[0].selection.paths[*].deltar.value" ;
             schema:unitText "Å" ;
             schema:value 0 ],
+        [ a schema:PropertyValue ;
+            schema:name "paths selected" ;
+            schema:propertyID "feff_outputs[0].selection.paths" ;
+            schema:value 3 ],
+        [ a schema:PropertyValue ;
+            schema:name "initial sigma2" ;
+            schema:propertyID "feff_outputs[0].selection.paths[*].sigma2.value" ;
+            schema:unitText "Å²" ;
+            schema:value 3e-03 ],
         [ a schema:PropertyValue ;
             schema:name "initial S02" ;
             schema:propertyID "feff_outputs[0].selection.paths[*].s02.value" ;
@@ -358,11 +349,11 @@ ex:fes2Run a prov:Activity ;
             prov:agent ex:analyst02 ;
             prov:hadPlan ex:fes2Workflow ] ;
     prov:qualifiedUsage [ a prov:Usage ;
-            prov:entity ex:galaxyEngine ;
-            prov:hadRole ex:Software ],
-        [ a prov:Usage ;
             prov:entity ex:fes2_rt01_mar02.xmu ;
             prov:hadRole ex:InputData ],
+        [ a prov:Usage ;
+            prov:entity ex:galaxyEngine ;
+            prov:hadRole ex:Software ],
         [ a prov:Usage ;
             prov:entity ex:1564889.cif ;
             prov:hadRole ex:InputData ] ;

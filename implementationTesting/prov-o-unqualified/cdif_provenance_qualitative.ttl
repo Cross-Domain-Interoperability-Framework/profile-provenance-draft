@@ -127,8 +127,7 @@ ex:responseSegment a schema1:Thing,
     schema1:additionalType ex:ProcessedData,
         ex:ResponseSegment ;
     schema1:description "A segment of the submitted response, the unit of coding." ;
-    schema1:name "Response segment" ;
-    prov:generatedAtTime "2026-11-05T09:10:00+00:00"^^xsd:dateTime .
+    schema1:name "Response segment" .
 
 ex:theme01 a schema1:Thing,
         prov:Entity ;
