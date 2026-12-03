@@ -244,6 +244,10 @@ There is no test suite. After a change:
   (`rdflib.compare.isomorphic`), unless the converter or the record changed on purpose.
 - **PROV-O profile:** `pyshacl -s implementationTesting/cdifProvORules.shacl` finds no violation in
   any PROV-O file or view, and no warnings beyond those listed above.
+- **RO-Crates:** `rocrate-validator validate -p <profile> -m <crate folder>` (roc-validator
+  0.14.0, e.g. `uv tool install roc-validator==0.14.0`) passes every REQUIRED check, and the
+  RECOMMENDED failures are the ones the scenario page lists. The profile is `ro-crate-1.1`, except
+  `process-run-crate-0.5` for the minimal crate and `provenance-run-crate-0.5` for the workflow crate.
 - **Trees:** `rdfToJsonLdTree.py` prints `isomorphic rdflib True pyld True`, or exits 1.
 - **Diagrams:** `rdfToSvg.py` output depends only on the graph and the options, so an unchanged
   graph redraws byte for byte.

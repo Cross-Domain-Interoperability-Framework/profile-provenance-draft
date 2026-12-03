@@ -348,11 +348,9 @@
     {
       "@id": "https://example.org/cdif-prov/themeValidation",
       "@type": "CreateAction",
-      "additionalType": [
-        {
-          "@id": "https://w3id.org/cdif/concepts/provenance/activity/DataValidation"
-        }
-      ],
+      "additionalType": {
+        "@id": "https://w3id.org/cdif/concepts/provenance/activity/DataValidation"
+      },
       "name": "Theme validation",
       "description": "The theme was checked against the coded data, taking the coding uncertainty into account, and accepted.",
       "actionStatus": "http://schema.org/CompletedActionStatus",

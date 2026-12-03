@@ -227,11 +227,9 @@
     },
     {
       "@id": "https://example.org/cdif-prov/bennuSamplePrep",
-      "additionalType": [
-        {
-          "@id": "https://w3id.org/cdif/concepts/provenance/activity/SampleExtraction"
-        }
-      ],
+      "additionalType": {
+        "@id": "https://w3id.org/cdif/concepts/provenance/activity/SampleExtraction"
+      },
       "@type": [
         "HowToStep",
         "CreateAction"
@@ -320,11 +318,9 @@
     },
     {
       "@id": "https://example.org/cdif-prov/bennuPyrolysis",
-      "additionalType": [
-        {
-          "@id": "https://w3id.org/cdif/concepts/provenance/activity/Configuration"
-        }
-      ],
+      "additionalType": {
+        "@id": "https://w3id.org/cdif/concepts/provenance/activity/Configuration"
+      },
       "@type": [
         "HowToStep",
         "CreateAction"
@@ -452,11 +448,9 @@
     },
     {
       "@id": "https://example.org/cdif-prov/bennuGCSeparation",
-      "additionalType": [
-        {
-          "@id": "https://w3id.org/cdif/concepts/provenance/activity/Measurement"
-        }
-      ],
+      "additionalType": {
+        "@id": "https://w3id.org/cdif/concepts/provenance/activity/Measurement"
+      },
       "@type": [
         "HowToStep",
         "CreateAction"
@@ -565,11 +559,9 @@
     },
     {
       "@id": "https://example.org/cdif-prov/bennuMSDetection",
-      "additionalType": [
-        {
-          "@id": "https://w3id.org/cdif/concepts/provenance/activity/Measurement"
-        }
-      ],
+      "additionalType": {
+        "@id": "https://w3id.org/cdif/concepts/provenance/activity/Measurement"
+      },
       "@type": [
         "HowToStep",
         "CreateAction"

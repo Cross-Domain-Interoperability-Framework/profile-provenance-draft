@@ -70,7 +70,7 @@ settled. It now follows them:
 | **cdifProv** (master for this page) | [cdifprov-schemaorg/cdif\_provenance\_quantitative.json](cdifprov-schemaorg/cdif_provenance_quantitative.json), [run-rooted tree](cdifprov-schemaorg/cdif_provenance_quantitative.run-rooted.jsonld) | hand-written, then restructured as above | `FrameAndValidate.py -v` against cdifProvenance 2.0: passes; conformance consistent (provenance 2.0; not core 2.0, since the dataset has no identifier); 404 triples, all kept by framing; `provenanceRules.shacl` (advanced): conforms, no results; key counts = triple counts |
 | **PROV-O, qualified** | [prov-o-qualified/cdif\_provenance\_quantitative.from-cdifprov.ttl](prov-o-qualified/cdif_provenance_quantitative.from-cdifprov.ttl), [.jsonld](prov-o-qualified/cdif_provenance_quantitative.from-cdifprov.jsonld) | generated: `python tools/cdifProvToProvO.py <cdifProv> <out.ttl> --generated` | 454 triples: 9 activities (the 7 steps in the run's `dcterms:hasPart`), 7 generations, 20 usages, 10 associations (5 with a plan), 2 `prov:atLocation`; 7 `prov:generated`, each activity to what it generates; the tree is isomorphic under rdflib and pyld |
 | **PROV-O, plain** | [prov-o-unqualified/cdif\_provenance\_quantitative.from-cdifprov.ttl](prov-o-unqualified/cdif_provenance_quantitative.from-cdifprov.ttl), [.jsonld](prov-o-unqualified/cdif_provenance_quantitative.from-cdifprov.jsonld) | generated: the same with `--unqualified` | 334 triples; the roles are lost, and each plan is a `prov:used` of its activity; `--unqualify` of the qualified file gives the same graph; the tree is isomorphic |
-| **RO-Crate 1.1** | [ro-crate/cdif\_provenance\_quantitative/ro-crate-metadata.json](ro-crate/cdif_provenance_quantitative/ro-crate-metadata.json), [tree](ro-crate/cdif_provenance_quantitative.jsonld) | written from the cdifProv file | 66 entities; 363 triples; the tree is isomorphic. `rocrate-validator` 0.14.0, `-p ro-crate-1.1 -m` (metadata only): every REQUIRED check passes; 6 RECOMMENDED checks fail, listed below |
+| **RO-Crate 1.1** | [ro-crate/cdif\_provenance\_quantitative/ro-crate-metadata.json](ro-crate/cdif_provenance_quantitative/ro-crate-metadata.json), [tree](ro-crate/cdif_provenance_quantitative.jsonld) | written from the cdifProv file | 66 entities; 363 triples; the tree is isomorphic. `rocrate-validator` 0.14.0, `-p ro-crate-1.1 -m` (metadata only): every REQUIRED check passes; 5 RECOMMENDED checks fail, listed below |
 
 The PROV-O files are named `.from-cdifprov` because the comparison's master,
 [prov-o-qualified/cdif\_provenance\_quantitative.ttl](prov-o-qualified/cdif_provenance_quantitative.ttl),
@@ -89,7 +89,7 @@ lab-protocol and field-sample crates, it is plain RO-Crate 1.1:
 - every node the cdifProv file holds in place is a separate entity, with an `@id` made from its
   parent's where it has none.
 
-The 6 RECOMMENDED failures, none filled in with invented values:
+The 5 RECOMMENDED failures, none filled in with invented values:
 
 - **The crate's `author` and `publisher`:** the cdifProv record names neither.
 - **A `url`** for the laboratory and for the spectrophotometer's manufacturer.

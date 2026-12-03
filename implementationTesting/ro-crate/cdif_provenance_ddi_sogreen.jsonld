@@ -50,6 +50,41 @@
       "@type": [
         "schema:Dataset"
       ]
+    },
+    {
+      "@id": "urn:int-esseric:0a2c46eb-f2e4-49ce-919d-13320f7c1bbd",
+      "@type": [
+        "schema:Dataset"
+      ],
+      "schema:name": "CRONOS3 SoGreen respondents with postcodes",
+      "schema:description": "Restricted (non-public) CRONOS3 wave 6 file with the SoGreen module, merged with the respondents' postcodes: 9,677 respondents in 11 countries, 150 columns. Only the columns used by this workflow are documented here. Source of ids and interview dates for the test locations; input to the geo-imputation for the production run."
+    },
+    {
+      "@id": "urn:int-esseric:e9d264d0-e979-43bb-856c-e4c89dde8d44",
+      "@type": [
+        "schema:Dataset"
+      ],
+      "schema:name": "Test locations – 100 synthetic points",
+      "schema:description": "TEST INPUT. 100 CRONOS3 ids sampled by country (at least one per country, rest proportional) with their real interview date and a random coordinate inside the country's bounding box. The coordinates are synthetic stand-ins for the D7.1 geo-imputed points and must not be read as respondent locations. Postcodes are not carried over."
+    },
+    {
+      "@id": "urn:int-esseric:cf50818c-c272-41d1-898b-9b93e8698c1b",
+      "@type": [
+        "schema:Dataset"
+      ],
+      "schema:name": "Raw daily weather baseline 1991–2020 – ERA5-Seamless (planned)",
+      "schema:identifier": {
+        "@id": "urn:int-esseric:cf50818c-c272-41d1-898b-9b93e8698c1b-identifier",
+        "@type": [
+          "schema:PropertyValue"
+        ],
+        "schema:propertyID": "int.esseric",
+        "schema:value": "cf50818c-c272-41d1-898b-9b93e8698c1b"
+      },
+      "schema:dateModified": "2026-09-22T07:39:01Z",
+      "schema:conditionsOfAccess": "No license or access conditions are stated in the source DDI-CDI model (sogreen-air-quality-100-locations-BB.jsonld).",
+      "schema:url": "http://www.opengis.net/def/nil/OGC/0/missing",
+      "schema:description": "PLANNED, not produced in the test run. Same columns, model and variables as the daily weather files, for the fixed WMO normal period 1991-01-01 to 2020-12-31. Needed only for the multi-year means and anomalies of D7.3 Table 4."
     }
   ],
   "schema:mentions": [
@@ -90,22 +125,8 @@
         "schema:name": "Sikt - Norwegian Agency for Shared Services in Education and Research",
         "schema:url": "https://www.sikt.no/"
       },
-      "schema:object": {
-        "@id": "urn:int-esseric:0a2c46eb-f2e4-49ce-919d-13320f7c1bbd",
-        "@type": [
-          "schema:Dataset"
-        ],
-        "schema:name": "CRONOS3 SoGreen respondents with postcodes",
-        "schema:description": "Restricted (non-public) CRONOS3 wave 6 file with the SoGreen module, merged with the respondents' postcodes: 9,677 respondents in 11 countries, 150 columns. Only the columns used by this workflow are documented here. Source of ids and interview dates for the test locations; input to the geo-imputation for the production run."
-      },
-      "schema:result": {
-        "@id": "urn:int-esseric:e9d264d0-e979-43bb-856c-e4c89dde8d44",
-        "@type": [
-          "schema:Dataset"
-        ],
-        "schema:name": "Test locations – 100 synthetic points",
-        "schema:description": "TEST INPUT. 100 CRONOS3 ids sampled by country (at least one per country, rest proportional) with their real interview date and a random coordinate inside the country's bounding box. The coordinates are synthetic stand-ins for the D7.1 geo-imputed points and must not be read as respondent locations. Postcodes are not carried over."
-      },
+      "schema:object": {"@id": "urn:int-esseric:0a2c46eb-f2e4-49ce-919d-13320f7c1bbd"},
+      "schema:result": {"@id": "urn:int-esseric:e9d264d0-e979-43bb-856c-e4c89dde8d44"},
       "schema:actionProcess": {
         "@id": "urn:int-esseric:3dcb2a1d-6f90-4a6f-ac6d-40e3d9674330-howto",
         "@type": [
@@ -160,25 +181,7 @@
       "schema:object": {"@id": "urn:int-esseric:e9d264d0-e979-43bb-856c-e4c89dde8d44"},
       "schema:result": [
         {"@id": "urn:int-esseric:9b46ea10-67eb-4faa-862b-4c38566b0b85"},
-        {
-          "@id": "urn:int-esseric:cf50818c-c272-41d1-898b-9b93e8698c1b",
-          "@type": [
-            "schema:Dataset"
-          ],
-          "schema:name": "Raw daily weather baseline 1991–2020 – ERA5-Seamless (planned)",
-          "schema:identifier": {
-            "@id": "urn:int-esseric:cf50818c-c272-41d1-898b-9b93e8698c1b-identifier",
-            "@type": [
-              "schema:PropertyValue"
-            ],
-            "schema:propertyID": "int.esseric",
-            "schema:value": "cf50818c-c272-41d1-898b-9b93e8698c1b"
-          },
-          "schema:dateModified": "2026-09-22T07:39:01Z",
-          "schema:conditionsOfAccess": "No license or access conditions are stated in the source DDI-CDI model (sogreen-air-quality-100-locations-BB.jsonld).",
-          "schema:url": "http://www.opengis.net/def/nil/OGC/0/missing",
-          "schema:description": "PLANNED, not produced in the test run. Same columns, model and variables as the daily weather files, for the fixed WMO normal period 1991-01-01 to 2020-12-31. Needed only for the multi-year means and anomalies of D7.3 Table 4."
-        }
+        {"@id": "urn:int-esseric:cf50818c-c272-41d1-898b-9b93e8698c1b"}
       ],
       "schema:actionProcess": {
         "@id": "urn:int-esseric:96032b1d-6add-4cb0-8f4c-6e6cb2a03173-howto",

@@ -382,6 +382,156 @@
       "@type": [
         "schema:Dataset"
       ]
+    },
+    {
+      "@id": "urn:int-esseric:7f1974c3-e0cd-4059-9f9e-c728aea4e649",
+      "@type": [
+        "schema:Dataset"
+      ],
+      "schema:name": "cropped_climate_dataset"
+    },
+    {
+      "@id": "urn:int-esseric:3db57574-77fd-4e6e-a7bf-f835236c1dae",
+      "@type": [
+        "schema:Dataset"
+      ],
+      "schema:name": "configure_climate_data",
+      "schema:variableMeasured": [
+        {
+          "@id": "urn:int-esseric:d33162c9-9acf-4fdd-af51-c2e888132079",
+          "@type": [
+            "schema:PropertyValue"
+          ],
+          "schema:name": "latitude_min"
+        },
+        {
+          "@id": "urn:int-esseric:5a98b1e5-14bc-4250-9713-d5b0ecc14ff2",
+          "@type": [
+            "schema:PropertyValue"
+          ],
+          "schema:name": "latitude_max"
+        },
+        {
+          "@id": "urn:int-esseric:ee5e8e98-3ce7-4470-83aa-57398269aa73",
+          "@type": [
+            "schema:PropertyValue"
+          ],
+          "schema:name": "model_name"
+        },
+        {
+          "@id": "urn:int-esseric:23cb0db6-38f0-4e45-b083-79b29c3a26c9",
+          "@type": [
+            "schema:PropertyValue"
+          ],
+          "schema:name": "scenario"
+        },
+        {
+          "@id": "urn:int-esseric:248a9716-1eef-4f92-8c26-b2a8a72a3be8",
+          "@type": [
+            "schema:PropertyValue"
+          ],
+          "schema:name": "start_year"
+        },
+        {
+          "@id": "urn:int-esseric:746871a2-9cd4-4ba5-8a6e-8fc6f41af6ff",
+          "@type": [
+            "schema:PropertyValue"
+          ],
+          "schema:name": "end_year"
+        },
+        {
+          "@id": "urn:int-esseric:fe988828-2f99-47b0-8cf2-a739c19ae690",
+          "@type": [
+            "schema:PropertyValue"
+          ],
+          "schema:name": "variable_name"
+        },
+        {
+          "@id": "urn:int-esseric:7b503415-c548-46ee-afec-9733cf9e84c6",
+          "@type": [
+            "schema:PropertyValue"
+          ],
+          "schema:name": "longitude_min"
+        },
+        {
+          "@id": "urn:int-esseric:cdd7f8b7-7df0-4a96-b4f9-225d4179b743",
+          "@type": [
+            "schema:PropertyValue"
+          ],
+          "schema:name": "longitude_max"
+        },
+        {
+          "@id": "urn:int-esseric:66996e2b-8bdd-4e3a-8e89-b816bca8c9e1",
+          "@type": [
+            "schema:PropertyValue"
+          ],
+          "schema:name": "json"
+        },
+        {
+          "@id": "urn:int-esseric:d246f512-466e-4523-be47-5e503b74576e",
+          "@type": [
+            "schema:PropertyValue"
+          ],
+          "schema:name": "OUT_DIR"
+        }
+      ]
+    },
+    {
+      "@id": "urn:int-esseric:0a33c44b-8935-43b6-b27b-80f03f79c5ef",
+      "@type": [
+        "schema:Dataset"
+      ],
+      "schema:name": "Annual Climate Indicator Dataset"
+    },
+    {
+      "@id": "urn:int-esseric:1f0408b2-4734-44a5-8160-902d07e4a5a6",
+      "@type": [
+        "schema:Dataset"
+      ],
+      "schema:name": "Climate Datasets Step 4",
+      "schema:variableMeasured": [
+        {
+          "@id": "urn:int-esseric:ae9c5764-7373-4a2d-a749-96e94166ac1b",
+          "@type": [
+            "schema:PropertyValue"
+          ],
+          "schema:name": "Climate Variable"
+        },
+        {
+          "@id": "urn:int-esseric:f05c5922-9dc2-4865-afaf-e4cb211ef3a3",
+          "@type": [
+            "schema:PropertyValue"
+          ],
+          "schema:name": "Analysis Period"
+        }
+      ]
+    },
+    {
+      "@id": "urn:int-esseric:b44de2bc-d250-4150-9e35-6343f75c4398",
+      "@type": [
+        "schema:Dataset"
+      ],
+      "schema:name": "Historical Annual Climate Dataset"
+    },
+    {
+      "@id": "urn:int-esseric:a0d0b61d-7419-4abb-9897-358df8b85a75",
+      "@type": [
+        "schema:Dataset"
+      ],
+      "schema:name": "Continuous Scenario Climate Dataset"
+    },
+    {
+      "@id": "urn:int-esseric:8d8c2426-1c8f-4150-80a9-9e30a22f414c",
+      "@type": [
+        "schema:Dataset"
+      ],
+      "schema:name": "Climate Indicator Dataset Collection"
+    },
+    {
+      "@id": "https://cds.climate.copernicus.eu/datasets/projections-cordex-domains-single-levels",
+      "@type": [
+        "schema:Dataset"
+      ]
     }
   ],
   "schema:mentions": [
@@ -416,19 +566,8 @@
               "GSBPM Collect",
               {"@id": "https://w3id.org/cdif/concepts/provenance/activity/Access"}
             ],
-            "schema:object": {
-              "@id": "https://cds.climate.copernicus.eu/datasets/projections-cordex-domains-single-levels",
-              "@type": [
-                "schema:Dataset"
-              ]
-            },
-            "schema:result": {
-              "@id": "urn:int-esseric:7f1974c3-e0cd-4059-9f9e-c728aea4e649",
-              "@type": [
-                "schema:Dataset"
-              ],
-              "schema:name": "cropped_climate_dataset"
-            },
+            "schema:object": {"@id": "https://cds.climate.copernicus.eu/datasets/projections-cordex-domains-single-levels"},
+            "schema:result": {"@id": "urn:int-esseric:7f1974c3-e0cd-4059-9f9e-c728aea4e649"},
             "schema:actionProcess": {
               "@id": "urn:int-esseric:263bd85c-0263-4cb7-8451-8c66a414d580-howto",
               "@type": [
@@ -459,92 +598,7 @@
                       "schema:name": "copernikus_down.ipynb"
                     }
                   ],
-                  "schema:object": {
-                    "@id": "urn:int-esseric:3db57574-77fd-4e6e-a7bf-f835236c1dae",
-                    "@type": [
-                      "schema:Dataset"
-                    ],
-                    "schema:name": "configure_climate_data",
-                    "schema:variableMeasured": [
-                      {
-                        "@id": "urn:int-esseric:d33162c9-9acf-4fdd-af51-c2e888132079",
-                        "@type": [
-                          "schema:PropertyValue"
-                        ],
-                        "schema:name": "latitude_min"
-                      },
-                      {
-                        "@id": "urn:int-esseric:5a98b1e5-14bc-4250-9713-d5b0ecc14ff2",
-                        "@type": [
-                          "schema:PropertyValue"
-                        ],
-                        "schema:name": "latitude_max"
-                      },
-                      {
-                        "@id": "urn:int-esseric:ee5e8e98-3ce7-4470-83aa-57398269aa73",
-                        "@type": [
-                          "schema:PropertyValue"
-                        ],
-                        "schema:name": "model_name"
-                      },
-                      {
-                        "@id": "urn:int-esseric:23cb0db6-38f0-4e45-b083-79b29c3a26c9",
-                        "@type": [
-                          "schema:PropertyValue"
-                        ],
-                        "schema:name": "scenario"
-                      },
-                      {
-                        "@id": "urn:int-esseric:248a9716-1eef-4f92-8c26-b2a8a72a3be8",
-                        "@type": [
-                          "schema:PropertyValue"
-                        ],
-                        "schema:name": "start_year"
-                      },
-                      {
-                        "@id": "urn:int-esseric:746871a2-9cd4-4ba5-8a6e-8fc6f41af6ff",
-                        "@type": [
-                          "schema:PropertyValue"
-                        ],
-                        "schema:name": "end_year"
-                      },
-                      {
-                        "@id": "urn:int-esseric:fe988828-2f99-47b0-8cf2-a739c19ae690",
-                        "@type": [
-                          "schema:PropertyValue"
-                        ],
-                        "schema:name": "variable_name"
-                      },
-                      {
-                        "@id": "urn:int-esseric:7b503415-c548-46ee-afec-9733cf9e84c6",
-                        "@type": [
-                          "schema:PropertyValue"
-                        ],
-                        "schema:name": "longitude_min"
-                      },
-                      {
-                        "@id": "urn:int-esseric:cdd7f8b7-7df0-4a96-b4f9-225d4179b743",
-                        "@type": [
-                          "schema:PropertyValue"
-                        ],
-                        "schema:name": "longitude_max"
-                      },
-                      {
-                        "@id": "urn:int-esseric:66996e2b-8bdd-4e3a-8e89-b816bca8c9e1",
-                        "@type": [
-                          "schema:PropertyValue"
-                        ],
-                        "schema:name": "json"
-                      },
-                      {
-                        "@id": "urn:int-esseric:d246f512-466e-4523-be47-5e503b74576e",
-                        "@type": [
-                          "schema:PropertyValue"
-                        ],
-                        "schema:name": "OUT_DIR"
-                      }
-                    ]
-                  }
+                  "schema:object": {"@id": "urn:int-esseric:3db57574-77fd-4e6e-a7bf-f835236c1dae"}
                 },
                 {
                   "@id": "urn:int-esseric:d3a8ba05-68a4-4c2d-b07a-3558aa975086",
@@ -646,13 +700,7 @@
               {"@id": "urn:int-esseric:999a6f60-abef-4bf0-9c28-a2d0d2ee199b"},
               {"@id": "urn:int-esseric:212346bc-26fc-4bfc-9cca-cf05a11b7645"}
             ],
-            "schema:result": {
-              "@id": "urn:int-esseric:0a33c44b-8935-43b6-b27b-80f03f79c5ef",
-              "@type": [
-                "schema:Dataset"
-              ],
-              "schema:name": "Annual Climate Indicator Dataset"
-            },
+            "schema:result": {"@id": "urn:int-esseric:0a33c44b-8935-43b6-b27b-80f03f79c5ef"},
             "schema:actionProcess": {
               "@id": "urn:int-esseric:d79d4725-73c0-4db2-b538-d70adc69fa10-howto",
               "@type": [
@@ -678,29 +726,7 @@
                   ],
                   "schema:object": [
                     {"@id": "urn:int-esseric:3db57574-77fd-4e6e-a7bf-f835236c1dae"},
-                    {
-                      "@id": "urn:int-esseric:1f0408b2-4734-44a5-8160-902d07e4a5a6",
-                      "@type": [
-                        "schema:Dataset"
-                      ],
-                      "schema:name": "Climate Datasets Step 4",
-                      "schema:variableMeasured": [
-                        {
-                          "@id": "urn:int-esseric:ae9c5764-7373-4a2d-a749-96e94166ac1b",
-                          "@type": [
-                            "schema:PropertyValue"
-                          ],
-                          "schema:name": "Climate Variable"
-                        },
-                        {
-                          "@id": "urn:int-esseric:f05c5922-9dc2-4865-afaf-e4cb211ef3a3",
-                          "@type": [
-                            "schema:PropertyValue"
-                          ],
-                          "schema:name": "Analysis Period"
-                        }
-                      ]
-                    },
+                    {"@id": "urn:int-esseric:1f0408b2-4734-44a5-8160-902d07e4a5a6"},
                     {"@id": "urn:int-esseric:e9dcba37-9694-4cb4-b45c-b17bf1052bc9"}
                   ],
                   "schema:result": {"@id": "urn:int-esseric:0a33c44b-8935-43b6-b27b-80f03f79c5ef"}
@@ -723,21 +749,9 @@
             ],
             "schema:object": [
               {"@id": "urn:int-esseric:0a33c44b-8935-43b6-b27b-80f03f79c5ef"},
-              {
-                "@id": "urn:int-esseric:b44de2bc-d250-4150-9e35-6343f75c4398",
-                "@type": [
-                  "schema:Dataset"
-                ],
-                "schema:name": "Historical Annual Climate Dataset"
-              }
+              {"@id": "urn:int-esseric:b44de2bc-d250-4150-9e35-6343f75c4398"}
             ],
-            "schema:result": {
-              "@id": "urn:int-esseric:a0d0b61d-7419-4abb-9897-358df8b85a75",
-              "@type": [
-                "schema:Dataset"
-              ],
-              "schema:name": "Continuous Scenario Climate Dataset"
-            },
+            "schema:result": {"@id": "urn:int-esseric:a0d0b61d-7419-4abb-9897-358df8b85a75"},
             "schema:actionProcess": {
               "@id": "urn:int-esseric:837b63f7-de5c-4b15-b2f7-33ee051a416d-howto",
               "@type": [
@@ -786,13 +800,7 @@
             ],
             "schema:object": [
               {"@id": "urn:int-esseric:a0d0b61d-7419-4abb-9897-358df8b85a75"},
-              {
-                "@id": "urn:int-esseric:8d8c2426-1c8f-4150-80a9-9e30a22f414c",
-                "@type": [
-                  "schema:Dataset"
-                ],
-                "schema:name": "Climate Indicator Dataset Collection"
-              }
+              {"@id": "urn:int-esseric:8d8c2426-1c8f-4150-80a9-9e30a22f414c"}
             ],
             "schema:result": [
               {"@id": "urn:int-esseric:8d8c2426-1c8f-4150-80a9-9e30a22f414c"},

@@ -301,11 +301,9 @@
     },
     {
       "@id": "https://example.org/cdif-prov/instrumentCalibration01",
-      "additionalType": [
-        {
-          "@id": "https://w3id.org/cdif/concepts/provenance/activity/Calibration"
-        }
-      ],
+      "additionalType": {
+        "@id": "https://w3id.org/cdif/concepts/provenance/activity/Calibration"
+      },
       "@type": [
         "HowToStep",
         "CreateAction"
@@ -331,11 +329,9 @@
     },
     {
       "@id": "https://example.org/cdif-prov/absorbanceMeasurementAttempt01",
-      "additionalType": [
-        {
-          "@id": "https://w3id.org/cdif/concepts/provenance/activity/Measurement"
-        }
-      ],
+      "additionalType": {
+        "@id": "https://w3id.org/cdif/concepts/provenance/activity/Measurement"
+      },
       "@type": [
         "HowToStep",
         "CreateAction"
@@ -459,11 +455,9 @@
     },
     {
       "@id": "https://example.org/cdif-prov/absorbanceMeasurement",
-      "additionalType": [
-        {
-          "@id": "https://w3id.org/cdif/concepts/provenance/activity/Measurement"
-        }
-      ],
+      "additionalType": {
+        "@id": "https://w3id.org/cdif/concepts/provenance/activity/Measurement"
+      },
       "@type": [
         "HowToStep",
         "CreateAction"
@@ -541,11 +535,9 @@
     },
     {
       "@id": "https://example.org/cdif-prov/blankCorrection",
-      "additionalType": [
-        {
-          "@id": "https://w3id.org/cdif/concepts/provenance/activity/DataAdjustmentAndNormalization"
-        }
-      ],
+      "additionalType": {
+        "@id": "https://w3id.org/cdif/concepts/provenance/activity/DataAdjustmentAndNormalization"
+      },
       "@type": [
         "HowToStep",
         "CreateAction"
@@ -624,11 +616,9 @@
     },
     {
       "@id": "https://example.org/cdif-prov/calibrationDerivation",
-      "additionalType": [
-        {
-          "@id": "https://w3id.org/cdif/concepts/provenance/activity/VariableAndUnitDerivation"
-        }
-      ],
+      "additionalType": {
+        "@id": "https://w3id.org/cdif/concepts/provenance/activity/VariableAndUnitDerivation"
+      },
       "@type": [
         "HowToStep",
         "CreateAction"
@@ -699,11 +689,9 @@
     },
     {
       "@id": "https://example.org/cdif-prov/uncertaintyAssessment",
-      "additionalType": [
-        {
-          "@id": "https://w3id.org/cdif/concepts/provenance/activity/Analysis"
-        }
-      ],
+      "additionalType": {
+        "@id": "https://w3id.org/cdif/concepts/provenance/activity/Analysis"
+      },
       "@type": [
         "HowToStep",
         "CreateAction"
@@ -739,11 +727,9 @@
     },
     {
       "@id": "https://example.org/cdif-prov/validation",
-      "additionalType": [
-        {
-          "@id": "https://w3id.org/cdif/concepts/provenance/activity/DataValidation"
-        }
-      ],
+      "additionalType": {
+        "@id": "https://w3id.org/cdif/concepts/provenance/activity/DataValidation"
+      },
       "@type": [
         "HowToStep",
         "CreateAction"

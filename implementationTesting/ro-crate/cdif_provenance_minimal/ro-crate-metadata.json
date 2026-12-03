@@ -56,11 +56,9 @@
     },
     {
       "@id": "https://example.org/cdif-prov/line07Processing",
-      "additionalType": [
-        {
-          "@id": "https://w3id.org/cdif/concepts/provenance/activity/DataTransformation"
-        }
-      ],
+      "additionalType": {
+        "@id": "https://w3id.org/cdif/concepts/provenance/activity/DataTransformation"
+      },
       "@type": "CreateAction",
       "name": "Seismic data processing, line 07",
       "description": "Raw shot gathers from line 07 were processed with a standard reflection flow: deconvolution, stacking and migration.",
