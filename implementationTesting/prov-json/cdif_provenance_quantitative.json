@@ -187,7 +187,11 @@
         "type": "xsd:QName"
       },
       "prov:startTime": "2026-11-05T10:18:00Z",
-      "prov:endTime": "2026-11-05T10:19:00Z"
+      "prov:endTime": "2026-11-05T10:19:00Z",
+      "dcterms:isPartOf": {
+        "$": "ex:concentrationRun",
+        "type": "xsd:QName"
+      }
     },
     "ex:concentrationRun": {
       "schema:additionalType": {
@@ -238,7 +242,11 @@
         }
       ],
       "prov:endTime": "2026-11-05T10:21:04Z",
-      "prov:startTime": "2026-11-05T10:21:00Z"
+      "prov:startTime": "2026-11-05T10:21:00Z",
+      "dcterms:isPartOf": {
+        "$": "ex:concentrationRun",
+        "type": "xsd:QName"
+      }
     },
     "ex:calibrationDerivation": {
       "schema:additionalType": [
@@ -256,7 +264,11 @@
         }
       ],
       "prov:startTime": "2026-11-05T10:23:14Z",
-      "prov:endTime": "2026-11-05T10:23:18Z"
+      "prov:endTime": "2026-11-05T10:23:18Z",
+      "dcterms:isPartOf": {
+        "$": "ex:concentrationRun",
+        "type": "xsd:QName"
+      }
     },
     "ex:uncertaintyAssessment": {
       "schema:additionalType": [
@@ -272,7 +284,11 @@
           "$": "cdifact:Analysis",
           "type": "xsd:QName"
         }
-      ]
+      ],
+      "dcterms:isPartOf": {
+        "$": "ex:concentrationRun",
+        "type": "xsd:QName"
+      }
     },
     "ex:validation": {
       "schema:additionalType": [
@@ -288,7 +304,11 @@
           "$": "cdifact:DataValidation",
           "type": "xsd:QName"
         }
-      ]
+      ],
+      "dcterms:isPartOf": {
+        "$": "ex:concentrationRun",
+        "type": "xsd:QName"
+      }
     }
   },
   "agent": {

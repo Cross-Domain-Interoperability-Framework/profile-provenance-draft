@@ -211,7 +211,11 @@ python tools/rdfToSvg.py implementationTesting/prov-o-qualified/cdif_provenance_
 `prov-json/cdif_provenance_quantitative.json` was generated from the master with the `prov` Python
 package (3.3.0) and then fixed by hand, because `prov`'s RDF reader drops agents (see the PROV-JSON
 findings in [APPROACHES.md](APPROACHES.md)). Changes to the master since then have been made in it
-by hand: keep it in step with the master.
+by hand: keep it in step with the master. To check, regenerate it with `prov` 3.3.0
+(`ProvDocument.deserialize(master, format='rdf', rdf_format='turtle')`, then `serialize(format='json')`)
+and compare: apart from list order, the regenerated file differs only by the three agents `prov`
+drops, `schema1:` for `schema:` and `+00:00` for `Z`. The master's CDIF Core dataset and catalog
+record are not PROV elements, so neither file has them.
 
 ## The PROV-O profile: SHACL
 
