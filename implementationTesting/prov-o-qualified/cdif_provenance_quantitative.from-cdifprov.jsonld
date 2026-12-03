@@ -272,18 +272,18 @@
                     "@type": [
                       "schema:PropertyValue"
                     ],
-                    "schema:name": "Spectral bandwidth",
-                    "schema:propertyID": "spectral bandwidth",
-                    "schema:value": 2,
+                    "schema:name": "Measurement wavelength",
+                    "schema:propertyID": "measurement wavelength",
+                    "schema:value": 540,
                     "schema:unitText": "nm"
                   },
                   {
                     "@type": [
                       "schema:PropertyValue"
                     ],
-                    "schema:name": "Measurement wavelength",
-                    "schema:propertyID": "measurement wavelength",
-                    "schema:value": 540,
+                    "schema:name": "Spectral bandwidth",
+                    "schema:propertyID": "spectral bandwidth",
+                    "schema:value": 2,
                     "schema:unitText": "nm"
                   }
                 ],
@@ -298,21 +298,21 @@
                 "schema:hasPart": [
                   {
                     "@type": [
-                      "schema:Thing"
+                      "schema:Product"
+                    ],
+                    "schema:name": "Silicon photodiode detector"
+                  },
+                  {
+                    "@type": [
+                      "schema:Product"
                     ],
                     "schema:name": "Grating monochromator"
                   },
                   {
                     "@type": [
-                      "schema:Thing"
+                      "schema:Product"
                     ],
                     "schema:name": "Deuterium and tungsten lamps"
-                  },
-                  {
-                    "@type": [
-                      "schema:Thing"
-                    ],
-                    "schema:name": "Silicon photodiode detector"
                   }
                 ],
                 "schema:manufacturer": {
@@ -453,19 +453,8 @@
               "@type": [
                 "prov:Usage"
               ],
-              "prov:entity": {
-                "@id": "ex:colourReagent01",
-                "@type": [
-                  "prov:Entity",
-                  "schema:ChemicalSubstance",
-                  "schema:Thing"
-                ],
-                "schema:additionalType": [
-                  {"@id": "https://www.wikidata.org/entity/Q2356542"}
-                ],
-                "schema:name": "Colour-forming reagent, 2 mL"
-              },
-              "prov:hadRole": {"@id": "ex:Reagent"}
+              "prov:entity": {"@id": "ex:waterSample01"},
+              "prov:hadRole": {"@id": "ex:InputData"}
             },
             {
               "@type": [
@@ -489,15 +478,26 @@
               "@type": [
                 "prov:Usage"
               ],
-              "prov:entity": {"@id": "ex:spectrophotometer01"},
-              "prov:hadRole": {"@id": "ex:Instrument"}
+              "prov:entity": {
+                "@id": "ex:colourReagent01",
+                "@type": [
+                  "prov:Entity",
+                  "schema:ChemicalSubstance",
+                  "schema:Thing"
+                ],
+                "schema:additionalType": [
+                  {"@id": "https://www.wikidata.org/entity/Q2356542"}
+                ],
+                "schema:name": "Colour-forming reagent, 2 mL"
+              },
+              "prov:hadRole": {"@id": "ex:Reagent"}
             },
             {
               "@type": [
                 "prov:Usage"
               ],
-              "prov:entity": {"@id": "ex:waterSample01"},
-              "prov:hadRole": {"@id": "ex:InputData"}
+              "prov:entity": {"@id": "ex:spectrophotometer01"},
+              "prov:hadRole": {"@id": "ex:Instrument"}
             }
           ],
           "prov:startedAtTime": "2026-11-05T10:18:00+00:00",
@@ -544,19 +544,19 @@
               "@type": [
                 "schema:PropertyValue"
               ],
-              "schema:name": "Colour development time",
-              "schema:propertyID": "colour development time",
-              "schema:value": 10,
-              "schema:unitText": "min"
+              "schema:name": "Cuvette path length",
+              "schema:propertyID": "cuvette path length",
+              "schema:value": 1,
+              "schema:unitText": "cm"
             },
             {
               "@type": [
                 "schema:PropertyValue"
               ],
-              "schema:name": "Cuvette path length",
-              "schema:propertyID": "cuvette path length",
-              "schema:value": 1,
-              "schema:unitText": "cm"
+              "schema:name": "Colour development time",
+              "schema:propertyID": "colour development time",
+              "schema:value": 10,
+              "schema:unitText": "min"
             }
           ]
         },
@@ -596,13 +596,6 @@
               "@type": [
                 "prov:Usage"
               ],
-              "prov:entity": {"@id": "ex:absorbanceSource"},
-              "prov:hadRole": {"@id": "ex:InputData"}
-            },
-            {
-              "@type": [
-                "prov:Usage"
-              ],
               "prov:entity": {
                 "@id": "ex:analysisSoftware",
                 "@type": [
@@ -623,6 +616,13 @@
                   "prov:Role"
                 ]
               }
+            },
+            {
+              "@type": [
+                "prov:Usage"
+              ],
+              "prov:entity": {"@id": "ex:absorbanceSource"},
+              "prov:hadRole": {"@id": "ex:InputData"}
             }
           ],
           "prov:startedAtTime": "2026-11-05T10:21:00+00:00",
@@ -675,14 +675,14 @@
               "@type": [
                 "prov:Usage"
               ],
-              "prov:entity": {"@id": "ex:calibrationCurve"},
+              "prov:entity": {"@id": "ex:correctedAbsorbance"},
               "prov:hadRole": {"@id": "ex:InputData"}
             },
             {
               "@type": [
                 "prov:Usage"
               ],
-              "prov:entity": {"@id": "ex:correctedAbsorbance"},
+              "prov:entity": {"@id": "ex:calibrationCurve"},
               "prov:hadRole": {"@id": "ex:InputData"}
             },
             {
@@ -717,18 +717,18 @@
               "@type": [
                 "schema:PropertyValue"
               ],
-              "schema:name": "Treatment of values below the limit of detection",
-              "schema:propertyID": "treatment of values below the limit of detection",
-              "schema:value": "Reported as '<0.02'; no value substituted."
+              "schema:name": "Calibration slope",
+              "schema:propertyID": "calibration slope",
+              "schema:value": 0.412,
+              "schema:unitText": "L/mg"
             },
             {
               "@type": [
                 "schema:PropertyValue"
               ],
-              "schema:name": "Calibration slope",
-              "schema:propertyID": "calibration slope",
-              "schema:value": 0.412,
-              "schema:unitText": "L/mg"
+              "schema:name": "Treatment of values below the limit of detection",
+              "schema:propertyID": "treatment of values below the limit of detection",
+              "schema:value": "Reported as '<0.02'; no value substituted."
             },
             {
               "@type": [
@@ -848,13 +848,6 @@
               "@type": [
                 "prov:Usage"
               ],
-              "prov:entity": {"@id": "ex:concentration"},
-              "prov:hadRole": {"@id": "ex:InputData"}
-            },
-            {
-              "@type": [
-                "prov:Usage"
-              ],
               "prov:entity": {
                 "@id": "ex:validationCriterion",
                 "@type": [
@@ -872,6 +865,13 @@
               ],
               "prov:entity": {"@id": "ex:analysisSoftware"},
               "prov:hadRole": {"@id": "ex:Software"}
+            },
+            {
+              "@type": [
+                "prov:Usage"
+              ],
+              "prov:entity": {"@id": "ex:concentration"},
+              "prov:hadRole": {"@id": "ex:InputData"}
             }
           ],
           "schema:description": "Concentration and its uncertainty checked against the acceptance criterion for the method."

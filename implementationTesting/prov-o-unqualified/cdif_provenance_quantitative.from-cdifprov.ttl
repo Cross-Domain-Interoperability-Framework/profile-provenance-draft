@@ -95,23 +95,23 @@ ex:blankCorrectionSpec a prov:Entity,
 ex:calibrationDerivation a prov:Activity ;
     schema1:actionStatus schema1:CompletedActionStatus ;
     schema1:additionalProperty [ a schema1:PropertyValue ;
-            schema1:name "Calibration slope" ;
-            schema1:propertyID "calibration slope" ;
-            schema1:unitText "L/mg" ;
-            schema1:value 4.12e-01 ],
+            schema1:name "Calibration intercept" ;
+            schema1:propertyID "calibration intercept" ;
+            schema1:value 3e-03 ],
         [ a schema1:PropertyValue ;
             schema1:name "Treatment of values below the limit of detection" ;
             schema1:propertyID "treatment of values below the limit of detection" ;
             schema1:value "Reported as '<0.02'; no value substituted." ],
         [ a schema1:PropertyValue ;
+            schema1:name "Calibration slope" ;
+            schema1:propertyID "calibration slope" ;
+            schema1:unitText "L/mg" ;
+            schema1:value 4.12e-01 ],
+        [ a schema1:PropertyValue ;
             schema1:name "Limit of detection" ;
             schema1:propertyID "limit of detection" ;
             schema1:unitText "mg/L" ;
-            schema1:value 2e-02 ],
-        [ a schema1:PropertyValue ;
-            schema1:name "Calibration intercept" ;
-            schema1:propertyID "calibration intercept" ;
-            schema1:value 3e-03 ] ;
+            schema1:value 2e-02 ] ;
     schema1:additionalType cdifact:VariableAndUnitDerivation ;
     schema1:description "Concentration computed from corrected absorbance with the calibration curve." ;
     schema1:name "Calibration-based derivation" ;
@@ -289,12 +289,12 @@ ex:spectrophotometer01 a schema1:Product,
     schema1:category [ a schema1:DefinedTerm ;
             schema1:name "UV-Vis spectrophotometer" ] ;
     schema1:description "Double-beam UV-Vis spectrophotometer, 190-1100 nm." ;
-    schema1:hasPart [ a schema1:Thing ;
+    schema1:hasPart [ a schema1:Product ;
+            schema1:name "Grating monochromator" ],
+        [ a schema1:Product ;
             schema1:name "Silicon photodiode detector" ],
-        [ a schema1:Thing ;
-            schema1:name "Deuterium and tungsten lamps" ],
-        [ a schema1:Thing ;
-            schema1:name "Grating monochromator" ] ;
+        [ a schema1:Product ;
+            schema1:name "Deuterium and tungsten lamps" ] ;
     schema1:identifier [ a schema1:PropertyValue ;
             schema1:propertyID "manufacturer serial number" ;
             schema1:value "SN-000123" ] ;
