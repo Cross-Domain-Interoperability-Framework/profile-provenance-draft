@@ -117,10 +117,16 @@ violation counts unchanged).
   on the wrong node; one with no `schema:Dataset` frames to `{}`, which the JSON Schema passes. Since
   2026-12-02 every example has a `schema:Dataset` root (ODIS and the four PROV-O examples were
   restructured, with CDIF Core placeholder values; README, *Every example is framed on its root
-  dataset*), and none is an expected mismatch. Those five still fail the provenance schema (their
-  activities are not cdifProv activities; `cdif_provenance_core.jsonld` passes only because the
-  schema does not look inside `prov:qualifiedGeneration`): judge a sync by their results staying
-  where they were. The selection (`pick_main_entity`) is fixed in the validation repo, never here.
+  dataset*), and none is an expected mismatch.
+  - Their activities are not cdifProv activities. ODIS still fails the provenance schema, and the
+    `cdif_provenance_core` pair passes it only because the schema does not look inside
+    `prov:qualifiedGeneration`.
+  - The other six PROV-O examples (`core-noQaul`, `core-noQual.v2`, `qualitative*`,
+    `quantitative*`) declare only CDIF Core and fail the provenance schema by design. They are
+    checked against mBB's Core `resolvedSchema.json` (`--schema`), which they pass, and against
+    `implementationTesting/cdifProvORules.shacl`, to which they conform.
+  - Judge a sync by all these results staying where they were.
+  - The selection (`pick_main_entity`) is fixed in the validation repo, never here.
 - **An `@id` that is not a valid IRI silently drops the node and its incoming triple** during RDF
   expansion, after the JSON Schema gate has passed. Galaxy crates carry spaces and pipes in `@id`s;
   the converters percent-encode definitions and references together. When adding an example, parse
@@ -135,7 +141,11 @@ violation counts unchanged).
   `schema:distribution`, `prov:wasDerivedFrom`, `schema:subjectOf` with its `@type`, ...): a creator
   without affiliation, identifier or contactPoint was dropped, and so was the dataset's
   `prov:wasDerivedFrom` link in six PROV-O examples (its object has no name, description or url). All are `{"@embed": "@always"}` now, which `@always` passes on to nested
-  values. Only `prov:wasGeneratedBy` still names properties, to set `prov:used` to `@once`; it lists
+  values, except `prov:wasDerivedFrom`, which is `@never`:
+  - CDIF Core takes its items as references, and no Core reference shape accepts a whole
+    embedded source entity.
+  - A source described only there would drop out of the framed output. The triple-count check
+    below catches that; no current example has one. Only `prov:wasGeneratedBy` still names properties, to set `prov:used` to `@once`; it lists
   `schema:instrument`, `schema:object` and `schema:actionProcess`, one of which the schema requires,
   so it drops no valid activity. Keep sub-frames to
   `@embed` only (`@default` does not stop pyld filtering). `prov:used` is `@once`: with `@always`

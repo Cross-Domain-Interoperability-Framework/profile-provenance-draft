@@ -31,8 +31,7 @@
     "schema:additionalType": [{"@id": "dcat:CatalogRecord"}],
     "schema:about": {"@id": "ex:themeValidationResult"},
     "dcterms:conformsTo": [
-      {"@id": "https://w3id.org/cdif/core/2.0"},
-      {"@id": "https://w3id.org/cdif/provenance/2.0"}
+      {"@id": "https://w3id.org/cdif/core/2.0"}
     ]
   },
   "prov:wasGeneratedBy": {
@@ -40,7 +39,7 @@
     "@type": [
       "prov:Activity"
     ],
-    "schema:additionalType": [{"@id": "ex:Assessment"}, {"@id": "ex:Validation"}],
+    "schema:additionalType": [{"@id": "ex:Assessment"}, {"@id": "ex:Validation"}, {"@id": "https://w3id.org/cdif/concepts/provenance/activity/DataValidation"}],
     "prov:used": [
       {
         "@id": "ex:theme01",
@@ -53,7 +52,7 @@
           "@type": [
             "prov:Activity"
           ],
-          "schema:additionalType": [{"@id": "ex:Inference"}, {"@id": "ex:ThematicSynthesis"}],
+          "schema:additionalType": [{"@id": "ex:Inference"}, {"@id": "ex:ThematicSynthesis"}, {"@id": "https://w3id.org/cdif/concepts/provenance/activity/Analysis"}],
           "prov:qualifiedUsage": [
             {
               "@type": "prov:Usage",
@@ -68,7 +67,7 @@
                   "@type": [
                     "prov:Activity"
                   ],
-                  "schema:additionalType": [{"@id": "ex:Derivation"}, {"@id": "ex:QualitativeCoding"}],
+                  "schema:additionalType": [{"@id": "ex:Derivation"}, {"@id": "ex:QualitativeCoding"}, {"@id": "https://w3id.org/cdif/concepts/provenance/activity/DataClassificationAndCoding"}],
                   "prov:qualifiedUsage": [
                     {
                       "@type": "prov:Usage",
@@ -86,7 +85,7 @@
                             "@type": [
                               "prov:Activity"
                             ],
-                            "schema:additionalType": [{"@id": "ex:Processing"}],
+                            "schema:additionalType": [{"@id": "ex:Processing"}, {"@id": "https://w3id.org/cdif/concepts/provenance/activity/DataTransformation"}],
                             "prov:startedAtTime": "2026-11-05T09:00:00Z",
                             "prov:endedAtTime": "2026-11-05T09:10:00Z",
                             "prov:qualifiedUsage": [
@@ -192,7 +191,7 @@
           "@type": [
             "prov:Activity"
           ],
-          "schema:additionalType": [{"@id": "ex:Assessment"}, {"@id": "ex:UncertaintyAssessment"}],
+          "schema:additionalType": [{"@id": "ex:Assessment"}, {"@id": "ex:UncertaintyAssessment"}, {"@id": "https://w3id.org/cdif/concepts/provenance/activity/QualityControlData"}],
           "prov:used": {"@id": "ex:codeAssignment"}
         },
         "prov:wasDerivedFrom": {"@id": "ex:codeAssignment"}

@@ -31,8 +31,7 @@
     "schema:additionalType": [{"@id": "dcat:CatalogRecord"}],
     "schema:about": {"@id": "ex:validationResult"},
     "dcterms:conformsTo": [
-      {"@id": "https://w3id.org/cdif/core/2.0"},
-      {"@id": "https://w3id.org/cdif/provenance/2.0"}
+      {"@id": "https://w3id.org/cdif/core/2.0"}
     ]
   },
   "prov:wasGeneratedBy": {
@@ -40,7 +39,7 @@
     "@type": [
       "prov:Activity"
     ],
-    "schema:additionalType": [{"@id": "ex:Assessment"}, {"@id": "ex:Validation"}],
+    "schema:additionalType": [{"@id": "ex:Assessment"}, {"@id": "ex:Validation"}, {"@id": "https://w3id.org/cdif/concepts/provenance/activity/DataValidation"}],
     "prov:used": [
       {
         "@id": "ex:concentration",
@@ -56,7 +55,7 @@
             "@type": [
               "prov:Activity"
             ],
-            "schema:additionalType": [{"@id": "ex:Derivation"}, {"@id": "ex:CalibrationBasedDerivation"}],
+            "schema:additionalType": [{"@id": "ex:Derivation"}, {"@id": "ex:CalibrationBasedDerivation"}, {"@id": "https://w3id.org/cdif/concepts/provenance/activity/Derivation"}],
             "prov:startedAtTime": "2026-11-05T10:23:14Z",
             "prov:endedAtTime": "2026-11-05T10:23:18Z",
             "prov:qualifiedUsage": [
@@ -76,7 +75,7 @@
                       "@type": [
                         "prov:Activity"
                       ],
-                      "schema:additionalType": [{"@id": "ex:Processing"}, {"@id": "ex:Correction"}],
+                      "schema:additionalType": [{"@id": "ex:Processing"}, {"@id": "ex:Correction"}, {"@id": "https://w3id.org/cdif/concepts/provenance/activity/DataTransformation"}],
                       "prov:startedAtTime": "2026-11-05T10:21:00Z",
                       "prov:endedAtTime": "2026-11-05T10:21:04Z",
                       "prov:qualifiedUsage": [
@@ -102,17 +101,20 @@
                             "schema:additionalType": [{"@id": "ex:ProcessingSpecification"}]
                           },
                           "prov:hadRole": {"@id": "ex:ProcessingSpecificationRole"}
-                        }
-                      ],
-                      "prov:qualifiedAssociation": {
-                        "@type": "prov:Association",
-                        "prov:agent": {
-                          "@id": "ex:analysisSoftware",
-                          "@type": "prov:SoftwareAgent"
                         },
-                        "prov:hadRole": {"@id": "ex:ProcessingAgent"},
-                        "prov:hadPlan": {"@id": "ex:blankCorrectionSpec"}
-                      }
+                        {
+                          "@type": "prov:Usage",
+                          "prov:entity": {
+                            "@id": "ex:analysisSoftware",
+                            "@type": [
+                              "prov:Entity",
+                              "schema:SoftwareApplication"
+                            ],
+                            "schema:additionalType": [{"@id": "https://www.wikidata.org/entity/Q7397"}]
+                          },
+                          "prov:hadRole": {"@id": "ex:ProcessingSoftwareRole"}
+                        }
+                      ]
                     }
                   },
                   "prov:qualifiedDerivation": {
@@ -134,14 +136,13 @@
                   "schema:additionalType": [{"@id": "ex:DerivationSpecification"}]
                 },
                 "prov:hadRole": {"@id": "ex:DerivationSpecificationRole"}
+              },
+              {
+                "@type": "prov:Usage",
+                "prov:entity": {"@id": "ex:analysisSoftware"},
+                "prov:hadRole": {"@id": "ex:DerivationSoftwareRole"}
               }
-            ],
-            "prov:qualifiedAssociation": {
-              "@type": "prov:Association",
-              "prov:agent": {"@id": "ex:analysisSoftware"},
-              "prov:hadRole": {"@id": "ex:DerivationAgent"},
-              "prov:hadPlan": {"@id": "ex:calibrationRelationship"}
-            }
+            ]
           }
         },
         "prov:qualifiedDerivation": {
@@ -161,7 +162,7 @@
           "@type": [
             "prov:Activity"
           ],
-          "schema:additionalType": [{"@id": "ex:Assessment"}, {"@id": "ex:UncertaintyAssessment"}],
+          "schema:additionalType": [{"@id": "ex:Assessment"}, {"@id": "ex:UncertaintyAssessment"}, {"@id": "https://w3id.org/cdif/concepts/provenance/activity/QualityControlData"}],
           "prov:used": [
             {"@id": "ex:concentration"},
             {
@@ -171,9 +172,9 @@
                 "prov:Plan"
               ],
               "schema:additionalType": [{"@id": "ex:UncertaintySpecification"}]
-            }
-          ],
-          "prov:wasAssociatedWith": {"@id": "ex:analysisSoftware"}
+            },
+            {"@id": "ex:analysisSoftware"}
+          ]
         },
         "prov:wasDerivedFrom": {"@id": "ex:concentration"}
       },
@@ -183,9 +184,9 @@
           "prov:Entity"
         ],
         "schema:additionalType": [{"@id": "ex:ValidationCriterion"}]
-      }
-    ],
-    "prov:wasAssociatedWith": {"@id": "ex:analysisSoftware"}
+      },
+      {"@id": "ex:analysisSoftware"}
+    ]
   },
   "prov:wasDerivedFrom": {"@id": "ex:concentration"}
 }

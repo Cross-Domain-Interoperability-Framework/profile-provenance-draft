@@ -28,8 +28,7 @@
     "schema:additionalType": [{"@id": "dcat:CatalogRecord"}],
     "schema:about": {"@id": "ex:derivedData01"},
     "dcterms:conformsTo": [
-      {"@id": "https://w3id.org/cdif/core/2.0"},
-      {"@id": "https://w3id.org/cdif/provenance/2.0"}
+      {"@id": "https://w3id.org/cdif/core/2.0"}
     ]
   },
   "prov:wasGeneratedBy": {
@@ -37,7 +36,7 @@
     "@type": [
       "prov:Activity"
     ],
-    "schema:additionalType": [{"@id": "ex:Derivation"}],
+    "schema:additionalType": [{"@id": "ex:Derivation"}, {"@id": "https://w3id.org/cdif/concepts/provenance/activity/Derivation"}],
     "prov:startedAtTime": {
       "@value": "2026-11-05T10:23:14Z",
       "@type": "xsd:dateTime"
@@ -55,17 +54,16 @@
         ],
         "schema:additionalType": [{"@id": "ex:DerivationSpecification"}]
       },
+      {"@id": "ex:processedData01"},
       {
-        "prov:entity": {"@id": "ex:processedData01"},
-        "prov:hadRole": {"@id": "ex:InputData"}
+        "@id": "ex:software01",
+        "@type": [
+          "prov:Entity",
+          "schema:SoftwareApplication"
+        ],
+        "schema:additionalType": [{"@id": "https://www.wikidata.org/entity/Q7397"}]
       }
-    ],
-    "prov:qualifiedAssociation": {
-      "@type": "prov:Association",
-      "prov:agent": {"@id": "ex:software01"},
-      "prov:hadRole": {"@id": "ex:DerivationAgent"},
-      "prov:hadPlan": {"@id": "ex:derivationSpec01"}
-    }
+    ]
   },
   "prov:wasDerivedFrom": {
     "@id": "ex:processedData01",
@@ -78,7 +76,7 @@
       "@type": [
         "prov:Activity"
       ],
-      "schema:additionalType": [{"@id": "ex:Processing"}],
+      "schema:additionalType": [{"@id": "ex:Processing"}, {"@id": "https://w3id.org/cdif/concepts/provenance/activity/DataTransformation"}],
       "prov:startedAtTime": {
         "@value": "2026-11-05T10:21:00Z",
         "@type": "xsd:dateTime"
@@ -97,8 +95,7 @@
           "prov:generatedAtTime": {
             "@value": "2026-11-05T10:20:00Z",
             "@type": "xsd:dateTime"
-          },
-          "prov:hadRole": {"@id": "ex:InputData"}
+          }
         },
         {
           "@id": "ex:processingSpec01",

@@ -12,7 +12,7 @@
 #   - A used thing that has a Wikidata kind term (instrument Q3099911, software Q7397, reagent
 #     Q2356542) has one. Plain PROV-O has no roles (prov:hadRole lives only on qualification nodes),
 #     so the kind term is what tells an instrument, software or reagent apart from an input.
-#   - A plan is used by an activity (prov:used, or prov:hadPlan in qualified PROV-O).
+#   - A plan is used by an activity (prov:used, or in qualified PROV-O prov:hadPlan or a prov:qualifiedUsage).
 #   - An entity with a generation time has a generating activity, stated from either side
 #     (prov:wasGeneratedBy, or the activity's prov:generated).
 #   - An agent is a person or an organization (prov:Person, prov:Organization, prov:SoftwareAgent,
@@ -83,10 +83,11 @@ cdifpo:OneKindShape a sh:NodeShape ;
 cdifpo:PlanUsedShape a sh:NodeShape ;
     sh:targetClass prov:Plan ;
     sh:property [
-        sh:path [ sh:alternativePath ( [ sh:inversePath prov:used ] [ sh:inversePath prov:hadPlan ] ) ] ;
+        sh:path [ sh:alternativePath ( [ sh:inversePath prov:used ] [ sh:inversePath prov:hadPlan ]
+                                       ( [ sh:inversePath prov:entity ] [ sh:inversePath prov:qualifiedUsage ] ) ) ] ;
         sh:minCount 1 ;
         sh:severity sh:Warning ;
-        sh:message "Nothing links to this plan: an activity should prov:used it (or prov:hadPlan it in qualified PROV-O)." ] .
+        sh:message "Nothing links to this plan: an activity should prov:used it (or, in qualified PROV-O, prov:hadPlan it or have a prov:qualifiedUsage of it)." ] .
 
 cdifpo:GeneratedByShape a sh:NodeShape ;
     sh:targetSubjectsOf prov:generatedAtTime ;
