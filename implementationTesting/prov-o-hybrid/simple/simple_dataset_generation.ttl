@@ -6,6 +6,7 @@
 # The roles are not declared (a prov:Role), so --row prov:hadRole draws each in its Usage or
 # Association box, which keeps the diagram to one landscape page; --fontsize 14 enlarges the box text:
 # python tools/rdfToSvg.py <this.ttl> <this.svg> --rooted --row prov:hadRole --fontsize 14
+# The committed SVG was then laid out by hand in Inkscape, so the command does not reproduce it exactly.
 @prefix cdifact: <https://w3id.org/cdif/concepts/provenance/activity/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix ex: <https://example.org/cdif-prov/> .
@@ -16,7 +17,7 @@
 # --- the dataset, and the run that generated it
 ex:traceElementData a schema:Dataset, prov:Entity ;
     schema:name "Trace elements in basalt BAS-01" ;
-    schema:hasPart ex:icpmsDataFile ;
+    schema:distribution ex:icpmsDataFile ;
     prov:wasGeneratedBy ex:analysisRun .
 
 ex:analysisRun a prov:Activity ;
@@ -36,11 +37,11 @@ ex:digestion a prov:Activity ;
         [ a prov:Usage ; prov:entity ex:hfHno3 ; prov:hadRole ex:Reagent ] ;
     prov:qualifiedAssociation
         [ a prov:Association ; prov:agent ex:technician ; prov:hadRole ex:Operator ;
-          prov:hadPlan ex:icpmsTAPP ] .
+          prov:hadPlan ex:icpmsTAPP ] ;
+    prov:generated ex:digestSolution .
 
 ex:digestSolution a prov:Entity ;
-    schema:name "Digest solution" ;
-    prov:wasGeneratedBy ex:digestion .
+    schema:name "Digest solution" .
 
 # --- step 2: measurement
 ex:measurement a prov:Activity ;
