@@ -31,6 +31,10 @@ something else still links to stays. PREDICATE@TYPE leaves out only the links wh
 type: an RO-Crate lists parameter values as PropertyValues in schema:object, beside the real inputs,
 so --omit schema:object@schema:PropertyValue drops just those.
 
+--row PREDICATE (repeatable) draws that predicate's IRI values as rows in the subject's box, as
+schema:additionalType's are, when the graph does not describe them: --row prov:hadRole puts each
+role in its prov:Usage or prov:Association box, which makes a diagram with many roles more compact.
+
 Boxes take the PROV-O colours: entities yellow, activities blue (a prov:Activity, or any schema.org
 Action type, such as an RO-Crate's CreateAction), agents orange. The nodes of a
 qualified relation (prov:Usage, prov:Generation, prov:Association, ...) are grey, and anything else
@@ -40,7 +44,8 @@ per diagram, so a predicate's colour can differ from one diagram to the next.
 
 usage:
     python tools/rdfToSvg.py SRC OUT.svg [--base IRI] [--prefix PFX=IRI ...] [--rooted | --root IRI]
-                             [--omit PREDICATE[@TYPE] ...] [--parameters] [--rankdir LR|RL|TB|BT] [--width N]
+                             [--omit PREDICATE[@TYPE] ...] [--row PREDICATE ...] [--parameters] [--rankdir LR|RL|TB|BT] [--width N]
+                             [--fontsize PT]
                              [--dot OUT.dot]
 SRC is Turtle (.ttl) or JSON-LD (any other extension). With --base, an IRI under the base is shown
 relative to it (an RO-Crate's root as ./), as rdfToJsonLdTree.py writes it. --prefix binds a prefix
@@ -99,6 +104,9 @@ def main():
     ap.add_argument("--omit", action="append", default=[], metavar="PREDICATE[@TYPE]",
                     help="leave out this predicate's links (only those to a TYPE node, with @TYPE), "
                          "and what is reachable only through them (repeatable)")
+    ap.add_argument("--row", action="append", default=[], metavar="PREDICATE",
+                    help="draw this predicate's IRI values as rows in the subject's box, when the graph "
+                         "does not describe them (repeatable)")
     ap.add_argument("--parameters", action="store_true",
                     help="keep schema:additionalProperty and the PropertyValues in schema:object, "
                          "which are otherwise left out")
@@ -107,6 +115,7 @@ def main():
     ap.add_argument("--root", help="IRI or CURIE of the node to lay the diagram out from (implies --rooted)")
     ap.add_argument("--rankdir", default="LR", choices=["LR", "RL", "TB", "BT"])
     ap.add_argument("--width", type=int, default=48, help="longest literal shown in full (characters)")
+    ap.add_argument("--fontsize", type=float, default=10, help="size of the text in the boxes (points)")
     ap.add_argument("--dot", help="also write the Graphviz source here")
     args = ap.parse_args()
 
@@ -153,6 +162,7 @@ def main():
     omitted = 0
     def iri(name):
         return URIRef(name) if name.startswith(("http:", "https:")) else URIRef(nm.expand_curie(name))
+    rows_preds = ROWS | {iri(name) for name in args.row}
     for spec in args.omit:
         name, _, typ = spec.partition("@")
         pred = iri(name)
@@ -186,7 +196,7 @@ def main():
 
     def row(p, o):
         """A value drawn as a row in its subject's box rather than as an arrow to a box of its own."""
-        return isinstance(o, Literal) or (p in ROWS and isinstance(o, URIRef) and (o, None, None) not in g)
+        return isinstance(o, Literal) or (p in rows_preds and isinstance(o, URIRef) and (o, None, None) not in g)
 
     nodes = {s for s in g.subjects() if not isinstance(s, Literal)}
     nodes |= {o for p, o in g.predicate_objects() if p != RDF.type and not row(p, o)}
@@ -242,7 +252,7 @@ def main():
                     queue.append(m)
 
     out = [f'digraph G {{ rankdir={args.rankdir}; nodesep=0.3; ranksep=0.6;',
-           '  node [shape=plain, fontname="Helvetica", fontsize=10];',
+           f'  node [shape=plain, fontname="Helvetica", fontsize={args.fontsize:g}];',
            '  edge [fontname="Helvetica", fontsize=9, color="#555555", fontcolor="#333333"];']
     def box(n, i, dashed=False):
         types = set(g.objects(n, RDF.type))
