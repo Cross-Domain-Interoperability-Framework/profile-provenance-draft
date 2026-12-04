@@ -52,13 +52,26 @@
         "@type": [
           "schema:Person"
         ],
+        "schema:name": "Aronnax, Pierre",
         "schema:givenName": "Pierre",
         "schema:familyName": "Aronnax",
         "schema:honorificPrefix": "Professor"
       },
       "schema:identifier": "nautilus-scanning-event:02552891",
       "schema:actionStatus": "schema:CompletedActionStatus",
-      "schema:instrument": "Nautilus 3D scanning chamber",
+      "schema:instrument": [
+        {
+          "@type": [
+            "schema:Product"
+          ],
+          "schema:name": "Nautilus 3D scanning chamber",
+          "schema:additionalType": [
+            {
+              "@id": "https://www.wikidata.org/entity/Q3099911"
+            }
+          ]
+        }
+      ],
       "schema:object": "nautilus-collection-item:00515643",
       "schema:result": {
         "@id": "https://nautilus.verne/identifiers/Dataset-015481461"

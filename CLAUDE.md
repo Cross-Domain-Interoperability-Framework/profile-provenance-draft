@@ -122,7 +122,8 @@ violation counts unchanged).
   2026-12-02 every example has a `schema:Dataset` root (ODIS and the four PROV-O examples were
   restructured, with CDIF Core placeholder values; README, *Every example is framed on its root
   dataset*), and none is an expected mismatch.
-  - Their activities are not cdifProv activities, and ODIS still fails the provenance schema.
+  - The PROV-O examples' activities are not cdifProv activities. ODIS passes the provenance schema
+    since 2026-12-04 (named person, instrument as an array of one described instrument).
   - The eight PROV-O examples (`cdif_provenance_core*`, `core-noQaul`, `core-noQual.v2`,
     `qualitative*`, `quantitative*`) declare only CDIF Core and fail the provenance schema by
     design. They are checked against mBB's Core `resolvedSchema.json` (`--schema`), which they
