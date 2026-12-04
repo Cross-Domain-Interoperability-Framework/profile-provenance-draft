@@ -163,6 +163,57 @@ Framing on the dataset, as FrameAndValidate does, leaves out what is in `@includ
 three unreached agents in the main files, and the input and output descriptions in these two
 examples. Nothing links to them, so the frame never reaches them.
 
+## Why DDI-CDI, and not another DDI specification
+
+These files use DDI-CDI rather than DDI Codebook or DDI Lifecycle. Codebook is too thin for
+provenance. Lifecycle is richer but built for surveys. The gaps above (times, status, roles,
+places) are better filled by PROV-O beside DDI-CDI than by a different DDI specification.
+
+**DDI Codebook (2.5, 2.6)** records provenance as fields of the study and its variables, almost
+all of them free text. This was checked against `ddi-toolkit/specifications/codebook_2.6/codebook.xsd`.
+- data collection (`dataColl`, with `collDate`, `timeMeth` and `cleanOps`);
+- sources (`sources`, `dataSrc`, `srcOrig`);
+- production and version statements (`prodStmt`, `verStmt`);
+- a variable's `derivation`: a description (`drvdesc`) and a command (`drvcmd`).
+
+It has no activities, no steps, and nothing that links an input to the step that used it. It suits
+"how was this survey collected", but none of these scenarios could be written in it as a process.
+It would lose more than DDI-CDI does.
+
+**DDI Lifecycle (3.3)** has more of what DDI-CDI lacks, but only for its own kinds of event:
+- collection events, with dates and the organization that collected the data;
+- processing events: coding, cleaning, appraisal, weighting;
+- generation instructions for a derived variable, with command code and the source variables;
+- lifecycle events, each with a date, an agency and a description.
+
+It has the times that DDI-CDI lacks (cause 2). But its process structures are built for surveys:
+the flow of a questionnaire, and the processing of the responses collected. Drilling a core,
+running a spectrophotometer or running a Galaxy workflow would fit awkwardly. It is also XML, with
+versioned URN references rather than RDF links, which works against CDIF's JSON-LD. ddi-toolkit
+has no copy of Lifecycle, so this summary comes from the 3.3 specification and was not checked
+here.
+
+**DDI-CDI (1.0)**, used here, was made for cross-domain data, which is CDIF's purpose, and CDIF
+already uses it to describe data. It has:
+- a general process model (activity, step, control logic, information flow);
+- RDF and JSON-LD encodings;
+- a mapping to other process models (`cdi:Activity-standardModelMapping`), which these files use
+  to point each top-level activity at `prov:Activity`.
+
+Its gaps are those of a run rather than a design, and they are what PROV-O covers. So the two
+complement each other: DDI-CDI for the process and its data flow, PROV-O for the run (as in
+[`../prov-o-hybrid/`](../prov-o-hybrid/)).
+
+**SDTL (Structured Data Transformation Language)** is the DDI Alliance's language for how each
+variable was computed, recoded or merged. It is produced by parsing SPSS, SAS, Stata or R scripts
+(the C2Metadata project). For the provenance of single variables, none of the others goes as deep.
+It is not a general activity model, though, and it fits inside DDI-CDI rather than replacing it.
+A `cdi:Step` can carry it as its script: `cdi:Step-script`, a `cdi:CommandCode`, with its language
+in `cdi:Step-scriptingLanguage`. It matters only if CDIF needs the derivation of single variables.
+
+DDI Lifecycle 4, the model-driven successor still in development, is meant to share DDI-CDI's
+process model. If it does, choosing DDI-CDI now strands nothing later.
+
 ## Checks
 
 Every file here passes these:
