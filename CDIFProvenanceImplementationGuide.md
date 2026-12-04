@@ -10,9 +10,12 @@ A resource conforms to the CDIF Provenance profile when its catalog record decla
 
 ```json
 "schema:subjectOf": {
-  "@type": ["schema:CreativeWork", "dcat:CatalogRecord"],
+  "@id": "https://example.org/metadata/record-1",
+  "@type": ["schema:Dataset"],
+  "schema:additionalType": [{"@id": "dcat:CatalogRecord"}],
+  "schema:about": {"@id": "https://example.org/dataset/1"},
   "dcterms:conformsTo": [
-    "https://w3id.org/cdif/provenance/1.1"
+    {"@id": "https://w3id.org/cdif/provenance/2.0"}
   ]
 }
 ```
@@ -92,7 +95,7 @@ schema for cdif profile of schema.org/Person
 ### schema:identifier
 
 - **Cardinality:** Optional
-- **Content:** one of: [object reference](#/$defs/Identifier), string
+- **Content:** one of: [Identifier](#sec-identifier), string
 - **Description:** identifier for person, recommend ORCID
 
 ### schema:alternateName
@@ -104,7 +107,7 @@ schema for cdif profile of schema.org/Person
 ### schema:affiliation
 
 - **Cardinality:** Optional
-- **Content:** [object reference](#/$defs/Organization)
+- **Content:** [Organization](#sec-organization)
 - **Description:** if affiliation is present, value must be a schema:Organization.
 
 ### schema:contactPoint
@@ -161,7 +164,7 @@ Properties for a schema.org identifier (schema:PropertyValue pattern). **Union-t
 ### schema:additionalType
 
 - **Cardinality:** Optional
-- **Content:** array of one of: [object reference](#/$defs/DefinedTerm), string
+- **Content:** array of one of: [DefinedTerm](#sec-definedterm), string
 - **Description:** schema.org property used to assign other type names or identifiers to extend the rdf @type for semantic purposes, without adding property requirements on the object from those types
 
 ### schema:name
@@ -185,7 +188,7 @@ Properties for a schema.org identifier (schema:PropertyValue pattern). **Union-t
 ### schema:identifier
 
 - **Cardinality:** Optional
-- **Content:** one of: [object reference](#/$defs/Identifier), string
+- **Content:** one of: [Identifier](#sec-identifier), string
 - **Description:** identifier for organization
 
 ### schema:sameAs
@@ -212,7 +215,7 @@ schema.org Defined Term schema. **Union-type policy:** In CDIF profile UML model
 ### schema:identifier
 
 - **Cardinality:** Optional
-- **Content:** one of: string, [object reference](#/$defs/Identifier)
+- **Content:** one of: string, [Identifier](#sec-identifier)
 - **Description:** an identifier string or PropertyValue object specifying the identifier for a term
 
 ### schema:inDefinedTermSet
@@ -239,13 +242,13 @@ For more granularity on how a person contributed to a Dataset, use schema:Role. 
 ### schema:roleName
 
 - **Cardinality:** Required
-- **Content:** one of: string, [object reference](#/$defs/DefinedTerm)
+- **Content:** one of: string, [DefinedTerm](#sec-definedterm)
 - **Description:** a label that identifies the role played by the contributor
 
 ### schema:contributor
 
 - **Cardinality:** Required
-- **Content:** one of: object, [object reference](#/$defs/Person), [object reference](#/$defs/Organization)
+- **Content:** one of: object, [Person](#sec-person), [Organization](#sec-organization)
 - **Description:** in the schema.org construct assigning a role to an agent, this object specifies the person or organization.
 
 ## AdditionalProperty {#sec-additionalproperty}
@@ -260,7 +263,7 @@ PropertyValue values required to define a soft-typed property with a value.
 ### schema:propertyID
 
 - **Cardinality:** Optional
-- **Content:** array of one of: string, object, [object reference](#/$defs/DefinedTerm)
+- **Content:** array of one of: string, object, [DefinedTerm](#sec-definedterm)
 - **Description:** identifier or name for the property concept quantified by the values in this variable slot. Multiple values can specify the property at different levels of granularity.
 
 ### schema:name
@@ -278,7 +281,7 @@ PropertyValue values required to define a soft-typed property with a value.
 ### schema:unitCode
 
 - **Cardinality:** Optional
-- **Content:** one of: string, [object reference](#/$defs/DefinedTerm)
+- **Content:** one of: string, [DefinedTerm](#sec-definedterm)
 - **Description:** short string to identify the unit of measure
 
 ### schema:unitText
