@@ -298,6 +298,15 @@ cdifd:CDIFProvenanceShape a sh:NodeShape ;
                 ?this schema:additionalType ?at .
                 FILTER( ?at = <http://www.w3.org/ns/dcat#CatalogRecord> )
               }
+              # Not a file inside a packaged download: the same exclusion as
+              # cdifCore's CDIFDatasetMandatoryShape (review SH-3.3-dsparts). A
+              # schema:hasPart of a distribution may be typed schema:Dataset, but
+              # it is a component of the download, not a documented dataset
+              # (release-guide review V6, 2026-12-04).
+              FILTER NOT EXISTS {
+                ?dsd schema:distribution ?dist .
+                ?dist schema:hasPart ?this .
+              }
             }
           """ ] .
 
