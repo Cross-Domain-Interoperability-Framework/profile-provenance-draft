@@ -57,7 +57,7 @@ ex:measurement a prov:Activity ;
         [ a prov:Association ; prov:agent ex:analyst ; prov:hadRole ex:Analyst ] ;
     prov:generated ex:icpmsDataFile .
 
-ex:icpmsDataFile a schema:MediaObject, prov:Entity ;
+ex:icpmsDataFile a schema:DataDownload, prov:Entity ;
     schema:name "BAS-01_icpms.csv" .
 
 # --- the plan
