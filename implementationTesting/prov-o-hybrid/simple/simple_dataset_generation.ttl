@@ -7,6 +7,7 @@
 # Association box, which keeps the diagram to one landscape page; --fontsize 14 enlarges the box text:
 # python tools/rdfToSvg.py <this.ttl> <this.svg> --rooted --row prov:hadRole --fontsize 14
 # The committed SVG was then laid out by hand in Inkscape, so the command does not reproduce it exactly.
+@prefix bios: <https://bioschemas.org/> .
 @prefix cdifact: <https://w3id.org/cdif/concepts/provenance/activity/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix ex: <https://example.org/cdif-prov/> .
@@ -41,6 +42,7 @@ ex:digestion a prov:Activity ;
     prov:generated ex:digestSolution .
 
 ex:digestSolution a prov:Entity ;
+    schema:additionalType bios:Sample ;
     schema:name "Digest solution" .
 
 # --- step 2: measurement
@@ -66,6 +68,7 @@ ex:icpmsTAPP a prov:Plan, prov:Entity ;
 
 # --- things used
 ex:basaltPowder a prov:Entity ;
+    schema:additionalType bios:Sample ;
     schema:name "Basalt powder BAS-01" .
 
 ex:microwaveDigester a schema:Product, prov:Entity ;
