@@ -32,7 +32,7 @@ ex:digestion a prov:Activity ;
     schema:position 1 ;
     schema:additionalType cdifact:SampleExtraction ;
     prov:qualifiedUsage
-        [ a prov:Usage ; prov:entity ex:basaltPowder ; prov:hadRole ex:InputData ] ,
+        [ a prov:Usage ; prov:entity ex:basaltPowder ; prov:hadRole ex:AnalyzedMaterial ] ,
         [ a prov:Usage ; prov:entity ex:microwaveDigester ; prov:hadRole ex:Instrument ] ,
         [ a prov:Usage ; prov:entity ex:digesterSoftware ; prov:hadRole ex:Software ] ,
         [ a prov:Usage ; prov:entity ex:hfHno3 ; prov:hadRole ex:Reagent ] ;
@@ -51,7 +51,7 @@ ex:measurement a prov:Activity ;
     schema:position 2 ;
     schema:additionalType cdifact:Measurement ;
     prov:qualifiedUsage
-        [ a prov:Usage ; prov:entity ex:digestSolution ; prov:hadRole ex:InputData ] ,
+        [ a prov:Usage ; prov:entity ex:digestSolution ; prov:hadRole ex:AnalyzedMaterial ] ,
         [ a prov:Usage ; prov:entity ex:icpms ; prov:hadRole ex:Instrument ] ,
         [ a prov:Usage ; prov:entity ex:icpmsSoftware ; prov:hadRole ex:Software ] ,
         [ a prov:Usage ; prov:entity ex:indiumStandard ; prov:hadRole ex:Reagent ] ;
