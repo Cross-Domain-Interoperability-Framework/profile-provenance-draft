@@ -6,7 +6,7 @@ The **CDIF Provenance profile module** (`cdifProvenance`) specifies metadata ele
 
 # Conformance
 
-A resource conforms to the CDIF Provenance profile when its catalog record declares conformance to the profile identifier. The catalog record is carried on `schema:subjectOf` as a `dcat:CatalogRecord`:
+A resource conforms to the CDIF Provenance profile when its catalogue record declares conformance to the profile identifier. The catalogue record is carried on `schema:subjectOf` as a `dcat:CatalogRecord`:
 
 ```json
 "schema:subjectOf": {
@@ -35,7 +35,7 @@ python FrameAndValidate.py examples/<file>.json --validate \
 
 Validation is **open-world**: properties not described by the profile are allowed.
 
-# Provenance of the artifacts
+# Provenance of the artefacts
 
 The schema and SHACL files are generated from the canonical source register, [metadataBuildingBlocks](https://github.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks):
 
@@ -147,7 +147,7 @@ Properties for a schema.org identifier (schema:PropertyValue pattern). **Union-t
 
 - **Cardinality:** Optional
 - **Content:** string
-- **Description:** web-resolveable string for the identifier; host name part is location of a resolver that will return some representation for the given identifier value. E.g. https://doi.org/10.5066/F7VX0DMQ
+- **Description:** web-resolvable string for the identifier; host name part is location of a resolver that will return some representation for the given identifier value. E.g. https://doi.org/10.5066/F7VX0DMQ
 
 ## Organization {#sec-organization}
 
@@ -171,31 +171,31 @@ Properties for a schema.org identifier (schema:PropertyValue pattern). **Union-t
 
 - **Cardinality:** Optional
 - **Content:** string
-- **Description:** string label for organization that is meaningful for human users
+- **Description:** string label for organisation that is meaningful for human users
 
 ### schema:alternateName
 
 - **Cardinality:** Optional
 - **Content:** string
-- **Description:** other labels by which the organization might be known
+- **Description:** other labels by which the organisation might be known
 
 ### schema:description
 
 - **Cardinality:** Optional
 - **Content:** string
-- **Description:** Free text description providing additional information about an organization
+- **Description:** Free text description providing additional information about an organisation
 
 ### schema:identifier
 
 - **Cardinality:** Optional
 - **Content:** one of: [Identifier](#sec-identifier), string
-- **Description:** identifier for organization
+- **Description:** identifier for organisation
 
 ### schema:sameAs
 
 - **Cardinality:** Optional
 - **Content:** array of one of: string, object
-- **Description:** other identifiers for the organization
+- **Description:** other identifiers for the organisation
 
 ## DefinedTerm {#sec-definedterm}
 
@@ -249,7 +249,7 @@ For more granularity on how a person contributed to a Dataset, use schema:Role. 
 
 - **Cardinality:** Required
 - **Content:** one of: object, [Person](#sec-person), [Organization](#sec-organization)
-- **Description:** in the schema.org construct assigning a role to an agent, this object specifies the person or organization.
+- **Description:** in the schema.org construct assigning a role to an agent, this object specifies the person or organisation.
 
 ## AdditionalProperty {#sec-additionalproperty}
 
@@ -292,7 +292,7 @@ PropertyValue values required to define a soft-typed property with a value.
 
 ## LanguageTaggedValue {#sec-languagetaggedvalue}
 
-An RDF literal value with a language tag, serialized as a JSON-LD value object. Inlined from skosConcept (the resolver does not preserve cross-file '#/$defs/...' fragment refs).
+An RDF literal value with a language tag, serialised as a JSON-LD value object. Inlined from skosConcept (the resolver does not preserve cross-file '#/$defs/...' fragment refs).
 
 ### @value
 
