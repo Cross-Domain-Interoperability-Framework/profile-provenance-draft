@@ -6,6 +6,12 @@ This repository publishes the CDIF Provenance profile, the `cdifProvenance` buil
 
 There is a related [Google drive](https://drive.google.com/drive/folders/1TGToyv72qedgMB5vr8ZImSdn79hH0TMc?usp=drive_link) that contains meeting notes and some other documents.
 
+## The pattern at a glance
+
+A dataset `prov:wasGeneratedBy` a run whose steps are its `dcterms:hasPart`, in `schema:position` order. Each step uses an input, an instrument, software and a reagent (`prov:qualifiedUsage`, each with its role), and `prov:generated` its output. The first step follows a plan, a TAPP (`prov:hadPlan`). Agents act in roles (`prov:qualifiedAssociation`). The record is [implementationTesting/prov-o-hybrid/simple/simple_dataset_generation.ttl](implementationTesting/prov-o-hybrid/simple/simple_dataset_generation.ttl). It is written in hybrid PROV-O: usage and association are qualified, and generation is plain.
+
+![The simplest dataset generation: a dataset, the run that generated it, and the run's two ordered steps with their inputs, outputs, instruments, software, reagents, plan and agents in roles](implementationTesting/prov-o-hybrid/simple/simple_dataset_generation.svg)
+
 ## Contents
 
 ### Documentation
@@ -143,6 +149,12 @@ Equal counts are the invariant; a shortfall means a node was dropped.
 ### Since the review revision was merged (November 2026)
 
 The pull requests merged into `main` have the details.
+
+- **The pattern at a glance (2026-12-04)** — a hand-written record of the simplest dataset generation,
+  `implementationTesting/prov-o-hybrid/simple/`, and its diagram, now at the top of this README.
+  `tools/rdfToSvg.py` has two opt-in options for it: `--row PREDICATE` draws a predicate's values as
+  rows in the subject's box (`--row prov:hadRole` keeps the diagram to one page), and `--fontsize`
+  sets the box text size. The committed SVG was laid out by hand in Inkscape.
 
 - **ODIS passes the provenance schema (2026-12-04)** — `ODIS_provExampleJulesVerne.json`, which declares
   Provenance 2.0, failed it on an unnamed person and a string instrument. The person now has a
