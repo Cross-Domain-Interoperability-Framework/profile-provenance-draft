@@ -359,7 +359,7 @@ The geochemistry profile ([§12](#12-a-domain-profile-built-on-cdifprovactivity-
 |-|-|-|-|-|-|-|
 |**Activity type**|`\["schema:Action", "prov:Activity"]`|`\["prov:Activity"]`|`cdi:Activity`|`CreateAction`|`CreateAction` + `LabProcess`|`Activity`|
 |**Name**|`schema:name`|`schema:name`|`cdi:name`|`name`|`name`|`label` (`rdfs:label`)|
-|**Description**|`schema:description`|`schema:description`|`cdi:description`|`description`|`description`|prefixed attribute (flat value)|
+|**Description**|`schema:description`|`schema:description`|`cdif:description`|`description`|`description`|prefixed attribute (flat value)|
 |**Inputs**|`schema:object`|`prov:used`|`cdi:entityUsed`|`object`|`object`|`Usage` object (`activity`, `entity`)|
 |**Outputs**|`schema:result`|`prov:generated`|`cdi:entityProduced`|`result`|`result`|`Generation` object (`entity`, `activity`)|
 |**Agent**|`schema:agent`|`prov:wasAssociatedWith`|`cdi:ProcessingAgent`|`agent`|`agent`|`Association` object (`activity`, `agent`)|
