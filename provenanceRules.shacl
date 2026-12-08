@@ -50,7 +50,7 @@ cdifd:CDIFContactPointShape a sh:NodeShape ;
             sh:message "a contact point e-mail address should be well formed" ;
             sh:path schema:email ;
             sh:pattern "^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,}$" ;
-            sh:severity sh:Info ],
+            sh:severity sh:Warning ],
         [ sh:datatype xsd:string ;
             sh:message "a contact point web page should be an http(s) URL" ;
             sh:path schema:url ;
@@ -221,24 +221,22 @@ cdifd:CDIFLabeledLinkUrlValueShape a sh:NodeShape ;
 
 cdifd:CDIFLinkRoleShape a sh:NodeShape ;
     sh:property [ a sh:PropertyShape ;
-            sh:message "A schema:LinkRole should carry a schema:target naming what is linked to." ;
+            sh:message "A schema:LinkRole must carry a schema:target naming what is linked to." ;
             sh:minCount 1 ;
-            sh:path schema:target ;
-            sh:severity sh:Warning ],
+            sh:path schema:target ],
         [ a sh:PropertyShape ;
             sh:class schema:EntryPoint ;
             sh:message "The schema:target of a schema:LinkRole must be a schema:EntryPoint." ;
             sh:path schema:target ],
         [ a sh:PropertyShape ;
-            sh:message "A schema:LinkRole should carry a schema:linkRelationship saying how the target relates to the subject." ;
+            sh:message "A schema:LinkRole must carry a schema:linkRelationship saying how the target relates to the subject." ;
             sh:minCount 1 ;
-            sh:path schema:linkRelationship ;
-            sh:severity sh:Warning ] ;
+            sh:path schema:linkRelationship ] ;
     sh:targetClass schema:LinkRole .
 
 cdifd:CDIFOrganizationShape a sh:NodeShape ;
-    sh:message "Organization must have an @id IRI, a non-empty schema:name, or an identifier that is a string. A name that is present but empty does not satisfy this." ;
-    sh:or ( [ sh:nodeKind sh:IRI ] [ sh:property cdifd:organizationNameProperty ] [ sh:property [ sh:message "an organization should have an identifier that is a URI; a ROR IRI (https://ror.org/...) is preferred" ;
+    sh:message "Organization must have a non-empty schema:name or a schema:identifier; an @id alone is not enough. A name that is present but empty does not satisfy this." ;
+    sh:or ( [ sh:property cdifd:organizationNameProperty ] [ sh:property [ sh:message "an organization should have an identifier that is a URI; a ROR IRI (https://ror.org/...) is preferred" ;
                         sh:minCount 1 ;
                         sh:nodeKind sh:IRIOrLiteral ;
                         sh:path schema:identifier ] ] ) ;
@@ -270,7 +268,7 @@ cdifd:CDIFProvenanceConformsToShape a sh:NodeShape ;
             sh:hasValue <https://w3id.org/cdif/provenance/2.0> ;
             sh:message "Metadata record must declare conformance to the CDIF provenance profile (https://w3id.org/cdif/provenance/2.0)" ;
             sh:path dcterms:conformsTo ;
-            sh:severity sh:Warning ] ;
+            sh:severity sh:Violation ] ;
     sh:target [ a sh:SPARQLTarget ;
             sh:select """
             PREFIX schema: <http://schema.org/>
@@ -538,6 +536,29 @@ cdifd:generatedByNode a sh:NodeShape ;
         }
       }""" ] .
 
+cdifd:geometryWktKeywordShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+            sh:message "The geosparql:asWKT string does not start with the keyword for the geometry's sf: type." ;
+            sh:select """
+            PREFIX sf: <http://www.opengis.net/ont/sf#>
+            PREFIX geosparql: <http://www.opengis.net/ont/geosparql#>
+            SELECT $this WHERE {
+                $this a ?type ; geosparql:asWKT ?wkt .
+                BIND(UCASE(REPLACE(STR(?wkt), "^[^A-Za-z<]*(<[^>]*>)?[^A-Za-z]*", "")) AS ?body)
+                FILTER(
+                    (?type = sf:Point && !STRSTARTS(?body, "POINT")) ||
+                    (?type = sf:LineString && !STRSTARTS(?body, "LINESTRING")) ||
+                    (?type = sf:Polygon && !STRSTARTS(?body, "POLYGON")) ||
+                    (?type = sf:MultiPoint && !STRSTARTS(?body, "MULTIPOINT")) ||
+                    (?type = sf:MultiLineString && !STRSTARTS(?body, "MULTILINESTRING")) ||
+                    (?type = sf:MultiPolygon && !STRSTARTS(?body, "MULTIPOLYGON")) ||
+                    (?type = sf:GeometryCollection && !STRSTARTS(?body, "GEOMETRYCOLLECTION"))
+                )
+            }
+        """ ] ;
+    sh:targetObjectsOf geosparql:hasGeometry .
+
 cdifd:geometryWktShape a sh:NodeShape ;
     sh:property [ sh:message "A geosparql:hasGeometry geometry must carry a geosparql:asWKT value." ;
             sh:minCount 1 ;
@@ -547,10 +568,10 @@ cdifd:geometryWktShape a sh:NodeShape ;
             sh:path geosparql:asWKT ;
             sh:severity sh:Warning ],
         [ sh:in ( <http://www.opengis.net/ont/sf#Point> <http://www.opengis.net/ont/sf#LineString> <http://www.opengis.net/ont/sf#Polygon> <http://www.opengis.net/ont/sf#MultiPoint> <http://www.opengis.net/ont/sf#MultiLineString> <http://www.opengis.net/ont/sf#MultiPolygon> <http://www.opengis.net/ont/sf#GeometryCollection> ) ;
-            sh:message "A geometry should be typed with one of sf:Point, sf:LineString, sf:Polygon, sf:MultiPoint, sf:MultiLineString, sf:MultiPolygon or sf:GeometryCollection." ;
+            sh:maxCount 1 ;
+            sh:message "A geometry must be typed with exactly one of sf:Point, sf:LineString, sf:Polygon, sf:MultiPoint, sf:MultiLineString, sf:MultiPolygon or sf:GeometryCollection." ;
             sh:minCount 1 ;
-            sh:path rdf:type ;
-            sh:severity sh:Warning ] ;
+            sh:path rdf:type ] ;
     sh:targetObjectsOf geosparql:hasGeometry .
 
 cdifd:instrumentClassified a sh:NodeShape ;
@@ -587,6 +608,16 @@ cdifd:instrumentNode a sh:NodeShape ;
           ?s schema:instrument ?this .
           FILTER (isIRI(?this) || isBlank(?this))
           }""" ] .
+
+cdifd:linkRoleTargetUrlShape a sh:NodeShape ;
+    sh:property [ sh:message "The schema:target of a schema:LinkRole must give its schema:url." ;
+            sh:minCount 1 ;
+            sh:path schema:url ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:select """
+            PREFIX schema: <http://schema.org/>
+            SELECT DISTINCT ?this WHERE { ?role a schema:LinkRole ; schema:target ?this . }
+        """ ] .
 
 cdifd:maintainerOrProviderContactPointShape a sh:NodeShape ;
     sh:property [ sh:message "A maintainer or provider Person should have a contactPoint for users to reach" ;

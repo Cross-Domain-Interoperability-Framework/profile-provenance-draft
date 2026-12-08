@@ -43,6 +43,9 @@
         "geosparql": {
           "const": "http://www.opengis.net/ont/geosparql#"
         },
+        "sf": {
+          "const": "http://www.opengis.net/ont/sf#"
+        },
         "cdi": {
           "const": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/"
         },
@@ -448,12 +451,17 @@
                                           "type": "string",
                                           "description": "registered MIME types are expected"
                                         }
-                                      }
+                                      },
+                                      "required": [
+                                        "@type",
+                                        "schema:url"
+                                      ]
                                     }
                                   },
                                   "required": [
                                     "@type",
-                                    "schema:linkRelationship"
+                                    "schema:linkRelationship",
+                                    "schema:target"
                                   ]
                                 }
                               },
@@ -835,42 +843,58 @@
                         "properties": {
                           "@type": {
                             "type": "array",
+                            "description": "The simple feature class of the geometry (sf: <http://www.opengis.net/ont/sf#>).",
                             "items": {
-                              "type": "string"
+                              "type": "string",
+                              "enum": [
+                                "sf:Point",
+                                "sf:LineString",
+                                "sf:Polygon",
+                                "sf:MultiPoint",
+                                "sf:MultiLineString",
+                                "sf:MultiPolygon",
+                                "sf:GeometryCollection"
+                              ]
                             },
                             "minItems": 1,
-                            "description": "Optional in this schema. SHACL warns unless it is one of sf:Point, sf:LineString, sf:Polygon, sf:MultiPoint, sf:MultiLineString, sf:MultiPolygon or sf:GeometryCollection (sf: <http://www.opengis.net/ont/sf#>)."
+                            "maxItems": 1
                           },
                           "geosparql:asWKT": {
-                            "type": "object",
-                            "properties": {
-                              "@type": {
-                                "anyOf": [
-                                  {
-                                    "type": "string",
-                                    "const": "geosparql:wktLiteral"
-                                  },
-                                  {
-                                    "type": "array",
-                                    "description": "deprecated, invalid JSON-LD; use the string form",
-                                    "items": {
-                                      "type": "string"
-                                    },
-                                    "contains": {
+                            "type": "array",
+                            "description": "The geometry as WKT. Repeatable, for example to give the same geometry in more than one coordinate reference system.",
+                            "minItems": 1,
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "@type": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
                                       "const": "geosparql:wktLiteral"
                                     },
-                                    "minItems": 1
-                                  }
-                                ]
-                              },
-                              "@value": {
-                                "type": "string",
-                                "description": "a WKT geometry description string, e.g. 'POINT(-76 -18)'. The coordinate reference system is CRS84 (longitude then latitude) unless the string starts with another CRS IRI in angle brackets, e.g. '<http://www.opengis.net/def/crs/EPSG/0/4326> POINT(-18 -76)'."
+                                    {
+                                      "type": "array",
+                                      "description": "deprecated, invalid JSON-LD; use the string form",
+                                      "items": {
+                                        "type": "string"
+                                      },
+                                      "contains": {
+                                        "const": "geosparql:wktLiteral"
+                                      },
+                                      "minItems": 1
+                                    }
+                                  ]
+                                },
+                                "@value": {
+                                  "type": "string",
+                                  "description": "a WKT geometry description string, e.g. 'POINT(-76 -18)'. The coordinate reference system is CRS84 (longitude then latitude) unless the string starts with another CRS IRI in angle brackets, e.g. '<http://www.opengis.net/def/crs/EPSG/0/4326> POINT(-18 -76)'."
+                                }
                               }
                             }
                           }
                         },
                         "required": [
+                          "@type",
                           "geosparql:asWKT"
                         ]
                       }
@@ -1050,7 +1074,8 @@
               "minItems": 1
             },
             "schema:email": {
-              "type": "string"
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"
             },
             "schema:url": {
               "type": "string",
@@ -2660,12 +2685,17 @@
                                     "type": "string",
                                     "description": "registered MIME types are expected"
                                   }
-                                }
+                                },
+                                "required": [
+                                  "@type",
+                                  "schema:url"
+                                ]
                               }
                             },
                             "required": [
                               "@type",
-                              "schema:linkRelationship"
+                              "schema:linkRelationship",
+                              "schema:target"
                             ]
                           }
                         },
