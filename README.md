@@ -102,9 +102,9 @@ Galaxy workflow RO-Crates originate from [Zenodo record 13842780](https://zenodo
 
 Framing selects the node matching the frame's root `@type`, which in `cdifProvenance-frame.jsonld` is `schema:Dataset`, so every example's root is a `schema:Dataset`, and a useful sanity check is to frame each one and compare the framed `@id` with the source's root `@id`. A mismatch means the validator is reporting on something other than the document it was given, **and reporting PASS while doing so**. That selection lives in `pick_main_entity`, which is generated from the normative source in the [validation](https://github.com/Cross-Domain-Interoperability-Framework/validation) repo — fix it there, never in this copy, which carries a DO-NOT-EDIT banner and a drift hash that CI checks.
 
-Until 2026-12-02 five examples did not meet this. `ODIS_provExampleJulesVerne.json` had an Action root, so the frame picked its result dataset instead; the four PROV-O examples had no `schema:Dataset` at all, so they framed to an empty document, which the JSON Schema passed with nothing to check. All five now have a `schema:Dataset` root. Where the source gives no value for a property CDIF Core requires, the root carries a placeholder: `schema:name` `"missing"` (the OGC nil term; the PROV-O examples only), a `schema:identifier` PropertyValue whose value, and the `schema:url`, is `http://www.opengis.net/def/nil/OGC/0/missing`, a `schema:conditionsOfAccess` saying none are stated, `schema:dateModified` the day of the generating activities, and a catalog record in `schema:subjectOf` declaring CDIF Core 2.0 and Provenance 2.0.
+Until 2026-12-02 five examples did not meet this. `ODIS_provExampleJulesVerne.json` had an Action root, so the frame picked its result dataset instead; the four PROV-O examples had no `schema:Dataset` at all, so they framed to an empty document, which the JSON Schema passed with nothing to check. All five now have a `schema:Dataset` root. Where the source gives no value for a property CDIF Core requires, the root carries a placeholder: `schema:name` `"missing"` (the OGC nil term; the PROV-O examples only), a `schema:identifier` PropertyValue whose value, and the `schema:url`, is `http://www.opengis.net/def/nil/OGC/0/missing`, a `schema:conditionsOfAccess` saying none are stated, `schema:dateModified` the day of the generating activities, and a catalog record in `schema:subjectOf` declaring CDIF Core 2.0 and Provenance 1.0.
 
-Being checked now shows what the frame used to hide: their activities are plain PROV-O (or, for ODIS, a string instrument and an unnamed person), not CDIF provenance activities, so they cannot pass the provenance schema. ODIS was fixed on 2026-12-04: the person is named (`schema:name` "Aronnax, Pierre") and the instrument is an array holding a `schema:Product` with the Wikidata measuring-instrument term in `schema:additionalType`. It now passes the provenance schema, its declared Core 2.0 and Provenance 2.0 match detected conformance, and `provenanceRules.shacl` reports one Info (the person has no contactPoint).
+Being checked now shows what the frame used to hide: their activities are plain PROV-O (or, for ODIS, a string instrument and an unnamed person), not CDIF provenance activities, so they cannot pass the provenance schema. ODIS was fixed on 2026-12-04: the person is named (`schema:name` "Aronnax, Pierre") and the instrument is an array holding a `schema:Product` with the Wikidata measuring-instrument term in `schema:additionalType`. It now passes the provenance schema, its declared Core 2.0 and Provenance 1.0 match detected conformance, and `provenanceRules.shacl` reports one Info (the person has no contactPoint).
 
 The eight PROV-O examples (`cdif_provenance_core`, `core-noQaul`, `qualitative` and `quantitative`, each with its `.v2`) stay PROV-O, so since 2026-12-03 they are checked by the rules that fit them:
 
@@ -149,6 +149,14 @@ Equal counts are the invariant; a shortfall means a node was dropped.
 ### Since the review revision was merged (November 2026)
 
 The pull requests merged into `main` have the details.
+
+- **The conformance URI is `https://w3id.org/cdif/provenance/1.0` (2026-12-08)** — the provenance
+  building block has never been released, so its URI anticipates its first release, 1.0. Every
+  record, schema, SHACL shape, example and diagram here that declared `provenance/2.0` or
+  `provenance/1.1` now declares `provenance/1.0`, as do metadataBuildingBlocks (the source),
+  validation, converters and the other CDIF repos. The conformance detector still recognises
+  `2.0` and `1.1` as superseded spellings and rewrites them to `1.0`. Changelog entries below keep
+  the version they named at the time.
 
 - **The pattern at a glance (2026-12-04)** — a hand-written record of the simplest dataset generation,
   `implementationTesting/prov-o-hybrid/simple/`, and its diagram, now at the top of this README.

@@ -34,7 +34,7 @@ It also tidies four things:
   string.
 - **actionStatus:** it is the full IRI `http://schema.org/CompletedActionStatus`, which both
   cdifProvenance and the schema.org validator accept.
-- **Conformance:** the record declares core 2.0 as well as provenance 2.0, which is what
+- **Conformance:** the record declares core 2.0 as well as provenance 1.0, which is what
   FrameAndValidate detects.
 
 **Invented:**
@@ -47,7 +47,7 @@ It also tidies four things:
 
 | approach | file | how it was made | checked with |
 |---|---|---|---|
-| **cdifProv** (master) | [cdifprov-schemaorg/cdif\_provenance\_minimal.json](cdifprov-schemaorg/cdif_provenance_minimal.json) | hand-written | `FrameAndValidate.py -v` against cdifProvenance 2.0: passes; conformance consistent (core 2.0, provenance 2.0); 48 triples, all kept by framing; `provenanceRules.shacl` (advanced): conforms, no results; key counts = triple counts |
+| **cdifProv** (master) | [cdifprov-schemaorg/cdif\_provenance\_minimal.json](cdifprov-schemaorg/cdif_provenance_minimal.json) | hand-written | `FrameAndValidate.py -v` against cdifProvenance 1.0: passes; conformance consistent (core 2.0, provenance 1.0); 48 triples, all kept by framing; `provenanceRules.shacl` (advanced): conforms, no results; key counts = triple counts |
 | **PROV-O, qualified** | [prov-o-qualified/cdif\_provenance\_minimal.ttl](prov-o-qualified/cdif_provenance_minimal.ttl), [.jsonld](prov-o-qualified/cdif_provenance_minimal.jsonld) | generated: `python tools/cdifProvToProvO.py <cdifProv> <out.ttl> --generated` | 65 triples: 2 usages (input, software), 1 generation (the dataset), 1 association with its plan; the tree is isomorphic under rdflib and pyld |
 | **PROV-O, plain** | [prov-o-unqualified/cdif\_provenance\_minimal.ttl](prov-o-unqualified/cdif_provenance_minimal.ttl), [.jsonld](prov-o-unqualified/cdif_provenance_minimal.jsonld) | generated: the same with `--unqualified` | 53 triples: 3 `prov:used` (one the plan), 1 `prov:wasGeneratedBy`, 1 `prov:wasAssociatedWith`; the tree is isomorphic |
 | **RO-Crate, Process Run Crate 0.5** | [ro-crate/cdif\_provenance\_minimal/ro-crate-metadata.json](ro-crate/cdif_provenance_minimal/ro-crate-metadata.json), [tree](ro-crate/cdif_provenance_minimal.jsonld) | written from the cdifProv file | 10 entities; 50 triples; the tree is isomorphic. `rocrate-validator` 0.14.0, `-p process-run-crate-0.5 -m` (metadata only): every REQUIRED check passes; 6 RECOMMENDED checks fail, listed below |

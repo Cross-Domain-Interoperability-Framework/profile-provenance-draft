@@ -15,7 +15,7 @@ A resource conforms to the CDIF Provenance profile when its catalogue record dec
   "schema:additionalType": [{"@id": "dcat:CatalogRecord"}],
   "schema:about": {"@id": "https://example.org/dataset/1"},
   "dcterms:conformsTo": [
-    {"@id": "https://w3id.org/cdif/provenance/2.0"}
+    {"@id": "https://w3id.org/cdif/provenance/1.0"}
   ]
 }
 ```
