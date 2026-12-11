@@ -3,7 +3,7 @@
 # GENERATED FILE -- DO NOT EDIT.
 # Synced from CDIF/validation/tools/FrameAndValidate.py (the normative source).
 # Edit there, then run:  python tools/sync_frameandvalidate.py --apply
-# src-sha256: f18375c15a82837e444ebc0767a1423fe739d752b23b6e2243a33f194042a58d
+# src-sha256: 16d0737a6c43c8c54cb5e9fc2d32438e4f6fb5dff054bf6ee36a0604c6a0fc31
 # <<< CDIF-SYNC GENERATED <<<
 
 """
@@ -269,7 +269,7 @@ TERM_MAPPINGS = {
 OUTPUT_CONTEXT = {
     # Namespace prefixes
     "schema": "http://schema.org/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     # cdif: was missing entirely, so every cdif:-namespaced property came out
     # of compaction as a full IRI -- 19 of them on a data-structure document.
     "cdif": "https://w3id.org/cdif/",
@@ -359,9 +359,11 @@ REFERENCE_ONLY_KEYS = (
     # once on the RepresentedVariable and deliberately not duplicated. The
     # RV node itself is reached through the data structure's components, so
     # collapsing the framing-embedded copy is non-lossy. This is the
-    # InstanceVariable's property only. The component's equivalent is named
-    # cdif:isDefinedByVariable (1.1: cdif:isDefinedBy_Variable) and may
-    # legitimately be inline, so it must NOT be added here.
+    # InstanceVariable's property only. A component's variable link has the
+    # same name in 2.0 and may legitimately be inline, so the 2.0 spelling is
+    # keyed on the InstanceVariable class in CLASS_REFERENCE_ONLY_KEYS below
+    # and must NOT be added here. (This is the 1.1 spelling, where the two
+    # links were named differently.)
     'cdif:isDefinedBy_RepresentedVariable',
     # Sealed {@id} in cdifPhysicalMapping -- its own description reads
     # "Reference to a variable defined in schema:variableMeasured", so the
@@ -384,15 +386,19 @@ REFERENCE_ONLY_KEYS = (
     'cdif:references_PrimaryKey',
     # 2.0 spellings (D29, D41) of the names above.
     'cdif:refersTo', 'cdif:formatsInstanceVariable', 'cdif:indexes',
-    'cdif:isDefinedByRepresentedVariable',
 )
 
 # 2.0 gave cdif:references a second use (D04), so it is reference-only on one class
 # and an ordinary link elsewhere: an EnumerationDomain may inline its concept
 # scheme under it.
 # {property: class of the node on which it is reference-only}
+# cdif:isDefinedByRepresentedVariable names two links in 2.0: an InstanceVariable's
+# own (sealed {@id}, so reference-only) and a data structure component's (the
+# variable may be inline, because a structure can define one that exists nowhere
+# else). Only the InstanceVariable's is collapsed.
 CLASS_REFERENCE_ONLY_KEYS = {
     'cdif:references': 'ForeignKey',
+    'cdif:isDefinedByRepresentedVariable': 'InstanceVariable',
 }
 
 # Keys the (bare-structure) schema requires as arrays but framing collapses to a
@@ -468,7 +474,7 @@ def normalize_bare_structure(obj):
     if isinstance(obj, list):
         return [normalize_bare_structure(x) for x in obj]
     if isinstance(obj, dict):
-        # A component's cdif:isDefinedByVariable may be an InstanceVariable that
+        # A component's cdif:isDefinedByRepresentedVariable may be an InstanceVariable that
         # framing inlined from schema:variableMeasured. There cdif:qualifies is a
         # single objectReference (cdifInstanceVariable), not the component's
         # array, so wrapping it would fail a valid variable.
@@ -973,7 +979,7 @@ CANONICAL_PREFIX_BY_IRI = {
     "http://spdx.org/rdf/terms#": "spdx",
     "http://www.w3.org/2006/time#": "time",
     "http://www.w3.org/2004/02/skos/core#": "skos",
-    "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/": "cdi",
+    "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/": "cdi",
     "https://w3id.org/cdif/": "cdif",
     "http://www.w3.org/ns/csvw#": "csvw",
     "https://w3id.org/cdif/xas/": "xas",
