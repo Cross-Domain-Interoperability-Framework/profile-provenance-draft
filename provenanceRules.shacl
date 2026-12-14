@@ -367,9 +367,9 @@ cdifd:CDIFadditionalPropertyShape a sh:NodeShape ;
             sh:minCount 1 ;
             sh:path schema:propertyID ;
             sh:severity sh:Warning ],
-        [ sh:message "The propertyID identifies the kind of property represented. A propertyID must be a URI reference, a name string, or a schema:DefinedTerm." ;
+        [ sh:message "The propertyID identifies the kind of property represented. A propertyID must be a URI reference, a name string, a schema:DefinedTerm or a skos:Concept." ;
             sh:or ( [ sh:nodeKind sh:IRI ] [ sh:datatype xsd:string ;
-                        sh:minLength 1 ] [ sh:class schema:DefinedTerm ] ) ;
+                        sh:minLength 1 ] [ sh:class schema:DefinedTerm ] [ sh:class skos:Concept ] ) ;
             sh:path schema:propertyID ;
             sh:severity sh:Warning ],
         cdifd:additionalPropertyNameProperty ;
@@ -648,7 +648,7 @@ cdifd:spatialPlaceShape a sh:NodeShape ;
                         sh:minCount 1 ;
                         sh:or ( [ sh:node cdifd:geoCoordinatesNode ] [ sh:node cdifd:geoShapeNode ] ) ;
                         sh:path schema:geo ] ] [ sh:property [ sh:minCount 1 ;
-                        sh:or ( [ sh:datatype xsd:string ] [ sh:node cdifd:spatialExtentDefinedTermShape ] ) ;
+                        sh:or ( [ sh:datatype xsd:string ] [ sh:node cdifd:spatialExtentDefinedTermShape ] [ sh:nodeKind sh:IRI ] [ sh:class skos:Concept ] ) ;
                         sh:path schema:name ] ] [ sh:property [ sh:minCount 1 ;
                         sh:or ( [ sh:nodeKind sh:IRIOrLiteral ] [ sh:class schema:PropertyValue ] ) ;
                         sh:path schema:identifier ] ] [ sh:property [ sh:minCount 1 ;
@@ -719,7 +719,7 @@ cdifd:personNameProperty a sh:PropertyShape ;
 cdifd:roleNameProperty a sh:PropertyShape ;
     sh:message "a Role must provide a roleName, ideally the value is a term from a controlled vocabulary or an IRI for a role concept. For terms from a vocabulary, recommend using schema:DefinedTerm" ;
     sh:minCount 1 ;
-    sh:or ( [ sh:datatype xsd:string ] [ sh:class schema:DefinedTerm ] ) ;
+    sh:or ( [ sh:datatype xsd:string ] [ sh:nodeKind sh:IRI ] [ sh:class schema:DefinedTerm ] [ sh:class skos:Concept ] ) ;
     sh:path schema:roleName .
 
 cdifd:spatialExtentDefinedTermShape a sh:NodeShape ;

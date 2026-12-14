@@ -100,8 +100,8 @@ schema for cdif profile of schema.org/Person
 
 ### schema:alternateName
 
-- **Cardinality:** Optional
-- **Content:** string
+- **Cardinality:** Optional, Repeatable
+- **Content:** array of string
 - **Description:** other labels by which the person might be known
 
 ### schema:affiliation
@@ -175,8 +175,8 @@ Properties for a schema.org identifier (schema:PropertyValue pattern). **Union-t
 
 ### schema:alternateName
 
-- **Cardinality:** Optional
-- **Content:** string
+- **Cardinality:** Optional, Repeatable
+- **Content:** array of string
 - **Description:** other labels by which the organisation might be known
 
 ### schema:description
