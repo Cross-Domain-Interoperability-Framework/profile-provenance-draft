@@ -275,11 +275,17 @@ cdifd:CDIFProvenanceConformsToShape a sh:NodeShape ;
             sh:select """
             PREFIX schema: <http://schema.org/>
             PREFIX dcat: <http://www.w3.org/ns/dcat#>
+            PREFIX prov: <http://www.w3.org/ns/prov#>
             SELECT DISTINCT ?this WHERE {
                 ?this a schema:Dataset ;
                       schema:additionalType dcat:CatalogRecord .
                 { ?this schema:about ?resource } UNION { ?resource schema:subjectOf ?this }
                 ?resource a schema:Dataset .
+                ?resource prov:wasGeneratedBy ?activity .
+                ?activity a prov:Activity, schema:Action .
+                { ?activity schema:instrument ?used }
+                UNION { ?activity schema:object ?used }
+                UNION { ?activity schema:actionProcess ?used }
             }
         """ ] .
 
