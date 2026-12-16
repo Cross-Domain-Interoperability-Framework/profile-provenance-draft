@@ -110,7 +110,7 @@ The eight PROV-O examples (`cdif_provenance_core`, `core-noQaul`, `qualitative` 
 
 - **What they declare:** CDIF Core 2.0 only, which is what conformance detection finds.
 - **CDIF Core's schema:** each passes (`FrameAndValidate.py <file> -v --schema ../metadataBuildingBlocks/_sources/profiles/cdifProfile/cdifCore/resolvedSchema.json`) and frames with no triples lost.
-- **The draft CDIF profile for PROV-O, [`implementationTesting/cdifProvORules.shacl`](implementationTesting/cdifProvORules.shacl):** all eight conform. The one warning left is on the `-noQual` pair's `sourceData01`, which has a generation time but no generating activity.
+- **The draft CDIF profile for PROV-O, [`implementationTesting/cdifProvORules.shacl`](implementationTesting/cdifProvORules.shacl):** all eight conform. The one warning left is on `sourceData01` in the four `core` examples (`core` and `core-noQaul`, each with its `.v2`), which has a generation time but no generating activity.
 - **The provenance schema:** they fail it by design. Until then the `cdif_provenance_core` pair passed it only because the schema does not look inside `prov:qualifiedGeneration`.
 
 To get there:
@@ -150,6 +150,12 @@ Equal counts are the invariant; a shortfall means a node was dropped.
 
 The pull requests merged into `main` have the details.
 
+- **Every cdifProv example declares CDIF Core 2.0 (2026-12-16)** — checked against
+  metadataBuildingBlocks `snapshot-2026-12-16`, eleven examples declared only `provenance/1.0`
+  though their content also meets CDIF Core 2.0, which conformance detection finds:
+  `exampleCdifProvenance.json` and `exampleEPMAProvenance.json` (fixed in metadataBuildingBlocks
+  and synced), the two Bennu examples, FeS2 and the six Galaxy Paper examples. Each now declares
+  `core/2.0` and `provenance/1.0`, as ODIS and the scenario records already did.
 - **The conformance URI is `https://w3id.org/cdif/provenance/1.0` (2026-12-08)** — the provenance
   building block has never been released, so its URI anticipates its first release, 1.0. Every
   record, schema, SHACL shape, example and diagram here that declared `provenance/2.0` or
