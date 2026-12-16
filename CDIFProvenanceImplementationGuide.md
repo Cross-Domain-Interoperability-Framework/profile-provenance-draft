@@ -106,9 +106,9 @@ schema for cdif profile of schema.org/Person
 
 ### schema:affiliation
 
-- **Cardinality:** Optional
-- **Content:** [Organization](#sec-organization)
-- **Description:** if affiliation is present, value must be a schema:Organization.
+- **Cardinality:** Optional, Repeatable
+- **Content:** [Organization](#sec-organization), or an array of [Organization](#sec-organization)
+- **Description:** if affiliation is present, value must be a schema:Organization, or an array of schema:Organization.
 
 ### schema:contactPoint
 
