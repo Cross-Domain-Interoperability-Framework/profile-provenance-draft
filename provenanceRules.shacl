@@ -308,12 +308,13 @@ cdifd:CDIFProvenanceShape a sh:NodeShape ;
               # cdifCore's CDIFDatasetMandatoryShape (review SH-3.3-dsparts). A
               # schema:hasPart of a distribution may be typed schema:Dataset, but
               # it is a component of the download, not a documented dataset
-              # (release-guide review V6, 2026-12-04).
+              # (release-guide review V6, 2026-12-04). At any depth, and below a part
+              # typed schema:DataDownload as well (2026-12-16).
               FILTER NOT EXISTS {
-                ?dsd schema:distribution ?dist .
-                ?dist schema:hasPart ?this .
+                ?bundle schema:hasPart+ ?this .
+                { ?dsd schema:distribution ?bundle } UNION { ?bundle a schema:DataDownload }
               }
-              # Not a member dataset of a collection: cdifCore's CDIFCollectionMemberShape
+              # Not a member dataset of a collection: cdifManifest's CDIFCollectionMemberShape
               # states what a member needs.
               FILTER NOT EXISTS {
                 ?coll schema:hasPart ?this .
