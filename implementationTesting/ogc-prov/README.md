@@ -12,7 +12,9 @@ This is a trial, not an OGC publication. OGC's schema and context are pinned at 
 
 ## The schema: `schema.json`
 
-Written by `tools/ogcProvSchema.py` from OGC's `_sources/prov-bundled/schema.json`. What it changes:
+Written by `tools/ogcProvSchema.py` from OGC's `_sources/prov-bundled/schema.json`.
+[SCHEMA_CHANGES.md](SCHEMA_CHANGES.md) lists every change, before and after, and which examples
+fail without each. In brief:
 
 - **`provType` (`@type`) is an array that contains the node's PROV-O class.** The class is
   written as the OGC context's term (`Entity`) or a `prov:` CURIE (`prov:Entity`).
@@ -39,6 +41,9 @@ Written by `tools/ogcProvSchema.py` from OGC's `_sources/prov-bundled/schema.jso
   exclusion.
 - **Roles, plans and locations may be described inline.** `hadRole`, `hadPlan` and `atLocation`
   accept a described node as well as an IRI.
+  - OGC's `atLocation` took only an IRI.
+  - Its `hadRole` and `hadPlan` already let any single object through, unchecked.
+  - Here a described role, plan or location is checked.
   - The node must carry an `id` and its class (`prov:Role`; an Entity with `prov:Plan`;
     `prov:Location`).
   - Usage gains `hadRole`, which OGC lists only on Association and ActivityInfluence.
