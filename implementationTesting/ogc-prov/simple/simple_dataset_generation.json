@@ -1,0 +1,252 @@
+{
+  "@context": [
+    "https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov-bundled/context.jsonld",
+    {
+      "bios": "https://bioschemas.org/",
+      "cdifact": "https://w3id.org/cdif/concepts/provenance/activity/",
+      "dcterms": "http://purl.org/dc/terms/",
+      "ex": "https://example.org/cdif-prov/",
+      "prov": "http://www.w3.org/ns/prov#",
+      "schema": "http://schema.org/",
+      "wd": "https://www.wikidata.org/entity/",
+      "schema:additionalType": {
+        "@type": "@id"
+      },
+      "dcterms:hasPart": {
+        "@type": "@id"
+      },
+      "schema:distribution": {
+        "@type": "@id"
+      }
+    }
+  ],
+  "id": "ex:traceElementData",
+  "provType": [
+    "schema:Dataset",
+    "prov:Entity"
+  ],
+  "schema:name": "Trace elements in basalt BAS-01",
+  "schema:distribution": {
+    "id": "ex:icpmsDataFile",
+    "provType": [
+      "prov:Entity",
+      "schema:DataDownload"
+    ],
+    "schema:name": "BAS-01_icpms.csv"
+  },
+  "wasGeneratedBy": [
+    {
+      "id": "ex:analysisRun",
+      "provType": [
+        "prov:Activity",
+        "schema:Action"
+      ],
+      "dcterms:hasPart": [
+        {
+          "id": "ex:digestion",
+          "provType": [
+            "prov:Activity",
+            "schema:Action"
+          ],
+          "schema:position": 1,
+          "schema:name": "Acid digestion",
+          "schema:additionalType": [
+            "cdifact:SampleExtraction"
+          ],
+          "qualifiedUsage": [
+            {
+              "provType": [
+                "prov:Usage"
+              ],
+              "hadRole": "ex:AnalyzedMaterial",
+              "entity": {
+                "id": "ex:basaltPowder",
+                "provType": [
+                  "prov:Entity"
+                ],
+                "schema:name": "Basalt powder BAS-01",
+                "schema:additionalType": [
+                  "bios:Sample"
+                ]
+              }
+            },
+            {
+              "provType": [
+                "prov:Usage"
+              ],
+              "hadRole": "ex:Instrument",
+              "entity": {
+                "id": "ex:microwaveDigester",
+                "provType": [
+                  "prov:Entity",
+                  "schema:Product"
+                ],
+                "schema:name": "Microwave digestion system",
+                "schema:additionalType": [
+                  "wd:Q3099911"
+                ]
+              }
+            },
+            {
+              "provType": [
+                "prov:Usage"
+              ],
+              "hadRole": "ex:Software",
+              "entity": {
+                "id": "ex:digesterSoftware",
+                "provType": [
+                  "prov:Entity",
+                  "schema:SoftwareApplication"
+                ],
+                "schema:name": "Digester control software",
+                "schema:additionalType": [
+                  "wd:Q7397"
+                ]
+              }
+            },
+            {
+              "provType": [
+                "prov:Usage"
+              ],
+              "hadRole": "ex:Reagent",
+              "entity": {
+                "id": "ex:hfHno3",
+                "provType": [
+                  "prov:Entity",
+                  "schema:ChemicalSubstance"
+                ],
+                "schema:name": "HF-HNO3 acid mixture",
+                "schema:additionalType": [
+                  "wd:Q2356542"
+                ]
+              }
+            }
+          ],
+          "qualifiedAssociation": {
+            "provType": [
+              "prov:Association"
+            ],
+            "hadRole": "ex:Operator",
+            "agent": {
+              "id": "ex:technician",
+              "provType": [
+                "schema:Person",
+                "prov:Person"
+              ],
+              "schema:name": "Lab technician"
+            },
+            "hadPlan": {
+              "id": "ex:icpmsTAPP",
+              "provType": [
+                "prov:Entity",
+                "prov:Plan"
+              ],
+              "schema:name": "TAPP: trace elements by ICP-MS"
+            }
+          },
+          "generated": {
+            "id": "ex:digestSolution",
+            "provType": [
+              "prov:Entity"
+            ],
+            "schema:name": "Digest solution",
+            "schema:additionalType": [
+              "bios:Sample"
+            ]
+          }
+        },
+        {
+          "id": "ex:measurement",
+          "provType": [
+            "prov:Activity",
+            "schema:Action"
+          ],
+          "schema:position": 2,
+          "schema:name": "ICP-MS measurement",
+          "schema:additionalType": [
+            "cdifact:Measurement"
+          ],
+          "qualifiedUsage": [
+            {
+              "provType": [
+                "prov:Usage"
+              ],
+              "hadRole": "ex:AnalyzedMaterial",
+              "entity": "ex:digestSolution"
+            },
+            {
+              "provType": [
+                "prov:Usage"
+              ],
+              "hadRole": "ex:Instrument",
+              "entity": {
+                "id": "ex:icpms",
+                "provType": [
+                  "prov:Entity",
+                  "schema:Product"
+                ],
+                "schema:name": "ICP mass spectrometer",
+                "schema:additionalType": [
+                  "wd:Q3099911"
+                ]
+              }
+            },
+            {
+              "provType": [
+                "prov:Usage"
+              ],
+              "hadRole": "ex:Software",
+              "entity": {
+                "id": "ex:icpmsSoftware",
+                "provType": [
+                  "prov:Entity",
+                  "schema:SoftwareApplication"
+                ],
+                "schema:name": "ICP-MS acquisition software",
+                "schema:additionalType": [
+                  "wd:Q7397"
+                ]
+              }
+            },
+            {
+              "provType": [
+                "prov:Usage"
+              ],
+              "hadRole": "ex:Reagent",
+              "entity": {
+                "id": "ex:indiumStandard",
+                "provType": [
+                  "prov:Entity",
+                  "schema:ChemicalSubstance"
+                ],
+                "schema:name": "Indium internal standard",
+                "schema:additionalType": [
+                  "wd:Q2356542"
+                ]
+              }
+            }
+          ],
+          "qualifiedAssociation": {
+            "provType": [
+              "prov:Association"
+            ],
+            "hadRole": "ex:Analyst",
+            "agent": {
+              "id": "ex:analyst",
+              "provType": [
+                "schema:Person",
+                "prov:Person"
+              ],
+              "schema:name": "Data analyst"
+            }
+          },
+          "generated": "ex:icpmsDataFile"
+        }
+      ],
+      "schema:name": "ICP-MS analysis of BAS-01",
+      "schema:additionalType": [
+        "cdifact:Measurement"
+      ]
+    }
+  ]
+}

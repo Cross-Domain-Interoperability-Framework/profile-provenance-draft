@@ -1,0 +1,412 @@
+{
+  "@context": [
+    "https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov-bundled/context.jsonld",
+    {
+      "bios": "https://bioschemas.org/",
+      "cdifact": "https://w3id.org/cdif/concepts/provenance/activity/",
+      "dcat": "http://www.w3.org/ns/dcat#",
+      "dcterms": "http://purl.org/dc/terms/",
+      "ex": "https://example.org/cdif-prov/",
+      "prov": "http://www.w3.org/ns/prov#",
+      "schema": "http://schema.org/",
+      "xsd": "http://www.w3.org/2001/XMLSchema#",
+      "schema:additionalType": {
+        "@type": "@id"
+      },
+      "dcterms:hasPart": {
+        "@type": "@id"
+      },
+      "schema:about": {
+        "@type": "@id"
+      }
+    }
+  ],
+  "id": "ex:olivineKilaueaIki",
+  "provType": [
+    "prov:Entity",
+    "schema:Dataset"
+  ],
+  "schema:name": "Olivine major element compositions, Kilauea Iki lava lake",
+  "schema:description": "EPMA major and minor element compositions of olivine from Kilauea Iki drill core KI81-1. The field-sample scenario of the provenance-approach comparison (implementationTesting/APPROACHES.md), based on examples/exampleEPMAProvenance.json.",
+  "schema:url": "https://doi.org/10.1234/olivine-kilauea-2024",
+  "schema:dateModified": "2024-08-15",
+  "schema:identifier": {
+    "@type": [
+      "schema:PropertyValue"
+    ],
+    "schema:propertyID": {
+      "@id": "https://registry.identifiers.org/registry/doi"
+    },
+    "schema:value": "doi:10.1234/olivine-kilauea-2024",
+    "schema:url": "https://doi.org/10.1234/olivine-kilauea-2024"
+  },
+  "schema:license": "https://creativecommons.org/licenses/by/4.0/",
+  "schema:subjectOf": {
+    "@id": "ex:olivineKilaueaIki-record",
+    "@type": [
+      "schema:Dataset"
+    ],
+    "schema:additionalType": [
+      "dcat:CatalogRecord"
+    ],
+    "dcterms:conformsTo": [
+      {
+        "@id": "https://w3id.org/cdif/core/2.0"
+      }
+    ],
+    "schema:about": "ex:olivineKilaueaIki"
+  },
+  "wasGeneratedBy": [
+    {
+      "id": "ex:EPMASession",
+      "provType": [
+        "prov:Activity",
+        "schema:Action"
+      ],
+      "schema:actionStatus": {
+        "@id": "schema:CompletedActionStatus"
+      },
+      "schema:name": "EPMA of olivine from drill core KI81-1",
+      "schema:additionalType": [
+        "bios:LabProcess",
+        "cdifact:Measurement"
+      ],
+      "schema:description": "The laboratory session in which olivine grains from drill core KI81-1 were prepared as a polished mount and then analysed by electron microprobe. Its two steps are the sample preparation, which made the mount, and the analysis, which measured it.",
+      "endedAtTime": "2024-06-10T17:30:00+00:00",
+      "qualifiedAssociation": {
+        "provType": [
+          "prov:Association"
+        ],
+        "agent": {
+          "id": "ex:chenWei",
+          "provType": [
+            "schema:Person",
+            "prov:Person"
+          ],
+          "schema:name": "Chen, Wei",
+          "schema:identifier": {
+            "@type": [
+              "schema:PropertyValue"
+            ],
+            "schema:propertyID": {
+              "@id": "https://registry.identifiers.org/registry/orcid"
+            },
+            "schema:value": "0000-0002-5555-6666",
+            "schema:url": "https://orcid.org/0000-0002-5555-6666"
+          },
+          "schema:contactPoint": {
+            "@type": [
+              "schema:ContactPoint"
+            ],
+            "schema:email": "w.chen@example.org"
+          }
+        }
+      },
+      "qualifiedUsage": {
+        "provType": [
+          "prov:Usage"
+        ],
+        "entity": {
+          "id": "ex:KI81-1",
+          "provType": [
+            "prov:Entity",
+            "schema:Thing"
+          ],
+          "schema:name": "Drill core KI81-1",
+          "schema:additionalType": [
+            "bios:Sample"
+          ],
+          "schema:description": "Drill core from the Kilauea Iki lava lake.",
+          "schema:identifier": "KI81-1",
+          "wasGeneratedBy": [
+            {
+              "id": "ex:KI81Drilling",
+              "provType": [
+                "prov:Activity",
+                "schema:Action"
+              ],
+              "schema:actionStatus": {
+                "@id": "schema:CompletedActionStatus"
+              },
+              "schema:name": "Drilling of core KI81-1, Kilauea Iki lava lake",
+              "schema:additionalType": [
+                "cdifact:Sampling"
+              ],
+              "schema:description": "Core drilled through the crust of the Kilauea Iki lava lake (the 1959 eruption's ponded lava), recovering a vertical section of the lake's olivine-bearing basalt, in 1981.",
+              "atLocation": {
+                "provType": [
+                  "schema:Place",
+                  "prov:Location"
+                ],
+                "schema:name": "Kilauea Iki lava lake, Hawaii",
+                "schema:geo": {
+                  "@type": [
+                    "schema:GeoCoordinates"
+                  ],
+                  "schema:latitude": 19.414,
+                  "schema:longitude": -155.249
+                },
+                "id": "ex:field_sample/location/kilauea-iki-lava-lake-hawaii"
+              },
+              "qualifiedAssociation": {
+                "provType": [
+                  "prov:Association"
+                ],
+                "agent": {
+                  "id": "ex:USGS",
+                  "provType": [
+                    "schema:Organization",
+                    "prov:Organization"
+                  ],
+                  "schema:name": "U.S. Geological Survey",
+                  "schema:url": "https://www.usgs.gov/"
+                }
+              },
+              "qualifiedUsage": {
+                "provType": [
+                  "prov:Usage"
+                ],
+                "entity": {
+                  "id": "ex:kilaueaIkiLavaLake",
+                  "provType": [
+                    "schema:Place",
+                    "prov:Entity"
+                  ],
+                  "schema:name": "Kilauea Iki lava lake",
+                  "schema:description": "The lava lake ponded in Kilauea Iki crater by the 1959 eruption."
+                },
+                "hadRole": {
+                  "id": "ex:InputData",
+                  "provType": [
+                    "prov:Role"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "hadRole": "ex:InputData"
+      },
+      "startedAtTime": "2024-06-01T00:00:00",
+      "dcterms:hasPart": [
+        {
+          "id": "ex:EPMASamplePreparation",
+          "provType": [
+            "prov:Activity",
+            "schema:Action"
+          ],
+          "schema:actionStatus": {
+            "@id": "schema:CompletedActionStatus"
+          },
+          "schema:name": "Sample preparation for EPMA",
+          "schema:additionalType": [
+            "bios:LabProcess",
+            "cdifact:Configuration"
+          ],
+          "schema:description": "Olivine grains from drill core KI81-1 were mounted in epoxy, ground, polished, and carbon coated for electron microprobe analysis.",
+          "schema:position": 1,
+          "endedAtTime": "2024-06-03T00:00:00",
+          "qualifiedAssociation": {
+            "provType": [
+              "prov:Association"
+            ],
+            "agent": "ex:chenWei"
+          },
+          "qualifiedUsage": [
+            {
+              "provType": [
+                "prov:Usage"
+              ],
+              "entity": "ex:KI81-1",
+              "hadRole": "ex:InputData"
+            },
+            {
+              "provType": [
+                "prov:Usage"
+              ],
+              "entity": {
+                "id": "ex:dentonDV502A",
+                "provType": [
+                  "schema:Product",
+                  "prov:Entity"
+                ],
+                "schema:name": "Denton DV-502A vacuum evaporator",
+                "schema:additionalType": [
+                  "https://www.wikidata.org/entity/Q3099911"
+                ],
+                "schema:description": "Used to coat the polished mounts with carbon."
+              },
+              "hadRole": {
+                "id": "ex:Instrument",
+                "provType": [
+                  "prov:Role"
+                ]
+              }
+            }
+          ],
+          "startedAtTime": "2024-06-01T00:00:00"
+        },
+        {
+          "id": "ex:EPMAAnalysis",
+          "provType": [
+            "prov:Activity",
+            "schema:Action"
+          ],
+          "schema:actionStatus": {
+            "@id": "schema:CompletedActionStatus"
+          },
+          "schema:additionalProperty": [
+            {
+              "@type": [
+                "schema:PropertyValue"
+              ],
+              "schema:name": "Accelerating voltage",
+              "schema:propertyID": "accelerating voltage",
+              "schema:unitText": "kV",
+              "schema:value": 15
+            },
+            {
+              "@type": [
+                "schema:PropertyValue"
+              ],
+              "schema:name": "Beam current",
+              "schema:propertyID": "beam current",
+              "schema:unitText": "nA",
+              "schema:value": 20
+            },
+            {
+              "@type": [
+                "schema:PropertyValue"
+              ],
+              "schema:name": "Matrix correction model",
+              "schema:propertyID": "matrix correction model",
+              "schema:value": "ZAF (LINEMU MACs)"
+            },
+            {
+              "@type": [
+                "schema:PropertyValue"
+              ],
+              "schema:name": "Number of analyses",
+              "schema:propertyID": "number of analyses",
+              "schema:value": 142
+            },
+            {
+              "@type": [
+                "schema:PropertyValue"
+              ],
+              "schema:name": "Beam diameter",
+              "schema:propertyID": "beam diameter",
+              "schema:value": "focused (~1 µm)"
+            }
+          ],
+          "schema:name": "EPMA major element analysis of olivine",
+          "schema:additionalType": [
+            "bios:LabProcess",
+            "cdifact:Measurement"
+          ],
+          "schema:description": "Quantitative WDS electron microprobe analysis of olivine for major and minor elements, at 15 kV and 20 nA: 142 point analyses of oxide concentrations (wt%), with detection limits and analytical totals.",
+          "schema:position": 2,
+          "atLocation": {
+            "provType": [
+              "schema:Place",
+              "prov:Location"
+            ],
+            "schema:name": "Electron Microprobe Laboratory, Department of Earth Sciences, Example University",
+            "id": "ex:field_sample/location/electron-microprobe-laboratory-department-of-earth-sciences"
+          },
+          "endedAtTime": "2024-06-10T17:30:00+00:00",
+          "qualifiedAssociation": {
+            "provType": [
+              "prov:Association"
+            ],
+            "agent": "ex:chenWei",
+            "hadPlan": {
+              "id": "https://registry.onegeochemistry.org/methods/jeol-8530f-olivine-v1",
+              "provType": [
+                "prov:Entity",
+                "prov:Plan"
+              ]
+            }
+          },
+          "qualifiedUsage": [
+            {
+              "provType": [
+                "prov:Usage"
+              ],
+              "entity": {
+                "id": "ex:probeForEPMA",
+                "provType": [
+                  "prov:Entity",
+                  "schema:SoftwareApplication"
+                ],
+                "schema:name": "Probe for EPMA",
+                "schema:additionalType": [
+                  "https://www.wikidata.org/entity/Q7397"
+                ],
+                "schema:description": "Used for the ZAF matrix correction and quantification.",
+                "schema:version": "13.0.6"
+              },
+              "hadRole": {
+                "id": "ex:Software",
+                "provType": [
+                  "prov:Role"
+                ]
+              }
+            },
+            {
+              "provType": [
+                "prov:Usage"
+              ],
+              "entity": {
+                "id": "ex:polishedMountA",
+                "provType": [
+                  "prov:Entity",
+                  "schema:Thing"
+                ],
+                "schema:name": "Polished and carbon-coated epoxy mount A",
+                "schema:additionalType": [
+                  "bios:Sample"
+                ],
+                "schema:description": "Hand-picked olivine grains (Fo85-88) from KI81-1 in a 1-inch epoxy round.",
+                "wasGeneratedBy": [
+                  "ex:EPMASamplePreparation"
+                ]
+              },
+              "hadRole": "ex:InputData"
+            },
+            {
+              "provType": [
+                "prov:Usage"
+              ],
+              "entity": {
+                "id": "ex:jeolJXA8530F",
+                "provType": [
+                  "schema:Product",
+                  "prov:Entity"
+                ],
+                "schema:name": "JEOL JXA-8530F Plus field emission electron microprobe",
+                "schema:additionalType": [
+                  "https://www.wikidata.org/entity/Q3099911"
+                ],
+                "schema:manufacturer": {
+                  "@type": [
+                    "schema:Organization"
+                  ],
+                  "schema:name": "JEOL"
+                },
+                "schema:model": {
+                  "@type": [
+                    "schema:ProductModel"
+                  ],
+                  "schema:name": "JXA-8530F Plus"
+                }
+              },
+              "hadRole": "ex:Instrument"
+            }
+          ],
+          "startedAtTime": "2024-06-10T08:00:00+00:00"
+        }
+      ]
+    }
+  ]
+}

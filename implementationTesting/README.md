@@ -96,6 +96,7 @@ where the crate gives none, a `schema:conditionsOfAccess` saying so.
 | `provone/` | the `.ttl` | the `.jsonld` tree and the run-rooted tree |
 | `p-plan/`, `sosa/` | the `.ttl` (overlays on the master) | the `.jsonld` tree |
 | `prov-json/` | see below | `cdif_provenance_quantitative.json` |
+| `ogc-prov/` | its [README](ogc-prov/README.md); `ogc-bebe60b/`, OGC's schema and context pinned | `schema.json` (`tools/ogcProvSchema.py`); every `.json` record, from `prov-o-hybrid/` (`tools/provOToOgcProv.py`) |
 
 ## PROV-O from cdifProv
 
